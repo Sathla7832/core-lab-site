@@ -124,6 +124,15 @@ body.course-embed .model-menu ol{max-height:580px}
 body.course-embed main{padding-top:8px;padding-bottom:12px}
 body.course-embed header,body.course-embed main{padding-left:14px;padding-right:14px}
 </style>
+<style>
+.thermo-tex,.thermo-tex .katex{display:inline;}
+.thermo-tex math{font-size:1em}
+.eq .thermo-tex math{font-size:1.1em}
+.thermo-canvas-math{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.thermo-canvas-math>span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:rgba(255,255,255,.82);padding:0 3px}
+</style>
+<script defer src="thermo-katex.min.js"></script>
+<script defer src="thermo-latex.js"></script>
 </head><body>
 <header>
 <div class="app-head"><div class="head-title"><h1>材料熱力學一互動講義</h1><p>Gaskell 第 4、6、7 章</p></div>
@@ -163,7 +172,7 @@ function mparse(str,sh=0,sc=1,out=[]){let buf='';const flush=()=>{if(buf){out.pu
 const hm=s=>{const walk=str=>{let r='',buf='';for(let i=0;i<str.length;i++){const c=str[i],n=str[i+1];if((c==='_'||c==='^')&&n&&(n==='{'||RUN.test(n)||(c==='^'&&(n==='('||n==='−'||n==='-')))){r+=esc(buf);buf='';let j=i+1,arg;if(n==='{'||n==='('){const cl=n==='{'?'}':')';let d=0;for(;j<str.length;j++){if(str[j]===n)d++;else if(str[j]===cl&&--d===0)break}arg=str.slice(i+2,j);i=j}else{if(str[j]==='−'||str[j]==='-')j++;while(j<str.length&&(RUN.test(str[j])||(c==='^'&&str[j]==='.')))j++;arg=str.slice(i+1,j);i=j-1}const t=c==='_'?'sub':'sup';r+='<'+t+'>'+walk(arg)+'</'+t+'>'}else buf+=c}return r+esc(buf)};return walk(String(s))};
 const tx=(x,y,s,o={})=>{const fs=o.s||11.5,parts=mparse(String(s));let cur=0,body='';
  if(parts.length===1&&parts[0][1]===0)body=esc(parts[0][0]);else parts.forEach(([t,sh,sc])=>{body+='<tspan dy="'+((sh-cur)*fs).toFixed(2)+'" style="font-size:'+(sc*fs).toFixed(1)+'px">'+esc(t)+'</tspan>';cur=sh});
- return '<text x="'+f2(x)+'" y="'+f2(y)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' style="font-size:'+fs+'px;'+(o.c?'fill:'+o.c+';':'')+(o.w?'font-weight:700;':'')+'">'+body+'</text>';};
+ return '<text data-tex-source="'+esc(s)+'" x="'+f2(x)+'" y="'+f2(y)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' style="font-size:'+fs+'px;'+(o.c?'fill:'+o.c+';':'')+(o.w?'font-weight:700;':'')+'">'+body+'</text>';};
 const ln=(x1,y1,x2,y2,c=grey,w=1.6,d='')=>'<line x1="'+f2(x1)+'" y1="'+f2(y1)+'" x2="'+f2(x2)+'" y2="'+f2(y2)+'" stroke="'+c+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="'+d+'"':'')+'/>';
 const pa=(d,c=blue,w=2.4,dash='',fill='none',op=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+(op<1?' opacity="'+op+'"':'')+' stroke-linejoin="round"/>';
 const rc=(x,y,w,h,f,o={})=>'<rect x="'+f2(x)+'" y="'+f2(y)+'" width="'+f2(Math.max(0,w))+'" height="'+f2(Math.max(0,h))+'" rx="'+(o.r??3)+'" fill="'+f+'"'+(o.s?' stroke="'+o.s+'" stroke-width="'+(o.sw||1.2)+'"':'')+(o.d?' stroke-dasharray="'+o.d+'"':'')+'/>';

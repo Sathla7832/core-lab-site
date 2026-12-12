@@ -103,6 +103,15 @@ input[type=range]#a-x0,input[type=range]#b-x0,input[type=range]#b-y0,input[type=
 <script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('course-embedded');</script>
 <style>.course-embedded body{height:auto}.course-embedded header>a,.course-embedded header>span,.course-embedded header>h1,.course-embedded header>.sub{display:none}.course-embedded main{height:760px;flex:none}.course-embedded header{padding:8px 12px 0}@media(max-width:900px){.course-embedded main{height:auto}.course-embedded .frame{height:520px;flex:none}.course-embedded .stage{padding:10px}.course-embedded aside{overflow:visible}}.reset-view-row{margin:12px 0 20px;clear:both}.reset-view-row button{min-height:36px;line-height:1.5}
 </style>
+<style>
+.thermo-tex,.thermo-tex .katex{display:inline;}
+.thermo-tex math{font-size:1em}
+.eq .thermo-tex math{font-size:1.1em}
+.thermo-canvas-math{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.thermo-canvas-math>span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:rgba(255,255,255,.82);padding:0 3px}
+</style>
+<script defer src="thermo-katex.min.js"></script>
+<script defer src="thermo-latex.js"></script>
 </head>
 <body>
 <header>
@@ -116,7 +125,7 @@ input[type=range]#a-x0,input[type=range]#b-x0,input[type=range]#b-y0,input[type=
     <p class="lead" id="lead"></p>
     <div id="diagram-key" class="diagram-key" aria-label="圖上編號說明"></div>
     <div class="frame">
-      <canvas id="gl"></canvas>
+      <canvas id="gl"></canvas><div id="canvas-math" class="thermo-canvas-math"></div>
       <div class="views">
         <button data-v="iso">斜著看</button>
         <button data-v="top">從上面看</button>
@@ -404,6 +413,8 @@ function render(){
     lastPaint=(window.performance&&performance.now)?performance.now():Date.now();},200);
 }
 function paint(){
+  const mathLayer=document.getElementById('canvas-math');
+  mathLayer.replaceChildren();
   fit();VIEW=makeView();
   const st=STEPS[S.step];
   SC=st.scene();
@@ -538,6 +549,7 @@ function drawItems(it,g){
   const key=document.getElementById("diagram-key");
   if(key)key.innerHTML="";
   const labelBoxes=[];
+  const mathLayer=document.getElementById('canvas-math');
   (it.labels||[]).forEach((l,index)=>{
     const q=P3(l.u,l.v,l.z);
     if(S.step===3||S.step===4||S.step===5){
@@ -556,9 +568,18 @@ function drawItems(it,g){
     for(let k=0;k<12&&labelBoxes.some(b=>Math.abs(q.x-b.x)<(w+b.w)/2+10&&Math.abs(q.y-b.y)<26);k++)q.y=clamp(q.y+28,22,H-65);
     labelBoxes.push({x:q.x,y:q.y,w});
     if(!l.noLeader&&(l.dx||l.dy)){ctx.strokeStyle=l.color||C.ink;ctx.lineWidth=1;ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(anchor.x,anchor.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.setLineDash([]);}
-    ctx.fillStyle="rgba(255,255,255,0.82)";
-    ctx.fillRect(q.x-w/2-3,q.y-9,w+6,18);
-    ctx.fillStyle=l.color||C.ink;ctx.fillText(l.text,q.x,q.y);ctx.restore();
+    const mathMarkup=window.ThermoMath?.rich(l.text);
+    if(mathMarkup){
+      const label=document.createElement('span');
+      label.style.left=q.x+'px';label.style.top=q.y+'px';
+      label.style.color=l.color||C.ink;label.style.font=ctx.font;
+      label.innerHTML=mathMarkup;mathLayer.append(label);
+    }else{
+      ctx.fillStyle="rgba(255,255,255,0.82)";
+      ctx.fillRect(q.x-w/2-3,q.y-9,w+6,18);
+      ctx.fillStyle=l.color||C.ink;ctx.fillText(l.text,q.x,q.y);
+    }
+    ctx.restore();
   });
 }
 function flushRun(run,vis,c){
@@ -1604,6 +1625,7 @@ window.addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft")go(Math.max(0,S.step-1));
 });
 go(0);
+window.addEventListener('DOMContentLoaded',render,{once:true});
 </script>
 <script>
 if(document.documentElement.classList.contains('course-embedded')){
