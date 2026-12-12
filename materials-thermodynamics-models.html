@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>材料熱力學一互動講義</title>
+<style>
+:root{color-scheme:light;--ink:#233747;--muted:#435c6c;--blue:#155e75;--orange:#a34518;--line:#ccdbe3;--paper:#f3f6f7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+header,main,footer{max-width:1230px;margin:auto;padding:24px}header{padding-top:42px}h1,h2,h3,p{margin:0 0 .6em}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;letter-spacing:-.03em}h2{font-size:1.6rem;border-bottom:2px solid var(--line);padding-bottom:.25rem;margin-top:1.4em}h3{font-size:1.1rem;line-height:1.45}a{color:var(--blue)}
+nav{display:flex;gap:.5rem;flex-wrap:wrap;margin:1em 0}nav a,button{border:1px solid var(--line);border-radius:5px;padding:.25em .65em;background:#fff;color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.box{background:#e5f0f3;padding:14px 20px;border-left:4px solid var(--blue);margin:0 0 14px}.box p:last-child{margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;background:#fff}th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{background:#edf3f5}
+details{margin:10px 0}summary{cursor:pointer;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;break-inside:avoid}.card p{font-size:.93rem}.meta,figcaption{color:var(--muted);font-size:.82rem}
+.tag{font-weight:700}.tA{color:#a34518}.tB{color:#155e75}.tC{color:#627582}
+figure{margin:0 0 .6em;background:#f7fafb;border-radius:6px;padding:6px}
+svg{display:block;width:100%;height:auto;overflow:visible}.chart text{font-size:11.5px;fill:var(--ink)}
+figure{position:relative}.ftop{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:24px}.zbtn{font-size:.78rem;padding:.1em .55em}.hint{font-size:.78rem;color:#a34518;padding:0 4px}.drag{cursor:crosshair;touch-action:none}
+sub,sup{font-size:72%;line-height:0}.pill{font-size:.72rem;background:#fbe9df;color:#a34518;border-radius:9px;padding:1px 7px;white-space:nowrap}
+output{background:#e8f2f5;border-left:3px solid var(--blue);border-radius:4px;margin:4px 6px 2px;padding:5px 10px!important;font-size:.92rem!important}
+body.cls output:not(.shown){cursor:pointer;background:#fdf2ea;border-left-color:#a65a28}body.cls output:not(.shown) .r{display:none}body.cls output:not(.shown)::before{content:"顯示結果";color:#a34518}
+.controls input[type=range]{width:150px;height:28px}.controls label{min-height:36px}
+.zoom{position:fixed;inset:0;background:rgba(10,30,40,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:2vh 2vw}.zoom[hidden]{display:none}.zin{background:#fff;border-radius:12px;width:min(1150px,96vw);max-height:96vh;overflow:auto;padding:14px 18px}.zbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:1.1rem}.zin figure{font-size:1.05rem}.zin .zbtn{display:none}.zin .controls input[type=range]{width:220px}
+.note{border-left:3px solid #adc8d4;padding-left:9px}.controls{padding:4px 6px;font-size:.86rem;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.controls label{display:inline-flex;gap:6px;align-items:center}.controls input[type=range]{width:120px;accent-color:var(--blue)}.controls b{min-width:3.2em;font-weight:600}.seg{display:inline-flex;gap:3px;flex-wrap:wrap}
+output{display:block;padding:2px 8px 4px;font-size:.88rem;color:#0f4b5e;min-height:1.4em}.prompt{font-weight:600}
+.filter{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;font-size:.9rem;margin:8px 0}
+body.fA .card:not(.A),body.fB .card:not(.B),body.fC .card:not(.C){display:none}
+footer{font-size:.9rem;color:var(--muted)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header,main,footer{padding:14px}}
+@media print{body{background:#fff}header,main,footer{max-width:none;padding:0}.grid{gap:8px}nav,.controls,.filter,output{display:none}.chapter{break-before:page}.card{padding:8px}.meta,.card p{font-size:9pt}h3{font-size:11pt}#plan{break-after:page}}
+</style><style id="thermo-palette">
+:root{--ink:#233747;--muted:#4a5d69;--blue:#254f77;--orange:#8b4b20;--line:#d6d9d4;--paper:#f7f7f2;--teal:#82b5b4;--sage:#98b39c;--yellow:#edc674;--apricot:#eda96d;--coral:#d88c82;--lavender:#a492c1;--taupe:#b9afa2}
+body{background:var(--paper)}.card{border-color:#d8dfdd;box-shadow:0 2px 8px #22374809}
+.box{background:#e9f0f1;border-color:#628a9d}.card figure,.zin figure{background:#f5f7f6;border:1px solid #dee4df;padding:7px}
+.chart{background:#fff;border-radius:5px}.chart path,.chart line{stroke-linecap:round;stroke-linejoin:round}
+.tA,.hint{color:#8b4b20}.tB{color:#305d70}.tC{color:#4d5f5e}.pill{background:#f4e4b9;color:#663d20}
+output{background:#e7efed;color:#254958;border-left-color:#658d86}
+body.cls output:not(.shown){background:#fbf0de;border-color:#b96d45}
+body.cls output:not(.shown)::before{color:#77421f}
+.note{border-color:#a1b8ae}nav a,button{background:#fff}
+button[aria-pressed=true]{background:#2b5277;color:#fff;border-color:#2b5277}
+.controls input[type=range]{accent-color:#315e85}
+:focus-visible{outline:2px solid #38658a;outline-offset:3px}
+</style>
+
+<style id="model-studio">
+:root{--ui-bg:#f4f5f1;--ui-panel:#fff;--ui-line:#dce4de;--ui-ink:#203746;--ui-muted:#536874;--ui-blue:#315f89}
+body{background:var(--ui-bg);color:var(--ui-ink)}
+header,main,footer{max-width:1370px;padding-left:30px;padding-right:30px}
+header{padding-top:34px;padding-bottom:16px}
+h1{font-size:clamp(1.85rem,3.8vw,2.7rem);margin:0}
+.app-head{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:20px;border-bottom:1px solid var(--ui-line)}
+.head-title p{margin:4px 0 0;color:var(--ui-muted);font-size:.94rem}
+.app-head .filter{margin:0}.app-head button{padding:8px 12px}
+.studio{display:grid;grid-template-columns:minmax(235px,290px) minmax(0,1fr);gap:22px;align-items:start}
+.model-menu{position:sticky;top:12px;min-width:0;background:#fff;border:1px solid var(--ui-line);border-radius:12px;padding:14px}
+.model-menu h2{font-size:1rem;margin:0 0 10px;border:0;padding:0}
+.chapter-picks{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.chapter-picks button{flex:1 0 auto;padding:5px 7px;font-size:.81rem}
+.model-scope{display:flex;align-items:center;gap:7px;font-size:.82rem;margin:8px 0 9px;color:var(--ui-muted)}
+.model-scope input{accent-color:var(--ui-blue)}
+.model-menu ol{list-style:none;margin:0;padding:0;max-height:calc(100dvh - 220px);min-height:130px;overflow:auto;scrollbar-width:thin;scrollbar-color:#afbec6 transparent}
+.model-menu ol button{width:100%;display:block;text-align:left;margin:0 0 3px;padding:7px 8px;border:1px solid transparent;border-left:3px solid transparent;background:transparent;border-radius:5px;font-size:.88rem;line-height:1.35;color:#374e5c}
+.model-menu ol button:hover{background:#f1f5f6}
+.model-menu ol button[aria-current=true]{background:#e6eef2;border-left-color:#507da0;font-weight:700;color:#244b70}
+.compact-picker{display:none}
+.chapter{display:none}.chapter.active{display:block}.chapter>.grid{display:block}
+.chapter>.chapter-label{display:none}
+.chapter .card{display:none}.chapter .card.active{display:block}
+.card{padding:clamp(12px,2vw,24px);border:1px solid var(--ui-line);border-radius:14px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.card-head h3{font-size:clamp(1.23rem,2.1vw,1.74rem);margin:0;line-height:1.32}
+.prompt{margin:0 0 13px!important;background:#f3f2e8;border-left:3px solid #be9351;padding:9px 12px;border-radius:0 6px 6px 0;color:#3b453e!important}
+.card figure,.zin figure{margin:0;border:1px solid #dae4e5;border-radius:11px;padding:clamp(8px,1.7vw,14px);background:#f7f9f8}
+.ftop{min-height:32px;justify-content:space-between;gap:8px;margin-bottom:6px}
+.figure-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.figure-actions button{padding:4px 9px;border-radius:6px;font-size:.82rem}
+.zin .figure-actions .zbtn{display:none}
+.figure-canvas{background:#fff;border:1px solid #e3e9e8;border-radius:7px;margin:6px 0 8px;padding:6px;overflow:auto}
+.figure-canvas svg.chart{min-width:390px;width:100%;display:block;overflow:visible}
+.figure-canvas svg.chart text{text-rendering:optimizeLegibility}
+.figure-canvas svg.chart line,.figure-canvas svg.chart path{stroke-linecap:round;stroke-linejoin:round}
+.graph-key{display:flex;justify-content:center;gap:7px 17px;flex-wrap:wrap;color:#435966;font-size:.82rem;margin:7px 0}
+.graph-key span{display:inline-flex;align-items:center;gap:5px}
+.graph-key span::before{content:"";width:18px;border-top:3px solid #315f89}
+.graph-key .key-transition::before{border-top:3px dashed #aa4f50}
+.graph-key .key-liquid::before{border-top-color:#52745d}
+.graph-key .key-point::before{width:8px;height:8px;border:0;background:#233747;border-radius:50%}
+.controls{margin:0;padding:8px 1px 5px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.controls label,.controls .control-choice{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-content:start;align-items:center;column-gap:7px;row-gap:2px;margin:0;padding:8px 10px;border:1px solid #dfe6e2;border-radius:7px;background:#fff;line-height:1.4}
+.controls label span{grid-column:1;grid-row:1;color:#3b515b;font-size:.88rem}
+.controls input[type=range],.zin .controls input[type=range]{width:100%;height:24px;grid-column:1/-1;grid-row:2;margin:0}
+.controls label b{grid-row:1;grid-column:2;min-width:auto;font-variant-numeric:tabular-nums;color:#2b557b;background:#e8f0f5;border-radius:4px;padding:2px 6px}
+.controls .control-choice>span:first-child{grid-column:1/-1;color:#3b515b;font-size:.88rem}
+.controls .control-choice .seg{grid-column:1/-1;margin-top:3px;align-items:flex-start}
+.controls .seg button{padding:5px 8px;font-size:.85rem}
+output{margin:6px 0 0;border-radius:6px;border-left:3px solid #759e8b;background:#eaf2ec;color:#284e46;line-height:1.55;padding:7px 10px!important}
+.model-detail{margin:11px 0 0;color:#4b626e}
+.model-detail summary{cursor:pointer;font-weight:600;font-size:.88rem}
+.model-detail p{margin:8px 0 0}
+.model-detail .meta{padding-top:4px}
+.stage-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
+.stage-foot button:disabled{opacity:.45;cursor:default}
+.stage-foot span{font-size:.85rem;color:#506772}
+#teacher-index{max-width:1310px;margin:20px auto}
+#teacher-index>summary{font-size:.95rem}
+#teacher-index #plan{margin:12px 0}
+@media(max-width:800px){
+ header,main,footer{padding-left:13px;padding-right:13px}header{padding-top:20px}
+ .studio{display:block}.model-menu{position:static;margin-bottom:10px;padding:10px}
+ .model-menu h2,.model-menu ol{display:none}.compact-picker{display:block;width:100%;padding:7px;color:var(--ui-ink);background:#fff;border:1px solid var(--ui-line);border-radius:5px;font:inherit;font-size:.91rem}
+ .model-scope{margin:5px 0}.app-head{align-items:flex-start}.app-head .filter button{font-size:.83rem}
+ .figure-canvas svg.chart{min-width:0}
+}
+@media print{
+ .model-menu,.stage-foot,.figure-actions,#teacher-index,.filter{display:none!important}
+ .studio{display:block}.chapter,.chapter .card{display:block!important}.chapter>.chapter-label{display:block}.chapter>.grid{display:grid}
+ .card{padding:8px}.figure-canvas svg.chart{min-width:0}.figure-canvas{overflow:visible}.prompt{padding:4px 6px}
+}
+</style>
+
+<style>
+body.course-embed header{padding-top:8px;padding-bottom:6px}
+body.course-embed .head-title,body.course-embed .chapter-picks,body.course-embed footer{display:none}
+body.course-embed .app-head{justify-content:flex-end;padding-bottom:6px}
+body.course-embed .model-menu ol{max-height:580px}
+body.course-embed main{padding-top:8px;padding-bottom:12px}
+body.course-embed header,body.course-embed main{padding-left:14px;padding-right:14px}
+</style>
+</head><body>
+<header>
+<div class="app-head"><div class="head-title"><h1>材料熱力學一互動講義</h1><p>Gaskell 第 4、6、7 章</p></div>
+<div class="filter"><button type="button" id="clsBtn" aria-pressed="false">課堂模式</button></div></div>
+</header>
+<main class="studio">
+<aside id="model-menu" class="model-menu" aria-label="選擇模型">
+<h2>章節與模型</h2>
+<nav id="chapter-picks" class="chapter-picks" aria-label="章節">
+<button type="button" data-chapter="4" aria-pressed="true">Ch 4 熵</button><button type="button" data-chapter="6" aria-pressed="false">Ch 6 熱容</button><button type="button" data-chapter="7" aria-pressed="false">Ch 7 相平衡</button>
+</nav>
+<label class="model-scope"><input id="model-references" type="checkbox">一併顯示靜態圖</label>
+<select id="model-picker" class="compact-picker" aria-label="模型"></select>
+<ol id="model-list"></ol>
+</aside>
+<div class="model-stage"><div id="atlas"></div><div class="stage-foot"><button type="button" id="prev-model">上一個</button><span id="model-position" aria-live="polite"></span><button type="button" id="next-model">下一個</button></div></div>
+</main>
+<footer><details id="teacher-index"><summary>教師用圖卡索引與課堂用法</summary><section id="plan"></section></details><p>CO₂ 固定點參考 <a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8608.pdf">NIST 的 CO₂ 狀態方程報告</a>。其餘假設與讀圖方式列在各模型下方。</p></footer>
+
+
+<script>
+"use strict";
+const blue="#315f89",orange="#a65a28",green="#52745d",grey="#6b756e",ink="#233747",red="#aa4f50",purple="#725d96",lb="#dce7ef",lo="#f5e0cb",lg="#e0e9dd";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f2=v=>(+v).toFixed(1);
+const S=(b,h=170)=>'<svg class="chart" viewBox="0 0 460 '+h+'" role="img" aria-label="示意圖">'+b+'</svg>';
+/* 公式排版：_x 或 _{..} 為下標，^x、^{..}、^(..) 為上標 */
+const RUN=/[A-Za-z0-9Ͱ-Ͽᴀ-ᶿ₀-ₜ]/;
+function mparse(str,sh=0,sc=1,out=[]){let buf='';const flush=()=>{if(buf){out.push([buf,sh,sc]);buf=''}};
+ for(let i=0;i<str.length;i++){const c=str[i],n=str[i+1];
+  if((c==='_'||c==='^')&&n&&(n==='{'||RUN.test(n)||(c==='^'&&(n==='('||n==='−'||n==='-')))){flush();let j=i+1,arg;
+   if(n==='{'||n==='('){const cl=n==='{'?'}':')';let d=0;for(;j<str.length;j++){if(str[j]===n)d++;else if(str[j]===cl&&--d===0)break}arg=str.slice(i+2,j);i=j;}
+   else{j=i+1;if(str[j]==='−'||str[j]==='-')j++;while(j<str.length&&(RUN.test(str[j])||(c==='^'&&str[j]==='.')))j++;arg=str.slice(i+1,j);i=j-1;}
+   mparse(arg,sh+(c==='_'?.3:-.42)*sc,sc*.72,out);}
+  else buf+=c}
+ flush();return out}
+const hm=s=>{const walk=str=>{let r='',buf='';for(let i=0;i<str.length;i++){const c=str[i],n=str[i+1];if((c==='_'||c==='^')&&n&&(n==='{'||RUN.test(n)||(c==='^'&&(n==='('||n==='−'||n==='-')))){r+=esc(buf);buf='';let j=i+1,arg;if(n==='{'||n==='('){const cl=n==='{'?'}':')';let d=0;for(;j<str.length;j++){if(str[j]===n)d++;else if(str[j]===cl&&--d===0)break}arg=str.slice(i+2,j);i=j}else{if(str[j]==='−'||str[j]==='-')j++;while(j<str.length&&(RUN.test(str[j])||(c==='^'&&str[j]==='.')))j++;arg=str.slice(i+1,j);i=j-1}const t=c==='_'?'sub':'sup';r+='<'+t+'>'+walk(arg)+'</'+t+'>'}else buf+=c}return r+esc(buf)};return walk(String(s))};
+const tx=(x,y,s,o={})=>{const fs=o.s||11.5,parts=mparse(String(s));let cur=0,body='';
+ if(parts.length===1&&parts[0][1]===0)body=esc(parts[0][0]);else parts.forEach(([t,sh,sc])=>{body+='<tspan dy="'+((sh-cur)*fs).toFixed(2)+'" style="font-size:'+(sc*fs).toFixed(1)+'px">'+esc(t)+'</tspan>';cur=sh});
+ return '<text x="'+f2(x)+'" y="'+f2(y)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+' style="font-size:'+fs+'px;'+(o.c?'fill:'+o.c+';':'')+(o.w?'font-weight:700;':'')+'">'+body+'</text>';};
+const ln=(x1,y1,x2,y2,c=grey,w=1.6,d='')=>'<line x1="'+f2(x1)+'" y1="'+f2(y1)+'" x2="'+f2(x2)+'" y2="'+f2(y2)+'" stroke="'+c+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="'+d+'"':'')+'/>';
+const pa=(d,c=blue,w=2.4,dash='',fill='none',op=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+(op<1?' opacity="'+op+'"':'')+' stroke-linejoin="round"/>';
+const rc=(x,y,w,h,f,o={})=>'<rect x="'+f2(x)+'" y="'+f2(y)+'" width="'+f2(Math.max(0,w))+'" height="'+f2(Math.max(0,h))+'" rx="'+(o.r??3)+'" fill="'+f+'"'+(o.s?' stroke="'+o.s+'" stroke-width="'+(o.sw||1.2)+'"':'')+(o.d?' stroke-dasharray="'+o.d+'"':'')+'/>';
+const ci=(x,y,r,f,s='')=>'<circle cx="'+f2(x)+'" cy="'+f2(y)+'" r="'+r+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width="1.2"':'')+'/>';
+const ar=(x1,y1,x2,y2,c=ink,w=1.8,d='')=>{const a=Math.atan2(y2-y1,x2-x1),h=7;return ln(x1,y1,x2-Math.cos(a)*3,y2-Math.sin(a)*3,c,w,d)+'<path d="M'+f2(x2)+','+f2(y2)+' L'+f2(x2-h*Math.cos(a-.45))+','+f2(y2-h*Math.sin(a-.45))+' L'+f2(x2-h*Math.cos(a+.45))+','+f2(y2-h*Math.sin(a+.45))+'Z" fill="'+c+'"/>';};
+const box=(x,y,w,h,label,f='#fff',s=grey,o={})=>rc(x,y,w,h,f,{s,r:5})+String(label).split('\n').map((l,i,a)=>tx(x+w/2,y+h/2+4+(i-(a.length-1)/2)*13,l,{a:'middle',s:o.s||10.5,c:o.c,w:o.w})).join('');
+/* plot frame: x0,x1,y0,y1 with optional log axes */
+function plot(x0,x1,y0,y1,b={}){const L=b.L??50,T=b.T??22,W=b.W??380,H=b.H??108,lx=b.lx,ly=b.ly;const f=(v,l)=>l?Math.log10(v):v;
+ const X=v=>L+(f(v,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*W, Y=v=>T+H-(f(v,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*H;
+ const o={X,Y,L,T,W,H,B:T+H,R:L+W};
+ o.ax=(xl,yl,c=ink)=>ln(L,T+H,L+W+4,T+H,c,1.3)+ln(L,T+H,L,T-6,c,1.3)+tx(L+W+4,T+H+15,xl,{a:'end',s:10.5})+tx(L+4,T-9,yl,{s:10.5});
+ o.fn=(g,a,bb,c=blue,w=2.4,dash='',n=160)=>{let d='',pen=false;for(let i=0;i<=n;i++){const x=lx?10**(Math.log10(a)+(Math.log10(bb)-Math.log10(a))*i/n):a+(bb-a)*i/n;const y=g(x);if(!isFinite(y)||(ly&&y<=0)){pen=false;continue}const py=Y(y);if(py<T-8||py>T+H+8){pen=false;continue}d+=(pen?'L':'M')+f2(X(x))+','+f2(py);pen=true;}return d?pa(d,c,w,dash):'';};
+ o.hl=(y,c=grey,d='4 4')=>ln(L,Y(y),L+W,Y(y),c,1.2,d);o.vl=(x,c=grey,d='4 4')=>ln(X(x),T-4,X(x),T+H,c,1.2,d);
+ return o;}
+const lnFact=x=>{if(x<1e-12)return 0;let a=0;while(x<10){a-=Math.log(x+1);x+=1}return a+x*Math.log(x)-x+.5*Math.log(2*Math.PI*x)+1/(12*x)};
+const lnC=(n,k)=>lnFact(n)-lnFact(k)-lnFact(n-k);
+const binom=(n,k)=>Math.round(Math.exp(lnC(n,k)));
+const bits=n=>Array.from({length:64},(_,j)=>j.toString(2).padStart(6,'0')).filter(s=>s.split('1').length-1===n);
+const bisect=(F,a,b,it=80)=>{let fa=F(a);for(let i=0;i<it;i++){const m=(a+b)/2,fm=F(m);if(fa*fm<=0)b=m;else{a=m;fa=fm}}return (a+b)/2};
+const einst=t=>{const u=1/t;if(u>700)return 0;return u*u*Math.exp(-u)/(1-Math.exp(-u))**2};
+const debye=t=>{let s=0;const lim=Math.min(1/t,45),n=160,dt=lim/n;for(let i=0;i<n;i++){const u=(i+.5)*dt;s+=u**4*Math.exp(-u)/(1-Math.exp(-u))**2*dt}return 3*t**3*s};
+const fmt=(v,d=2)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const R=8.314,kB=8.617e-5;
+const C=[];const add=o=>C.push(o);
+/* ================= 第 4 章 ================= */
+add({ch:4,p:'5–8',t:'微觀態、巨觀態與組態熵',r:'A',
+ ctl:[['range','n','B 原子數',0,6,1,3]],
+ fig:s=>{const all=bits(s.n);let a=tx(14,13,'6 個可區分格點，放入 '+s.n+' 顆 B：每一列是一種微觀態',{s:10.5});
+  all.forEach((b,i)=>{const bx=14+(i%4)*112,by=24+Math.floor(i/4)*28;[...b].forEach((c,k)=>{a+=rc(bx+k*16,by,14,20,c==='1'?orange:blue)+tx(bx+7+k*16,by+14,c==='1'?'B':'A',{a:'middle',c:'#fff',s:9})})});
+  return{svg:S(a,170),out:'Ω = C(6, '+s.n+') = '+all.length+'　→　S = k_B ln Ω = '+fmt(Math.log(all.length))+' k_B'+(s.n===3?'（最大）':'')};},
+ d:'固定六個可區分格點，只改變 B 原子數。組成越接近 50–50，可區分的排法 Ω 越多，S = k_B ln Ω 越大；放大到莫耳尺度即得 ΔS_conf = −R Σ X_i ln X_i。',
+ q:'若四顆是 B，排列數和兩顆 B 有什麼關係？先寫答案再說明理由。',
+ ui:'拖 B 原子數，圖上逐一列出所有排法並計數。',v:'B 原子數 n',see:'排法數對稱於 n=3'});
+
+add({ch:4,p:'10',t:'擴散的機率起源：4 白 + 4 灰原子',r:'B',
+ ctl:[['range','k','左側白原子數',0,4,1,4]],
+ fig:s=>{const k=s.k,W='#e9eef1',G='#6f8592';let a='';
+  const cell=(x0,whites)=>{let r='';for(let i=0;i<4;i++){const x=x0+(i%2)*40,y=38+Math.floor(i/2)*40;r+=ci(x+20,y+20,15,i<whites?W:G,'#5b6f7b')}return r};
+  a+=rc(20,30,90,90,'none',{s:ink})+rc(120,30,90,90,'none',{s:ink})+ln(115,24,115,128,orange,2,'5 3')+tx(65,22,'左',{a:'middle'})+tx(165,22,'右',{a:'middle'});
+  a+=cell(25,k)+cell(125,4-k);
+  const vals=[1,16,36,16,1],P=plot(0,4.8,0,40,{L:262,W:180,T:24,H:100});
+  vals.forEach((v,i)=>{a+=rc(P.X(i+.1),P.Y(v),26,P.B-P.Y(v),i===k?orange:blue)+tx(P.X(i+.1)+13,P.Y(v)-3,v,{a:'middle',s:10})+tx(P.X(i+.1)+13,P.B+13,i,{a:'middle',s:10})});
+  a+=P.ax('','Ω（橫軸：左側白原子數 k）');a+=tx(20,150,'Ω = C(4,k) × C(4,4−k)；總數 70 = 8!/(4!4!)',{s:10.5});
+  const o=binom(4,k)**2;return{svg:S(a,160),out:'此組態 Ω = '+o+'，出現機率 '+o+'/70 = '+fmt(o/70*100,1)+'%'};},
+ d:'移除隔板後兩側各 4 格（各鍵能相等）。某組態的微觀態數是左右兩側組合數的乘積；濃度均勻的 2:2 組態占 36/70，就是擴散後的平衡態。',
+ q:'「全部白原子都留在左邊」是被禁止，還是只是機率很小？粒子數變成 10²³ 時呢？',
+ ui:'拖左側白原子數，同步看格子與 Ω 長條。',v:'左側白原子數',see:'2:2 組態機率最大'});
+
+add({ch:4,p:'11',t:'自旋陣列 256 種 vs 原子排列 70 種',r:'C',
+ fig:()=>{let a='';for(let i=0;i<8;i++){const x=24+i*22,up=[1,0,1,1,0,0,1,0][i];a+=ci(x,60,9,'#edf2f1','#6b756e')+ar(x,up?70:50,x,up?48:72,up?orange:blue,1.8)}
+  a+=tx(24,30,'無外場：每格可獨立翻轉',{s:10.5})+tx(24,100,'總數 2⁸ = 256',{s:11,w:1})+tx(24,120,'原子組成固定 4 白 4 灰：',{s:10.5})+tx(24,136,'只剩 C(8,4) = 70',{s:11,w:1});
+  const P=plot(-.6,8.6,0,80,{L:240,W:205,T:24,H:104});for(let k=0;k<=8;k++){const v=binom(8,k);a+=rc(P.X(k)-8,P.Y(v),16,P.B-P.Y(v),k===4?orange:blue)+tx(P.X(k),P.Y(v)-3,v,{a:'middle',s:9})+tx(P.X(k),P.B+12,k,{a:'middle',s:9})}
+  return{svg:S(a+P.ax('','Ω（橫軸：上自旋數）'),160)};},
+ d:'無外場、無交換作用時上下自旋能量相等，每格可獨立翻轉，總微觀態 2⁸；原子不能改變「顏色」，組成固定後只剩一欄 C(8,4)=70。最可能狀態（4 上 4 下）的總磁化為零，即順磁體。',
+ q:'加一個弱磁場後，哪一欄的權重會先改變？分布會往哪邊偏？'});
+
+add({ch:4,p:'8–12、36–37',t:'多重度與最可能分布：峰隨 N 變尖',r:'A',
+ ctl:[['range','lg','log₁₀ N',0.8,4,0.1,1.3]],
+ fig:s=>{const N=Math.max(6,2*Math.round(10**s.lg/2)),P=plot(0,1,0,1.08,{L:50,W:390,T:20,H:110});let a='';
+  if(N<=40){for(let k=0;k<=N;k++){const v=Math.exp(lnC(N,k)-lnC(N,N/2));a+=rc(P.X(k/N)-Math.max(1.5,150/N),P.Y(v),Math.max(3,300/N),P.B-P.Y(v),lb)}}
+  a+=P.fn(x=>Math.exp(lnC(N,x*N)-lnC(N,N/2)),0,1,orange,2.4,'',400)+P.ax('組成 n/N','Ω(n)/Ω_max')+P.vl(.5);
+  const w=1/(2*Math.sqrt(N));a+=ln(P.X(.5-w),P.Y(Math.exp(-.5)),P.X(.5+w),P.Y(Math.exp(-.5)),blue,2)+tx(P.X(.5+w)+6,P.Y(Math.exp(-.5))+4,'±σ/N',{s:10,c:blue});
+  return{svg:S(a,160),out:'N = '+N.toLocaleString()+'：相對寬度 σ/N ≈ 1/(2√N) = '+fmt(w,4)+'；N≈10²³ 時約 10⁻¹²'};},
+ d:'等機率假設下巨觀態機率正比於 Ω。N 增大時 Ω(n)/Ω_max 的峰越來越窄，偏離最可能分布的機率趨近零，因此「最可能巨觀態＝熱力學平衡態」。',
+ q:'粒子數增大 100 倍，分布的相對寬度變成原來的幾分之一？',
+ ui:'拖 log N；小 N 時顯示離散長條，大 N 時只剩尖銳曲線，輸出相對寬度。',v:'粒子數 N',see:'峰寬 ∝ 1/√N'});
+
+add({ch:4,p:'10',t:'能階分配與熱熵（3 粒子、U＝3u）',r:'B',
+ ctl:[['seg','m','分布',['a：三個在 ε₁','b：一個 ε₃、兩個 ε₀','c：ε₀、ε₁、ε₂ 各一'],2]],
+ fig:s=>{const pos=[[[1,'A'],[1,'B'],[1,'C']],[[3,'A'],[0,'B'],[0,'C']],[[0,'A'],[1,'B'],[2,'C']]][s.m],om=[1,3,6];let a='';
+  for(let i=0;i<4;i++){const y=128-i*30;a+=ln(40,y,210,y,ink,1.4)+tx(32,y+4,'ε'+'₀₁₂₃'[i],{a:'end'})}
+  const cnt=[0,0,0,0];pos.forEach(([l,n])=>{const x=70+cnt[l]*40;cnt[l]++;a+=ci(x,128-l*30-9,8,orange)+tx(x,128-l*30-5,n,{a:'middle',c:'#fff',s:9})});
+  a+=tx(40,18,'一個代表微觀態（粒子可區分）',{s:10.5});
+  const P=plot(-.6,2.6,0,7,{L:265,W:170,T:22,H:106});['a','b','c'].forEach((n,i)=>{a+=rc(P.X(i)-16,P.Y(om[i]),32,P.B-P.Y(om[i]),i===s.m?orange:blue)+tx(P.X(i),P.Y(om[i])-4,om[i],{a:'middle'})+tx(P.X(i),P.B+13,n,{a:'middle'})});
+  return{svg:S(a+P.ax('','Ω'),160),out:'分布 '+'abc'[s.m]+'：Ω = 3!/Πnᵢ! = '+om[s.m]+'，機率 '+om[s.m]+'/10'};},
+ d:'三個可區分粒子、等間距能階、總能量固定為 3u。最分散的分布 c 有 6 種微觀態，對應最大熱熵，也是最常被觀測到的分布。',
+ q:'若總能量改為 2u，還有幾種分布？哪一種最可能？',
+ ui:'切換分布 a／b／c，左側能階梯顯示代表微觀態，右側比較 Ω。',v:'能階分布',see:'分散分布 Ω 最大'});
+
+add({ch:4,p:'8–9',t:'三種統計系綜與可波動的量',r:'C',
+ fig:()=>{let a='';const g=(x,t1,t2,fix,wall)=>rc(x,26,128,92,'#fff',{s:ink,sw:wall})+tx(x+64,18,t1,{a:'middle',w:1})+tx(x+64,72,t2,{a:'middle',s:10.5})+tx(x+64,138,fix,{a:'middle',s:10.5,c:blue});
+  a+=g(10,'微正則','孤立系統','固定 U, V, N',4)+g(166,'正則','封閉＋熱庫','固定 T, V, N',1.4)+g(322,'巨正則','開放系統','固定 T, V, μ',1.4);
+  a+=ar(150,72,170,72,orange)+tx(160,62,'q',{a:'middle',c:orange})+ar(306,62,326,62,orange)+ar(326,84,306,84,green)+tx(316,100,'n',{a:'middle',c:green})+tx(230,112,'U 可漲落',{a:'middle',s:10,c:orange})+tx(386,112,'U、N 可漲落',{a:'middle',s:10,c:orange});
+  return{svg:S(a,150)};},
+ d:'系統邊界決定哪些量固定、哪些量可漲落：孤立（S = k_B ln Ω）、接觸熱庫（Boltzmann 分布、F = −k_{B}T ln Z）、開放系統（引入化學勢 μ）。',
+ q:'固定 U 的孤立系統改成接觸熱庫，哪個量開始可以波動？'});
+
+add({ch:4,p:'13–16、30、82',t:'Boltzmann 分布、溫度與簡併度',r:'A',
+ ctl:[['range','t','k_{B}T / Δε',0.15,5,0.05,1],['range','g','激發態簡併度 g',1,4,1,1]],
+ fig:s=>{const P=[];for(let i=0;i<5;i++)P.push((i?s.g:1)*Math.exp(-i/s.t));const Z=P.reduce((x,y)=>x+y);let a=tx(30,14,'能階（等間距 Δε）',{s:10.5})+tx(170,14,'佔據機率 Pᵢ = gᵢe^(−εᵢ/k_{B}T)/Z',{s:10.5});
+  P.forEach((p,i)=>{const y=140-i*28;a+=ln(30,y,130,y,ink,1.6)+tx(26,y+4,'ε'+'₀₁₂₃₄'[i],{a:'end',s:10})+(i&&s.g>1?tx(134,y+4,'g='+s.g,{s:9,c:purple}):'')+rc(170,y-10,Math.max(1,p/Z*260),14,i?orange:blue)+tx(176+p/Z*260,y+2,fmt(p/Z*100,1)+'%',{s:10})});
+  const E=P.reduce((x,p,i)=>x+i*p,0)/Z;return{svg:S(a,152),out:'Z = '+fmt(Z,3)+'　⟨ε⟩ = '+fmt(E)+' Δε'+(s.t>3&&s.g===1?'；高溫時各能階趨於等機率':'')};},
+ d:'各能階佔據機率正比於 gᵢ exp(−εᵢ/k_{B}T)。升溫使分布攤平；簡併度增加時，權重被推往高能階。T→0 時所有粒子塌縮到基態，Ω=1、S→0。',
+ q:'兩能階在非常高溫時一定各占一半嗎？若激發態的簡併度是 2 呢？',
+ ui:'同時拖 k_{B}T/Δε 與激發態簡併度，水平長條即時更新。',v:'溫度、簡併度',see:'高溫極限由 gᵢ 比決定'});
+
+add({ch:4,p:'15–17、29、64',t:'由能階到巨觀量：統計熱力學演算法',r:'C',
+ fig:()=>{let a='';a+=box(8,52,78,40,'能階 {εᵢ, gᵢ}',lb)+ar(86,72,104,72)+box(104,52,92,40,'Z = Σ gᵢe^(−εᵢ/k_{B}T)','#fff',blue,{s:9.5})+ar(196,72,214,72)+box(214,52,86,40,'F = −Nk_{B}T ln Z',lo,orange,{s:9.5});
+  const outs=['S = −(∂F/∂T)_V','U = Nk_{B}T²(∂lnZ/∂T)','C_V = (∂U/∂T)_V','P = −(∂F/∂V)_T'];outs.forEach((o,i)=>{a+=ar(300,72,330,22+i*34)+box(330,10+i*34,122,26,o,'#fff',grey,{s:9.5})});
+  a+=tx(104,118,'不可區分粒子（氣體）：Z_sys = Zᴺ/N!',{s:10,c:purple})+tx(104,134,'可區分粒子（晶格）：Z_sys = Zᴺ',{s:10,c:purple});return{svg:S(a,148)};},
+ d:'標準流程：能階清單 → 分劃函數 → Helmholtz 自由能 → 偏微分得所有函數。理想氣體得 U = 3/2 RT、PV = RT；固體得 Einstein／Debye 熱容。',
+ q:'把所有能階等量上移 Δ，Z、F、U、S、C_V 哪些會變？'});
+
+add({ch:4,p:'15–16、58',t:'能量均分：熱容拆成平動、轉動、振動',r:'C',
+ fig:()=>{const g=[['Ar 單原子',1.5,0,0],['N₂ 雙原子',1.5,1,0.03],['Cl₂ 雙原子',1.5,1,0.57],['NH₃ 非線性',1.5,1.5,0.45]],P=plot(0,4,0,4,{L:50,W:390,T:20,H:110});let a='';
+  g.forEach(([n,t,r,v],i)=>{const x=P.X(i+.25),w=P.X(.5)-P.X(0);let y=0;[[t,blue],[r,green],[v,orange]].forEach(([h,c])=>{a+=rc(x,P.Y(y+h),w,P.Y(y)-P.Y(y+h),c,{r:0});y+=h});a+=tx(x+w/2,P.Y(y)-4,fmt(y)+'R',{a:'middle',s:10})+tx(x+w/2,P.B+13,n,{a:'middle',s:10})});
+  a+=P.hl(1.5)+tx(P.R,P.Y(1.5)-3,'3/2 R',{a:'end',s:9,c:grey})+rc(300,6,9,9,blue)+tx(312,14,'平動',{s:9.5})+rc(340,6,9,9,green)+tx(352,14,'轉動',{s:9.5})+rc(380,6,9,9,orange)+tx(392,14,'振動（部分激發）',{s:9.5});
+  return{svg:S(a+P.ax('','C_V'),152)};},
+ d:'每個二次方自由度貢獻 R/2。實測 C_V 高於「平動＋轉動」的部分，來自室溫下部分被激發的振動模態（重分子如 Cl₂ 較明顯）。NH₃ 的 C_V ≈ 3.45R 超過線性分子上限 2.5R＋振動，指向非線性結構。',
+ q:'NH₃ 的 C_V ≈ 3.45R，從這個數字能排除線性結構嗎？理由是什麼？'});
+
+add({ch:4,p:'17–19、33、65',t:'二能階系統的 Schottky 熱容峰',r:'A',
+ ctl:[['range','D','能隙 Δ/k_B（K）',50,400,10,150]],
+ fig:s=>{const P=plot(0,600,0,.52,{L:50,W:385,T:20,H:110});const cv=T=>{const x=s.D/T;return x>600?0:x*x*Math.exp(x)/(1+Math.exp(x))**2},n1=T=>1/(Math.exp(s.D/T)+1);
+  let a=P.fn(n1,1,600,blue,2,'5 4')+P.fn(cv,1,600,orange,2.6)+P.hl(.5,grey,'2 4')+P.vl(.417*s.D,orange,'3 3');
+  a+=tx(P.X(.417*s.D)+5,P.Y(.46),'峰：k_{B}T ≈ 0.42Δ',{s:10,c:orange})+tx(P.R,P.Y(.5)-4,'激發態佔據率 → 1/2',{a:'end',s:10,c:blue});
+  return{svg:S(a+P.ax('T（K）','C_V/Nk_B、n₁/N'),158),out:'峰位 T ≈ '+fmt(.417*s.D,0)+' K，峰高 C_V ≈ 0.44 Nk_B（與 Δ 無關）'};},
+ d:'等簡併二能階：低溫幾乎全在基態，高溫上下各半而飽和；佔據率對溫度最敏感的位置出現熱容峰。T→0 與 T→∞ 時 C_V 都趨近零。',
+ q:'把能隙加倍，峰會往哪個溫度方向移動？峰高會變嗎？',
+ ui:'拖能隙；虛線為激發態佔據率，實線為熱容，並標出峰位。',v:'能隙 Δ',see:'峰位 ∝ Δ、峰高不變'});
+
+add({ch:4,p:'19–21、41–42、54',t:'Einstein 與 Debye 低溫熱容',r:'A',
+ ctl:[['seg','lg','座標',['線性','雙對數'],0]],
+ fig:s=>{let a,P;if(!s.lg){P=plot(0,1.6,0,1.08,{L:50,W:385,T:20,H:110});a=P.fn(einst,.012,1.6,orange)+P.fn(debye,.012,1.6,blue)+P.hl(1)+tx(P.R,P.Y(1)-4,'Dulong–Petit 3R',{a:'end',s:10,c:grey});}
+  else{P=plot(.02,1.6,1e-5,1.3,{L:50,W:385,T:20,H:110,lx:1,ly:1});a=P.fn(einst,.02,1.6,orange)+P.fn(debye,.02,1.6,blue)+P.fn(t=>77.93*t**3,.02,.3,grey,1.4,'5 4')+tx(P.X(.06),P.Y(77.93*.06**3)+14,'∝ T³',{s:10,c:grey})+tx(P.X(.07),P.Y(2e-5),'Einstein 指數衰減',{s:10,c:orange});}
+  a+=rc(300,4,10,10,blue)+tx(314,13,'Debye',{s:10})+rc(360,4,10,10,orange)+tx(374,13,'Einstein',{s:10});
+  return{svg:S(a+P.ax('T / θ（各模型特徵溫度）','C_V / 3R'),158),out:s.lg?'雙對數圖上 Debye 低溫段是斜率 3 的直線；Einstein 向下急彎（指數衰減過快）':'高溫兩者都趨向 3R；差異集中在 T < 0.2θ'};},
+ d:'Einstein 假設 3N 個同頻率振子，低溫熱容指數衰減；Debye 把晶格振動視為含低頻聲學模態的連續彈性波，低溫 C_V ≈ 1944(T/θ_D)³ J/(mol·K)。金屬極低溫再加上電子線性項 γT。',
+ q:'哪個模型保留非常低頻的激發？在雙對數座標上要怎麼看出差異？',
+ ui:'切換線性／雙對數座標，同一組曲線比較低溫冪次。',v:'座標尺度',see:'T³ 直線 vs 指數彎折'});
+
+add({ch:4,p:'10–12、21、83',t:'自發熱流與總熵',r:'A',
+ ctl:[['range','ta','物體 A 溫度（K）',200,800,10,600],['range','tb','物體 B 溫度（K）',200,800,10,300]],
+ fig:s=>{const q=100,ta=s.ta,tb=s.tb,col=t=>'hsl('+(220-(t-200)/600*210)+',55%,'+(70-(t-200)/600*15)+'%)';let a=rc(20,40,100,70,col(ta),{s:ink})+rc(180,40,100,70,col(tb),{s:ink})+tx(70,80,'A '+ta+' K',{a:'middle',w:1})+tx(230,80,'B '+tb+' K',{a:'middle',w:1})+rc(14,32,272,86,'none',{s:grey,d:'6 4'})+tx(150,132,'孤立邊界，傳熱 q = 100 J',{a:'middle',s:10,c:grey});
+  let dA=0,dB=0;if(ta>tb){a+=ar(124,75,176,75,orange,3);dA=-q/ta;dB=q/tb}else if(tb>ta){a+=ar(176,75,124,75,orange,3);dA=q/ta;dB=-q/tb}else a+=tx(150,62,'無淨熱流',{a:'middle',s:10});
+  const P=plot(0,3,-.5,.5,{L:320,W:125,T:22,H:110}),bars=[[dA,'ΔS_A'],[dB,'ΔS_B'],[dA+dB,'總和']];bars.forEach(([v,n],i)=>{const y0=P.Y(0),y1=P.Y(Math.max(-.5,Math.min(.5,v)));a+=rc(P.X(i+.2),Math.min(y0,y1),24,Math.abs(y1-y0),i===2?green:v<0?blue:orange)+tx(P.X(i+.2)+12,P.B+13,n,{a:'middle',s:9.5})});
+  a+=ln(P.L,P.Y(0),P.R,P.Y(0),ink,1)+tx(P.L,16,'熵變（J/K）',{s:10});
+  return{svg:S(a,152),out:ta===tb?'溫度相等：熱平衡，δ ln(Ω_{A}Ω_{B}) = 0':'ΔS_A = '+fmt(dA,3)+'、ΔS_B = '+fmt(dB,3)+'、ΔS_{總} = +'+fmt(dA+dB,3)+' J/K'};},
+ d:'孤立的兩物體間傳少量熱 q：熱體熵減 q/T_{熱}，冷體熵增 q/T_{冷}。因為分母較小，冷體的熵增較大，只有熱由高溫流向低溫時總熵（總微觀態數）增加。',
+ q:'把兩邊初溫互換，熱流方向與兩邊熵變怎麼改？溫度相等時呢？',
+ ui:'拖兩端溫度（q 固定 100 J），長條顯示兩邊與總熵變。',v:'T_A、T_B',see:'總熵恆為正'});
+
+add({ch:4,p:'5–6、21',t:'混合焓 vs 混合熵：升溫會混合還是分相',r:'A',
+ ctl:[['range','T','溫度（K）',500,1500,10,800]],
+ fig:s=>{const Om=16000,T=s.T,g=x=>(Om*x*(1-x)+R*T*(x*Math.log(x)+(1-x)*Math.log(1-x)))/1000,Tc=Om/(2*R);const P=plot(0,1,-9,4.6,{L:50,W:385,T:18,H:112});
+  let a=P.hl(0)+P.fn(x=>Om*x*(1-x)/1000,0,1,grey,1.4,'5 4')+P.fn(x=>R*T*(x*Math.log(x)+(1-x)*Math.log(1-x))/1000,.001,.999,green,1.4,'5 4')+P.fn(g,.001,.999,orange,2.6);
+  let out='';if(T<Tc){const xb=bisect(x=>Om*(1-2*x)+R*T*Math.log(x/(1-x)),1e-6,.4999);const y=g(xb);a+=ln(P.X(xb),P.Y(y),P.X(1-xb),P.Y(y),blue,2)+ci(P.X(xb),P.Y(y),4,blue)+ci(P.X(1-xb),P.Y(y),4,blue)+tx(P.X(.5),P.Y(y)+14,'共切線：拆成兩相',{a:'middle',s:10,c:blue});out='T < T_c ≈ 962 K：分成 x_B ≈ '+fmt(xb)+' 與 '+fmt(1-xb)+' 兩相（混溶間隙）';}
+  else out='T ≥ T_c：單一極小值，任何組成都形成單相固溶體';
+  a+=tx(P.X(.5),P.Y(Om/4000)-5,'ΔH_mix',{a:'middle',s:10,c:grey})+tx(P.X(.5),P.Y(-R*T*Math.LN2/1000)+13,'−TΔS_mix',{a:'middle',s:10,c:green});
+  return{svg:S(a+P.ax('x_B','ΔG_mix（kJ/mol）'),158),out:out+'；x=0.5 時 ΔG_mix = '+fmt(g(.5))+' kJ/mol'};},
+ d:'正規溶液示意：ΔG_mix = Ωx(1−x) + RT[x ln x + (1−x) ln(1−x)]，取 Ω = 16 kJ/mol（T_c = Ω/2R ≈ 962 K）。低溫曲線出現兩個極小，共切線使系統拆成富 A、富 B 兩相；升溫後 −TΔS 主導，變成單相。講義數值例（ΔH=+4 kJ、ΔS=+5 J/K）的轉折溫度為 800 K。',
+ q:'ΔG_mix 小於零，就一定是單相穩定嗎？還要和哪一種狀態比較？',
+ ui:'拖溫度，曲線由雙極小變單極小，共切線與兩相組成同步標示。',v:'溫度 T',see:'共切線出現／消失'});
+
+add({ch:4,p:'10–13、23–24、34、65',t:'Gibbs 悖論：相加還是混合',r:'B',
+ ctl:[['seg','g','氣體',['異種 A｜B','同種 A｜A'],0],['seg','p','初壓',['等壓（1:1 mol）','不等壓（2:1 mol）'],0]],
+ fig:s=>{const nL=s.p?2:1,cL=orange,cR=s.g?orange:blue;let a='';const dots=(x0,n,c,seed)=>{let r='';for(let i=0;i<n*6;i++){const x=x0+10+((i*37+seed*13)%70),y=42+((i*53+seed*7)%62);r+=ci(x,y,3.4,c)}return r};
+  a+=rc(20,30,90,86,'none',{s:ink})+rc(110,30,90,86,'none',{s:ink})+ln(110,30,110,116,ink,3)+dots(20,nL,cL,1)+dots(110,1,cR,2)+tx(65,24,nL+' mol，'+(s.p?'2 atm':'1 atm'),{a:'middle',s:10})+tx(155,24,'1 mol，1 atm',{a:'middle',s:10});
+  a+=ar(212,73,250,73,ink)+tx(231,64,'抽隔板',{a:'middle',s:9.5});
+  a+=rc(260,30,180,86,'none',{s:ink});for(let i=0;i<(nL+1)*6;i++){const x=270+((i*41)%160),y=42+((i*29)%62);a+=ci(x,y,3.4,i<nL*6?cL:cR)}
+  const tbl=[[2*R*Math.LN2,'2R ln 2 ≈ 11.53 J/K（各自膨脹到 2V）'],[0,'0：狀態完全沒變，只是「相加」'],[R*Math.log(8),'R ln 8 ≈ 17.29 J/K'],[R*Math.log(32/27),'R ln(32/27) ≈ 1.41 J/K（只有壓力平衡的熵變）']];
+  const v=tbl[(s.p?2:0)+(s.g?1:0)];a+=tx(20,140,'ΔS = '+v[1],{s:11,w:1,c:s.g&&!s.p?grey:ink});return{svg:S(a,150),out:s.p?'不等壓不可直接套 −RΣnᵢln Xᵢ：先移動隔板到 1.5 atm（ΔS₁），再在等溫等壓下抽隔板（ΔS₂）':'等溫等壓：'+(s.g?'同種粒子不可區分，抽隔板不產生混合熵':'異種氣體各自由 V 膨脹到 2V')};},
+ d:'同溫同壓的同種氣體抽掉隔板只是「相加」，ΔS = 0；誤用可區分粒子的混合公式就會得出非零混合熵（Gibbs 悖論）。初壓不同時，熵變來自先達到壓力平衡的膨脹／壓縮。',
+ q:'若同種氣體兩側初壓不同，哪個原條件已改變？熵變來自哪一步？',
+ ui:'切換同種／異種與等壓／不等壓，直接比較四種情境的 ΔS。',v:'氣體種類、初壓',see:'只有「異種」才有混合熵'});
+
+add({ch:4,p:'11–12、40',t:'磁自旋熵與磁卡效應（絕熱退磁）',r:'B',
+ ctl:[['seg','st','步驟',['起點','① 等溫磁化','② 絕熱退磁'],0]],
+ fig:s=>{const P=plot(0,1,0,1,{L:50,W:385,T:18,H:112}),S0=T=>Math.pow(T,.6),SH=T=>Math.pow(.55*T,.6),T1=.85,T2=.55*T1;
+  let a=P.fn(S0,0,1,blue)+P.fn(SH,0,1,orange)+tx(P.X(.98),P.Y(S0(.98))-6,'H = 0',{a:'end',c:blue})+tx(P.X(.62),P.Y(SH(.62))+18,'H > 0（自旋排齊）',{c:orange});
+  a+=ci(P.X(T1),P.Y(S0(T1)),5,ink);if(s.st>=1)a+=ar(P.X(T1),P.Y(S0(T1)),P.X(T1),P.Y(SH(T1)),red,2.2)+tx(P.X(T1)+6,P.Y((S0(T1)+SH(T1))/2),'放熱 q < 0',{s:10,c:red})+ci(P.X(T1),P.Y(SH(T1)),5,ink);
+  if(s.st>=2)a+=ar(P.X(T1),P.Y(SH(T1)),P.X(T2),P.Y(SH(T1)),purple,2.2)+tx(P.X((T1+T2)/2),P.Y(SH(T1))-6,'S 守恆',{a:'middle',s:10,c:purple})+ci(P.X(T2),P.Y(S0(T2)),5,ink)+P.vl(T2,purple)+tx(P.X(T2),P.B+13,'T₂',{a:'middle',c:purple});
+  a+=P.vl(T1)+tx(P.X(T1),P.B+13,'T₁',{a:'middle'});
+  return{svg:S(a+P.ax('T','S_total'),158),out:['順磁體在零磁場：自旋混亂，磁熵高','加磁場且維持定溫：自旋排齊，磁熵下降，系統對外放熱','絕熱撤磁場：總熵不變，自旋熵回升，晶格熵只能下降 → 溫度降到 T₂'][s.st]};},
+ d:'外加磁場使自旋排齊，同溫下磁熵較低。等溫磁化時放熱；絕熱退磁時總熵守恆，自旋熵回升、晶格熵下降，材料降溫（磁製冷）。',
+ q:'若退磁時維持等溫，原本由溫度承擔的效應會變成什麼？',
+ ui:'逐步切換「起點 → 等溫磁化 → 絕熱退磁」，在 S–T 圖追蹤狀態點。',v:'循環步驟',see:'水平線＝絕熱、垂直線＝等溫'});
+
+add({ch:4,p:'24、67–68',t:'理想溶液端點：斜率趨近 −∞',r:'B',
+ ctl:[['range','x','x_B',0.005,0.5,0.005,0.03]],
+ fig:s=>{const P=plot(0,1,-.75,.06,{L:50,W:385,T:18,H:112}),g=x=>x*Math.log(x)+(1-x)*Math.log(1-x),x=s.x,m=Math.log(x/(1-x));
+  let a=P.hl(0)+P.fn(g,.0005,.9995,orange,2.6);const dx=.12;a+=ln(P.X(Math.max(0,x-dx)),P.Y(g(x)-m*Math.min(dx,x)),P.X(x+dx),P.Y(g(x)+m*dx),blue,2)+ci(P.X(x),P.Y(g(x)),4,blue);
+  return{svg:S(a+P.ax('x_B','ΔG_mix / RT'),158),out:'切線斜率 ln(x_B/x_A) = '+fmt(m)+'；x_B → 0 時趨近 −∞'};},
+ d:'理想混合 ΔG_mix/RT = x ln x + (1−x) ln(1−x)。在純端點斜率 ln(x_B/x_A) → −∞：加入極微量雜質就使自由能急降，因此 100% 純金屬在熱力學上很難得到。',
+ q:'組成趨近純 A 時，哪個物種的理想活度趨近零？',
+ ui:'拖 x_B，切線與斜率即時更新；拖到 0.005 看切線幾乎垂直。',v:'組成 x_B',see:'端點切線變陡'});
+
+add({ch:4,p:'24–25、59',t:'高熵合金：元素數與組態熵',r:'B',
+ ctl:[['range','c','等莫耳元素數 C',2,13,1,5]],
+ fig:s=>{const P=plot(1.4,13.6,0,2.8,{L:50,W:385,T:18,H:112});let a=rc(P.L,P.Y(.693),P.W,P.B-P.Y(.693),'#edf2f1',{r:0})+rc(P.L,P.Y(1.609),P.W,P.Y(.693)-P.Y(1.609),'#f5ead2',{r:0});
+  for(let c=2;c<=13;c++){const v=Math.log(c);a+=rc(P.X(c)-11,P.Y(v),22,P.B-P.Y(v),c<=s.c?(c===s.c?orange:blue):'#d6cec3')+tx(P.X(c),P.B+13,c,{a:'middle',s:10})}
+  a+=rc(150,4,10,10,'#edf2f1',{s:'#ccd'})+tx(164,13,'低熵 < 0.69R',{s:9.5})+rc(250,4,10,10,'#f5ead2',{s:'#ccd'})+tx(264,13,'中熵',{s:9.5})+tx(310,13,'白底：高熵 ≥ R ln 5',{s:9.5});return{svg:S(a+P.ax('','ΔS_conf / R'),158),out:'ΔS_conf = R ln '+s.c+' = '+fmt(R*Math.log(s.c))+' J/(mol·K)'+(s.c>2?'；比 C−1 種多 '+fmt(R*Math.log(s.c/(s.c-1)))+' J/(mol·K)':'')};},
+ d:'C 種等莫耳元素的理想組態熵為 R ln C，等莫耳時達最大。元素越多邊際增幅越小，終究抵不過原子尺寸差造成的正混合焓；是否單相還要比較各候選相的自由能。',
+ q:'增加元素數就能保證得到單相嗎？還需要哪些自由能資料？',
+ ui:'拖元素數，長條標出低／中／高熵分界與邊際增量。',v:'元素數 C',see:'R ln C 的邊際遞減'});
+
+add({ch:4,p:'22、25、60–61',t:'平衡空位與淬火凍結空位',r:'B',
+ ctl:[['range','h','形成焓 ΔH_f（eV）',0.6,1.6,0.05,1],['range','tq','淬火起始溫度（K）',600,1500,10,1200]],
+ fig:s=>{const P=plot(300,1600,-20,-1,{L:50,W:385,T:18,H:112}),lx=T=>-s.h/(kB*T*Math.LN10),xq=lx(s.tq);
+  let a=P.fn(lx,300,1600,blue,2.6)+ln(P.X(300),P.Y(Math.max(-20,xq)),P.X(s.tq),P.Y(xq),orange,2.2,'6 4')+ci(P.X(s.tq),P.Y(xq),4,orange)+tx(P.X(320),P.Y(xq)-5,'快冷保留（凍結）',{s:10,c:orange})+tx(P.X(1580),P.Y(lx(1580))+14,'平衡 X_v',{a:'end',s:10,c:blue});
+  return{svg:S(a+P.ax('T（K）','log₁₀ X_v'),158),out:'300 K：平衡 X_v ≈ 10^{'+fmt(lx(300),1)+'}；從 '+s.tq+' K 淬火保留 ≈ 10^{'+fmt(xq,1)+'}（高出約 10^{'+fmt(xq-lx(300),0)+'} 倍）'};},
+ d:'稀薄近似下 X_v ≈ exp(−ΔH_f/k_{B}T)。慢冷時空位能擴散到匯（刃差排攀移、晶界、表面）而沿平衡線下降；快冷時來不及消失，室溫濃度停在淬火溫度的值。',
+ q:'同一材料快冷與慢冷，室溫量到的空位濃度是否相同？大約差幾個數量級？',
+ ui:'拖形成焓與淬火溫度，對數座標比較平衡線與凍結值。',v:'ΔH_f、淬火溫度',see:'凍結值與平衡值的差距'});
+
+add({ch:4,p:'25',t:'非平衡空位的來源與消失途徑',r:'C',
+ fig:()=>{let a='';const t=[['高溫淬火','急冷凍結'],['輻照','擊出原子 → 空位＋格隙'],['劇烈塑性變形','差排交割產生'],['擴散偶','Kirkendall 不等速擴散']];
+  t.forEach(([h,b],i)=>{const x=8+i*112;a+=rc(x,8,104,96,'#fff',{s:grey});for(let r=0;r<4;r++)for(let c=0;c<5;c++){const hole=(r*5+c+i*3)%7===2;a+=hole?rc(x+12+c*18-6,24+r*16-6,12,12,'none',{s:red,d:'2 2'}):ci(x+12+c*18,24+r*16,5,blue)}a+=tx(x+52,92,h,{a:'middle',s:10.5,w:1})+tx(x+52,118,b,{a:'middle',s:9.5,c:grey})});
+  a+=box(60,128,340,24,'消失：遷移到空位匯 → 刃差排攀移、晶界、自由表面',lo,orange,{s:10});return{svg:S(a,158)};},
+ d:'淬火、高能粒子輻照、劇烈塑性變形與擴散偶都能產生超過平衡值的空位；退火時空位擴散到匯而消失（刃差排的額外半平面使差排向上攀移）。',
+ q:'急冷保留的空位與輻照產生的空位，來源有何差異？哪一種會同時產生格隙原子？'});
+
+add({ch:4,p:'23、52、63',t:'Stirling 近似何時可用',r:'C',
+ fig:()=>{const P=plot(2,1000,.1,60,{L:50,W:385,T:18,H:112,lx:1,ly:1}),e=x=>(lnFact(x)-(x*Math.log(x)-x))/lnFact(x)*100;
+  let a=P.fn(e,2,1000,orange,2.6);[[10,13.76],[30,3.51],[60,1.57]].forEach(([x,v])=>{a+=ci(P.X(x),P.Y(v),4,blue)+tx(P.X(x)+6,P.Y(v)-4,'x='+x+'：'+v+'%',{s:10})});a+=P.vl(100,grey)+tx(P.X(100)+4,P.Y(40),'N = 100（練習題 24）',{s:10,c:grey});
+  return{svg:S(a+P.ax('x','相對誤差 %'),158)};},
+ d:'ln(x!) ≈ x ln x − x 的相對誤差隨 x 迅速縮小。粒子數只有百來個時，直接用組合數算 Ω 才不會高估熵（N = 100 的例子高估約 4%）。',
+ q:'N = 100 時用簡易 Stirling 近似算熵，會高估還是低估？為什麼？'});
+
+add({ch:4,p:'79–80',t:'二能階系統的負絕對溫度',r:'B',
+ ctl:[['range','p','激發態比例 n₁/N',0.02,0.98,0.01,0.3]],
+ fig:s=>{const P=plot(0,1,0,.75,{L:50,W:385,T:18,H:112}),H=x=>-(x*Math.log(x)+(1-x)*Math.log(1-x)),p=s.p,m=Math.log((1-p)/p);
+  let a=P.fn(H,.001,.999,orange,2.6)+P.vl(.5)+tx(P.X(.25),P.Y(.08),'T > 0',{a:'middle',c:blue})+tx(P.X(.75),P.Y(.08),'T < 0（居量反轉）',{a:'middle',c:red});
+  const d=.12;a+=ln(P.X(p-d),P.Y(H(p)-m*d),P.X(p+d),P.Y(H(p)+m*d),Math.abs(p-.5)<.005?grey:p<.5?blue:red,2)+ci(P.X(p),P.Y(H(p)),4,ink);
+  const T=Math.abs(p-.5)<.005?'±∞':fmt(1/m,2)+' Δ/k_B';return{svg:S(a+P.ax('U / NΔ','S / Nk_B'),158),out:'斜率 ∂S/∂U = 1/T → k_{B}T = '+T};},
+ d:'能量有上限的二能階系統，S(U) 呈拱形。U < NΔ/2 時斜率 1/T 為正；超過一半粒子在激發態時斜率為負，T < 0。負溫度系統比任何正溫度系統都「熱」。',
+ q:'n₁/N = 2/3 的系統和 300 K 的物體接觸，熱往哪邊流？',
+ ui:'拖激發態比例，切線斜率與等效溫度的正負同步改變。',v:'激發態比例',see:'越過頂點斜率變號'});
+
+add({ch:4,p:'75–76',t:'三能階孤立系統的最大熵分布',r:'B',
+ ctl:[['range','n3','N₃（最高能階粒子數）',0,2500,10,600]],
+ fig:s=>{const f=n3=>lnFact(1e4)-lnFact(5000+n3)-lnFact(5000-2*n3)-lnFact(n3),fm=f(1162),P=plot(0,2500,-3500,200,{L:56,W:380,T:18,H:112});
+  let a=P.fn(n=>f(n)-fm,0,2500,orange,2.6)+P.vl(1162,blue)+tx(P.X(1162)+4,P.Y(100),'N₃ ≈ 1162：N₂² = N₁N₃',{s:10,c:blue})+ci(P.X(s.n3),P.Y(f(s.n3)-fm),4.5,ink);
+  return{svg:S(a+P.ax('N₃','ln Ω − ln Ω_max'),158),out:'(N₁, N₂, N₃) = ('+(5000+s.n3)+', '+(5000-2*s.n3)+', '+s.n3+')；ln Ω 比極大值少 '+fmt(fm-f(s.n3),1)};},
+ d:'N = 10,000、U = 5000ε，以 N₃ 為唯一變數（N₁ = 5000 + N₃，N₂ = 5000 − 2N₃）。ln Ω 在 N₃ ≈ 1162 達極大，此時 N₂² = N₁N₃，正是等間距能階的 Boltzmann 指數分布。',
+ q:'偏離極大值 100 個粒子，Ω 會少幾倍？巨觀系統為何幾乎看不到偏離？',
+ ui:'拖 N₃，讀出三能階粒子數與 ln Ω 的差。',v:'N₃',see:'極大值處 N₂²=N₁N₃'});
+
+add({ch:4,p:'6–7、27',t:'孤立系統中過冷液體凝固的熵收支',r:'C',
+ fig:()=>{const P=plot(0,3,-1,1.6,{L:60,W:250,T:20,H:110});let a=ln(P.L,P.Y(0),P.R,P.Y(0),ink,1);[[-.8,'ΔS_conf',blue,'排列變整齊'],[1.3,'ΔS_th',orange,'潛熱使溫度上升'],[.5,'ΔS_total',green,'> 0']].forEach(([v,n,c,t],i)=>{const y0=P.Y(0),y1=P.Y(v);a+=rc(P.X(i+.2),Math.min(y0,y1),40,Math.abs(y1-y0),c)+tx(P.X(i+.2)+20,P.B+14,n,{a:'middle',s:10})+tx(P.X(i+.2)+20,v>0?y1-4:y1+12,t,{a:'middle',s:9,c})});
+  a+=rc(340,30,100,80,'#edf2f1',{s:ink,sw:3})+tx(390,62,'孤立系統',{a:'middle',s:10})+tx(390,80,'q = 0, w = 0',{a:'middle',s:10})+tx(390,98,'溫度上升',{a:'middle',s:10,c:orange});return{svg:S(a,152)};},
+ d:'孤立系統中，過冷液體自發凝固使構形熵下降；放出的潛熱留在系統內使溫度上升，能階上的分布變寬，熱熵增加更多，總熵仍增加。',
+ q:'凝固放出的潛熱跑到哪裡？能階上的分布變寬還是變窄？'});
+/* ================= 第 6 章 ================= */
+add({ch:6,p:'4',t:'絕熱膨脹、自由膨脹與攪拌：溫度往哪走',r:'A',
+ ctl:[['seg','c','情境',['可逆活塞膨脹','向真空自由膨脹','剛性容器攪拌'],0]],
+ fig:s=>{let a=rc(14,22,250,108,'none',{s:orange,sw:3,d:'7 4'})+tx(20,16,'絕熱邊界 q = 0',{s:10,c:orange});
+  if(s.c===0){a+=rc(30,40,150,72,lb,{s:ink})+rc(180,40,14,72,grey)+ln(194,76,240,76,ink,3)+rc(240,58,20,36,'#9aa9b2')+ar(200,124,250,124,blue,2)+tx(225,140,'活塞外移',{a:'middle',s:10,c:blue})+tx(100,80,'氣體',{a:'middle'});}
+  else if(s.c===1){a+=rc(30,40,110,72,lb,{s:ink})+rc(140,40,110,72,'#fff',{s:ink})+ln(140,40,140,112,red,2,'3 3')+tx(85,80,'氣體',{a:'middle'})+tx(195,80,'真空',{a:'middle',c:grey})+tx(140,126,'隔膜破裂，P_ext = 0',{a:'middle',s:10,c:red});}
+  else{a+=rc(30,40,210,72,lb,{s:ink,sw:2.5})+ln(135,8,135,92,ink,2.5)+rc(110,88,50,8,ink)+pa('M120,26 a10,5 0 1,0 30,0',orange,2)+tx(160,22,'軸功 w > 0',{s:10,c:orange})+tx(70,80,'氣體',{a:'middle'});}
+  const T=[['↓',blue,'w < 0（氣體對外作功）','ΔU < 0','降溫'],['=',grey,'w = 0','ΔU = 0','原溫'],['↑',red,'w > 0（攪拌輸入）','ΔU > 0','升溫']][s.c];
+  a+=rc(300,30,26,90,'#fff',{s:ink,r:12})+rc(306,36+(s.c===0?50:s.c===1?30:8),14,(s.c===0?34:s.c===1?54:76),T[1],{r:6})+tx(340,60,'ΔU = q + w',{s:11,w:1})+tx(340,80,T[2],{s:10})+tx(340,98,T[3],{s:10})+tx(340,118,T[0]+' '+T[4],{s:13,w:1,c:T[1]});
+  return{svg:S(a,150),out:'q = 0；'+T[2]+' → '+T[3]+' → 理想氣體'+T[4]};},
+ d:'採 ΔU = q + w（外界對系統作功為正）。三案的共同條件是 q = 0，差別只在功：推活塞對外作功、向真空膨脹不作功、攪拌輸入軸功。理想氣體 U 只隨 T 變。',
+ q:'三個情境都沒有熱交換，終溫由低到高怎麼排？剛性容器真的「沒有任何功」嗎？',
+ ui:'切換三案，先預測再揭示功、內能與溫度方向。',v:'過程類型',see:'功的正負決定溫度'});
+
+add({ch:6,p:'5、29、69',t:'過冷凝固的熵收支：熱庫 vs 絕熱',r:'A',
+ ctl:[['seg','m','外界條件',['接觸 263 K 熱庫（水）','絕熱容器（錫 495 K）'],0]],
+ fig:s=>{let a='';const bars=s.m?[[.602,'升溫 495→505 K',orange],[-.596,'凝固 4.26%',blue],[.006,'總熵產生',green]]:[[-4.939,'ΔS_sys',blue],[5.133,'ΔS_surr',orange],[.194,'ΔS_total',green]];
+  const mx=s.m?.8:6,P=plot(0,3,-mx,mx,{L:250,W:200,T:18,H:116});a+=ln(P.L,P.Y(0),P.R,P.Y(0),ink,1);
+  bars.forEach(([v,n,c],i)=>{const y0=P.Y(0),y1=P.Y(v);a+=rc(P.X(i+.2),Math.min(y0,y1),36,Math.max(1.5,Math.abs(y1-y0)),c)+tx(P.X(i+.2)+18,v>=0?y1-4:y1+12,(v>0?'+':'')+v,{a:'middle',s:9.5})+tx(P.X(i+.2)+18,P.B+12,n,{a:'middle',s:9})});
+  a+=tx(P.L,12,s.m?'熵變（J/K，每 mol Sn）':'熵變（cal/K，每 mol H₂O）',{s:10});
+  if(!s.m){a+=rc(20,30,200,100,lo,{s:ink})+rc(70,62,100,46,lb,{s:ink})+tx(120,90,'水 → 冰',{a:'middle'})+tx(120,48,'熱庫 263 K',{a:'middle',s:10})+ar(120,62,120,40,orange)+tx(124,124,'放熱 1350 cal 給熱庫',{a:'middle',s:10,c:orange});}
+  else{a+=rc(20,30,200,100,'none',{s:orange,sw:3,d:'7 4'})+rc(55,54,130,54,lb,{s:ink})+rc(55,94,130,14,'#9bb6c9')+tx(120,80,'液 Sn 95.7%',{a:'middle'})+tx(120,104,'固 4.3%',{a:'middle',s:9})+tx(120,46,'終態 505 K 固液共存',{a:'middle',s:10})+tx(120,124,'潛熱留在系統內',{a:'middle',s:10,c:orange});}
+  return{svg:S(a,152),out:s.m?'焓平衡：∫C_P,l dT (495→505 K) = x·ΔHₘ → x = 301/7070 = 4.26%；熵產生 +0.006 J/K':'系統熵減 4.939，熱庫熵增 5.133（分母 263 K 較小）→ ΔS_total = +0.194 cal/K，ΔG = −51 cal'};},
+ d:'左：−10 °C 過冷水接觸熱庫結冰，系統熵減少，但熱庫以較低溫度吸收潛熱，熵增更多。右：495 K 過冷錫放在絕熱容器中，潛熱把系統加熱回熔點，只凝固 4.26%。兩者都檢驗 ΔS_total > 0。',
+ q:'外界絕熱時，凝固放出的能量去了哪裡？為什麼不會全部凝固？',
+ ui:'切換熱庫／絕熱，比較熵收支長條與凝固分率。',v:'外界邊界',see:'總熵增量的來源'});
+
+add({ch:6,p:'6–7、59、80',t:'C_P − C_V 與 α² 的平方項',r:'B',
+ ctl:[['range','al','熱膨脹係數 α（10⁻⁶ K⁻¹）',-80,80,2,-68]],
+ fig:s=>{const f=al=>273.15*18.012e-6*(al*1e-6)**2/5.098e-10,P=plot(-80,80,0,.065,{L:56,W:380,T:18,H:112});
+  let a=P.fn(f,-80,80,orange,2.6)+P.vl(0)+ci(P.X(s.al),P.Y(f(s.al)),5,ink)+tx(P.X(-75),P.Y(.058),'0–4 °C 的水：α < 0',{s:10,c:blue})+tx(P.X(75),P.Y(.058),'一般固體：α > 0',{a:'end',s:10,c:grey});
+  return{svg:S(a+P.ax('α（10⁻⁶ K⁻¹）','C_P − C_V（J/mol·K）'),158),out:'C_P − C_V = TVα²/β_T = '+fmt(f(s.al),4)+' J/(mol·K) ≥ 0'+(s.al===0?'（α = 0，4 °C，兩者相等）':'')};},
+ d:'C_P − C_V = TVα²/β_T。α 以平方出現、力學穩定要求 β_T > 0，所以即使 0–4 °C 的水熱縮冷脹（α < 0），仍有 C_P ≥ C_V；只有 α = 0 時相等。室溫固體的差值約 0.1–2 J/(mol·K)。',
+ q:'遇到負熱膨脹，差值會變成負的嗎？寫出公式中決定正負號的兩個因子。',
+ ui:'拖 α 的大小與正負（取 0 °C 水的 V、β_T），讀出差值。',v:'α',see:'拋物線恆非負'});
+
+add({ch:6,p:'7、19、25、68',t:'Kopp 定律與輕元素例外',r:'C',
+ fig:()=>{const d=[['Cu（1 原子）',3,24.4/R,'c_P 298 K'],['MgO（2 原子）',6,36.92/R,'c_V 300 K'],['Fe₂SiO₄（7 原子）',21,206/R,'c_P 1400 K']],P=plot(0,3,0,26,{L:50,W:390,T:18,H:110});let a='';
+  d.forEach(([n,k,m,c],i)=>{a+=rc(P.X(i+.15),P.Y(k),34,P.B-P.Y(k),'#d6cec3')+rc(P.X(i+.15)+38,P.Y(m),34,P.B-P.Y(m),orange)+tx(P.X(i+.15)+17,P.Y(k)-4,k+'R',{a:'middle',s:9.5})+tx(P.X(i+.15)+55,P.Y(m)-4,fmt(m,1)+'R',{a:'middle',s:9.5})+tx(P.X(i+.15)+36,P.B+13,n,{a:'middle',s:9.5})+tx(P.X(i+.15)+36,P.B+25,c,{a:'middle',s:8.5,c:grey})});
+  a+=rc(140,2,10,10,'#d6cec3')+tx(154,11,'Kopp 預測 3mR',{s:9.5})+rc(240,2,10,10,orange)+tx(254,11,'實測',{s:9.5});return{svg:S(a+P.ax('',''),164)};},
+ d:'高溫時每個原子約貢獻 3R，化合物熱容約為組成元素之和。MgO 含輕元素、Debye 溫度遠高於室溫，室溫實測明顯低於 6R；Fe₂SiO₄ 在 1400 K 時 c_P 已超過 21R（c_P > c_V，另含非諧貢獻）。',
+ q:'尖晶石中每個化學式單位的原子數如何影響高溫熱容估計？為什麼 MgO 在室溫不符合？'});
+
+add({ch:6,p:'7–8、19',t:'特徵溫度決定「室溫是否已達 3R」',r:'A',
+ ctl:[['seg','m','材料（θ_D）',['Pb 90 K','Ag 213 K','Al 385 K','鑽石 ≈1860 K'],1]],
+ fig:s=>{const th=[90,213,385,1860][s.m],P=plot(0,1500,0,1.08,{L:50,W:385,T:18,H:112});
+  let a=P.fn(T=>debye(Math.max(T,1)/th),1,1500,blue,2.6)+P.hl(1)+P.vl(300,orange)+tx(P.X(300)+4,P.Y(.1),'室溫 300 K',{s:10,c:orange})+ci(P.X(300),P.Y(debye(300/th)),5,orange)+P.vl(th,grey,'2 3')+tx(P.X(th)+3,P.Y(1.04),'θ_D',{s:10,c:grey});
+  return{svg:S(a+P.ax('T（K）','C_V / 3R'),158),out:'300 K：C_V/3R = '+fmt(debye(300/th),3)+'；1000 K：'+fmt(debye(1000/th),3)};},
+ d:'Debye 曲線以 T/θ_D 為唯一變數。同在 300 K，θ_D 低的重金屬已接近 3R，鍵結強、原子輕的鑽石還遠低於 3R。熱容高溫極限可與第 4 章的能量均分連讀。',
+ q:'相同溫度下，特徵溫度較高的固體，其正規化熱容通常較高還是較低？',
+ ui:'切換材料，標出 300 K 與 1000 K 的 C_V/3R。',v:'材料 θ_D',see:'300 K 的落點'});
+
+add({ch:6,p:'9、19、88',t:'純鐵 C_P–T：λ 峰與一級相變',r:'C',
+ fig:()=>{const P=plot(300,1900,20,70,{L:50,W:385,T:20,H:110});const base=T=>T<1043?25+9e-3*(T-300)+18*Math.exp(-(1043-T)/60):T<1185?34+20*Math.exp(-(T-1043)/40):T<1667?33+3e-3*(T-1185):T<1811?41:46;
+  let a=P.fn(base,300,1042,blue)+P.fn(base,1044,1184,blue)+P.fn(base,1186,1666,blue)+P.fn(base,1668,1810,blue)+P.fn(base,1812,1900,blue);
+  [[1185,'α→γ'],[1667,'γ→δ'],[1811,'熔化']].forEach(([T,n])=>{a+=ar(P.X(T),P.Y(45),P.X(T),P.T-2,red,1.6)+tx(P.X(T),P.T-8,n,{a:'middle',s:9.5,c:red})});
+  a+=tx(P.X(1043),P.Y(68)+12,'居里點 1043 K',{a:'middle',s:9.5,c:blue})+tx(P.X(1043),P.Y(68)+24,'λ 峰（無潛熱）',{a:'middle',s:9.5,c:blue});
+  return{svg:S(a+P.ax('T（K）','C_P（示意）'),158)};},
+ d:'α-Fe 在居里點（1043 K）鐵磁→順磁，C_P 出現有限高的 λ 型尖峰而無潛熱；912、1394、1538 °C 為一級相變，在轉變點吸熱不升溫，表觀 C_P → ∞（紅色箭頭），前後兩相的 C_P 也不連續。',
+ q:'居里點與熔點的熱容特徵，哪一個代表有潛熱？從圖上怎麼判斷？'});
+
+add({ch:6,p:'10–12、16',t:'同一相變在 H–T 與 S–T 上的跳躍',r:'A',
+ ctl:[['range','x','相對溫度',0,100,1,42]],
+ fig:s=>{const x=s.x;const panel=(u,yl,j)=>{const px=u+24+x*1.66;return ln(u+25,118,u+205,118,ink,1.3)+ln(u+25,118,u+25,26,ink,1.3)+tx(u+28,20,yl+'（示意）',{s:10.5})+tx(u+205,133,'T',{a:'end'})+ln(u+116,26,u+116,119,grey,1.2,'3 4')+tx(u+116,133,'Tₘ',{a:'middle'})+pa('M'+(u+28)+',105 Q'+(u+75)+',98 '+(u+116)+',80',blue)+ar(u+116,80,u+116,58,orange,2)+pa('M'+(u+116)+',56 Q'+(u+153)+',44 '+(u+200)+',32',green)+tx(u+121,72,j,{s:10,c:orange})+ln(px,26,px,118,red,1.4,'2 4')+(x<55?ci(px,105-(x/55)*25,4,red):ci(px,56-(x-55)/45*24,4,red));};
+  const at=Math.abs(x-55)<=1;return{svg:S(panel(10,'H','ΔHₘ')+panel(240,'S','ΔHₘ/Tₘ'),145),out:at?'剛好在 Tₘ：加熱只改變相比例，H 與 S 沿垂直段上升，溫度不變':x<55?'固相側：斜率 (∂H/∂T)_P = C_P，(∂S/∂T)_P = C_P/T':'液相側：已跨過潛熱 ΔHₘ 與熵增 ΔHₘ/Tₘ'};},
+ d:'定壓下以 Tₘ 對齊兩圖。單相區 H 的斜率是 C_P、S 的斜率是 C_P/T；在 Tₘ，H 的垂直跳躍是熔化焓，S 的跳躍是 ΔHₘ/Tₘ。',
+ q:'能否只積分 C_P 得到跨越熔點的全部焓差？少算的是哪一段？',
+ ui:'拖溫度穿過相變，兩圖游標同步，輸出目前位於哪一段。',v:'溫度',see:'垂直段＝潛熱'});
+
+add({ch:6,p:'10、22、69–70',t:'Kirchhoff 循環：過冷液體的凝固焓',r:'B',
+ ctl:[['range','t1','過冷溫度 T₁（K）',233,272,1,263]],
+ fig:s=>{const P=plot(225,285,-700,1900,{L:56,W:380,T:18,H:112}),Hl=T=>1440+18*(T-273),Hs=T=>9*(T-273),t=s.t1;
+  let a=P.fn(Hl,225,285,blue,2.2)+P.fn(Hs,225,285,green,2.2)+tx(P.X(228),P.Y(Hl(228))-12,'液相 H_l',{s:10,c:blue})+tx(P.X(228),P.Y(Hs(228))-10,'固相 H_s',{s:10,c:green})+P.vl(273);
+  a+=ar(P.X(t),P.Y(Hl(t)),P.X(273),P.Y(Hl(273)),purple,1.8)+ar(P.X(273),P.Y(Hl(273)),P.X(273),P.Y(0),purple,1.8)+ar(P.X(273),P.Y(0),P.X(t),P.Y(Hs(t)),purple,1.8)+ar(P.X(t),P.Y(Hl(t)),P.X(t),P.Y(Hs(t)),orange,2.4,'5 3');
+  a+=tx(P.X(273)+5,P.Y(700),'ΔHₘ',{s:10,c:purple})+tx(P.X(t)-5,P.Y((Hl(t)+Hs(t))/2),'ΔH(T₁)',{a:'end',s:10,c:orange});
+  const dH=-1440+(-9)*(t-273);return{svg:S(a+P.ax('T（K）','H（cal/mol，示意基準）'),158),out:'ΔH(T₁) = −1440 + (−9)(T₁ − 273) = '+fmt(dH,0)+' cal/mol'};},
+ d:'H 是狀態函數：l(T₁) → l(Tₘ) → s(Tₘ) → s(T₁) 的三段路徑和直接凝固的 ΔH 相同，ΔH(T₁) = ΔH(Tₘ) + ΔC_P (T₁ − Tₘ)。數值取水（ΔC_P = −9 cal/mol·K）。',
+ q:'過冷越深，凝固放出的熱變多還是變少？從兩條線的斜率怎麼看？',
+ ui:'拖 T₁，三段可逆路徑與直接路徑同步標示。',v:'過冷溫度',see:'兩條 H 線的間距'});
+
+add({ch:6,p:'11、27–28',t:'絕熱反應終溫：鋁熱反應的熱量預算',r:'A',
+ ctl:[['range','n','額外加入 Fe（mol）',0,8,0.05,0]],
+ fig:s=>{const Q=852300,nf=2+s.n,seg=[['Al₂O₃ 與 Fe 升溫至 1809 K',183649+nf*65000.5,blue],['Fe 熔化',nf*13770,orange],['升溫至 2325 K',(71240/516+nf*41.84)*516,blue],['Al₂O₃ 熔化',107000,orange],['升溫至 3343 K',(184.1+nf*41.84)*1018,blue],['Fe 汽化',nf*340159,orange]];
+  let cum=0,state='',T=0,i;for(i=0;i<seg.length;i++){if(cum+seg[i][1]>=Q)break;cum+=seg[i][1]}const rem=Q-cum;
+  if(i===0){T=298+1511*rem/seg[0][1];state='全為固態，終溫約 '+fmt(T,0)+' K（線性估計）'}else if(i===1){T=1809;state='1809 K，Fe 熔化 '+fmt(rem/13770,2)+' / '+fmt(nf,2)+' mol'}else if(i===2){T=1809+rem/(71240/516+nf*41.84);state='約 '+fmt(T,0)+' K：液 Fe ＋ 固 Al₂O₃'}else if(i===3){T=2325;state='2325 K，Al₂O₃ 部分熔化'}else if(i===4){T=2325+rem/(184.1+nf*41.84);state='約 '+fmt(T,0)+' K：全為液態'}else{T=3343;state='3343 K，汽化 '+fmt(rem/340159,3)+' mol Fe'}
+  const tot=Math.max(Q*1.06,cum+seg[Math.min(i,5)][1]),X=v=>20+v/tot*420;let a='',c0=0;seg.forEach(([n,v,c],k)=>{if(c0>tot)return;const w=Math.min(v,tot-c0),e=Math.min(c0+w,Q);if(e>c0)a+=rc(X(c0),40,X(e)-X(c0),34,c,{r:0,s:'#fff'});if(c0+w>Math.max(c0,Q))a+=rc(X(Math.max(c0,Q)),40,X(c0+w)-X(Math.max(c0,Q)),34,'#dde4e8',{r:0,s:'#fff'});c0+=v});
+  a+=ln(X(Q),28,X(Q),86,red,2.4)+tx(X(Q),22,'可用反應熱 852.3 kJ',{a:'middle',s:10,c:red})+tx(20,100,'依序消耗：',{s:10.5})+seg.slice(0,i+1).map((g,k)=>tx(20+k*72,116,(k+1)+'. '+g[0].replace('Al₂O₃ 與 Fe ',''),{s:8.5,c:g[2]})).join('')+tx(20,140,'終態：'+state,{s:11.5,w:1,c:ink});
+  return{svg:S(a,150),out:'Fe : Al : Fe₂O₃ = '+fmt(nf,2)+' : 2 : 1；加 6.49 mol Fe 時終溫恰為 1809 K（焊接鐵軌）'};},
+ d:'絕熱定壓 ΔH = 0：298 K 釋出的 852.3 kJ 依序用於升溫、Fe 熔化、Al₂O₃ 熔化、再升溫與 Fe 汽化。不加 Fe 時終溫停在 3343 K 並汽化 0.05 mol Fe；額外加入 Fe 分攤熱量可把終溫壓到鐵的熔點。',
+ q:'若算出的終溫落在熔點、但熱量不足以熔完，應改算什麼？',
+ ui:'拖額外 Fe 莫耳數，長條顯示熱量依序被哪些步驟吃掉，輸出終態。',v:'額外 Fe 量',see:'紅線落在哪一段'});
+
+add({ch:6,p:'11、30、38',t:'絕熱火焰溫度與 N₂ 稀釋',r:'A',
+ ctl:[['seg','f','燃料',['CH₄','C₂H₂'],0],['range','y','氧化劑中 O₂ 莫耳分率',0.21,1,0.01,0.21]],
+ fig:s=>{const Tad=(f,y)=>{let H,a,b,c,n=f?2.5:2;if(f){H=1255500;a=118.28;b=28.79e-3;c=-16.75e5}else{H=802250;a=104.14;b=30.46e-3;c=-7.88e5}const nN=n*(1-y)/y;a+=27.87*nN;b+=4.27e-3*nN;return bisect(T=>a*(T-298)+b/2*(T*T-298*298)-c*(1/T-1/298)-H,298,9000)};
+  const P=plot(.2,1,1500,6500,{L:56,W:380,T:18,H:112});let a=P.fn(y=>Tad(s.f,y),.21,1,orange,2.6,'',60)+P.vl(.21,blue)+tx(P.X(.21)+4,P.Y(6200),'空氣',{s:10,c:blue})+P.vl(1,blue)+tx(P.X(1)-4,P.Y(6200),'純氧',{a:'end',s:10,c:blue});const T=Tad(s.f,s.y);a+=ci(P.X(s.y),P.Y(T),5,ink);
+  return{svg:S(a+P.ax('O₂ 莫耳分率','T_ad（K）'),158),out:(s.f?'C₂H₂':'CH₄')+'：O₂ 分率 '+fmt(s.y)+' → T_ad ≈ '+fmt(T,0)+' K（未計產物解離，高溫值偏高）'};},
+ d:'絕熱完全燃燒：反應熱全部用來加熱產物與惰性氣體。空氣中每 mol O₂ 伴隨 3.76 mol N₂，N₂ 分攤大量顯熱，使火焰溫度大幅低於純氧燃燒（講義：CH₄ 約 4745 K → 2485 K；C₂H₂ 空氣約 2797 K）。',
+ q:'把氧化劑中的 O₂ 比例從 21% 提高到 100%，終溫怎麼變？曲線為何越來越平？',
+ ui:'切換燃料、拖 O₂ 比例，即時解出絕熱火焰溫度。',v:'燃料、O₂ 分率',see:'惰性氣體的稀釋效應'});
+
+add({ch:6,p:'12',t:'Richards 觀察：ΔG 與 ΔH 在 0 K 相切',r:'C',
+ fig:()=>{const P=plot(0,1,-1,1,{L:50,W:385,T:18,H:112});let a=P.fn(T=>.2+.7*T*T,0,1,orange)+P.fn(T=>.2-.9*T*T,0,1,blue)+ci(P.X(0),P.Y(.2),4.5,ink)+ln(P.X(0),P.Y(.2),P.X(.3),P.Y(.2),grey,1.2,'4 3');
+  a+=tx(P.X(.95),P.Y(.2+.7*.9)-4,'ΔH',{a:'end',c:orange})+tx(P.X(.95),P.Y(.2-.9*.9)+14,'ΔG',{a:'end',c:blue})+tx(P.X(.02),P.Y(.2)-10,'兩線共同水平切線',{s:10,c:grey})+tx(P.X(.5),P.Y(-.75),'(∂ΔG/∂T)_P = −ΔS → 0；(∂ΔH/∂T)_P = ΔC_P → 0',{a:'middle',s:10,c:purple});
+  return{svg:S(a+P.ax('T','ΔG、ΔH（示意）'),158)};},
+ d:'凝態反應的 ΔG 與 ΔH 隨 T → 0 漸近相交，切線都趨於水平：ΔS → 0、ΔC_P → 0，這正是 Nernst 熱定理的起點。',
+ q:'在任一溫度，ΔG 曲線切線的斜率與截距各代表什麼？'});
+
+add({ch:6,p:'13–14、21–22',t:'絕對零度不可達：越來越小的降溫步',r:'B',
+ ctl:[['range','k','循環次數',1,7,1,3]],
+ fig:s=>{const P=plot(0,1,0,1.05,{L:50,W:385,T:18,H:112}),Sl=T=>Math.pow(T,.6),Sh=T=>Math.pow(.55*T,.6);let a=P.fn(Sl,0,1,blue)+P.fn(Sh,0,1,orange)+tx(P.X(.97),P.Y(Sl(.97))-6,'P₁（低壓）',{a:'end',c:blue})+tx(P.X(.97),P.Y(Sh(.97))+14,'P₂（高壓）',{a:'end',c:orange});
+  let T=.9;for(let i=0;i<s.k;i++){a+=ar(P.X(T),P.Y(Sl(T)),P.X(T),P.Y(Sh(T)),red,1.6);const T2=.55*T;a+=ar(P.X(T),P.Y(Sh(T)),P.X(T2),P.Y(Sl(T2)),purple,1.6);T=T2}
+  a+=tx(P.X(.5),P.Y(.12),'紅：等溫加壓（降熵）　紫：絕熱減壓（等熵降溫）',{a:'middle',s:10});return{svg:S(a+P.ax('T','S'),158),out:s.k+' 次循環後 T = '+fmt(.9*.55**s.k,4)+'（相對值）；每次只降到原溫的 0.55 倍，永遠不為 0'};},
+ d:'交替進行等溫加壓（降熵）與絕熱可逆減壓（等熵降溫）。因兩條壓力下的 S–T 曲線在 0 K 匯合，每個循環的降溫幅度越來越小，有限步驟到不了 0 K。',
+ q:'同樣的循環做很多次，T 會以什麼方式逼近 0 K？如果兩條曲線在 0 K 不匯合呢？',
+ ui:'拖循環次數，看鋸齒路徑逼近原點。',v:'循環次數',see:'步幅幾何遞減'});
+
+add({ch:6,p:'12–15、20',t:'慢冷結晶 vs 快冷玻璃：殘餘熵',r:'B',
+ ctl:[['seg','m','冷卻路徑',['慢冷結晶','快冷成玻璃'],1]],
+ fig:s=>{const P=plot(0,1,0,1.1,{L:50,W:385,T:18,H:112}),cr=T=>.55*T**1.4,lq=T=>.35+.6*T,Tg=.45,gl=T=>T>Tg?lq(T):lq(Tg)-(.6*Tg)*(1-(T/Tg)**1.5)*.55;
+  let a=P.fn(cr,0,.75,s.m?'#b9c7cf':blue,2.4)+P.fn(lq,.45,1,s.m?blue:'#b9c7cf',2.4)+ar(P.X(.75),P.Y(cr(.75)),P.X(.75),P.Y(lq(.75)),grey,1.2)+P.vl(.75)+tx(P.X(.75),P.B+13,'Tₘ',{a:'middle'});
+  if(s.m){a+=P.fn(gl,0,.45,orange,2.6)+P.vl(Tg,orange)+tx(P.X(Tg),P.B+13,'T_g',{a:'middle',c:orange})+P.fn(T=>lq(T),.0,.45,grey,1.2,'3 4')+ci(P.X(0),P.Y(gl(0)),5,orange)+tx(P.X(.02),P.Y(gl(0))-8,'S₀ > 0',{s:11,c:orange,w:1});}
+  else a+=ci(P.X(0),P.Y(0),5,blue)+tx(P.X(.02),P.Y(.06),'S(0) = 0',{s:11,c:blue,w:1});
+  a+=tx(P.X(.9),P.Y(lq(.9))-7,'液相',{a:'end',s:10})+tx(P.X(.7),P.Y(cr(.7))+14,'晶體',{a:'end',s:10});
+  return{svg:S(a+P.ax('T','S'),158),out:s.m?'低於 T_g 構形被凍結，外推到 0 K 留下殘餘熵：系統未達完全內部平衡，不是第三定律失效':'慢冷維持內部平衡，結晶後 S(0) = 0'};},
+ d:'慢冷結晶：維持完全內部平衡，S(0) = 0。快冷：過冷液體在 T_g 附近黏度暴增，構形被凍結，外推到 0 K 留下 S₀ > 0（大小依冷卻速率）。',
+ q:'同樣降至很低溫，慢冷結晶與快冷玻璃是否一定有相同的外推熵？',
+ ui:'切換冷卻路徑，比較 0 K 的截距。',v:'冷卻路徑',see:'0 K 截距'});
+
+add({ch:6,p:'45–46',t:'非晶質升溫：T_g、T_χ、Tₘ 的 S(T) 特徵',r:'B',
+ fig:()=>{const P=plot(0,1,0,1.2,{L:50,W:385,T:18,H:112}),cr=T=>.55*T**1.4,lq=T=>.38+.62*T,Tg=.35,Tx=.55,Tm=.8,gl=T=>.3+.25*T;
+  let a=P.fn(cr,0,1,'#c3ced5',1.4,'3 3')+P.fn(lq,0,1,'#c3ced5',1.4,'3 3')+P.fn(gl,0,Tg,orange,2.6)+P.fn(T=>gl(Tg)+(T-Tg)*1.1,Tg,Tx,orange,2.6)+ar(P.X(Tx),P.Y(gl(Tg)+(Tx-Tg)*1.1),P.X(Tx),P.Y(cr(Tx)),red,2)+P.fn(cr,Tx,Tm,orange,2.6)+ar(P.X(Tm),P.Y(cr(Tm)),P.X(Tm),P.Y(lq(Tm)),blue,2)+P.fn(lq,Tm,1,orange,2.6);
+  [[Tg,'T_g：斜率變陡'],[Tx,'T_χ：結晶，熵驟降'],[Tm,'Tₘ：熔化，熵跳升']].forEach(([T,n],i)=>{a+=P.vl(T)+tx(P.X(T),P.B+13,n.split('：')[0],{a:'middle'})+tx(P.X(T)-4,P.Y(i===1?1.05:1.17),n,{a:'end',s:9.5,c:i===1?red:i===2?blue:orange})});
+  a+=ci(P.X(0),P.Y(.3),4.5,orange)+tx(P.X(.02),P.Y(.3)-7,'S₀ > 0',{s:10,c:orange});return{svg:S(a+P.ax('T','S（示意）'),158)};},
+ d:'由 0 K 加熱非晶質：起點有殘餘熵；T_g 進入過冷液體，C_P 變大、斜率變陡（無潛熱）；T_χ 結晶放熱，熵垂直下降到晶體線；Tₘ 熔化吸熱，熵垂直上升接回穩定液相。',
+ q:'T_χ 與 Tₘ 兩次「垂直跳」的方向為什麼相反？'});
+
+add({ch:6,p:'14–15、20、85',t:'殘餘熵的五種來源',r:'C',
+ fig:()=>{let a='';const tiles=[['玻璃','凍結液態構形','依冷速'],['無序固溶體','急冷保留混合','−RΣX ln X'],['同位素混合','³⁵Cl / ³⁷Cl','4.67 J/mol·K'],['凍結空位','急冷保留','構形熵'],['分子取向','CO / OC','R ln 2 = 5.76']];
+  tiles.forEach(([h,b,v],i)=>{const x=6+i*91;a+=rc(x,6,86,130,'#fff',{s:grey});for(let r=0;r<4;r++)for(let c=0;c<4;c++){const cx=x+16+c*18,cy=24+r*16;if(i===0)a+=ci(cx+((r*7+c*3)%5)-2,cy+((r*3+c*5)%5)-2,5,blue);else if(i===1||i===2)a+=ci(cx,cy,5,(r*4+c+i)%3===0?orange:blue);else if(i===3)a+=(r*4+c)%6===4?rc(cx-5,cy-5,10,10,'none',{s:red,d:'2 2'}):ci(cx,cy,5,blue);else a+=(r+c)%2===0||(r*c)%3===1?rc(cx-7,cy-3,14,6,blue,{r:3}):rc(cx-7,cy-3,14,6,orange,{r:3})}
+   a+=tx(x+43,96,h,{a:'middle',s:10,w:1})+tx(x+43,112,b,{a:'middle',s:9,c:grey})+tx(x+43,127,v,{a:'middle',s:9,c:orange})});
+  return{svg:S(a,142)};},
+ d:'殘餘熵不是第三定律失效，而是冷卻時擴散或重排受阻，無序構形被凍結在 0 K。冰的質子無序另有 R ln(3/2) ≈ 3.37 J/(mol·K)；CO 實測約 4.2，小於 R ln 2，表示取向並非完全隨機。',
+ q:'如果每個分子只能採唯一取向，取向對殘餘熵還有貢獻嗎？'});
+
+add({ch:6,p:'13',t:'第三定律的物理推論：0 K 處切線水平',r:'C',
+ fig:()=>{let a='';const n=[['α（熱膨脹）'],['(∂P/∂T)_V'],['C_P、C_V'],['M–T：(∂M/∂T)_H → 0'],['(∂β_T/∂T)_P'],['H–S 斜率 = T']];
+  n.forEach(([t],i)=>{const x=10+(i%3)*150,y=8+Math.floor(i/3)*74;a+=rc(x,y,140,66,'#fff',{s:'#d8dfdd'})+ln(x+14,y+52,x+130,y+52,ink,1)+ln(x+14,y+52,x+14,y+10,ink,1);const f=i===3?(u=>1-u**4*.9):(u=>u**3);const d=Array.from({length:30},(_,k)=>{const u=k/29;return (k?'L':'M')+f2(x+14+u*112)+','+f2(y+52-f(u)*36)}).join('');a+=pa(d,i===3?orange:blue,2)+ln(x+14,y+52-f(0)*36,x+44,y+52-f(0)*36,red,1.4,'3 2')+tx(x+20,y+63,t,{s:9.5})});
+  a+=tx(230,162,'紅色虛線：T → 0 時切線水平（S → 0 經 Maxwell 關係推得）',{a:'middle',s:10,c:red});return{svg:S(a,168)};},
+ d:'完全內部平衡物質在 T → 0 時 S → 0，經 Maxwell 關係推得 α → 0、(∂P/∂T)_V → 0、熱容 → 0、(∂M/∂T)_H → 0；0 K 平衡相必須完全有序；並由兩壓 S–T 曲線匯合推得 0 K 不可達。',
+ q:'M–T 曲線在 0 K 附近為什麼必須水平？用哪一條 Maxwell 關係？'});
+
+add({ch:6,p:'12–13',t:'同素異形體驗證循環（硫）',r:'C',
+ fig:()=>{let a='';const p=[[80,30,'α(368.5 K)'],[340,30,'β(368.5 K)'],[340,118,'β(0 K)'],[80,118,'α(0 K)']];p.forEach(([x,y,n])=>{a+=box(x-56,y-14,112,28,n,lb,blue)});
+  a+=ar(136,30,284,30,orange,2)+tx(210,22,'II：ΔH/T = +1.09',{a:'middle',s:10,c:orange})+ar(340,44,340,104,blue,2)+tx(346,78,'III：−37.8',{s:10,c:blue})+ar(284,118,136,118,purple,2,'5 3')+tx(210,136,'IV：ΔS₀ = ?',{a:'middle',s:10,c:purple})+ar(80,104,80,44,blue,2)+tx(86,78,'I：+36.86',{s:10,c:blue});
+  a+=tx(210,80,'ΔS_IV = −(I + II + III)',{a:'middle',s:10})+tx(210,95,'≈ −0.15 ≈ 0（實驗誤差內）',{a:'middle',s:10,c:green});return{svg:S(a,148)};},
+ d:'單斜硫可過冷到極低溫，兩相的 C_P 都能從近 0 K 量到 368.5 K。四步循環封閉，步驟 I＋III 的熵差與實測相變熵 ΔH/T 只差 0.15 J/(mol·K)，驗證 S_α(0) = S_β(0)。',
+ q:'這個驗證需要哪個前提？如果單斜硫無法過冷，還能用這個方法嗎？'});
+
+add({ch:6,p:'16、72–73',t:'絕對熵的累加：外插、積分、相變跳躍',r:'B',
+ fig:()=>{const P=plot(0,300,0,36,{L:50,W:385,T:18,H:112});const seg=[[0,12,.036,.069],[12,220,.069,22.395],[220,264,24.327,27.936],[264,298,30.489,33.044]];let a='';
+  seg.forEach(([t0,t1,s0,s1],i)=>{a+=P.fn(T=>s0+(s1-s0)*Math.pow((T-t0)/(t1-t0),i===1?.75:1),t0,t1,i===0?purple:blue,2.6)});a+=ar(P.X(220),P.Y(22.395),P.X(220),P.Y(24.327),orange,2.2)+ar(P.X(264),P.Y(27.936),P.X(264),P.Y(30.489),orange,2.2);
+  a+=tx(P.X(4),P.Y(12),'Debye T³ 外插 + S₀（0–12 K）',{s:9.5,c:purple})+tx(P.X(120),P.Y(9),'∫C_P/T dT（β 相）',{s:9.5,c:blue})+tx(P.X(222),P.Y(23),'β→γ +1.93',{a:'end',s:9.5,c:orange})+tx(P.X(262),P.Y(31),'γ→α +2.55',{a:'end',s:9.5,c:orange})+ci(P.X(298),P.Y(33.04),4,ink)+tx(P.X(296),P.Y(33.04)-7,'33.04',{a:'end',s:10,w:1});
+  return{svg:S(a+P.ax('T（K）','S（cal/mol·K）'),158)};},
+ d:'S°₂₉₈ = S₀ + Debye 外插（0–12 K）+ 各相 ∫C_P/T dT + 各相變 ΔH/T。以 CH₃NH₃Cl 為例：β 相積分 22.33 最大，兩次固相轉變共 4.49，殘餘熵只有 0.036（cal/mol·K）。',
+ q:'0–12 K 沒有量熱數據，為什麼可以只用 C_V(12 K)/3 補上？'});
+
+add({ch:6,p:'16、19–20、71',t:'Richards 與 Trouton 定律',r:'C',
+ fig:()=>{const P=plot(0,4,0,95,{L:50,W:385,T:18,H:110});const d=[['BCC 熔化',8.3,blue],['FCC 熔化',9.6,blue],['液態金屬汽化',88,orange],['H₂O 汽化',109,red]];let a='';
+  d.forEach(([n,v,c],i)=>{const h=Math.min(v,95);a+=rc(P.X(i+.2),P.Y(h),48,P.B-P.Y(h),c)+tx(P.X(i+.2)+24,P.Y(h)-4,v+(v>95?'（超出）':''),{a:'middle',s:10})+tx(P.X(i+.2)+24,P.B+13,n,{a:'middle',s:9.5})});
+  return{svg:S(a+P.ax('','ΔS（J/mol·K）'),158)};},
+ d:'Richards：熔化熵 ≈ R，且依晶格分群（BCC 較鬆散約 8.3，FCC 約 9.6；高熔點 HCP 近 BCC、低熔點 HCP 近 FCC）。Trouton：汽化熵 ≈ 88，因液、氣相都只有短程有序，與原晶格無關，所以較精確；氫鍵液體（水）偏高。',
+ q:'氫鍵造成的結構關聯會使水的汽化熵偏高還是偏低？為什麼？'});
+
+add({ch:6,p:'17–19、56',t:'在 T–P 平面選積分路徑',r:'A',
+ ctl:[['seg','p','路徑',['A：先升溫後加壓','B：先加壓後升溫'],0]],
+ fig:s=>{let a=ln(50,128,440,128,ink,1.3)+ln(50,128,50,16,ink,1.3)+tx(440,143,'T',{a:'end'})+tx(54,12,'P（對數示意）');const x1=90,x2=380,y1=104,y2=34;
+  const A=['M'+x1+','+y1+' H'+x2+' V'+y2,'M'+x1+','+y1+' V'+y2+' H'+x2];a+=pa(A[1-s.p],'#d6cec3',2,'5 4')+pa(A[s.p],blue,3)+ci(x1,y1,5,ink)+ci(x2,y2,5,ink)+tx(x1+6,y1+16,'298 K, 1 atm',{s:10})+tx(x2+4,y2-6,'600 K, 1000 atm',{a:'end',s:10});
+  const L=s.p?[['等溫加壓 298 K：RT ln 1000 = +17,115 J',x1+6,(y1+y2)/2],['定壓升溫：−302S₀ + 14,893 J（熵含 −R ln 1000）',(x1+x2)/2,y2-6]]:[['定壓升溫：−302S₀ − 2,451 J',(x1+x2)/2,y1-6],['等溫加壓 600 K：+34,459 J',x2-6,(y1+y2)/2]];
+  a+=tx(L[0][1],L[0][2],L[0][0],{s:10,c:orange,a:s.p?'start':'middle'})+tx(L[1][1],L[1][2],L[1][0],{s:10,c:orange,a:s.p?'middle':'end'});
+  return{svg:S(a,150),out:'兩路徑總和都是 ΔG = 32,008 − 302S₀ J；並與 ΔH − (T₂S₂ − T₁S₁) 一致（變溫時不可用 TΔS）'};},
+ d:'1 mol 單原子理想氣體由 (298 K, 1 atm) 到 (600 K, 1000 atm)。G 是狀態函數：兩條路徑各段的 ΔG 不同，總和相同。理想氣體定溫加壓 ΔH = 0，但 ΔS = −R ln(P₂/P₁)。',
+ q:'理想氣體定溫加壓時，H 與 S 哪一個會變？為什麼路徑 B 的升溫段要用高壓下的熵？',
+ ui:'切換路徑，分段標出 ΔG 的來源。',v:'積分路徑',see:'各段不同、總和相同'});
+
+add({ch:6,p:'17–18、35、55',t:'熵對溫度敏感、對壓力不敏感（凝態）',r:'B',
+ ctl:[['seg','b','基準',['每 mol 化學式','每 g-atom'],0]],
+ fig:s=>{const d=[['Ni',54.43,-2.68,1],['ZrO₂',102.22,-2.23,3],['O₂ 氣體',42.67,-95.72,0]],P=plot(0,3,-100,110,{L:50,W:385,T:18,H:112});let a=ln(P.L,P.Y(0),P.R,P.Y(0),ink,1);
+  d.forEach(([n,h,p,k],i)=>{const f=s.b&&k?k:1,H=h/f,Pp=p/f;a+=rc(P.X(i+.18),P.Y(H),34,P.Y(0)-P.Y(H),orange)+rc(P.X(i+.18)+38,P.Y(0),34,P.Y(Pp)-P.Y(0),blue)+tx(P.X(i+.18)+17,P.Y(H)-4,'+'+fmt(H,1),{a:'middle',s:9.5})+(Pp<-60?tx(P.X(i+.18)+55,P.Y(Pp)-6,fmt(Pp,1),{a:'middle',s:9.5,c:'#fff'}):tx(P.X(i+.18)+55,P.Y(Pp)+12,fmt(Pp,1),{a:'middle',s:9.5}))+tx(P.X(i+.18)+36,P.B+13,n,{a:'middle',s:10})});
+  a+=rc(290,4,10,10,orange)+tx(304,13,'300→1300 K',{s:9.5})+rc(372,4,10,10,blue)+tx(386,13,'1 atm→100 kbar',{s:9.5});
+  return{svg:S(a+P.ax('','ΔS（J/K）'),158),out:s.b?'每 g-atom：ZrO₂ 的熱熵變 34.1 與壓力熵變 −0.74 都小於 Ni（鍵結強、α 小）':'固體：100 kbar 的熵變遠小於升溫 1000 K；氣體：壓力效應反而大於溫度'};},
+ d:'dS = (C_P/T)dT − Vα dP。固體 V 與 α 都小，加壓 10⁵ atm 的熵變只有升溫 1000 K 的幾個百分比；理想氣體則對壓力極敏感。換算成每克原子後，鍵結較強的 ZrO₂ 兩種熵變都小於 Ni。（銅加壓 1000 atm 的焓增只等於升溫約 29 K。）',
+ q:'為什麼要換成每克原子比較？不換會得出什麼錯誤結論？',
+ ui:'切換每 mol／每 g-atom，長條同步換算。',v:'比較基準',see:'正規化後的排序'});
+
+add({ch:6,p:'19、68',t:'雙次通電量熱計測 C_V',r:'C',
+ fig:()=>{let a='';const run=(x,t,with_,dT)=>rc(x,24,190,96,'none',{s:orange,sw:2.5,d:'6 4'})+rc(x+20,40,150,64,'#fff',{s:ink,sw:2.5})+(with_?rc(x+40,60,60,34,'#d6cec3',{s:ink})+tx(x+70,82,'MgO 10 g',{a:'middle',s:9.5}):'')+pa('M'+(x+120)+',96 l6,-8 l6,8 l6,-8 l6,8',red,2)+tx(x+95,18,t,{a:'middle',s:10.5,w:1})+tx(x+95,136,dT,{a:'middle',s:10,c:red});
+  a+=run(14,'① 樣品＋容器，100 s',1,'ΔT = 5.2 K → C = 19.23 J/K')+run(250,'② 空容器，25 s',0,'ΔT = 2.5 K → C = 10.00 J/K');
+  a+=tx(230,158,'P = I²R = 1.00 W；相減得 9.23 J/K → c_V(MgO) = 36.9 J/(mol·K) < 6R',{a:'middle',s:10.5,c:ink});return{svg:S(a,166)};},
+ d:'剛性絕熱容器中電功全轉為內能。先測「樣品＋容器」，再以相同電流電阻測空容器，相減消去容器熱容。剛性只保證體積功為零，電功仍是功。',
+ q:'電加熱器畫在系統內或外，跨邊界的能量帳要怎麼改寫？'});
+
+add({ch:6,p:'52–53',t:'由 M(T) 與 C_P(T) 判讀非晶磁性合金的相態',r:'C',
+ fig:()=>{const P1=plot(0,1,0,1,{L:50,W:385,T:14,H:52}),P2=plot(0,1,0,1,{L:50,W:385,T:90,H:52});const Tca=.25,Tx=.45,Tcc=.65,Tm=.85;
+  let a=P1.fn(T=>T<Tca?Math.sqrt(1-T/Tca)*.8:0,0,Tx-.001,blue)+P1.fn(T=>T>=Tx&&T<Tcc?Math.sqrt(1-(T-Tx)/(Tcc-Tx))*.9:0,Tx,1,blue)+tx(P1.L+4,P1.T-3,'M',{s:10});
+  a+=P2.fn(T=>.3+.2*T,0,Tx-.03,orange)+P2.fn(T=>.3+.2*T+.6*Math.exp(-(((T-Tx)/.012)**2)),Tx-.03,Tx+.03,orange)+P2.fn(T=>.35+.2*T,Tx+.03,Tm-.02,orange)+ar(P2.X(Tm),P2.Y(.5),P2.X(Tm),P2.T-2,red,1.6)+P2.fn(T=>.5+.1*T,Tm+.02,1,orange)+tx(P2.L+4,P2.T-3,'C_P',{s:10})+ln(P2.L,P2.B,P2.R,P2.B,ink,1)+ln(P1.L,P1.B,P1.R,P1.B,ink,1);
+  [['A',.12],['B',.35],['C',.55],['D',.93]].forEach(([n,x])=>{a+=ln(P1.X(x),12,P1.X(x),P2.B,grey,1,'2 3')+ci(P1.X(x),156,8,lb,blue)+tx(P1.X(x),160,n,{a:'middle',s:10,w:1})});
+  a+=tx(P2.X(Tx),P2.B+12,'T_χ',{a:'middle',s:9.5})+tx(P2.X(Tm),P2.B+12,'Tₘ',{a:'middle',s:9.5});return{svg:S(a,168)};},
+ d:'A：非晶鐵磁；B：越過非晶居里點，非晶順磁；C：結晶後晶態居里點較高，M 重新出現，晶態鐵磁；D：高於晶態居里點與熔點，液態順磁。',
+ q:'C 點的 M 為什麼會「重新升起」？需要比較哪兩個居里溫度？'});
+
+add({ch:6,p:'50–51',t:'AB 合金四種相態的能量與無序度階梯',r:'C',
+ fig:()=>{let a='';const lv=[['有序晶體',blue],['隨機晶體',green],['非晶質固體',orange],['液體',red]];lv.forEach(([n,c],i)=>{const y=128-i*32;a+=ln(40,y,220,y,c,3)+tx(230,y+4,n,{c,w:1})});
+  a+=ar(30,130,30,26,ink)+tx(26,20,'H 與 S 皆增加',{s:10})+tx(300,40,'向上轉變：ΔH > 0、ΔS > 0',{s:10.5})+tx(300,60,'向下轉變：ΔH < 0、ΔS < 0',{s:10.5})+tx(300,96,'0 K 平衡相：有序晶體',{s:10.5,w:1,c:blue})+tx(300,114,'（S_conf = 0 且 G = H 最低）',{s:10,c:grey});return{svg:S(a,145)};},
+ d:'能量與無序度由低到高：有序晶體 < 隨機晶體 < 非晶質固體 < 液體。往上的轉變吸熱且熵增，往下則放熱且熵減。0 K 時 G = H，又要求構形熵為零，只能是原子有序晶體。',
+ q:'「非晶質 → 隨機晶體」的 ΔH、ΔS 正負號各為何？'});
+/* ================= 第 7 章 ================= */
+const PTbase=(lab=1)=>{let a=ln(49,123,425,123,ink,1.3)+ln(49,123,49,18,ink,1.3)+tx(425,139,'溫度 T',{a:'end',s:10.5})+tx(53,13,'壓力 P（示意）',{s:10.5})+pa('M56,118 Q105,105 174,87',blue)+pa('M174,87 Q178,64 198,22',orange)+pa('M174,87 Q241,76 331,45',green)+ci(174,87,4,ink)+ci(331,45,4,ink);
+ if(lab)a+=tx(182,98,'三相點',{s:10})+tx(336,42,'臨界點',{s:10})+tx(93,50,'固相',{w:1})+tx(222,50,'液相',{w:1})+tx(220,112,'氣相',{w:1});return a;};
+
+add({ch:7,p:'4、13、67、88',t:'Clapeyron：熔線斜率由 ΔVₘ 決定',r:'A',
+ ctl:[['range','dv','ΔVₘ = V_l − V_s（cm³/mol）',-2,2,0.1,-2]],
+ fig:s=>{const P=plot(268,278,0,600,{L:56,W:380,T:18,H:112}),dv=s.dv;let a='';
+  if(Math.abs(dv)<1e-6){a+=ln(P.X(273.15),P.T,P.X(273.15),P.B,orange,2.6)}else{const k=6025/(273.15*dv*1e-6)/101325;a+=P.fn(T=>1+k*(T-273.15),268,278,orange,2.6,'',400)}
+  a+=ci(P.X(273.15),P.Y(1),4.5,ink)+tx(P.X(273.4),P.Y(20),'(273.15 K, 1 atm)',{s:9.5})+tx(P.X(269),P.Y(300),'固',{w:1,c:blue})+tx(P.X(277),P.Y(300),'液',{w:1,c:blue});
+  const dTdP=dv?273.15*dv*1e-6*101325/6025:0;return{svg:S(a+P.ax('T（K）','P（atm）'),158),out:dv?'dT/dP = TΔV/ΔH = '+fmt(dTdP*1000,2)+' K / 1000 atm'+(dv<0?'；使熔點降 2.5 K 約需 '+fmt(2.5/Math.abs(dTdP),0)+' atm（溜冰）':'；加壓使熔點上升'):'ΔVₘ = 0：局部熔線垂直，熔點與壓力無關'};},
+ d:'dP/dT = ΔH/(TΔV)。熔化必吸熱，所以熔線斜率的正負只由 ΔVₘ = V_l − V_s 決定：多數金屬熔化膨脹，熔線右傾；冰、Si、Ge、Bi 熔化收縮，熔線左傾。數值取冰（Tₘ = 273.15 K，ΔHₘ = 6025 J/mol，密度 0.9 與 1.0 g/cm³ 時 ΔVₘ ≈ −2.0 cm³/mol）。',
+ q:'如果液相與固相莫耳體積相等，局部熔線應怎麼描述？',
+ ui:'拖 ΔVₘ，熔線傾斜方向與 dT/dP 同步；負值時另算降 2.5 K 所需壓力。',v:'ΔVₘ',see:'斜率正負與陡度'});
+
+add({ch:7,p:'5、15–17、46',t:'乾冰為什麼在 1 atm 直接昇華',r:'A',
+ ctl:[['seg','p','等壓升溫路徑',['1 atm','6 atm','80 atm'],0]],
+ fig:s=>{const P=plot(180,330,.3,300,{L:56,W:380,T:16,H:114,ly:1}),sub=T=>5.14*Math.exp(-3031*(1/T-1/216.8)),vap=T=>5.14*Math.exp(-2002*(1/T-1/216.8)),mel=P2=>216.8+(P2-5.14)*.0267;
+  let a=P.fn(sub,180,216.8,blue)+P.fn(vap,216.8,304.2,green)+ln(P.X(216.8),P.Y(5.14),P.X(mel(300)),P.Y(300),orange,2.4)+ci(P.X(216.8),P.Y(5.14),4,ink)+ci(P.X(304.2),P.Y(73),4,ink)+tx(P.X(219),P.Y(5.14)+12,'三相點 216.8 K, 5.14 atm',{s:9.5})+tx(P.X(300),P.Y(73)-7,'臨界點',{a:'end',s:9.5})+tx(P.X(190),P.Y(60),'固',{w:1})+tx(P.X(250),P.Y(150),'液',{w:1})+tx(P.X(260),P.Y(1.2),'氣',{w:1});
+  const pv=[1,6,80][s.p];a+=ar(P.X(182),P.Y(pv),P.X(326),P.Y(pv),red,2,'6 3');let seq;
+  if(s.p===0){const T=bisect(T=>sub(T)-1,180,216.8);a+=ci(P.X(T),P.Y(1),4.5,red);seq='固 → 氣（約 '+fmt(T,0)+' K 昇華）'}else if(s.p===1){const Tb=bisect(T=>vap(T)-6,216.8,304);a+=ci(P.X(mel(6)),P.Y(6),4.5,red)+ci(P.X(Tb),P.Y(6),4.5,red);seq='固 → 液（≈ 217 K）→ 氣（≈ '+fmt(Tb,0)+' K），可看到液態 CO₂'}else{a+=ci(P.X(mel(80)),P.Y(80),4.5,red)+P.vl(304.2,grey,'2 3');seq='固 → 液（≈ 219 K）→ 越過 T_c 後連續變成超臨界流體，沒有沸騰'}
+  return{svg:S(a+P.ax('T（K）','P（atm，對數）'),158),out:seq};},
+ d:'CO₂ 三相點壓力 5.14 atm 高於大氣壓，1 atm 等壓線完全落在三相點下方，只會跨過固–氣昇華線；水的三相點只有 0.006 atm，所以常壓下會先熔化。曲線用 Clausius–Clapeyron 依三相點與臨界點示意繪出。',
+ q:'把 CO₂ 由 1 atm 改到 6 atm 再升溫，會新增哪一相？改到 80 atm 呢？',
+ ui:'切換三條等壓路徑，紅點標出跨越的相界並列出相變順序。',v:'操作壓力',see:'等壓線與三相點的相對高低'});
+
+add({ch:7,p:'7–8、23',t:'Gibbs 相律：位置決定自由度',r:'A',
+ ctl:[['seg','k','選一個位置',['固相區內','熔化線上','三相點','臨界點'],1]],
+ fig:s=>{const pts=[[100,60],[182,59],[174,87],[331,45]],info=[[1,2,'T、P 都可獨立調'],[2,1,'選定 T 後 P 唯一決定'],[3,0,'T、P 都固定'],[1,0,'φ = 1，但多兩個條件 (∂P/∂V)=0、(∂²P/∂V²)=0']];let a=PTbase();
+  pts.forEach(([x,y],i)=>{a+=ci(x,y,i===s.k?8:5,i===s.k?red:'#fff',red)});const [ph,F,t]=info[s.k];
+  a+=rc(345,70,108,52,'#fff',{s:grey})+tx(399,90,'φ = '+ph,{a:'middle',s:12,w:1})+tx(399,110,'F = '+F,{a:'middle',s:12,w:1,c:red});
+  return{svg:S(a,150),out:(s.k===3?'修正相律 F = (N − M) − φ + 2 = (1 − 2) − 1 + 2 = 0；':'F = 3 − φ = '+F+'；')+t};},
+ d:'單成分系統 F = C − φ + 2 = 3 − φ：單相區 F = 2、兩相線 F = 1、三相點 F = 0，因此單成分簡單系統最多三相共存。臨界點雖只有一相，但等溫線在該處同時滿足兩個額外數學條件，仍是不變點。',
+ q:'在液氣共存線選好溫度後，還能任意指定壓力嗎？',
+ ui:'點選位置按鈕，紅點移動並回饋相數與自由度。',v:'相圖位置',see:'φ 與 F 的對應'});
+
+add({ch:7,p:'9–10、24、66',t:'定壓 G–T 切片：壓力降到三相點以下',r:'A',
+ ctl:[['range','lp','ln(P / P_tp)',-1.2,1.2,0.05,0.6]],
+ fig:s=>{const G=[T=>-T,T=>2-2*T,T=>7-4.5*T+T*s.lp],col=[blue,green,orange],nm=['固','液','氣'],P=plot(.5,4.5,-12,5,{L:50,W:385,T:16,H:116});let a='';
+  G.forEach((g,i)=>{a+=P.fn(g,.5,4.5,col[i],1.3,'4 3')});let seq=[],last=-1,d='',segs=[];
+  for(let k=0;k<=400;k++){const T=.5+4*k/400,v=G.map(g=>g(T)),m=v.indexOf(Math.min(...v));if(m!==last){if(last>=0)seq.push(fmt(T,2));seq.push(nm[m]);segs.push([m,T]);last=m}}
+  segs.forEach(([m,T0],i)=>{const T1=i<segs.length-1?segs[i+1][1]:4.5;a+=P.fn(G[m],T0,T1,col[m],3.2)});
+  nm.forEach((n,i)=>{a+=tx(P.X(4.48),P.Y(G[i](4.48))+[-5,-5,12][i],'G_'+n,{a:'end',s:10,c:col[i]})});
+  return{svg:S(a+P.ax('T（示意）','莫耳 G'),158),out:'最低包絡線依序：'+segs.map(([m,T0],i)=>(i?' →（T≈'+fmt(T0,2)+'）':'')+nm[m]).join('')+(s.lp<0?'；液相不在最低包絡線上 → 直接昇華':'')};},
+ d:'每相 G–T 斜率為 −S、曲率為 −C_P/T；同溫下 G 最低者穩定（粗線），虛線為亞穩延伸。降壓時氣相曲線大幅下移（V_g 很大），固、液幾乎不動；壓力低於三相點時，氣相曲線在固液交點之前就切入，液相消失。',
+ q:'壓力降到三相點以下，哪一相從最低包絡線消失？為什麼只有氣相的曲線明顯移動？',
+ ui:'拖 ln(P/P_tp)，最低包絡線與相變溫度即時更新。',v:'壓力',see:'氣相曲線的平移'});
+
+add({ch:7,p:'10、25–26、57、96',t:'一階、二階與 λ 相變：四個函數同時看',r:'A',
+ ctl:[['seg','o','轉變類型',['一階（熔化）','二階（Ehrenfest）','λ 型（居里點）'],0]],
+ fig:s=>{const Tc=.5,panels=[['G'],['S'],['V'],['C_P']];let a='';const o=s.o;
+  const fG=[T=>T<Tc?-T*.6:-(Tc*.6)-(T-Tc)*1.3,T=>-.6*T-(T>Tc?.6*(T-Tc)**2:0),T=>-.6*T-(T>Tc?.6*(T-Tc)**2:0)][o];
+  const fS=[T=>T<Tc?.2+.3*T:.7+.3*T,T=>.2+.4*T+(T>Tc?.8*(T-Tc):0),T=>.2+.4*T+.25*Math.tanh((T-Tc)/.04)];
+  const fV=[T=>T<Tc?.3+.2*T:.6+.2*T,T=>.3+.2*T+(T>Tc?.3*(T-Tc):0),T=>.3+.2*T+.1*Math.tanh((T-Tc)/.05)];
+  const fC=[T=>.3+.1*T,T=>T<Tc?.3:.6,T=>T<Tc?.25+.12/Math.max(.02,Tc-T)*.1:.25+.04/Math.max(.01,T-Tc)*.1];
+  panels.forEach(([n],i)=>{const x=8+i*114,P=plot(0,1,i===0?-1.5:0,i===0?.1:1.1,{L:x+14,W:92,T:20,H:96});a+=rc(x,4,108,136,'#fff',{s:'#d8dfdd'})+ln(P.L,P.B,P.R,P.B,ink,1)+ln(P.L,P.B,P.L,P.T-4,ink,1)+tx(x+16,16,n,{s:11,w:1})+ln(P.X(Tc),P.T,P.X(Tc),P.B,grey,1,'2 3');
+   if(i===0)a+=P.fn(fG,0,1,orange,2.2);else{const f=[0,fS[o],fV[o],fC[o]][i];if(o===0&&i<3)a+=P.fn(f,0,Tc-.001,orange,2.2)+P.fn(f,Tc+.001,1,orange,2.2)+ln(P.X(Tc),P.Y(f(Tc-.001)),P.X(Tc),P.Y(f(Tc+.001)),red,1.4,'3 2');else if(o===0&&i===3)a+=P.fn(f,0,1,orange,2.2)+ar(P.X(Tc),P.Y(.4),P.X(Tc),P.T-2,red,1.6)+tx(P.X(Tc)+3,P.T+8,'∞',{s:10,c:red});else if(o===1&&i===3)a+=P.fn(f,0,Tc-.001,orange,2.2)+P.fn(f,Tc+.001,1,orange,2.2)+ln(P.X(Tc),P.Y(.3),P.X(Tc),P.Y(.6),red,1.2,'3 2');else a+=P.fn(f,0,1,orange,2.2,'',200)}
+   a+=tx(P.X(Tc),P.B+12,'T_tr',{a:'middle',s:9})});
+  return{svg:S(a,158),out:['G 連續有折角；S、V（及 H）跳躍 → 有潛熱、可兩相共存；C_P 在轉變點發散','G、S、V 連續；C_P、α、β_T 有有限階躍；無潛熱','S、V 連續；C_P 在 T_c 附近 λ 型發散，轉變前就開始上升'][o]};},
+ d:'Ehrenfest 分類以 G 的最低階不連續導數定階：一階相變 S、V、H 跳躍；二階相變 S、V 連續而 C_P、α、β_T 有限階躍；λ 型連續相變（鐵磁–順磁、有序–無序）C_P 尖峰發散。玻璃轉換的 C_P 階差依掃描速率而變，屬動力學現象。',
+ q:'由量到的 C_P 階差，能直接把玻璃轉換當成平衡相界嗎？要再改變什麼條件來檢驗？',
+ ui:'切換三種轉變，四個小圖同步。',v:'轉變類型',see:'哪一階導數不連續'});
+
+add({ch:7,p:'4、11、27、36、84',t:'定溫 G–P：石墨變鑽石需要多少壓力',r:'A',
+ ctl:[['range','g0','298 K 的 ΔG°（J/mol）',1000,4000,5,2905],['range','dv','ΔV = V_dia − V_gr（cm³/mol）',-3,-0.5,0.05,-1.98]],
+ fig:s=>{const Vg=5.41,Vd=Vg+s.dv,c=.101325,P=plot(0,40000,0,24,{L:56,W:380,T:16,H:114});const Gg=p=>Vg*(p-1)*c/1000,Gd=p=>(s.g0+Vd*(p-1)*c)/1000,ps=1+s.g0/(-s.dv*c);
+  let a=P.fn(Gg,0,40000,blue)+P.fn(Gd,0,40000,orange)+tx(P.X(38000),P.Y(Gg(38000))-6,'石墨（較陡，V 大）',{a:'end',s:10,c:blue})+tx(P.X(38000),P.Y(Gd(38000))+14,'鑽石',{a:'end',s:10,c:orange});
+  if(ps<40000)a+=ci(P.X(ps),P.Y(Gg(ps)),5,ink)+P.vl(ps)+tx(P.X(ps)+4,P.B-6,'P* ≈ '+fmt(ps,0)+' atm',{s:10});
+  return{svg:S(a+P.ax('P（atm）','G − G_gr(1 atm)（kJ/mol）'),158),out:'P* = 1 + ΔG°/(|ΔV|) ≈ '+fmt(ps,0)+' atm ≈ '+fmt(ps*101325/1e9,2)+' GPa（固體近似不可壓縮）'};},
+ d:'定溫下 (∂G/∂P)_T = V > 0。鑽石莫耳體積較小，G–P 線較平；石墨在常壓 G 較低，但加壓後兩線交叉，交點以上鑽石較穩定。（298 K、ΔG° ≈ 2.9 kJ/mol、ΔV ≈ −1.98 cm³/mol，約需 1.5 GPa；實際合成還要高溫與觸媒克服動力學。）',
+ q:'哪一條較陡？加壓到交點後哪一相最低？為什麼常溫常壓下鑽石仍能長期存在？',
+ ui:'拖 ΔG° 與 ΔV，讀交點壓力與線性近似的假設。',v:'ΔG°、ΔV',see:'兩線交點移動'});
+
+add({ch:7,p:'11、54、89',t:'定溫 G–P：一般物質 vs 冰／水',r:'B',
+ ctl:[['seg','m','物質',['一般物質（V_s < V_l）','冰／水（V_s > V_l）'],0]],
+ fig:s=>{const P=plot(.1,5,-1,5,{L:50,W:385,T:16,H:114}),F=s.m?[p=>1+.6*p,p=>1.45+.45*p,p=>1.6+1.6*Math.log(p)]:[p=>1.5+.3*p,p=>1+.5*p,p=>1.5+1.1*Math.log(p)],col=[blue,green,orange],nm=['固','液','氣'];
+  let a='';F.forEach((f,i)=>{a+=P.fn(f,.1,5,col[i],1.3,'4 3')});let last=-1,segs=[];for(let k=0;k<=300;k++){const p=.1+4.9*k/300,v=F.map(f=>f(p)),m=v.indexOf(Math.min(...v));if(m!==last){segs.push([m,p]);last=m}}
+  segs.forEach(([m,p0],i)=>{const p1=i<segs.length-1?segs[i+1][1]:5;a+=P.fn(F[m],p0,p1,col[m],3.2);if(i)a+=ci(P.X(p0),P.Y(F[m](p0)),4,ink)+tx(P.X(p0),P.B+13,'P='+fmt(p0,1),{a:'middle',s:9.5})});
+  nm.forEach((n,i)=>{const p=[4.9,4.1,3.3][i];a+=tx(P.X(p),P.Y(F[i](p))-7,n,{a:'middle',c:col[i],w:1})});
+  return{svg:S(a+P.ax('P','莫耳 G（示意）'),158),out:'等溫加壓，最低包絡線依序：'+segs.map(x=>nm[x[0]]).join(' → ')+(s.m?'（冰線比水陡：再加壓就把冰壓融）':'（固相 V 最小、線最平，高壓最穩定）')};},
+ d:'(∂G/∂P)_T = V，所以莫耳體積越大的相 G–P 線越陡，曲率 −Vβ_T 很小，凝態幾乎是直線；氣相 V 很大且隨 P 變，呈明顯彎曲。加壓總是偏好體積小的相（Le Chatelier）。',
+ q:'在冰／水的圖上，哪一條線較陡？從圖說明為何加壓會使冰熔化。'});
+
+add({ch:7,p:'12–15、24、63–64',t:'G(T, P) 曲面 → P–T 相圖：最低者勝',r:'A',
+ ctl:[['range','T','T（示意）',0.6,4.4,0.05,2.5],['range','P','P / P_tp',0.1,3,0.05,2]],
+ fig:s=>{const G=(T,P)=>[-T+.10*(P-1),2-2*T+.12*(P-1),7-4.5*T+T*Math.log(P)],cols=[lb,lg,lo],cc=[blue,green,orange],nm=['固','液','氣'];const M=plot(.6,4.4,.1,3,{L:40,W:230,T:14,H:120});let a='';
+  const nx=58,ny=36;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const T=.6+3.8*(i+.5)/nx,P=.1+2.9*(j+.5)/ny,g=G(T,P),m=g.indexOf(Math.min(...g));a+=rc(M.X(.6+3.8*i/nx),M.Y(.1+2.9*(j+1)/ny),M.W/nx+.6,M.H/ny+.6,cols[m],{r:0})}
+  a+=ln(M.L,M.B,M.R,M.B,ink,1.2)+ln(M.L,M.B,M.L,M.T-4,ink,1.2)+tx(M.R,M.B+14,'T',{a:'end'})+tx(M.L+3,M.T-2,'P',{})+tx(M.X(1.1),M.Y(2.5),'固',{w:1,c:blue})+tx(M.X(3),M.Y(2.5),'液',{w:1,c:green})+tx(M.X(3.4),M.Y(.4),'氣',{w:1,c:orange});
+  a+=ln(M.X(s.T),M.T,M.X(s.T),M.B,ink,.8,'2 2')+ln(M.L,M.Y(s.P),M.R,M.Y(s.P),ink,.8,'2 2')+ci(M.X(s.T),M.Y(s.P),5,red,'#fff');
+  const g=G(s.T,s.P),m=g.indexOf(Math.min(...g)),B=plot(0,3,-10,1,{L:310,W:140,T:14,H:120});a+=ln(B.L,B.Y(0),B.R,B.Y(0),ink,1)+tx(B.L,8,'同一點三相的 G',{s:10});
+  g.forEach((v,i)=>{const y0=B.Y(0),y1=B.Y(Math.max(-10,Math.min(1,v)));a+=rc(B.X(i+.2),Math.min(y0,y1),30,Math.abs(y1-y0),i===m?cc[i]:'#d6cec3')+tx(B.X(i+.2)+15,B.B+13,nm[i],{a:'middle',c:cc[i],w:i===m?1:0})});
+  return{svg:S(a,158),out:'G：固 '+fmt(g[0])+'、液 '+fmt(g[1])+'、氣 '+fmt(g[2])+' → 穩定相：'+nm[m]+'（其餘兩相在此為亞穩）'};},
+ d:'每一相有自己的 G(T,P) 曲面；同一 (T,P) 位於最下方曲面的相穩定。兩曲面相交的線投影到 P–T 平面就是相界，三面共點即三相點。（簡化模型：凝態莫耳體積為常數，氣相為理想氣體。）',
+ q:'切片上看到兩相 G 相等時，如何確認那是穩定共存線，而不是亞穩延伸？',
+ ui:'同時拖 T 與 P，相圖游標與三相 G 長條連動；把游標放到相界上看兩根長條等高。',v:'T、P',see:'最低長條＝所在相區'});
+
+add({ch:7,p:'15–18、34–35、58',t:'Clausius–Clapeyron：ln P 對 1/T 的直線',r:'A',
+ ctl:[['seg','v','座標',['P–T','ln P – 1/T'],1],['range','hv','ΔH_vap（kJ/mol）',30,60,1,45]],
+ fig:s=>{const Hv=s.hv*1000,Hs=Hv+6010,Ttp=273.16,Ptp=611,pv=T=>Ptp*Math.exp(-Hv/R*(1/T-1/Ttp)),ps=T=>Ptp*Math.exp(-Hs/R*(1/T-1/Ttp));let a,P;
+  if(!s.v){P=plot(230,380,0,120,{L:56,W:380,T:16,H:114});a=P.fn(T=>pv(T)/1000,Ttp,380,green)+P.fn(T=>ps(T)/1000,230,Ttp,blue)+tx(P.X(370),P.Y(110),'液–氣',{a:'end',s:10,c:green})+tx(P.X(240),P.Y(8),'固–氣（貼近軸）',{s:10,c:blue});a+=P.ax('T（K）','P（kPa）');}
+  else{P=plot(2.6,4.4,-2,13,{L:56,W:380,T:16,H:114});a=P.fn(x=>Math.log(pv(1000/x)),2.6,1000/Ttp,green)+P.fn(x=>Math.log(ps(1000/x)),1000/Ttp,4.4,blue)+P.fn(x=>Math.log(pv(1000/x)),1000/Ttp,4.4,green,1.3,'4 3')+ci(P.X(1000/Ttp),P.Y(Math.log(Ptp)),4.5,ink)+tx(P.X(1000/Ttp)+5,P.Y(Math.log(Ptp))-8,'三相點',{s:10})+tx(P.X(2.7),P.Y(11.5),'斜率 −ΔH_vap/R',{s:10,c:green})+tx(P.X(4.35),P.Y(0),'斜率 −ΔH_sub/R（較陡）',{a:'end',s:10,c:blue});a+=P.ax('1000/T（K⁻¹）','ln(P/Pa)');}
+  return{svg:S(a,158),out:'ΔH_sub = ΔH_vap + ΔHₘ = '+fmt(Hs/1000,1)+' kJ/mol；液–氣斜率 −'+fmt(Hv/R,0)+' K、固–氣斜率 −'+fmt(Hs/R,0)+' K'};},
+ d:'忽略凝態體積、氣相視為理想氣體且 ΔH 近似常數時，ln P 對 1/T 為直線，斜率 −ΔH/R：只量蒸氣壓就能反推汽化熱或昇華熱。三相點處 ΔH_sub = ΔHₘ + ΔH_vap，所以昇華線較陡。（以水的三相點為錨點示意。）',
+ q:'為什麼右方（1/T 較大）通常對應較低的蒸氣壓？虛線（過冷液體）與固相線哪一條較高？',
+ ui:'切換 P–T 與 ln P–1/T，拖 ΔH_vap 觀察斜率。',v:'座標、ΔH_vap',see:'曲線變直線；昇華線較陡'});
+
+add({ch:7,p:'5–6、23–25',t:'臨界點與超臨界路徑：繞過線端',r:'A',
+ ctl:[['seg','m','路徑',['跨越液氣線','繞過臨界點'],1]],
+ fig:s=>{let a=PTbase();if(s.m===1)a+=pa('M300,100 L392,100 L392,24 L262,24 L262,60',purple,2.2,'5 3')+ci(300,100,4.5,purple)+ci(262,60,4.5,purple)+tx(396,70,'加壓越過 P_c',{s:9.5,c:purple})+rc(331,10,110,35,'rgba(152,179,156,.22)',{r:0})+tx(400,21,'超臨界流體',{a:'middle',s:9.5,c:green});
+  else a+=ar(300,96,262,58,red,2.2)+ci(300,96,4.5,red)+tx(305,92,'氣態樣',{s:10})+tx(258,54,'液態樣',{a:'end',s:10});
+  return{svg:S(a,150),out:s.m?'全程單相，密度連續變化，不出現相界面（連續狀態原理）':'跨過亞臨界共存線：一階相變，出現沸騰／凝結與潛熱'};},
+ d:'液–氣共存線終止於臨界點，當 T > T_c 且 P > P_c 時，為均一超臨界流體。繞過線端可把「氣態樣」連續變成「液態樣」而不經相變；固–液線沒有臨界點，因為晶體的長程對稱性無法連續過渡到液體。',
+ q:'哪條路徑跨過亞臨界共存線？固–液線為什麼不能被「繞過」？',
+ ui:'切換兩條路徑。',v:'路徑',see:'是否穿過共存線'});
+
+add({ch:7,p:'22、55、60、76',t:'換成 P–V 座標：共存線變成兩相區（槓桿法則）',r:'A',
+ ctl:[['range','V','總莫耳體積 V（示意）',0.6,6,0.05,2.6]],
+ fig:s=>{const P=plot(.4,6.4,0,1.1,{L:50,W:260,T:16,H:114}),Vl=1.2,Vg=4.8,Pt=.45;let a=P.fn(V=>1-.55*((2.4-V)/1.2)**2,.82,2.4,grey,1.6,'5 3')+P.fn(V=>1-.55*((V-2.4)/2.4)**1.3,2.4,6.4,grey,1.6,'5 3')+ci(P.X(2.4),P.Y(1),3.5,grey)+tx(P.X(2.4),P.Y(1)-6,'臨界點',{a:'middle',s:9.5,c:grey});
+  a+=ln(P.X(Vl),P.Y(Pt),P.X(Vg),P.Y(Pt),blue,2.4)+P.fn(v=>Pt+2*(Vl-v),.5,Vl,green,2.2)+P.fn(v=>Pt*Vg/v,Vg,6.3,orange,2.2)+ci(P.X(Vl),P.Y(Pt),4,green)+ci(P.X(Vg),P.Y(Pt),4,orange)+tx(P.X(Vl),P.Y(Pt)+14,'V_l',{a:'middle',s:10})+tx(P.X(Vg),P.Y(Pt)+14,'V_g',{a:'middle',s:10});
+  const v=s.V;let ph;const y=v<Vl?Pt+2*(Vl-v):v>Vg?Pt*Vg/v:Pt;a+=ci(P.X(v),P.Y(y),5.5,red,'#fff');
+  if(v<Vl)ph='單相液體';else if(v>Vg)ph='單相氣體';else{const fg=(v-Vl)/(Vg-Vl);ph='氣相 '+fmt(fg*100,0)+'%、液相 '+fmt((1-fg)*100,0)+'%';a+=rc(P.X(Vl),P.Y(Pt)-20,P.X(v)-P.X(Vl),6,green,{r:0})+rc(P.X(v),P.Y(Pt)-20,P.X(Vg)-P.X(v),6,orange,{r:0})}
+  a+=P.ax('V','P');const Q=plot(0,1,0,1,{L:345,W:100,T:16,H:114});a+=ln(Q.L,Q.B,Q.R,Q.B,ink,1)+ln(Q.L,Q.B,Q.L,Q.T,ink,1)+pa('M'+Q.L+','+(Q.B-6)+' Q'+(Q.L+50)+','+(Q.B-30)+' '+(Q.R-6)+','+(Q.T+12),green,2)+ci(Q.L+50,Q.B-24,5,red,'#fff')+tx(Q.L,Q.T-4,'同一狀態在 P–T 圖',{s:9.5})+tx(Q.L+8,Q.T+14,'只是線上一點',{s:9.5,c:red});
+  return{svg:S(a,158),out:v>=Vl&&v<=Vg?'P、T 不變（F = 1 已用掉）；只改變相比例：'+ph:ph};},
+ d:'座標若是兩個「勢」（P、T），兩相共存是一條零寬度的線；若一軸換成莫耳量（V、S），各相的 V 不同，共存就展開成含水平共軛線的兩相區，總體積由槓桿法則決定相比例。再換成 S–V 兩個非勢座標，三相共存會變成共軛三角形。',
+ q:'固定兩相平衡的 T、P 時，改變總莫耳體積會改變相比例嗎？會改變 P 嗎？',
+ ui:'拖總體積，P–V 圖顯示相比例，右側 P–T 圖上同一狀態始終是一個點。',v:'總體積 V',see:'槓桿法則'});
+
+add({ch:7,p:'23、93–94',t:'van der Waals 等溫線與臨界點',r:'B',
+ ctl:[['range','tr','T / T_c',0.85,1.15,0.01,0.9]],
+ fig:s=>{const P=plot(.45,4,0,2,{L:50,W:385,T:16,H:114}),f=v=>8*s.tr/(3*v-1)-3/(v*v);let a=P.fn(v=>8/(3*v-1)-3/(v*v),.45,4,grey,1.2,'4 3')+P.fn(f,.45,4,blue,2.4,'',300);
+  if(s.tr<1){let d='',pen=false;for(let i=0;i<=300;i++){const v=.45+3.55*i/300,dv=(f(v+1e-4)-f(v-1e-4));if(dv>0&&f(v)>=0&&f(v)<=2){d+=(pen?'L':'M')+f2(P.X(v))+','+f2(P.Y(f(v)));pen=true}else pen=false}a+=pa(d,red,3.2)+tx(P.X(1.6),P.Y(.25),'紅：(∂P/∂V)_T > 0 不穩定',{s:10,c:red})}
+  a+=ci(P.X(1),P.Y(1),4,ink)+tx(P.X(1)+5,P.Y(1)-6,'臨界點 (1,1)',{s:10})+tx(P.X(3.9),P.Y(8/(3*3.9-1)-3/15.21)-6,'T = T_c',{a:'end',s:9.5,c:grey});
+  return{svg:S(a+P.ax('V / V_c','P / P_c'),158),out:s.tr<1?'T < T_c：出現極小與極大，兩側為過熱液體／過飽和蒸氣的亞穩段':s.tr===1?'T = T_c：水平反曲點，Z_c = P_{c}V_{c}/RT_c = 3/8':'T > T_c：單調遞減，任何壓力都不會液化'};},
+ d:'約化形式 P_r = 8T_r/(3V_r − 1) − 3/V_r²，與氣體種類無關（對應狀態定律）。T < T_c 時出現 (∂P/∂V)_T > 0 的不穩定段；T = T_c 時為水平反曲點，V_c = 3b、T_c = 8a/27bR、P_c = a/27b²。',
+ q:'紅色段為什麼在物理上不可能穩定存在？它兩側的亞穩狀態叫什麼？'});
+
+add({ch:7,p:'13–14、56',t:'三相點拓樸：穩定線與亞穩延伸交替',r:'B',
+ ctl:[['seg','e','顯示',['只看穩定線','加上亞穩延伸'],1]],
+ fig:s=>{const cx=200,cy=82,L=70,deg=[[15,'L–G',green],[85,'S–L',orange],[230,'S–G',blue]];let a='';
+  deg.forEach(([d,n,c])=>{const r=d*Math.PI/180;a+=ln(cx,cy,cx+L*Math.cos(r),cy-L*Math.sin(r),c,2.6)+tx(cx+(L+12)*Math.cos(r),cy-(L+12)*Math.sin(r)+4,n,{a:'middle',s:10,c,w:1});if(s.e)a+=ln(cx,cy,cx-50*Math.cos(r),cy+50*Math.sin(r),c,1.6,'5 3')});
+  a+=ci(cx,cy,4.5,ink)+tx(cx+30,cy-56,'液',{w:1})+tx(cx-62,cy-20,'固',{w:1})+tx(cx+40,cy+46,'氣',{w:1});
+  a+=tx(300,40,'繞一圈：',{s:10.5})+tx(300,58,s.e?'穩→亞→穩→亞→穩→亞':'三條穩定線',{s:10.5,c:purple})+tx(300,80,'亞穩延伸必落入第三相',{s:10.5})+tx(300,96,'的單相區（該處第三相 G 最低）',{s:10.5})+tx(300,118,'推論：任一相區夾角 < 180°',{s:10.5,c:red});
+  return{svg:S(a,150)};},
+ d:'Schreinemakers 準則：每條穩定兩相線越過三相點後的亞穩延伸，一定落在第三相的穩定區內。繞三相點一圈，穩定線與亞穩線嚴格交替，任一單相區的夾角都小於 180°。',
+ q:'某兩相 G 雖相等，但第三相更低時，那條延伸要畫實線還是虛線？'});
+
+add({ch:7,p:'30–31',t:'相圖錯誤診斷',r:'B',
+ ctl:[['seg','r','',['先自己找錯','揭示答案'],0]],
+ fig:s=>{let a='';const fr=(x,t)=>rc(x,6,106,112,'#fff',{s:'#d8dfdd'})+tx(x+53,134,t,{a:'middle',s:10,w:1});
+  a+=fr(4,'(a)')+ln(20,100,60,60,blue,2)+ln(60,60,66,14,orange,2)+ln(60,60,100,40,green,2)+ci(66,14,4,red);
+  a+=fr(118,'(b)')+ln(134,100,172,60,blue,2)+ln(172,60,176,14,orange,2)+ln(172,60,214,40,green,2)+ln(172,60,214,92,purple,2);
+  a+=fr(232,'(c)')+ln(248,100,290,60,blue,2)+ln(290,60,300,14,orange,2)+ln(290,60,250,40,green,2);
+  a+=fr(346,'(d)')+ln(362,100,400,60,blue,2)+ln(400,60,404,14,orange,2)+pa('M400,60 Q420,58 448,30',green,2)+pa('M376,80 Q420,70 448,60',grey,2);
+  if(s.r){const n=[[57,'固液線不會有臨界點'],[171,'四相交於一點：違反 F ≥ 0'],[285,'某相區夾角 > 180°'],[399,'兩條界線交叉卻沒三相點']];n.forEach(([x,t])=>{a+=tx(x,150,t,{a:'middle',s:9,c:red})})}
+  return{svg:S(a,158),out:s.r?'檢查清單：三相點只連三條線、相區夾角 < 180°、只有液–氣線能終止於臨界點、界線交點必為三相點':'四張圖各有一處錯誤，先寫出你的判斷與理由'};},
+ d:'用相律與拓樸規則逐一檢查相圖：單成分最多三相共存、三相點只能交出三條兩相線、相區夾角小於 180°（Schreinemakers）、只有液–氣線能終止於臨界點。',
+ q:'先不看答案：四張圖各違反哪一條規則？'});
+
+add({ch:7,p:'18–19、71–72',t:'純鐵：BCC 與 FCC 的 G–T 曲線相交兩次',r:'B',
+ fig:()=>{const P=plot(700,1650,-500,1200,{L:56,W:230,T:16,H:114});let a=P.hl(0,blue,'')+P.fn(T=>2.6e-3*(T-1153)**2-490,700,1650,red,2.4)+ci(P.X(912),P.Y(0),4,ink)+ci(P.X(1394),P.Y(0),4,ink)+tx(P.X(912),P.Y(0)+14,'912 °C',{a:'middle',s:9.5})+tx(P.X(1394),P.Y(0)+14,'1394 °C',{a:'middle',s:9.5})+tx(P.X(1153),P.Y(-300),'γ 穩定',{a:'middle',s:10,c:red})+tx(P.X(760),P.Y(300),'α',{s:10,c:blue})+tx(P.X(1500),P.Y(300),'δ',{s:10,c:blue})+P.ax('T（°C）','G_FCC − G_BCC（示意）');
+  const Q=plot(0,1800,0,38,{L:330,W:118,T:16,H:114});a+=ln(Q.L,Q.B,Q.R,Q.B,ink,1)+ln(Q.L,Q.B,Q.L,Q.T,ink,1)+ln(Q.X(0),Q.Y(13),Q.X(500),Q.Y(11),blue,2)+ln(Q.X(500),Q.Y(11),Q.X(950),Q.Y(0),blue,2)+ln(Q.X(500),Q.Y(11),Q.X(1150),Q.Y(37),red,2)+tx(Q.X(150),Q.Y(4),'α',{c:blue,w:1})+tx(Q.X(1100),Q.Y(12),'γ',{c:red,w:1})+tx(Q.X(200),Q.Y(25),'ε（HCP）',{s:9.5})+tx(Q.L,Q.T-4,'P–T：α–γ 線斜率為負',{s:9.5});
+  return{svg:S(a,158)};},
+ d:'α(BCC) → γ(FCC) 體積收縮（ΔV < 0）但 γ 是高溫相（ΔS > 0），故 α–γ 線斜率為負。低溫 α 靠鐵磁性降低焓；BCC 的 G–T 曲率較負，使同一條 BCC 曲線與 FCC 曲線在 912 °C 與 1394 °C 相交兩次。',
+ q:'遇到同素異形體轉變，如何由界線斜率和體積差推回熵差的正負？'});
+
+add({ch:7,p:'19–20',t:'ZrO₂ 多形體的高壓 P–T 相圖',r:'C',
+ fig:()=>{const P=plot(0,3000,0,12,{L:50,W:385,T:16,H:114});let a=ln(P.X(0),P.Y(3.5),P.X(550),P.Y(4),blue,2.2)+ln(P.X(550),P.Y(4),P.X(1180),P.Y(0),ink,2.2)+ln(P.X(550),P.Y(4),P.X(1800),P.Y(11.5),green,2.2)+ln(P.X(2370),P.Y(0),P.X(2600),P.Y(8),red,2.2)+ln(P.X(2710),P.Y(0),P.X(2900),P.Y(8),orange,2.2)+ci(P.X(550),P.Y(4),4,red);
+  a+=tx(P.X(350),P.Y(1.6),'單斜',{w:1})+tx(P.X(1500),P.Y(3),'正方',{w:1})+tx(P.X(2480),P.Y(2),'立方',{s:10,w:1})+tx(P.X(2850),P.Y(10),'液',{s:10,w:1})+tx(P.X(700),P.Y(8.5),'高壓正交',{w:1})+tx(P.X(1250),P.Y(1.2),'負斜率：加壓穩定較緻密的正方相',{s:9.5,c:ink});
+  return{svg:S(a+P.ax('T（°C）','P（GPa）'),158)};},
+ d:'ZrO₂ 隨溫度依序為單斜 → 正方 → 立方 → 液，對稱性逐步升高。單斜–正方界線斜率為負，因正方相體積較小。五相理論上有 C(5,3) = 10 個三相點，穩定與亞穩的三相點要分清。',
+ q:'單斜–正方界線為什麼往右下傾？由 Clapeyron 判斷 ΔV 的正負。'});
+
+add({ch:7,p:'21',t:'外加磁場使相界移動',r:'B',
+ ctl:[['range','h','外加磁場 H（相對）',0,1.2,0.05,0]],
+ fig:s=>{const P=plot(1,3.6,-5,0,{L:50,W:385,T:16,H:114}),sh=.5*s.h*s.h;let a=P.fn(T=>-T,1,3.6,blue,1.3,'4 3')+P.fn(T=>-T-sh,1,3.6,blue,2.6)+P.fn(T=>1-1.5*T,1,3.6,orange,2.6);
+  const Tx=2+s.h*s.h;a+=ci(P.X(Tx),P.Y(1-1.5*Tx),5,ink)+P.vl(2,grey)+(s.h?P.vl(Tx,red):'')+tx(P.X(2),P.B+13,'T₀',{a:'middle'})+(s.h?tx(P.X(Tx),P.B+13,'T(H)',{a:'middle',c:red}):'')+tx(P.X(1.05),P.Y(-1.05-sh)-14,'β（磁化率大）',{s:10,c:blue})+tx(P.X(3.5),P.Y(1-1.5*3.5)-6,'γ',{a:'end',s:10,c:orange});
+  return{svg:S(a+P.ax('T','G（示意）'),158),out:'G_β 下降 ½μ₀V χ H²：轉變溫度由 T₀ 移到 '+fmt(Tx,2)+'（β 區擴大）；撤掉磁場即回原位'};},
+ d:'外場對各相的自由能貢獻 −½μ₀Vχ H²，磁化率越大的相下降越多，因此高磁化率相的穩定區擴大。磁性 Clapeyron 方程式 (dT/dH)_P = −μ₀Δ(VM)/ΔS。',
+ q:'在簡單線性響應近似下，磁化率較高的相如何受外場影響？撤掉磁場後相界會怎樣？',
+ ui:'拖磁場強度，β 線下移、交點右移。',v:'外加磁場',see:'交點移動方向'});
+
+add({ch:7,p:'6、15–18',t:'穩定相與亞穩相的蒸氣壓',r:'B',
+ ctl:[['range','t','溫度（K）',250,273,1,258]],
+ fig:s=>{const Ttp=273.16,pv=T=>611*Math.exp(-45050/R*(1/T-1/Ttp)),ps=T=>611*Math.exp(-51060/R*(1/T-1/Ttp)),P=plot(248,276,150,900,{L:56,W:380,T:16,H:114,ly:1});
+  let a=P.fn(pv,Ttp,276,green)+P.fn(pv,248,Ttp,green,1.6,'5 3')+P.fn(ps,248,Ttp,blue)+ci(P.X(Ttp),P.Y(611),4,ink)+P.vl(s.t,red)+ci(P.X(s.t),P.Y(pv(s.t)),4,green)+ci(P.X(s.t),P.Y(ps(s.t)),4,blue)+tx(P.X(249),P.Y(800),'虛線：過冷水（亞穩）',{s:10,c:green})+tx(P.X(249),P.Y(620),'實線：冰（穩定）',{s:10,c:blue});
+  return{svg:S(a+P.ax('T（K）','飽和蒸氣壓（Pa，對數）'),158),out:s.t>=273?'高於三相點：液相穩定':'T = '+s.t+' K：p_{過冷水} / p_{冰} = '+fmt(pv(s.t)/ps(s.t),3)+' > 1（亞穩相化學勢較高 → 蒸氣壓較高）'};},
+ d:'飽和蒸氣壓由 μ_vapor = μ_condensed 決定；同一溫度下，化學勢較高的亞穩相需要較高的蒸氣壓才能平衡。低於三相點時過冷水的蒸氣壓高於冰（冰晶在過冷雲中長大的原因）。外加惰性氣體總壓會使蒸氣壓略升（Poynting 效應，僅高壓顯著）。',
+ q:'同一溫度的過冷水與冰，何者的平衡蒸氣壓較高？為什麼？',
+ ui:'拖溫度，比較兩條線的蒸氣壓比值。',v:'溫度',see:'兩線在三相點交會'});
+
+add({ch:7,p:'91–92',t:'高山上煮水：沸點隨大氣壓下降',r:'B',
+ ctl:[['range','h','海拔（m）',0,6000,100,4000]],
+ fig:s=>{const Pcm=76-.8*s.h/100,P=Pcm/76,Tb=1/(1/373.15-1.987/9720*Math.log(P)),pv=T=>Math.exp(-9720/1.987*(1/T-1/373.15)),G=plot(340,376,.3,1.05,{L:56,W:380,T:16,H:114});
+  let a=G.fn(pv,340,376,green,2.6)+G.hl(P,red,'5 3')+ci(G.X(Tb),G.Y(P),5,red)+ln(G.X(Tb),G.Y(P),G.X(Tb),G.B,red,1.2,'2 3')+tx(G.X(Tb),G.B+13,fmt(Tb-273.15,1)+' °C',{a:'middle',s:10,c:red})+tx(G.X(342),G.Y(P)-6,'山頂大氣壓 '+fmt(Pcm,1)+' cmHg',{s:10,c:red});
+  return{svg:S(a+G.ax('T（K）','P_sat（atm）'),158),out:'海拔 '+s.h+' m：P = '+fmt(Pcm,1)+' cmHg → 沸點 ≈ '+fmt(Tb,1)+' K（'+fmt(Tb-273.15,1)+' °C）'};},
+ d:'水在飽和蒸氣壓等於外界壓力時沸騰。依講義模型（每升 100 m 降 0.8 cmHg、ΔH_vap = 540 cal/g 視為常數），4000 m 處約 44 cmHg，沸點約 85 °C。',
+ q:'在玉山頂把水煮到「沸騰」，溫度比平地高還是低？泡麵為什麼不容易熟？',
+ ui:'拖海拔，水平線（外壓）與蒸氣壓曲線的交點即沸點。',v:'海拔',see:'交點左移'});
+
+add({ch:7,p:'37–39、73–75',t:'由少量資料建構單成分相圖',r:'A',
+ ctl:[['range','st','步驟',1,4,1,1]],
+ fig:s=>{const k=s.st;let a=ln(49,128,425,128,ink,1.3)+ln(49,128,49,14,ink,1.3)+tx(425,143,'T',{a:'end'})+tx(53,10,'P（對數）');const tp=[200,96];
+  a+=ci(...tp,5,red)+tx(tp[0]+6,tp[1]+14,'三相點（由 Tₘ 與蒸氣壓式交點求得）',{s:9.5,c:red});
+  if(k>=2)a+=ln(tp[0],tp[1],186,18,orange,2.4)+pa('M60,124 Q120,112 '+tp.join(','),blue)+pa('M'+tp.join(',')+' Q300,72 410,40',green)+tx(150,30,'熔線：ΔV < 0 → 左傾（Si 型）',{s:9.5,c:orange})+tx(300,56,'ln P–1/T 斜率 −ΔH/R',{s:9.5,c:green});
+  if(k>=3)a+=tx(105,70,'固',{w:1,s:13})+tx(270,40,'液',{w:1,s:13})+tx(300,112,'氣',{w:1,s:13})+tx(105,86,'低 T、低 H',{s:9,c:grey})+tx(270,24,'',{});
+  if(k>=4)a+=ln(tp[0],tp[1],214,128,orange,1.4,'4 3')+ln(tp[0],tp[1],140,104,green,1.4,'4 3')+ln(tp[0],tp[1],280,82,blue,1.4,'4 3')+tx(330,128-8,'檢查：延伸線交替、夾角 < 180°',{s:9.5,c:purple});
+  const msg=['① 先標相變點與已知共存條件（熔點、沸點、三相點）','② 由 ΔS／ΔV 決定各界線局部斜率；蒸氣壓用 Clausius–Clapeyron','③ 用「最低莫耳 G」指派相區：高溫高熵、高壓小體積','④ 檢查拓樸：亞穩延伸交替、相區夾角 < 180°、假設是否合理'];
+  return{svg:S(a,150),out:msg[k-1]};},
+ d:'以 Si（熔化收縮）為例：只有熔點、熔化焓與蒸氣壓資料時，先定點、再定斜率、再指派相區，最後用拓樸規則自我檢查。界線的彎曲程度需要 ΔH(T)、ΔV(P) 的額外資料。',
+ q:'只有一個相變點與斜率，可以確定整條界線的彎曲程度嗎？還缺什麼？',
+ ui:'逐步拖「步驟」，圖上依序出現點、線、相區與檢查；也可改成學生拖曳相界的建圖題。',v:'建圖步驟',see:'每一步的依據'});
+
+add({ch:7,p:'22、76',t:'S–V 座標：三相共存成為共軛三角形',r:'C',
+ fig:()=>{let a=ln(49,128,425,128,ink,1.3)+ln(49,128,49,14,ink,1.3)+tx(425,143,'V',{a:'end'})+tx(53,10,'S');const s=[110,112],l=[150,66],g=[390,36];
+  a+=pa('M'+s.join(',')+' L'+l.join(',')+' L'+g.join(',')+' Z',purple,2,'','rgba(107,79,160,.12)')+ci(...s,5,blue)+ci(...l,5,green)+ci(...g,5,orange)+tx(s[0]-8,s[1]+4,'固',{a:'end',w:1})+tx(l[0]-8,l[1]-4,'液',{a:'end',w:1})+tx(g[0]+8,g[1]+4,'氣',{w:1})+tx(240,74,'三相區',{a:'middle',s:10,c:purple});
+  for(let i=1;i<5;i++)a+=ln(s[0]-i*10,s[1]+i*3,l[0]-i*8,l[1]-i*6,grey,1,'2 2');a+=tx(60,40,'兩相區：傾斜共軛線',{s:10,c:grey})+tx(250,120,'同一三相點在 P–T 圖上只是一點',{s:10,c:ink});return{svg:S(a,150)};},
+ d:'兩個座標都是莫耳量（S、V）時，單成分的三相共存變成共軛三角形，拓樸上相當於三元恆溫恆壓的成分三角形；兩相區有傾斜共軛線，圖上無法直接讀出 T、P。',
+ q:'三角形內某一點的三相比例要怎麼求？'});
+/* ================= 版面與互動引擎 ================= */
+const blendThermo=t=>{
+ const v=Math.max(0,Math.min(1,(t-200)/600)), stops=[[109,153,193],[249,246,237],[217,140,131]],i=v<.5?0:1,w=2*v-i;
+ return 'rgb('+stops[i].map((c,j)=>Math.round(c+(stops[i+1][j]-c)*w)).join(',')+')';
+};
+/* Thermodynamic models and controls for the revised atlas. */
+const revise=(prefix,properties)=>{
+ const card=C.find(item=>item.t.startsWith(prefix));
+ if(!card)throw Error('Missing card: '+prefix);
+ Object.assign(card,properties);
+};
+const tickX=(p,values,label=String)=>values.map(v=>ln(p.X(v),p.B,p.X(v),p.B+4,ink,1)+tx(p.X(v),p.B+14,label(v),{a:'middle',s:9})).join('');
+const tickY=(p,values,label=String)=>values.map(v=>ln(p.L-4,p.Y(v),p.L,p.Y(v),ink,1)+tx(p.L-7,p.Y(v)+3,label(v),{a:'end',s:9})).join('');
+const axisTitles=(p,x,y)=>p.ax('',y)+tx(p.R,p.B+29,x,{a:'end',s:10.5});
+const xlogx=x=>x===0?0:x*Math.log(x);
+const regular=(T,x)=>{
+ const omega=16000,Tc=omega/(2*R);
+ const g=z=>(omega*z*(1-z)+R*T*(xlogx(z)+xlogx(1-z)))/1000;
+ const xb=T<Tc?bisect(z=>omega*(1-2*z)+R*T*Math.log(z/(1-z)),1e-9,(1-Math.sqrt(1-T/Tc))/2):null;
+ const two=xb!==null&&x>xb&&x<1-xb;
+ return {g,xb,two,f:two?(x-xb)/(1-2*xb):null,Tc};
+};
+revise('混合焓 vs',{
+ ctl:[['range','T','溫度 T（K）',500,1500,10,800],['range','x','總組成 x_B',0,1,.01,.5]],
+ fig:s=>{
+  const {g,xb,two,f,Tc}=regular(s.T,s.x),p=plot(0,1,-5,2,{L:47,W:387,T:22,H:111});
+  let a=p.hl(0)+p.fn(g,0,1,blue,2.8)+p.vl(s.x,grey,'3 3');
+  if(xb!==null){const h=g(xb);a+=ln(p.X(xb),p.Y(h),p.X(1-xb),p.Y(h),red,2.5,'6 3')+ci(p.X(xb),p.Y(h),4,red)+ci(p.X(1-xb),p.Y(h),4,red)+tx(430,18,'藍 實線：均勻相｜紅 虛線：兩相共切線',{a:'end',s:10});if(two)a+=ln(p.X(s.x),p.Y(g(s.x)),p.X(s.x),p.Y(h),red,1.5)+ci(p.X(s.x),p.Y(h),4.3,red);}
+  a+=ci(p.X(s.x),p.Y(g(s.x)),4,blue,'#fff')+axisTitles(p,'總組成 x_B','ΔG_mix（kJ/mol）')+tickX(p,[0,.25,.5,.75,1])+tickY(p,[-4,-2,0,2]);
+  const status=two?'兩相：x_B = '+fmt(xb,3)+'、'+fmt(1-xb,3)+'。富 B 相莫耳分率 '+fmt(f*100,1)+'%。':'此總組成的均勻相穩定。';
+  return {svg:S(a,167),out:status+' 單相 ΔG_mix = '+fmt(g(s.x),3)+' kJ/mol。模型 T_c = '+fmt(Tc,1)+' K。'};
+ },
+ d:'對稱正規溶液模型，Ω = 16 kJ/mol。均勻相的自由能由 ΔG_mix = Ωx(1−x)+RT[x ln x+(1−x)ln(1−x)] 給出。共切線兩端是平衡相組成，只有總組成落在兩端之間才進入兩相區。講義另一算例的 800 K 對應 ΔG_mix = 0。',
+ ui:'先固定溫度拖總組成，再固定總組成升溫。比較均勻點、共切線與相比例。',v:'T、總組成 x_B',see:'單相與兩相的自由能、槓桿比例'
+});
+const heatState=(ta,tb,f)=>{
+ const ca=100,cb=100,eq=(ca*ta+cb*tb)/(ca+cb),q=f*ca*(ta-eq),a=ta-q/ca,b=tb+q/cb;
+ return {q,a,b,eq,sa:ca*Math.log(a/ta),sb:cb*Math.log(b/tb)};
+};
+revise('自發熱流',{
+ ctl:[['range','ta','A 初溫（K）',200,800,10,600],['range','tb','B 初溫（K）',200,800,10,300],['range','f','達平衡的傳熱進度（%）',0,100,1,50]],
+ fig:s=>{
+  const h=heatState(s.ta,s.tb,s.f/100);
+  const tint=t=>blendThermo(t);
+  let a=rc(12,37,270,75,'none',{s:grey,d:'5 3'})+rc(21,46,98,55,tint(h.a),{s:blue})+rc(174,46,98,55,tint(h.b),{s:red})+tx(70,80,'A '+fmt(h.a,1)+' K',{a:'middle',w:1})+tx(223,80,'B '+fmt(h.b,1)+' K',{a:'middle',w:1});
+  if(h.q!==0)a+=ar(h.q>0?122:170,74,h.q>0?170:122,74,ink,2.4);
+  a+=tx(147,128,'|Q| = '+fmt(Math.abs(h.q)/1000,2)+' kJ',{a:'middle'});
+  const total=Math.max(0,h.sa+h.sb),lim=Math.max(1,Math.abs(h.sa),Math.abs(h.sb),total),p=plot(0,3,-lim*1.2,lim*1.2,{L:303,W:142,T:22,H:107});
+  a+=p.hl(0,ink,'')+tx(303,15,'熵變（J/K）',{s:10});
+  [[h.sa,'A',blue],[h.sb,'B',red],[total,'總和',green]].forEach(([v,label,col],i)=>{const y=p.Y(v);a+=rc(p.X(i+.17),Math.min(y,p.Y(0)),29,Math.abs(y-p.Y(0)),col)+tx(p.X(i+.5),p.B+14,label,{a:'middle',s:9.5});});
+  return {svg:S(a,154),out:'平衡溫度 '+fmt(h.eq,1)+' K。ΔS_A = '+fmt(h.sa,2)+'、ΔS_B = '+fmt(h.sb,2)+'、ΔS_total = '+fmt(total,2)+' J/K。'};
+ },
+ d:'孤立的兩物體只交換熱，兩者總熱容分別取 100 J/K 且視為常數。有限溫變用 ΔS = C ln(T_f/T_i) 計算，平衡時兩端同溫。',
+ ui:'交換初溫，或拖動傳熱進度，比較能量守恆與總熵的變化。',v:'兩端初溫、進度',see:'傳熱方向、有限溫變與總熵'
+});
+const heatSample=Q=>{
+ const T0=350,Tm=500,cs=24,cl=30,L=6000,Q1=cs*(Tm-T0),Q2=Q1+L;
+ const T=Q<Q1?T0+Q/cs:Q>Q2?Tm+(Q-Q2)/cl:Tm;
+ const f=Math.min(1,Math.max(0,(Q-Q1)/L));
+ const entropy=Q<Q1?cs*Math.log(T/T0):cs*Math.log(Tm/T0)+f*L/Tm+(Q>Q2?cl*Math.log(T/Tm):0);
+ return {T,f,entropy,Q1,Q2};
+};
+revise('同一相變在',{
+ ctl:[['range','Q','定壓加入熱量（kJ/mol）',0,14.1,.05,5.5]],
+ fig:s=>{
+  const q=1000*s.Q,m=heatSample(q);
+  function panel(L,ymax,title,value){
+   const p=plot(350,650,0,ymax,{L,W:173,T:29,H:92}),fn=t=>value==='H'?(t<=500?24*(t-350):9600+30*(t-500)):(t<=500?24*Math.log(t/350):heatSample(9600).entropy+30*Math.log(t/500));
+   const a=p.fn(fn,350,500,blue,2.5)+p.fn(fn,500.00001,650,green,2.5)+ln(p.X(500),p.Y(fn(500)),p.X(500),p.Y(fn(500.00001)),red,3,'5 3');
+   return a+ci(p.X(m.T),p.Y(value==='H'?q:m.entropy),4.6,ink,'#fff')+axisTitles(p,'T（K）',title)+tickX(p,[350,500,650])+tickY(p,[0,ymax],v=>value==='H'?v/1000:v);
+  }
+  return {svg:S(panel(42,15000,'ΔH（kJ/mol）','H')+panel(272,30,'ΔS（J/mol·K）','S'),155),out:'T = '+fmt(m.T,1)+' K，液相莫耳分率 '+fmt(m.f*100,1)+'%，ΔS = '+fmt(m.entropy,2)+' J/(mol·K)。'+(q>=m.Q1&&q<=m.Q2?'熔化區間：加入熱量改變液相比例，溫度維持 500 K。':'單相區：加入熱量提高溫度。')};
+ },
+ d:'教學用純物質，在固定壓力下準靜態加熱。假設熔點 500 K，固／液相莫耳熱容分別為 24／30 J/(mol·K)，熔化焓為 6.0 kJ/mol。以 350 K 的固相為基準，兩相區的熵增為液相分率乘以 ΔHₘ/Tₘ。',
+ ui:'拖「加入熱量」穿過熔化段，同步觀察 H、S、T 與液相比例。',v:'定壓熱輸入',see:'同一熔點可對應不同的 H、S 與液相比例'
+});
+const modelCO2={tt:216.59,pt:5.18,tc:304.1282,pc:73.7703,normalT:194.7,normalP:1.01325};
+const coexCO2=(t,t1,p1,t2,p2)=>p1*Math.exp(Math.log(p2/p1)*(1/t1-1/t)/(1/t1-1/t2));
+revise('乾冰為什麼',{
+ ctl:[['seg','p','等壓升溫路徑',['1 atm','6 bar','80 bar'],0]],
+ fig:s=>{
+  const {tt,pt,tc,pc,normalT,normalP}=modelCO2,p=plot(180,330,.3,140,{L:57,W:373,T:25,H:107,ly:1});
+  const sub=t=>coexCO2(t,normalT,normalP,tt,pt),vap=t=>coexCO2(t,tt,pt,tc,pc),melt=pressure=>tt+.026*(pressure-pt);
+  const pressure=[normalP,6,80][s.p];
+  let a=p.fn(sub,184,tt,blue)+p.fn(vap,tt,tc,green)+ln(p.X(tt),p.Y(pt),p.X(melt(140)),p.Y(140),orange,2.4);
+  a+=ci(p.X(tt),p.Y(pt),4,ink)+ci(p.X(tc),p.Y(pc),4,ink)+tx(p.X(tt)+8,p.Y(pt)+13,'三相點',{s:9.5})+tx(p.X(tc)-7,p.Y(pc)-7,'臨界點',{a:'end',s:9.5});
+  a+=tx(p.X(190),p.Y(22),'固',{w:1,c:blue})+tx(p.X(231),p.Y(30),'液',{w:1,c:green})+tx(p.X(279),p.Y(2),'氣',{w:1,c:orange})+ar(p.X(182),p.Y(pressure),p.X(326),p.Y(pressure),red,2,'5 3');
+  if(!s.p)a+=ci(p.X(normalT),p.Y(pressure),4.3,red,'#fff');
+  else{a+=ci(p.X(melt(pressure)),p.Y(pressure),4.3,red,'#fff');if(pressure<pc)a+=ci(p.X(bisect(t=>vap(t)-pressure,tt,tc)),p.Y(pressure),4.3,red,'#fff');}
+  const seq=['固 → 氣。常壓昇華約 194.7 K。','固 → 液 → 氣。等壓路徑依序跨越固液線、液氣線。','固 → 液；繼續升溫進入超臨界區，途中不跨越液氣共存線。'][s.p];
+  return {svg:S(a+axisTitles(p,'T（K）','P（bar，對數）')+tickX(p,[180,220,260,300,330])+tickY(p,[.3,1,10,100]),167),out:seq};
+ },
+ d:'三相點約 216.59 K、5.18 bar，臨界點約 304.13 K、73.77 bar。圖以這些固定點及常壓昇華點約束相界。液氣與固氣線使用 ln P 對 1/T 的插值，熔線使用局部示意斜率。用於判斷路徑與相變順序。',
+ ui:'先預測會跨過幾條相界，再切換壓力。空心標記的交會位置以圖示插值為準。'
+});
+const vdW=(tr,v)=>8*tr/(3*v-1)-3/v**2;
+function maxwell(tr){
+ if(tr>=1)return null;
+ const derivative=v=>-24*tr/(3*v-1)**2+6/v**3;
+ const sl=bisect(derivative,1/3+1e-5,1),sg=bisect(derivative,1,5);
+ const roots=p=>{
+  let upper=sg*2;while(vdW(tr,upper)>p)upper*=2;
+  return [bisect(v=>vdW(tr,v)-p,1/3+1e-5,sl),bisect(v=>vdW(tr,v)-p,sg,upper)];
+ };
+ const integral=v=>8*tr/3*Math.log(3*v-1)+3/v;
+ const area=p=>{const [a,b]=roots(p);return integral(b)-integral(a)-p*(b-a);};
+ const p=bisect(area,Math.max(1e-8,vdW(tr,sl)+1e-9),vdW(tr,sg)-1e-9);
+ const [vl,vg]=roots(p);
+ return {p,vl,vg,sl,sg,residual:area(p)};
+}
+revise('van der Waals',{
+ r:'A',
+ fig:s=>{
+  const p=plot(.4,5.5,0,1.55,{L:46,W:388,T:26,H:106}),f=v=>vdW(s.tr,v),m=maxwell(s.tr);
+  let a=p.fn(v=>vdW(1,v),.4,5.5,grey,1.25,'3 4');
+  if(m){
+   a+=p.fn(f,.4,m.vl,blue)+p.fn(f,m.vg,5.5,blue)+p.fn(f,m.vl,m.sl,purple,1.8,'4 3')+p.fn(f,m.sg,m.vg,purple,1.8,'4 3')+p.fn(f,m.sl,m.sg,red,2,'2 3');
+   a+=ln(p.X(m.vl),p.Y(m.p),p.X(m.vg),p.Y(m.p),green,3)+ci(p.X(m.vl),p.Y(m.p),4,green,'#fff')+ci(p.X(m.vg),p.Y(m.p),4,green,'#fff');
+   a+=tx(p.R,12,'藍 穩定單相｜綠 共存｜紫 亞穩｜紅 不穩定',{a:'end',s:9.5});
+  }else a+=p.fn(f,.4,5.5,blue);
+  a+=ci(p.X(1),p.Y(1),3.5,ink,'#fff')+tx(p.X(1)+7,p.Y(1)-5,'臨界點',{s:9.5});
+  const status=m?'Maxwell 等面積：P/P_c = '+fmt(m.p,3)+'，V_l/V_c = '+fmt(m.vl,3)+'，V_g/V_c = '+fmt(m.vg,3)+'。':s.tr===1?'T = T_c：臨界等溫線在 V/V_c = 1 有水平反曲點。':'T > T_c：等溫壓縮不穿過液氣共存線。';
+  return {svg:S(a+axisTitles(p,'V/V_c','P/P_c')+tickX(p,[1,2,3,4,5])+tickY(p,[0,.5,1,1.5]),167),out:status};
+ },
+ d:'約化 van der Waals 模型。低於臨界溫度，Maxwell 等面積條件選出液氣平衡壓力，使兩相莫耳 Gibbs 自由能相等。兩相區的平衡等溫線為綠色水平線。',
+ ui:'拖動 T/T_c 觀察共存體積如何靠攏。用虛線區分亞穩段與正壓力斜率的不穩定段。',v:'T/T_c',see:'等面積共存線與臨界點'
+});
+const phaseG=(t,p)=>{
+ const common=2*(t-1-t*Math.log(t));
+ return [common-t+.10*(p-1),common+1-2*t+.12*(p-1),common+3-4*t+t*Math.log(p)];
+};
+const phaseNames=['固','液','氣'];
+const phaseFill=['#dce7ef','#e0e9dd','#f5e0cb'];
+const phaseInk=[blue,green,orange];
+const phasesAt=(t,p)=>{
+ const g=phaseG(t,p),min=Math.min(...g);
+ return {g,indices:g.map((v,i)=>v-min<1e-8?i:-1).filter(i=>i!==-1)};
+};
+revise('定壓 G–T 切片',{
+ ctl:[['range','lp','ln(P/P_tp)',-1.2,1.2,.05,.6]],
+ fig:s=>{
+  const pressure=Math.exp(s.lp),p=plot(.55,2,-9,2,{L:48,W:388,T:22,H:110}),g=(t,i)=>phaseG(t,pressure)[i];
+  const c1=1+.02*(pressure-1),c2=(3-.10*(pressure-1))/(3-s.lp),c3=(2-.12*(pressure-1))/(2-s.lp);
+  const knots=[.55,...[c1,c2,c3].filter(t=>t>.55&&t<2).sort((a,b)=>a-b),2],sequence=[];
+  let a=phaseInk.map((c,i)=>p.fn(t=>g(t,i),.55,2,c,1.3,'4 4')).join('');
+  for(let i=0;i<knots.length-1;i++){const lo=knots[i],hi=knots[i+1];if(hi-lo<1e-9)continue;const k=phasesAt((lo+hi)/2,pressure).indices[0];a+=p.fn(t=>g(t,k),lo,hi,phaseInk[k],3.0);if(!sequence.length||sequence.at(-1)!==k)sequence.push(k);}
+  if(Math.abs(s.lp)<1e-9)a+=ci(p.X(1),p.Y(g(1,0)),4,ink,'#fff');
+  a+=tx(434,16,'粗線：最低 G｜細虛線：候選相延伸',{a:'end',s:9.5})+axisTitles(p,'T/T_tp','G/(RT_tp)')+tickX(p,[.6,1,1.4,1.8])+tickY(p,[-8,-4,0]);
+  return {svg:S(a,166),out:'P/P_tp = '+fmt(pressure,3)+'；沿升溫路徑 '+sequence.map(k=>phaseNames[k]).join(' → ')+(Math.abs(s.lp)<1e-9?'；T/T_tp = 1 時三相共存。':'。')};
+ },
+ d:'定壓切片和下一張 P–T 模型使用同一組約化莫耳自由能。取凝態莫耳體積為常數、氣相壓力項為理想氣體形式，加入共同的定熱容項。當 T/T_tp = P/P_tp = 1，三相的 G 相等。粗線是可達的平衡最低值。',
+ ui:'調壓並觀察氣相曲線與交點。比較三相點上、下及恰好通過三相點的升溫路徑。'
+});
+revise('G(T, P) 曲面',{
+ ctl:[['range','T','T/T_tp',.6,2,.01,1],['range','P','P/P_tp',.2,3,.01,1]],
+ fig:s=>{
+  const p=plot(.6,2,.2,3,{L:43,W:230,T:20,H:110}),w=56,h=32,area=[[],[],[]];
+  for(let j=0;j<h;j++){
+   const pressure=.2+2.8*(j+.5)/h;let k0=-1,first=0;
+   for(let i=0;i<=w;i++){
+    const k=i===w?-1:phasesAt(.6+1.4*(i+.5)/w,pressure).indices[0];
+    if(k===k0)continue;
+    if(k0>=0){const x=p.L+first*p.W/w,y=p.B-(j+1)*p.H/h;area[k0].push('M'+f2(x)+','+f2(y)+'h'+f2((i-first)*p.W/w+.3)+'v'+f2(p.H/h+.25)+'H'+f2(x)+'z');}
+    first=i;k0=k;
+   }
+  }
+  let a=area.map((pieces,i)=>pa(pieces.join(' '),'none',0,'',phaseFill[i])).join('');
+  a+=p.vl(s.T,grey,'3 3')+p.hl(s.P,grey,'3 3')+ci(p.X(1),p.Y(1),3.2,ink)+ci(p.X(s.T),p.Y(s.P),5,red,'#fff');
+  a+=axisTitles(p,'T/T_tp','P/P_tp')+tickX(p,[.6,1,1.5,2])+tickY(p,[.2,1,2,3]);
+  a+=tx(p.X(.73),p.Y(2.65),'固',{c:blue,w:1})+tx(p.X(1.23),p.Y(2.65),'液',{c:green,w:1})+tx(p.X(1.83),p.Y(.55),'氣',{c:orange,w:1});
+  const {g,indices}=phasesAt(s.T,s.P),min=Math.min(...g),gap=g.map(v=>Math.max(0,v-min)),max=Math.max(...gap,.001),base=126;
+  a+=tx(307,18,'相對最低相 ΔG/(RT_tp)',{s:10})+ln(307,base,447,base,ink,1.2);
+  gap.forEach((y,i)=>{const x=315+i*45,b=65*y/max;a+=rc(x,base-b,24,b,phaseInk[i])+ci(x+12,base-b,3,phaseInk[i])+tx(x+12,base-b-9,fmt(y,3),{a:'middle',s:9})+tx(x+12,base+14,phaseNames[i],{a:'middle',c:phaseInk[i],w:1});});
+  return {svg:S(a,166),out:indices.length===1?'最低 G 的穩定相：'+phaseNames[indices[0]]+'。':'最低 G 相等：'+indices.map(k=>phaseNames[k]).join('、')+'共存。'};
+ },
+ d:'相圖從定壓 G–T 卡片使用的同一組模型取最低自由能得到。右側柱高代表各相偏離平衡最低值的自由能差。若多相同時達最低值，就位於穩定共存條件。',
+ ui:'用滑桿或直接拖相圖游標，觀察 ΔG 柱。把兩個約化量都設為 1，檢查三根柱的數值。',see:'單相最低值與多相共存'
+});
+revise('Clapeyron：熔線',{
+ ctl:[['range','dv','ΔVₘ（cm³/mol）',-2,2,.1,-1.6]],
+ fig:s=>{
+  const p=plot(266,280,0,600,{L:56,W:376,T:20,H:112}),tm=273.15,h=6025,m=tm*s.dv*1e-6*1e5/h;
+  const tmax=tm+599*m,tmin=tm-m;
+  let a=ln(p.X(tmin),p.Y(0),p.X(tmax),p.Y(600),orange,3)+ci(p.X(tm),p.Y(1),4,ink,'#fff');
+  a+=tx(p.X(267),p.Y(320),'固',{c:blue,w:1})+tx(p.X(278),p.Y(320),'液',{c:green,w:1});
+  return {svg:S(a+axisTitles(p,'T（K）','P（bar）')+tickX(p,[266,270,273.15,277,280])+tickY(p,[0,200,400,600]),168),out:'在參考點的 dTₘ/dP = '+fmt(m*100,3)+' K / 100 bar。'+(s.dv<0?'加壓使熔點下降。':s.dv>0?'加壓使熔點上升。':'局部熔線垂直，一階壓力效應為零。')};
+ },
+ d:'以 Tₘ = 273.15 K、P = 1 bar、ΔHₘ = 6.025 kJ/mol 為參考，改變假想的 ΔVₘ。圖使用參考點的一階近似 dTₘ/dP = TₘΔVₘ/ΔHₘ。',
+ ui:'拖 ΔVₘ 通過零，確認熔線斜率的符號與垂直極限。'
+});
+revise('Gibbs 相律：',{
+ d:'單成分平衡相律 F = 3 − φ。單相區、兩相線、三相點依序有 2、1、0 個自由度。臨界點是液氣共存線的特殊末端，對指定物質由臨界條件選定其 T_c 與 P_c。',
+ fig:s=>{
+  const pts=[[100,60],[183,59],[174,87],[331,45]],info=[[1,2,'T、P 可獨立變動'],[2,1,'T、P 只可獨立指定其中一個'],[3,0,'T、P 皆固定'],[1,0,'指定物質的臨界點由額外臨界條件定位']];
+  let a=PTbase();const [ph,f,h]=info[s.k];
+  pts.forEach(([x,y],i)=>{a+=ci(x,y,i===s.k?6:3.5,i===s.k?red:'#fff',red);});
+  a+=rc(345,70,104,49,'#fff',{s:grey})+tx(397,91,'相數 '+ph,{a:'middle',w:1})+tx(397,109,s.k===3?'臨界點固定':'F = '+f,{a:'middle',c:red});
+  return {svg:S(a,150),out:s.k===3?h:'F = 3 − '+ph+' = '+f+'；'+h+'。'};
+ }
+});
+
+
+const chapters={4:'熵的統計詮釋',6:'熱容、焓、熵與第三定律',7:'單成分系統相平衡'};
+const tierName={A:'優先互動',B:'延伸互動',C:'靜態為主'};
+/* 可在圖上直接拖曳的卡片：回傳要改變的狀態（座標為 viewBox 單位） */
+const DR={
+ '擴散的機率起源':(x)=>({k:Math.round((x-278.75)/37.5)}),
+ 'Schottky':(x)=>({D:(x-50)/385*600/.417}),
+ '理想溶液端點':(x)=>({x:(x-50)/385}),
+ '高熵合金':(x)=>({c:1.4+(x-50)/385*12.2}),
+ '平衡空位':(x)=>({tq:300+(x-50)/385*1300}),
+ '負絕對溫度':(x)=>({p:(x-50)/385}),
+ '三能階孤立':(x)=>({n3:(x-56)/380*2500}),
+ 'α² 的平方項':(x)=>({al:-80+(x-56)/380*160}),
+ 'Kirchhoff 循環':(x)=>({t1:225+(x-56)/380*60}),
+ '絕熱火焰':(x)=>({y:.2+(x-56)/380*.8}),
+ '曲面 → P–T':(x,y)=>x>285?{}:({T:.6+(x-43)/230*1.4,P:.2+(130-y)/110*2.8}),
+ '換成 P–V':(x)=>({V:.4+(x-50)/260*6}),
+ '亞穩相的蒸氣壓':(x)=>({t:248+(x-56)/380*28}),
+ '高山上煮水':(x,y)=>({h:(76-76*(.3+(130-y)/114*.75))/.8*100}),
+ '定壓 G–T 切片':(x,y)=>({lp:1.2-(y-16)/116*2.4}),
+ '特徵溫度決定':null};
+const dragFor=c=>{for(const k in DR)if(DR[k]&&c.t.includes(k))return DR[k];return null};
+const dragHint={'定壓 G–T 切片':'上下拖曳＝改變壓力','高山上煮水':'上下拖曳＝改變外壓（海拔）','曲面 → P–T':'在相圖上拖曳游標'};
+const ctlHTML=(i,c)=>!c?'':'<div class="controls" data-i="'+i+'">'+c.map(k=>k[0]==='range'
+ ?'<label><span>'+hm(k[2])+'</span><input type="range" data-n="'+k[1]+'" min="'+k[3]+'" max="'+k[4]+'" step="'+k[5]+'" value="'+k[6]+'"><b></b></label>'
+ :'<div class="control-choice"><span>'+hm(k[2]||'選擇情境')+'</span><div class="seg" data-n="'+k[1]+'">'+k[3].map((o,j)=>'<button type="button" data-v="'+j+'" aria-pressed="'+(j===k[4])+'">'+hm(o)+'</button>').join('')+'</div></div>').join('')+'</div>';
+const state=c=>{const s={};(c.ctl||[]).forEach(k=>{s[k[1]]=k[0]==='range'?Number(k[6]):k[4]});return s};
+const mount=document.getElementById('atlas');
+C.forEach(c=>{c.drag=dragFor(c);c.hint=Object.keys(dragHint).find(k=>c.t.includes(k));});
+for(const ch of [4,6,7]){
+ const cards=C.map((c,i)=>{
+  if(c.ch!==ch)return '';
+  const modelControls=ctlHTML(i,c.ctl);
+  const hint=c.drag?(c.hint?dragHint[c.hint]:'可在圖上拖曳'):'';
+  const actions=(c.ctl?'<button type="button" data-reset="'+i+'">重設</button>':'')+'<button type="button" class="zbtn" data-z="'+i+'" aria-label="放大這張圖">投影放大</button>';
+  const legend=c.t.startsWith('同一相變在')?'<div class="graph-key" aria-label="曲線圖例"><span class="key-solid">固相</span><span class="key-transition">固液共存</span><span class="key-liquid">液相</span><span class="key-point">目前狀態</span></div>':'';
+  const info='<details class="model-detail"><summary>原理與模型假設</summary><p>'+hm(c.d)+'</p>'+(c.ui?'<p>'+hm(c.ui)+'</p>':'')+'<div class="meta">原講義第 '+esc(c.p)+' 頁</div></details>';
+  return '<article class="card '+c.r+'" id="k'+i+'"><div class="card-head"><h3 tabindex="-1">'+hm(c.t)+'</h3></div><p class="prompt"><b>先想一想</b>　'+hm(c.q)+'</p><figure id="f'+i+'"><div class="ftop"><span class="hint">'+hint+'</span><div class="figure-actions">'+actions+'</div></div>'+modelControls+'<div class="figure-wrap">'+legend+'<div id="v'+i+'" class="figure-canvas'+(c.drag?' drag':'')+'"></div></div>'+(c.ctl?'<output id="o'+i+'" tabindex="0" aria-live="polite"></output>':'')+'</figure>'+info+'</article>';
+ }).join('');
+ mount.insertAdjacentHTML('beforeend','<section class="chapter" id="c'+ch+'"><h2 class="chapter-label">第 '+ch+' 章 '+chapters[ch]+'</h2><div class="grid">'+cards+'</div></section>');
+}
+
+
+const draw=(i,s,user)=>{const c=C[i];let r;try{r=c.fig(s)}catch(e){r={svg:'<p>圖形錯誤：'+esc(e.message)+'</p>'};console.error(c.t,e)}document.getElementById('v'+i).innerHTML=r.svg;const o=document.getElementById('o'+i);if(o){o.innerHTML='<span class="r">'+hm(r.out||'')+'</span>';if(user)o.classList.remove('shown')}};
+C.forEach((c,i)=>{c.s=state(c);draw(i,c.s)});
+const syncCtl=i=>{const node=document.querySelector('.controls[data-i="'+i+'"]');if(!node)return;node.querySelectorAll('input[type=range]').forEach(r=>{r.value=C[i].s[r.dataset.n];r.nextElementSibling.textContent=(+r.value).toString()})};
+const setState=(i,patch)=>{const c=C[i];let ch=false;for(const n in patch){const k=c.ctl.find(q=>q[1]===n);if(!k||!isFinite(patch[n]))continue;let v=Math.min(k[4],Math.max(k[3],patch[n]));v=+(Math.round((v-k[3])/k[5])*k[5]+k[3]).toFixed(4);if(c.s[n]!==v){c.s[n]=v;ch=true}}if(ch){syncCtl(i);draw(i,c.s,true)}};
+document.querySelectorAll('.controls').forEach(node=>{const i=+node.dataset.i,c=C[i];syncCtl(i);
+ node.addEventListener('input',e=>{if(e.target.type==='range'){c.s[e.target.dataset.n]=+e.target.value;syncCtl(i);draw(i,c.s,true)}});
+ node.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const g=b.parentElement;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));c.s[g.dataset.n]=+b.dataset.v;draw(i,c.s,true)});});
+/* 圖上拖曳 */
+C.forEach((c,i)=>{if(!c.drag)return;const v=document.getElementById('v'+i);let on=false;
+ const go=e=>{const sv=v.querySelector('svg');if(!sv)return;const r=sv.getBoundingClientRect(),vb=sv.viewBox.baseVal;setState(i,c.drag((e.clientX-r.left)/r.width*vb.width,(e.clientY-r.top)/r.height*vb.height)||{})};
+ v.addEventListener('pointerdown',e=>{on=true;v.setPointerCapture(e.pointerId);go(e);e.preventDefault()});
+ v.addEventListener('pointermove',e=>{if(on)go(e)});['pointerup','pointercancel'].forEach(t=>v.addEventListener(t,()=>{on=false}));});
+/* 放大檢視 */
+const zoom=document.createElement('div');zoom.className='zoom';zoom.hidden=true;zoom.innerHTML='<div class="zin"><div class="zbar"><strong></strong><button type="button" class="zclose">✕ 關閉</button></div><div class="zbody"></div></div>';document.body.appendChild(zoom);
+let zHome=null;const zClose=()=>{if(!zHome)return;zHome[0].insertBefore(zHome[1],zHome[0].querySelector('.model-detail'));zHome=null;zoom.hidden=true;document.body.style.overflow=''};
+document.addEventListener('click',e=>{const b=e.target.closest('.zbtn');if(b){if(zHome){zClose();return}const i=+b.dataset.z,f=document.getElementById('f'+i),card=f.parentElement;zHome=[card,f];zoom.querySelector('strong').innerHTML=hm(C[i].t);zoom.querySelector('.zbody').appendChild(f);zoom.hidden=false;document.body.style.overflow='hidden';return}
+ if(e.target===zoom||e.target.closest('.zclose'))zClose();
+ const o=e.target.closest('output');if(o&&document.body.classList.contains('cls'))o.classList.add('shown');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')zClose()});
+/* 互動化建議總表 */
+const cnt=t=>C.filter(c=>c.r===t).length;
+let plan='<h2>哪些內容適合做成互動介面</h2><div class="box"><p><b>判準</b>　<span class="tag tA">優先互動</span>：圖上有一個連續變量會「因果地」推動結果（溫度、能隙、壓力、組成），學生能先預測、再拖一次就驗證，靜態圖做不到這種即時回饋。<span class="tag tB">延伸互動</span>：變量是離散情境切換或步驟揭示，互動有幫助但靜態圖配提問也能教，適合第二輪製作。<span class="tag tC">靜態為主</span>：分類、流程、經驗數據或拓樸規則，一張示意圖配提問即可。</p><p>本頁共 '+C.length+' 張圖：優先互動 '+cnt('A')+'、延伸互動 '+cnt('B')+'、靜態為主 '+cnt('C')+'。有控制項的 '+C.filter(c=>c.ctl).length+' 張可直接操作，其中 '+C.filter(c=>c.drag).length+' 張可以直接在圖上拖曳。</p></div>';
+plan+='<table><thead><tr><th>章</th><th>主題（點擊跳到圖）</th><th>學生操作的變量</th><th>圖上要觀察的結果</th></tr></thead><tbody>'+C.map((c,i)=>c.r!=='A'?'':'<tr><td>'+c.ch+'</td><td><a href="#k'+i+'">'+hm(c.t)+'</a>'+(c.drag?' <span class="pill">可拖曳</span>':'')+'</td><td>'+hm(c.v||'')+'</td><td>'+hm(c.see||'')+'</td></tr>').join('')+'</tbody></table>';
+plan+='<details><summary>延伸互動清單（'+cnt('B')+' 項）</summary><table><tbody>'+C.map((c,i)=>c.r!=='B'?'':'<tr><td>'+c.ch+'</td><td><a href="#k'+i+'">'+hm(c.t)+'</a></td><td>'+hm(c.v||'靜態圖＋提問')+'</td></tr>').join('')+'</tbody></table></details>';
+plan+='<div class="box" style="margin-top:12px"><b>課堂操作節奏（對應講義規範）</b><p>打開頁首「課堂模式」：結果文字會先遮住。獨答 2 分鐘：只看圖與「先問學生」，寫下預測與一行理由 → 同桌 3 分鐘：比較理由後重答 → 教師按「投影放大」投影，一次只動一個變量，點結果列揭曉 → 變式 2–3 分鐘：把變量拉到另一端，學生獨立寫結論。</p></div>';
+document.getElementById('plan').innerHTML=plan;
+document.querySelector('.filter').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b){document.body.classList.remove('fA','fB','fC');if(b.dataset.f)document.body.classList.add(b.dataset.f);e.currentTarget.querySelectorAll('button[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ const m=e.target.closest('#clsBtn');if(m){const on=document.body.classList.toggle('cls');m.setAttribute('aria-pressed',on);document.querySelectorAll('output').forEach(o=>o.classList.remove('shown'))}});
+/* Model selector and study workspace. */
+const menu=document.getElementById('model-menu');
+const chapterNav=document.getElementById('chapter-picks');
+const list=document.getElementById('model-list');
+const picker=document.getElementById('model-picker');
+const showReferences=document.getElementById('model-references');
+const prev=document.getElementById('prev-model'),next=document.getElementById('next-model');
+let active=C.findIndex(c=>c.ctl), chapter=C[active].ch;
+const available=()=>C.map((c,i)=>c.ch===chapter&&(showReferences.checked||c.ctl)?i:-1).filter(i=>i>=0);
+function stage(i,focus=false){
+ const entry=C[i];
+ if(!entry)return;
+ chapter=entry.ch;active=i;
+ if(!entry.ctl)showReferences.checked=true;
+ const choices=available(),position=choices.indexOf(i);
+ for(const button of chapterNav.querySelectorAll('button'))button.setAttribute('aria-pressed',Number(button.dataset.chapter)===chapter);
+ list.innerHTML=choices.map(k=>'<li><button type="button" data-model="'+k+'" aria-current="'+(k===i)+'">'+hm(C[k].t)+'</button></li>').join('');
+ picker.innerHTML=choices.map(k=>'<option value="'+k+'">'+esc(C[k].t)+'</option>').join('');
+ picker.value=String(i);
+ document.querySelector('#atlas .chapter.active')?.classList.remove('active');
+ document.querySelector('#atlas .card.active')?.classList.remove('active');
+ const card=document.getElementById('k'+i);
+ card.closest('.chapter').classList.add('active');
+ card.classList.add('active');
+ const title=card.querySelector('h3');
+ if(focus){title.focus({preventScroll:true});}
+ prev.disabled=position===0;next.disabled=position===choices.length-1;
+ document.getElementById('model-position').textContent=(position+1)+' / '+choices.length;
+}
+function changeModel(i,focus=true){
+ if(!C[i])return;
+ stage(i,focus);
+ if(location.hash!=='#k'+i)history.replaceState(null,'','#k'+i);
+ if(focus&&window.matchMedia('(max-width:800px)').matches)document.getElementById('k'+i).scrollIntoView({block:'start'});
+}
+chapterNav.addEventListener('click',e=>{
+ const b=e.target.closest('[data-chapter]');
+ if(!b)return;
+ chapter=Number(b.dataset.chapter);
+ changeModel(available()[0],false);
+});
+list.addEventListener('click',e=>{
+ const b=e.target.closest('[data-model]');
+ if(b)changeModel(Number(b.dataset.model));
+});
+picker.addEventListener('change',()=>changeModel(Number(picker.value)));
+showReferences.addEventListener('change',()=>changeModel(available().includes(active)?active:available()[0],false));
+prev.addEventListener('click',()=>{const ids=available(),i=ids.indexOf(active);if(i>0)changeModel(ids[i-1]);});
+next.addEventListener('click',()=>{const ids=available(),i=ids.indexOf(active);if(i<ids.length-1)changeModel(ids[i+1]);});
+function selectFromHash(){
+ const match=location.hash.match(/^#k(\d+)$/);
+ if(match&&C[Number(match[1])])stage(Number(match[1]));
+}
+document.getElementById('teacher-index').addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#k"]');
+ if(!a)return;
+ e.preventDefault();
+ changeModel(Number(a.hash.slice(2)));
+ document.getElementById('model-menu').scrollIntoView({block:'start'});
+});
+document.addEventListener('click',e=>{
+ const reset=e.target.closest('button[data-reset]');
+ if(!reset)return;
+ const i=Number(reset.dataset.reset);
+ C[i].s=state(C[i]);
+ const controls=document.querySelector('.controls[data-i="'+i+'"]');
+ controls.querySelectorAll('.seg[data-n]').forEach(seg=>{
+  const value=C[i].s[seg.dataset.n];
+  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.v)===value));
+ });
+ syncCtl(i); draw(i,C[i].s,true);
+});
+document.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('output')&&document.body.classList.contains('cls')){e.preventDefault();e.target.classList.add('shown');}
+});
+window.addEventListener('hashchange',selectFromHash);
+const courseParams=new URLSearchParams(location.search);
+const requestedChapter=Number(courseParams.get('chapter'));
+const selectedChapter=C.findIndex(card=>card.ch===requestedChapter&&card.ctl);
+const embedded=window.parent!==window&&courseParams.get('embed')==='1';
+if(embedded)document.body.classList.add('course-embed');
+stage(selectedChapter>=0?selectedChapter:active);
+selectFromHash();
+if(embedded){
+ let oldHeight=0;
+ const reportHeight=()=>{
+  const height=Math.ceil(document.body.getBoundingClientRect().height);
+  if(height!==oldHeight){
+   oldHeight=height;
+   parent.postMessage({type:'thermodynamics-model-height',height},location.origin);
+  }
+ };
+ const sizeObserver=new ResizeObserver(reportHeight);
+ sizeObserver.observe(document.body);
+ window.addEventListener('load',reportHeight);
+ reportHeight();
+}
+
+
+</script></body></html>

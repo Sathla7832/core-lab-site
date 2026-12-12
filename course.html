@@ -55,6 +55,19 @@
 .course-tabs button[aria-selected="true"]{border-bottom-color:#17518c;background:#fff}
 .course-tabs button:focus-visible{outline:2px solid #17518c;outline-offset:3px}
 .course-panel[hidden]{display:none!important}
+.thermo-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.thermo-tabs button{display:flex;align-items:baseline;gap:7px;padding:8px 12px;border:1px solid #cbd8e1;border-radius:7px;background:#fff;color:#294d64;font:inherit;font-weight:700;cursor:pointer}
+.thermo-tabs button span{font-size:.9em}
+.thermo-tabs button[aria-selected="true"]{background:#315f89;border-color:#315f89;color:#fff}
+.thermo-tabs button:focus-visible{outline:2px solid #17518c;outline-offset:3px}
+.thermo-chapter[hidden]{display:none!important}
+.thermo-chapter{border:1px solid #d6e0e4;border-radius:12px;overflow:hidden;background:#fff}
+.thermo-chapter-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;padding:10px 14px;border-bottom:1px solid #dce4e8}
+.thermo-chapter-heading h3{margin:0;font-size:1.05rem}
+.thermo-chapter-heading a{font-size:.86rem}
+.thermo-chapter iframe{display:block;width:100%;height:940px;border:0;background:#fff}
+@media(max-width:650px){.thermo-tabs{gap:5px}.thermo-tabs button{padding:6px 8px;font-size:.89rem}.thermo-chapter-heading{padding:8px 10px}}
+
 </style>
 <nav class="course-tabs" role="tablist" aria-label="課程主題">
   <button id="tab-online-quiz" type="button" role="tab" aria-controls="online-quiz" aria-selected="true" tabindex="0">線上小考系統</button>
@@ -79,12 +92,29 @@
   </div>
 </section>
 <section id="materials-thermodynamics" class="course-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-materials-thermodynamics" hidden style="scroll-margin-top:24px;margin:0 0 36px">
-  <h2 id="materials-thermodynamics-title" style="margin:0 0 16px">材料熱力學</h2>
-  <div style="padding:16px 20px;margin-bottom:14px;border:1px solid #cbd8e1;border-radius:12px;background:#fff">
-    <h3 style="margin:0 0 6px">微分與熱力學</h3>
-    <p style="margin:0;color:#5f6c76">互動課程</p>
-  </div>
-  <div id="differential-thermodynamics"><iframe id="course-lesson" data-src="calculus-thermodynamics.html?embed=1&amp;rev=course-inline-1" title="微分與熱力學互動課程" style="display:block;width:100%;height:940px;border:0;background:#fff" loading="lazy"></iframe></div>
+  <h2 id="materials-thermodynamics-title">材料熱力學</h2>
+  <nav class="thermo-tabs" role="tablist" aria-label="材料熱力學章節">
+    <button id="thermo-tab-1" type="button" role="tab" aria-controls="materials-thermodynamics-ch1" aria-selected="true" tabindex="0">Ch 1 <span>微分與熱力學</span></button>
+    <button id="thermo-tab-4" type="button" role="tab" aria-controls="materials-thermodynamics-ch4" aria-selected="false" tabindex="-1">Ch 4 <span>熵的統計詮釋</span></button>
+    <button id="thermo-tab-6" type="button" role="tab" aria-controls="materials-thermodynamics-ch6" aria-selected="false" tabindex="-1">Ch 6 <span>熱容、焓、熵與第三定律</span></button>
+    <button id="thermo-tab-7" type="button" role="tab" aria-controls="materials-thermodynamics-ch7" aria-selected="false" tabindex="-1">Ch 7 <span>單成分系統相平衡</span></button>
+  </nav>
+  <section id="materials-thermodynamics-ch1" class="thermo-chapter" role="tabpanel" aria-labelledby="thermo-tab-1">
+    <div class="thermo-chapter-heading"><h3>Ch 1　微分與熱力學</h3><a href="calculus-thermodynamics.html" target="_blank" rel="noopener">在新分頁開啟</a></div>
+    <iframe id="course-lesson" data-src="calculus-thermodynamics.html?embed=1&amp;rev=course-inline-1" title="微分與熱力學互動課程"></iframe>
+  </section>
+  <section id="materials-thermodynamics-ch4" class="thermo-chapter" role="tabpanel" aria-labelledby="thermo-tab-4" hidden>
+    <div class="thermo-chapter-heading"><h3>Ch 4　熵的統計詮釋</h3><a href="materials-thermodynamics-models.html?chapter=4" target="_blank" rel="noopener">在新分頁開啟</a></div>
+    <iframe id="thermo-lesson-4" data-src="materials-thermodynamics-models.html?embed=1&amp;chapter=4" title="熵的統計詮釋互動課程"></iframe>
+  </section>
+  <section id="materials-thermodynamics-ch6" class="thermo-chapter" role="tabpanel" aria-labelledby="thermo-tab-6" hidden>
+    <div class="thermo-chapter-heading"><h3>Ch 6　熱容、焓、熵與第三定律</h3><a href="materials-thermodynamics-models.html?chapter=6" target="_blank" rel="noopener">在新分頁開啟</a></div>
+    <iframe id="thermo-lesson-6" data-src="materials-thermodynamics-models.html?embed=1&amp;chapter=6" title="熱容、焓、熵與第三定律互動課程"></iframe>
+  </section>
+  <section id="materials-thermodynamics-ch7" class="thermo-chapter" role="tabpanel" aria-labelledby="thermo-tab-7" hidden>
+    <div class="thermo-chapter-heading"><h3>Ch 7　單成分系統相平衡</h3><a href="materials-thermodynamics-models.html?chapter=7" target="_blank" rel="noopener">在新分頁開啟</a></div>
+    <iframe id="thermo-lesson-7" data-src="materials-thermodynamics-models.html?embed=1&amp;chapter=7" title="單成分系統相平衡互動課程"></iframe>
+  </section>
 </section>
 <section id="language" class="course-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-language" hidden style="margin:0 0 36px">
   <iframe id="language-lesson" data-src="course-language.html?embed=1&amp;v=english-comparisons-20261023" title="越南學生華語教材，中越文切換、英文對照與每週分頁" style="display:block;width:100%;height:1100px;border:0;background:transparent" loading="lazy"></iframe>
@@ -93,21 +123,64 @@
 (()=>{
  const tabs=[...document.querySelectorAll('.course-tabs [role="tab"]')];
  const ids=tabs.map(tab=>tab.getAttribute('aria-controls'));
+ const thermoTabs=[...document.querySelectorAll('.thermo-tabs [role="tab"]')];
+ const chapterIds=thermoTabs.map(tab=>tab.getAttribute('aria-controls'));
+ let currentChapter=chapterIds[0];
+ function showChapter(id,focus=false){
+  currentChapter=id;
+  thermoTabs.forEach((tab,index)=>{
+   const active=chapterIds[index]===id;
+   tab.setAttribute('aria-selected',String(active));
+   tab.tabIndex=active?0:-1;
+   const panel=document.getElementById(chapterIds[index]);
+   panel.hidden=!active;
+   if(active){
+    const frame=panel.querySelector('iframe');
+    if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;
+    if(focus)tab.focus();
+   }
+  });
+ }
+ function activateChapter(index,focus=false){
+  const id=chapterIds[index];
+  if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+  showChapter(id,focus);
+ }
+ thermoTabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>activateChapter(index));
+  tab.addEventListener('keydown',event=>{
+   const count=thermoTabs.length;
+   const next=event.key==='ArrowRight'?(index+1)%count:event.key==='ArrowLeft'?(index+count-1)%count:event.key==='Home'?0:event.key==='End'?count-1:null;
+   if(next!==null){event.preventDefault();activateChapter(next,true);}
+  });
+ });
  function select(id,focus=false){
   if(!ids.includes(id))id=ids[0];
   tabs.forEach(tab=>{const active=tab.getAttribute('aria-controls')===id;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;if(active&&focus)tab.focus();});
-  if(id==='materials-thermodynamics'){const frame=document.getElementById('course-lesson');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;}
+  if(id==='materials-thermodynamics')showChapter(currentChapter);
   if(id==='language'){const frame=document.getElementById('language-lesson');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;else frame.contentWindow.postMessage({type:'language-course-resize'},location.origin);}
  }
- function activate(index,focus=false){history.pushState(null,'','#'+ids[index]);select(ids[index],focus);}
+ function activate(index,focus=false){const id=ids[index];history.pushState(null,'','#'+(id==='materials-thermodynamics'&&currentChapter!==chapterIds[0]?currentChapter:id));select(id,focus);}
  tabs.forEach((tab,index)=>{
   tab.addEventListener('click',()=>activate(index));
   tab.addEventListener('keydown',event=>{const next=event.key==='ArrowRight'?(index+1)%tabs.length:event.key==='ArrowLeft'?(index+tabs.length-1)%tabs.length:event.key==='Home'?0:event.key==='End'?tabs.length-1:null;if(next===null)return;event.preventDefault();activate(next,true);});
  });
- const restore=()=>select(location.hash.slice(1));
+ const restore=()=>{
+  const hash=location.hash.slice(1);
+  if(chapterIds.includes(hash)){currentChapter=hash;select('materials-thermodynamics');}
+  else if(hash==='differential-thermodynamics'||hash==='materials-thermodynamics'){
+   currentChapter=chapterIds[0];select('materials-thermodynamics');
+  }else select(hash);
+ };
  window.addEventListener('hashchange',restore);window.addEventListener('popstate',restore);restore();
 })();
 window.addEventListener('message',function(event){var frame=document.getElementById('course-lesson');if(event.origin!==location.origin||event.source!==frame.contentWindow||!event.data||event.data.type!=='course-height')return;var h=Number(event.data.height);if(Number.isFinite(h)&&h>100&&h<12000)frame.style.height=Math.ceil(h)+'px';});
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin||event.data?.type!=='thermodynamics-model-height')return;
+ const frame=[...document.querySelectorAll('.thermo-chapter iframe')].find(item=>item.contentWindow===event.source);
+ const height=Number(event.data.height);
+ if(frame&&Number.isFinite(height)&&height>=150&&height<=4000)frame.style.height=Math.ceil(height)+'px';
+});
 window.addEventListener('message',function(event){var frame=document.getElementById('language-lesson');if(event.origin!==location.origin||event.source!==frame.contentWindow||!event.data||event.data.type!=='language-course-height')return;var h=Number(event.data.height);if(Number.isFinite(h)&&h>100&&h<100000)frame.style.height=Math.ceil(h)+'px';});
 </script>
 </div></section></main>
