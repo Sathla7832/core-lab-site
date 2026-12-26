@@ -66,6 +66,28 @@
 .thermo-chapter-heading h3{margin:0;font-size:1.05rem}
 .thermo-chapter-heading a{font-size:.86rem}
 .thermo-chapter iframe{display:block;width:100%;height:940px;border:0;background:#fff}
+.spectra-guide{padding:16px clamp(12px,2vw,28px)}
+.spectra-guide h4{margin:0 0 6px;font-size:1.2rem;color:#163c58}
+.spectra-guide p{margin:0 0 12px}
+.spectra-table{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.55}
+.spectra-table th,.spectra-table td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #d6e0e4}
+.spectra-table thead{background:#eaf2f6;color:#163c58}
+.spectra-table th[scope=row]{width:16%;color:#163c58}
+.spectra-table th[scope=row] span{display:block;font-weight:400}
+.spectra-table td:nth-child(2){width:22%}
+.spectra-table td:nth-child(3){width:33%}
+.spectra-guide .spectra-prompt{margin:12px 0 0}
+.spectra-mobile-label{display:none}
+@media(max-width:700px){
+ .spectra-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .spectra-table,.spectra-table tbody,.spectra-table tr{display:block}
+ .spectra-table tbody tr{border:1px solid #d6e0e4;border-radius:8px;overflow:hidden;margin:0 0 10px}
+ .spectra-table th[scope=row]{display:block;width:auto;background:#eaf2f6}
+ .spectra-table th[scope=row] span{display:inline;margin-left:.55em}
+ .spectra-table td:nth-child(n){display:grid;width:100%;grid-template-columns:4.5em minmax(0,1fr);gap:8px}
+ .spectra-table td:last-child{border-bottom:0}
+ .spectra-mobile-label{display:block;color:#31566c;font-weight:700}
+}
 @media(max-width:650px){.thermo-tabs{gap:5px}.thermo-tabs button{padding:6px 8px;font-size:.89rem}.thermo-chapter-heading{padding:8px 10px}}
 
 </style>
@@ -121,7 +143,32 @@
   <h2>內層電子光譜技術</h2>
   <section id="core-level-spectroscopy-ch1" class="thermo-chapter" aria-labelledby="spectroscopy-intro-title">
     <div class="thermo-chapter-heading"><h3 id="spectroscopy-intro-title">Ch 1　簡介</h3><a href="core-level-spectroscopy-ch1.html" target="_blank" rel="noopener">在新分頁開啟 3D 教材</a></div>
-    <p style="padding:0 14px">先用「四合一對照」比較 XPS、AES、XAS 和 XES，再切換到單一技術。逐步觀察：什麼粒子入射？電子如何躍遷？最後量到的是電子、放出的光，還是入射光的吸收？</p>
+    <div class="spectra-guide">
+      <h4 id="spectra-table-title">四種光譜怎麼分？</h4>
+      <p>內層電子離開原來的位置，就留下「空穴」，也就是電子空位。讀表時留意：儀器量的是最先飛出的電子、補位時飛出的另一顆電子，還是光？</p>
+      <table class="spectra-table" aria-labelledby="spectra-table-title">
+        <thead><tr><th scope="col">技術</th><th scope="col">用什麼激發？</th><th scope="col">電子怎麼動？</th><th scope="col">最後量到什麼？</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">XPS<span>X 光光電子能譜</span></th>
+            <td><span class="spectra-mobile-label" aria-hidden="true">激發</span><span>用能量已知的 X 光照樣品。</span></td>
+            <td><span class="spectra-mobile-label" aria-hidden="true">電子</span><span>內層電子吸收 X 光，直接飛出樣品。這顆電子叫作「光電子」。</span></td>
+            <td><span class="spectra-mobile-label" aria-hidden="true">訊號</span><span>量<strong>光電子的動能</strong>，再換算它原先的束縛能。</span></td></tr>
+          <tr><th scope="row">AES<span>歐傑電子能譜</span></th>
+            <td><span class="spectra-mobile-label" aria-hidden="true">激發</span><span>通常用電子束打出內層電子；X 光也可以，下方動畫用的是 X 光。</span></td>
+            <td><span class="spectra-mobile-label" aria-hidden="true">電子</span><span>較外層的電子補進空穴，把釋出的能量交給另一顆電子，使它飛出樣品。</span></td>
+            <td><span class="spectra-mobile-label" aria-hidden="true">訊號</span><span>量<strong>歐傑電子的動能</strong>。量的是補位時被推出的那顆，不是最先被打出的那顆。</span></td></tr>
+          <tr><th scope="row">XAS<span>X 光吸收光譜</span></th>
+            <td><span class="spectra-mobile-label" aria-hidden="true">激發</span><span>逐步改變照在樣品上的 X 光能量。</span></td>
+            <td><span class="spectra-mobile-label" aria-hidden="true">電子</span><span>內層電子吸收 X 光，跳到原本沒有電子佔據的較高能態；能量夠高時，也能脫離原子。</span></td>
+            <td><span class="spectra-mobile-label" aria-hidden="true">訊號</span><span>看<strong>各個入射能量下，樣品吸收了多少 X 光</strong>。例如，比較穿過樣品前後的光強度。</span></td></tr>
+          <tr><th scope="row">XES<span>X 光發射光譜</span></th>
+            <td><span class="spectra-mobile-label" aria-hidden="true">激發</span><span>本例用 X 光打出內層電子，留下空穴。</span></td>
+            <td><span class="spectra-mobile-label" aria-hidden="true">電子</span><span>較外層的電子補進空穴。這次能量以一個 X 光光子的形式放出，而不是推出另一顆電子。</span></td>
+            <td><span class="spectra-mobile-label" aria-hidden="true">訊號</span><span>量<strong>樣品放出的 X 光</strong>：光子有哪些能量，各能量的訊號有多強。</span></td></tr>
+        </tbody>
+      </table>
+      <p class="spectra-prompt"><strong>看 3D 動畫時：</strong>先比較 AES 和 XES：兩者都有電子補位，但一個放出電子，一個放出光子。再比較 XAS 和 XES：前者看樣品吸收的光，後者看樣品放出的光。</p>
+    </div>
     <iframe id="spectroscopy-lesson" data-src="core-level-spectroscopy-ch1.html" title="Ch 1 簡介：XPS、AES、XAS、XES 的 3D 機制對照" style="height:clamp(540px,78vh,900px)"></iframe>
   </section>
 </section>
