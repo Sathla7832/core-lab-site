@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Course | CORE Lab</title>
-  <meta name="description" content="CORE Lab 課程與教學工具：報告順序抽選、線上小考、材料熱力學與語言教材。" />
+  <meta name="description" content="CORE Lab 課程與教學工具：報告順序抽選、線上小考、材料熱力學、內層電子光譜技術與語言教材。" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://sathla7832.github.io/core-lab-site/course.html" />
   <meta property="og:type" content="website" />
@@ -73,6 +73,7 @@
   <button id="tab-online-quiz" type="button" role="tab" aria-controls="online-quiz" aria-selected="true" tabindex="0">線上小考系統</button>
   <button id="tab-presentation-draw" type="button" role="tab" aria-controls="presentation-draw" aria-selected="false" tabindex="-1">報告順序抽選</button>
   <button id="tab-materials-thermodynamics" type="button" role="tab" aria-controls="materials-thermodynamics" aria-selected="false" tabindex="-1">材料熱力學</button>
+  <button id="tab-core-level-spectroscopy" type="button" role="tab" aria-controls="core-level-spectroscopy" aria-selected="false" tabindex="-1">內層電子光譜技術</button>
   <button id="tab-language" type="button" role="tab" aria-controls="language" aria-selected="false" tabindex="-1">語言</button>
 </nav>
 <section id="online-quiz" class="course-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-online-quiz" style="scroll-margin-top:24px;margin:0 0 36px;padding:28px 32px;border:1px solid #cbd8e1;border-left:6px solid #17518c;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(18,55,85,.08)">
@@ -114,6 +115,14 @@
   <section id="materials-thermodynamics-ch7" class="thermo-chapter" role="tabpanel" aria-labelledby="thermo-tab-7" hidden>
     <div class="thermo-chapter-heading"><h3>Ch 7　單成分系統相平衡</h3><a href="materials-thermodynamics-models.html?chapter=7" target="_blank" rel="noopener">在新分頁開啟</a></div>
     <iframe id="thermo-lesson-7" data-src="materials-thermodynamics-models.html?embed=1&amp;chapter=7" title="單成分系統相平衡互動課程"></iframe>
+  </section>
+</section>
+<section id="core-level-spectroscopy" class="course-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-core-level-spectroscopy" hidden style="margin:0 0 36px">
+  <h2>內層電子光譜技術</h2>
+  <section id="core-level-spectroscopy-ch1" class="thermo-chapter" aria-labelledby="spectroscopy-intro-title">
+    <div class="thermo-chapter-heading"><h3 id="spectroscopy-intro-title">Ch 1　簡介</h3><a href="core-level-spectroscopy-ch1.html" target="_blank" rel="noopener">在新分頁開啟 3D 教材</a></div>
+    <p style="padding:0 14px">先用「四合一對照」比較 XPS、AES、XAS 和 XES，再切換到單一技術。逐步觀察：什麼粒子入射？電子如何躍遷？最後量到的是電子、放出的光，還是入射光的吸收？</p>
+    <iframe id="spectroscopy-lesson" data-src="core-level-spectroscopy-ch1.html" title="Ch 1 簡介：XPS、AES、XAS、XES 的 3D 機制對照" style="height:clamp(540px,78vh,900px)"></iframe>
   </section>
 </section>
 <section id="language" class="course-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-language" hidden style="margin:0 0 36px">
@@ -158,6 +167,9 @@
   if(!ids.includes(id))id=ids[0];
   tabs.forEach(tab=>{const active=tab.getAttribute('aria-controls')===id;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;if(active&&focus)tab.focus();});
   if(id==='materials-thermodynamics')showChapter(currentChapter);
+  const spectroscopy=document.getElementById('spectroscopy-lesson');
+  if(id==='core-level-spectroscopy'){if(!spectroscopy.hasAttribute('src'))spectroscopy.src=spectroscopy.dataset.src;}
+  else if(spectroscopy.hasAttribute('src'))spectroscopy.removeAttribute('src');
   if(id==='language'){const frame=document.getElementById('language-lesson');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;else frame.contentWindow.postMessage({type:'language-course-resize'},location.origin);}
  }
  function activate(index,focus=false){const id=ids[index];history.pushState(null,'','#'+(id==='materials-thermodynamics'&&currentChapter!==chapterIds[0]?currentChapter:id));select(id,focus);}
@@ -167,7 +179,8 @@
  });
  const restore=()=>{
   const hash=location.hash.slice(1);
-  if(chapterIds.includes(hash)){currentChapter=hash;select('materials-thermodynamics');}
+  if(hash==='core-level-spectroscopy-ch1'){select('core-level-spectroscopy');}
+  else if(chapterIds.includes(hash)){currentChapter=hash;select('materials-thermodynamics');}
   else if(hash==='differential-thermodynamics'||hash==='materials-thermodynamics'){
    currentChapter=chapterIds[0];select('materials-thermodynamics');
   }else select(hash);

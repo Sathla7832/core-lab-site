@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 內層電子光譜機制對照：XPS · AES · XAS · XES</title>
+
+  <!-- KaTeX CDN for publication-grade LaTeX math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Three.js 0.160.0 ESM Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Nature / NPG Editorial Scientific Illustration Design System
+       Low-contrast, muted ceramic & frosted acrylic palette — NO neon, NO glow
+       ========================================================================== */
+    :root {
+      --bg-paper: #F6F7F9;
+      --surface-white: rgba(255, 255, 255, 0.88);
+      --surface-solid: #FFFFFF;
+      --border-hairline: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --text-primary: #1E293B;
+      --text-secondary: #64748B;
+      --text-muted: #94A3B8;
+
+      /* NPG Muted Scientific Palette */
+      --npg-navy: #3C5488;       /* Core / Photoelectron */
+      --npg-teal: #3A8E80;       /* Auger electron */
+      --npg-amber: #C98A32;      /* Incident X-ray photon hν */
+      --npg-coral: #C85A53;      /* Core hole / E_vac */
+      --npg-plum: #7D6296;       /* XES fluorescence photon hν' */
+      --npg-sand: #D8B4A0;       /* Valence band */
+      --npg-steel: #A8C2CF;      /* Conduction band */
+
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-paper);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Fullscreen 3D Studio Viewport */
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    #canvas-container:active { cursor: grabbing; }
+
+    /* ==========================================================================
+       2D Projected Callout Labels (Clean White Editorial Pills)
+       ========================================================================== */
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      overflow: hidden;
+      transition: opacity 0.2s ease;
+    }
+    #labels-layer.hidden-labels { opacity: 0; }
+
+    .p-label {
+      position: absolute;
+      transform: translate(-50%, -130%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px 3px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      opacity: 0;
+      transition: opacity 0.16s ease;
+      will-change: transform, left, top, opacity;
+    }
+    .p-label.visible { opacity: 1; }
+    .p-label.below { transform: translate(-50%, 60%); }
+
+    .p-label .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .p-label.photon-in .badge  { background: var(--npg-amber); }
+    .p-label.electron .badge   { background: var(--npg-navy); }
+    .p-label.hole .badge       { background: var(--npg-coral); }
+    .p-label.auger .badge      { background: var(--npg-teal); }
+    .p-label.photon-out .badge { background: var(--npg-plum); }
+
+    /* ==========================================================================
+       Top Header: Minimal Title, Legend & Camera Focus Control
+       ========================================================================== */
+    .top-wrap {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .title-card {
+      pointer-events: auto;
+      background: var(--surface-white);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .title-card h1 {
+      font-size: clamp(0.9rem, 1.5vw, 1.04rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .title-card .sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* Segmented Camera Focus Control */
+    .cam-switcher {
+      pointer-events: auto;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--surface-white);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .cam-btn {
+      background: transparent;
+      color: var(--text-secondary);
+      border: none;
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cam-btn:hover { color: var(--text-primary); background: rgba(15, 23, 42, 0.04); }
+    .cam-btn.active {
+      background: var(--text-primary);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Compact Editorial Color Legend */
+    .legend-bar {
+      pointer-events: auto;
+      align-self: flex-start;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      background: var(--surface-white);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .leg-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .leg-wave {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .leg-ring {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 2px solid var(--npg-coral);
+      display: inline-block;
+    }
+
+    .label-toggle-btn {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      margin-left: 2px;
+      transition: all 0.15s ease;
+    }
+    .label-toggle-btn:hover { background: rgba(15, 23, 42, 0.05); }
+    .label-toggle-btn.off { color: var(--text-muted); border-color: var(--border-hairline); }
+
+    /* ==========================================================================
+       Bottom Minimal Frosted-White Control Bar
+       ========================================================================== */
+    .bottom-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      width: min(820px, calc(100vw - 24px));
+      background: var(--surface-white);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .step-tab {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .step-tab:hover { color: var(--text-primary); border-color: var(--border-strong); }
+    .step-tab.active {
+      background: #FFFFFF;
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .step-caption {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 1px 6px;
+      min-height: 20px;
+    }
+    .step-caption strong { color: var(--text-primary); font-weight: 600; }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tb-btn {
+      background: var(--text-primary);
+      color: #FFFFFF;
+      border: 1px solid var(--text-primary);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+    .tb-btn:hover { opacity: 0.9; }
+
+    .tb-ghost {
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tb-ghost:hover { color: var(--text-primary); border-color: var(--border-strong); }
+
+    .scrubber-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+    }
+
+    .time-readout {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       Bottom-Right Collapsible Drawer (Default Collapsed with "+" -> "−")
+       ========================================================================== */
+    .info-drawer {
+      position: fixed;
+      right: 16px;
+      bottom: 136px;
+      z-index: 25;
+      width: min(470px, calc(100vw - 32px));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.09);
+    }
+
+    .drawer-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.81rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .drawer-trigger:hover { background: #F8FAFC; }
+
+    .toggle-sym {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: #FFFFFF;
+    }
+
+    .drawer-body {
+      display: none;
+      max-height: 46vh;
+      overflow-y: auto;
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      user-select: text;
+    }
+    .info-drawer.open .drawer-body { display: block; }
+
+    .npg-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 10px;
+      font-size: 0.73rem;
+    }
+    .npg-table th, .npg-table td {
+      padding: 7px 6px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+    .npg-table th {
+      color: var(--text-primary);
+      font-weight: 600;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .npg-table td strong { color: var(--text-primary); }
+
+    .formula-list { display: flex; flex-direction: column; gap: 6px; }
+    .formula-item {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--npg-navy);
+      border-radius: 6px;
+      padding: 6px 10px;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 740px) {
+      .title-card .sub, .legend-bar { display: none; }
+      .step-tab { font-size: 0.7rem; padding: 5px 4px; }
+      .info-drawer { bottom: 152px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fullscreen 3D Studio Viewport -->
+  <div id="canvas-container"></div>
+
+  <!-- 2D Projected Editorial Callout Labels -->
+  <div id="labels-layer"></div>
+
+  <!-- Top Header -->
+  <header class="top-wrap">
+    <div class="top-bar">
+      <div class="title-card">
+        <h1>內層電子光譜機制對照</h1>
+        <span class="sub">XPS · AES · XAS · XES</span>
+      </div>
+
+      <nav class="cam-switcher" id="camSwitcher" aria-label="視角切換">
+        <button type="button" class="cam-btn active" data-focus="all">四合一對照</button>
+        <button type="button" class="cam-btn" data-focus="XPS">XPS</button>
+        <button type="button" class="cam-btn" data-focus="AES">AES</button>
+        <button type="button" class="cam-btn" data-focus="XAS">XAS</button>
+        <button type="button" class="cam-btn" data-focus="XES">XES</button>
+      </nav>
+    </div>
+
+    <div class="legend-bar" aria-label="圖例">
+      <span class="leg-item"><span class="leg-wave" style="background:var(--npg-amber)"></span>入射光子 hν</span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--npg-navy)"></span>內層 / 光電子 e⁻</span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--npg-teal)"></span>歐傑電子 e⁻</span>
+      <span class="leg-item"><span class="leg-ring"></span>1s 空穴</span>
+      <span class="leg-item"><span class="leg-wave" style="background:var(--npg-plum)"></span>螢光光子 hν'</span>
+      <button type="button" id="btnToggleLabels" class="label-toggle-btn">浮動標註：開</button>
+    </div>
+  </header>
+
+  <!-- Bottom-Right Collapsible Nature Table Drawer -->
+  <aside class="info-drawer" id="infoDrawer">
+    <button type="button" class="drawer-trigger" id="drawerTrigger" aria-expanded="false">
+      <span>四種光譜機制對照表與能量公式</span>
+      <span class="toggle-sym" id="toggleSym">+</span>
+    </button>
+    <div class="drawer-body">
+      <table class="npg-table">
+        <thead>
+          <tr><th>技術</th><th>電子終態</th><th>偵測訊號</th><th>探測資訊</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:var(--npg-navy)">XPS</strong></td>
+            <td>擊飛至無窮遠 ($E > E_{\text{vac}}$)</td>
+            <td>光電子動能 $E_K$</td>
+            <td>束縛能、化學位移、佔據態</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--npg-teal)">AES</strong></td>
+            <td>無輻射弛豫，歐傑電子至無窮遠</td>
+            <td>歐傑動能 $E_{\text{Auger}}$</td>
+            <td>表面元素指紋（與 $h\nu$ 無關）</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--npg-amber)">XAS</strong></td>
+            <td>躍遷至導帶未佔據態 (CB)</td>
+            <td>吸收係數 $\mu(h\nu)$</td>
+            <td>未佔據態 DOS、氧化態、配位</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--npg-plum)">XES</strong></td>
+            <td>高能階回填空穴，放出光子</td>
+            <td>螢光光子能量 $h\nu'$</td>
+            <td>自旋態 ($K\beta$)、已佔據價帶</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="formula-list">
+        <div class="formula-item" style="border-left-color:var(--npg-navy)">
+          <strong>XPS</strong>：$E_K = h\nu - E_B - \phi$
+        </div>
+        <div class="formula-item" style="border-left-color:var(--npg-teal)">
+          <strong>AES</strong>：$E_{\text{Auger}}(K L_1 L_{2,3}) \approx E_K - E_{L_1} - E_{L_{2,3}}^* - \phi$
+        </div>
+        <div class="formula-item" style="border-left-color:var(--npg-amber)">
+          <strong>XAS</strong>：$\mu(E) \propto |\langle f|\hat{\epsilon}\cdot\mathbf{r}|i\rangle|^2 \, \rho_{\text{unocc}}(E_i + h\nu)$
+        </div>
+        <div class="formula-item" style="border-left-color:var(--npg-plum)">
+          <strong>XES</strong>：$h\nu' = E_{\text{upper}} - E_{\text{core}}$
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Minimal Frosted-White Control Bar -->
+  <footer class="bottom-dock">
+    <div class="step-tabs" id="stepTabs">
+      <button type="button" class="step-tab active" data-step="0">① 入射激發</button>
+      <button type="button" class="step-tab" data-step="1">② 躍遷 / 游離</button>
+      <button type="button" class="step-tab" data-step="2">③ 弛豫與訊號</button>
+    </div>
+
+    <div class="step-caption" id="stepCaption">
+      <strong>步驟 ① 入射激發</strong>：入射 X 光波包 hν 擊中 1s 內層電子並被吸收，於 1s 產生空穴。
+    </div>
+
+    <div class="timeline-row">
+      <button type="button" id="btnPlay" class="tb-btn"><span id="playIcon">❚❚</span><span id="playText">暫停</span></button>
+      <button type="button" id="btnPrev" class="tb-ghost">◀ 上一步</button>
+      <button type="button" id="btnNext" class="tb-ghost">下一步 ▶</button>
+      <div class="scrubber-wrap">
+        <input id="scrubber" type="range" min="0" max="1" step="0.002" value="0" aria-label="時間軸進度" />
+        <span id="timeReadout" class="time-readout">0%</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. Scene Constants & NPG Palette
+    // =========================================================================
+    const Z_1S   = 1.25;
+    const Z_2P   = 2.45;
+    const Z_VB   = 3.55;  // Valence band center
+    const Z_EF   = 4.05;  // Fermi level hairline between VB and CB
+    const Z_CB   = 4.65;  // Conduction band center
+    const Z_EVAC = 5.45;  // Vacuum level
+    const Z_INF  = 8.40;  // Infinity (above viewport)
+
+    const NPG = {
+      paper: 0xF6F7F9,
+      floor: 0xEDF0F4,
+      navy:  0x3C5488,
+      teal:  0x3A8E80,
+      amber: 0xC98A32,
+      coral: 0xC85A53,
+      plum:  0x7D6296,
+      sand:  0xD8B4A0,
+      steel: 0xA8C2CF,
+      slate: 0x7A869A,
+      evac:  0xB85D55
+    };
+
+    const STATIONS = [
+      { id: 'XPS', x: -5.4, hex: '#3C5488' },
+      { id: 'AES', x: -1.8, hex: '#3A8E80' },
+      { id: 'XAS', x:  1.8, hex: '#C98A32' },
+      { id: 'XES', x:  5.4, hex: '#7D6296' }
+    ];
+
+    // Narrow 30-degree FOV for clean editorial journal alignment
+    const CAM_PRESETS = {
+      all: { pos: new THREE.Vector3(0.0, 4.4, 21.5), target: new THREE.Vector3(0.0, 3.3, 0.0) },
+      XPS: { pos: new THREE.Vector3(-4.8, 3.9, 10.2), target: new THREE.Vector3(-5.4, 3.4, 0.0) },
+      AES: { pos: new THREE.Vector3(-1.4, 3.9, 10.2), target: new THREE.Vector3(-1.8, 3.4, 0.0) },
+      XAS: { pos: new THREE.Vector3( 2.2, 3.9, 10.2), target: new THREE.Vector3( 1.8, 3.4, 0.0) },
+      XES: { pos: new THREE.Vector3( 6.0, 3.9, 10.2), target: new THREE.Vector3( 5.4, 3.4, 0.0) }
+    };
+
+    const STEP_CAPTIONS = [
+      '<strong>步驟 ① 入射激發</strong>：入射 X 光波包 hν 擊中 1s 內層電子並被吸收，於 1s 形成空穴。',
+      '<strong>步驟 ② 躍遷 / 游離</strong>：XPS / AES / XES 將電子擊飛至無窮遠 (> E_vac)；XAS 則躍遷並停留在導帶未佔據態 (CB)。',
+      '<strong>步驟 ③ 弛豫與訊號</strong>：2p 電子回填 1s 空穴；AES 無輻射射出歐傑電子至無窮遠，XES 則放出螢光光子 hν\'。'
+    ];
+
+    const state = {
+      playing: true,
+      progress: 0.0,
+      duration: 9.0,
+      showLabels: true,
+      flyActive: false,
+      flyPos: CAM_PRESETS.all.pos.clone(),
+      flyTarget: CAM_PRESETS.all.target.clone()
+    };
+
+    // =========================================================================
+    // 2. Renderer, Soft Studio Environment & Camera (ZERO Bloom / ZERO Neon)
+    // =========================================================================
+    const container = document.getElementById('canvas-container');
+    const labelsLayer = document.getElementById('labels-layer');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(NPG.paper);
+    scene.fog = new THREE.Fog(NPG.paper, 28, 56);
+
+    const camera = new THREE.PerspectiveCamera(30, container.clientWidth / container.clientHeight, 0.1, 120);
+    camera.position.copy(CAM_PRESETS.all.pos);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    // Subtle soft studio reflection (low intensity 0.3 for matte ceramic feel)
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.30;
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.copy(CAM_PRESETS.all.target);
+    controls.minDistance = 6.5;
+    controls.maxDistance = 32;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.addEventListener('start', () => { state.flyActive = false; });
+
+    // =========================================================================
+    // 3. Soft Editorial Studio Lighting & Seamless Matte Floor
+    // =========================================================================
+    const hemiLight = new THREE.HemisphereLight(0xFFFFFF, 0xDCE3EC, 1.15);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xFFFDF8, 1.35);
+    keyLight.position.set(7, 18, 14);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 4;
+    keyLight.shadow.camera.far = 42;
+    keyLight.shadow.camera.left = -12;
+    keyLight.shadow.camera.right = 12;
+    keyLight.shadow.camera.top = 10;
+    keyLight.shadow.camera.bottom = -4;
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.radius = 4;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xE8F0FA, 0.55);
+    fillLight.position.set(-10, 10, 8);
+    scene.add(fillLight);
+
+    // Seamless matte light-stone floor
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(90, 70),
+      new THREE.MeshStandardMaterial({ color: NPG.floor, roughness: 0.92, metalness: 0.0 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // =========================================================================
+    // 4. Tactile Matte Ceramic & Frosted Acrylic Material Factory
+    // =========================================================================
+    function makeCeramicMat(colorHex, transparent = false) {
+      return new THREE.MeshPhysicalMaterial({
+        color: colorHex,
+        roughness: 0.42,
+        metalness: 0.02,
+        clearcoat: 0.15,
+        clearcoatRoughness: 0.35,
+        transparent,
+        opacity: 1.0
+      });
+    }
+
+    const matCoreElectron  = makeCeramicMat(NPG.navy, true);
+    const matStaticElec    = makeCeramicMat(NPG.navy, false);
+    const matAugerElectron = makeCeramicMat(NPG.teal, false);
+    const matHoleRing      = makeCeramicMat(NPG.coral, false);
+    const matCoreBar       = new THREE.MeshStandardMaterial({ color: NPG.slate, roughness: 0.58, metalness: 0.08 });
+    const matEvacDash      = new THREE.MeshStandardMaterial({ color: NPG.evac, roughness: 0.55, metalness: 0.05 });
+
+    // Frosted acrylic band materials (subtle translucency, no neon glow)
+    const matVB = new THREE.MeshPhysicalMaterial({
+      color: NPG.sand,
+      roughness: 0.28,
+      metalness: 0.0,
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false
+    });
+    const matCB = new THREE.MeshPhysicalMaterial({
+      color: NPG.steel,
+      roughness: 0.26,
+      metalness: 0.0,
+      transparent: true,
+      opacity: 0.35,
+      depthWrite: false
+    });
+
+    // Crisp 3D Sinusoidal Wave Photon with Conical Arrowhead
+    function createWavePhoton(colorHex) {
+      const group = new THREE.Group();
+      const pts = [];
+      const len = 1.25;
+      const segs = 48;
+      for (let i = 0; i <= segs; i++) {
+        const u = i / segs;
+        const z = -len * (1 - u) - 0.14; // ends right before cone base
+        const env = Math.sin(u * Math.PI);
+        const y = Math.sin(u * Math.PI * 6.5) * 0.13 * (0.25 + 0.75 * env);
+        pts.push(new THREE.Vector3(0, y, z));
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const mat = makeCeramicMat(colorHex, false);
+
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 56, 0.028, 10, false), mat);
+      tube.castShadow = true;
+      group.add(tube);
+
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22, 20), mat);
+      cone.rotation.x = Math.PI / 2;
+      cone.position.z = -0.04;
+      cone.castShadow = true;
+      group.add(cone);
+
+      return group;
+    }
+
+    // Crisp thin dotted trajectory line
+    function createDottedTrajectory(colorHex) {
+      const pts = [];
+      for (let i = 0; i <= 24; i++) pts.push(new THREE.Vector3());
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const mat = new THREE.LineDashedMaterial({
+        color: colorHex,
+        dashSize: 0.14,
+        gapSize: 0.10,
+        transparent: true,
+        opacity: 0.65
+      });
+      const line = new THREE.Line(geo, mat);
+      line.frustumCulled = false;
+      return line;
+    }
+
+    function updateTrajectory(line, startV, endV, p) {
+      if (p <= 0.02 || p >= 0.99) { line.visible = false; return; }
+      line.visible = true;
+      const pos = line.geometry.attributes.position;
+      for (let i = 0; i <= 24; i++) {
+        const f = (i / 24) * p;
+        const v = startV.clone().lerp(endV, f);
+        pos.setXYZ(i, v.x, v.y, v.z);
+      }
+      pos.needsUpdate = true;
+      line.computeLineDistances();
+    }
+
+    // Crisp high-DPI editorial text sprite (dark charcoal text on transparent canvas)
+    function createEditorialSprite(text, colorHex = '#1E293B', fontSize = 44, w = 320, h = 76, align = 'center') {
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.font = `600 ${fontSize}px "Inter", "Helvetica Neue", "Noto Sans TC", sans-serif`;
+      ctx.fillStyle = colorHex;
+      ctx.textAlign = align;
+      ctx.textBaseline = 'middle';
+      const x = align === 'right' ? w - 8 : (align === 'left' ? 8 : w / 2);
+      ctx.fillText(text, x, h / 2);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+      sp.scale.set(w / 128, h / 128, 1);
+      return sp;
+    }
+
+    // =========================================================================
+    // 5. 2D Projected Callout Labels Manager
+    // =========================================================================
+    const trackedLabels = [];
+    function registerLabel(typeClass, badgeText, text, below = false) {
+      const el = document.createElement('div');
+      el.className = `p-label ${typeClass}${below ? ' below' : ''}`;
+      el.innerHTML = badgeText
+        ? `<span class="badge">${badgeText}</span><span>${text}</span>`
+        : `<span>${text}</span>`;
+      labelsLayer.appendChild(el);
+      const item = { el, worldPos: new THREE.Vector3(), active: false };
+      trackedLabels.push(item);
+      return item;
+    }
+
+    // =========================================================================
+    // 6. Build Left Energy Axis & 4 Side-by-Side Stations
+    // =========================================================================
+    [
+      { t: 'E_vac (無窮遠)', y: Z_EVAC, c: '#B85D55' },
+      { t: 'CB 導帶 (未佔據)', y: Z_CB, c: '#476A7C' },
+      { t: 'E_F', y: Z_EF, c: '#64748B' },
+      { t: 'VB 價帶 (已佔據)', y: Z_VB, c: '#8F624C' },
+      { t: '2p', y: Z_2P, c: '#475569' },
+      { t: '1s', y: Z_1S, c: '#1E293B' }
+    ].forEach(lb => {
+      const sp = createEditorialSprite(lb.t, lb.c, 30, 320, 56, 'right');
+      sp.position.set(-8.15, lb.y, 0);
+      scene.add(sp);
+    });
+
+    // Shared geometries
+    const barGeo = new THREE.CylinderGeometry(0.036, 0.036, 2.35, 24);
+    barGeo.rotateZ(Math.PI / 2);
+
+    const vbGeo = new THREE.BoxGeometry(2.38, 0.86, 0.56);
+    const cbGeo = new THREE.BoxGeometry(2.38, 1.02, 0.56);
+    const vbEdgeMat = new THREE.LineBasicMaterial({ color: 0xB8927E, transparent: true, opacity: 0.75 });
+    const cbEdgeMat = new THREE.LineBasicMaterial({ color: 0x7E9DAE, transparent: true, opacity: 0.75 });
+
+    const efLineMat = new THREE.LineBasicMaterial({ color: 0x94A3B8, transparent: true, opacity: 0.75 });
+    const evacDashGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.22, 10);
+    evacDashGeo.rotateZ(Math.PI / 2);
+
+    const sphereGeo = new THREE.SphereGeometry(0.21, 32, 24);
+    const holeGeo = new THREE.TorusGeometry(0.23, 0.048, 16, 36);
+
+    const actors = {};
+
+    STATIONS.forEach(st => {
+      const sx = st.x;
+
+      // Subtle architectural base slab
+      const base = new THREE.Mesh(
+        new THREE.BoxGeometry(2.75, 0.10, 1.15),
+        new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.78, metalness: 0.0 })
+      );
+      base.position.set(sx, 0.05, 0);
+      base.receiveShadow = true;
+      base.castShadow = true;
+      scene.add(base);
+
+      // Station Title
+      const titleSp = createEditorialSprite(st.id, st.hex, 54, 180, 68, 'center');
+      titleSp.position.set(sx, 0.44, 0.68);
+      scene.add(titleSp);
+
+      // 1s & 2p core level cylinders
+      const b1s = new THREE.Mesh(barGeo, matCoreBar); b1s.position.set(sx, Z_1S, 0); b1s.castShadow = true; scene.add(b1s);
+      const b2p = new THREE.Mesh(barGeo, matCoreBar); b2p.position.set(sx, Z_2P, 0); b2p.castShadow = true; scene.add(b2p);
+
+      // Frosted acrylic VB & CB with clean hairline edges
+      const vb = new THREE.Mesh(vbGeo, matVB); vb.position.set(sx, Z_VB, 0); scene.add(vb);
+      const vbEdges = new THREE.LineSegments(new THREE.EdgesGeometry(vbGeo), vbEdgeMat);
+      vbEdges.position.copy(vb.position); scene.add(vbEdges);
+
+      const cb = new THREE.Mesh(cbGeo, matCB); cb.position.set(sx, Z_CB, 0); scene.add(cb);
+      const cbEdges = new THREE.LineSegments(new THREE.EdgesGeometry(cbGeo), cbEdgeMat);
+      cbEdges.position.copy(cb.position); scene.add(cbEdges);
+
+      // Fermi Level hairline (E_F)
+      const efPts = [new THREE.Vector3(sx - 1.25, Z_EF, 0.30), new THREE.Vector3(sx + 1.25, Z_EF, 0.30)];
+      scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(efPts), efLineMat));
+
+      // Vacuum Level (E_vac) segmented coral-slate line
+      for (let d = -3; d <= 3; d++) {
+        const dash = new THREE.Mesh(evacDashGeo, matEvacDash);
+        dash.position.set(sx + d * 0.36, Z_EVAC, 0);
+        scene.add(dash);
+      }
+
+      // Per-station dynamic actors
+      const e1sMat = matCoreElectron.clone();
+      const a = {
+        sx,
+        e1sMat,
+        photonIn: createWavePhoton(NPG.amber),
+        e1s: new THREE.Mesh(sphereGeo, e1sMat),
+        e1sTrail: createDottedTrajectory(NPG.navy),
+        hole: new THREE.Mesh(holeGeo, matHoleRing),
+        lblPhotonIn: registerLabel('photon-in', '①', 'hν 入射'),
+        lblE1s: registerLabel('electron', '②', st.id === 'XAS' ? 'e⁻ 躍遷至導帶 CB' : 'e⁻ 擊飛至無窮遠'),
+        lblHole: registerLabel('hole', '', '1s 空穴', true)
+      };
+
+      a.e1s.castShadow = true;
+      a.hole.position.set(sx, Z_1S, 0);
+      a.hole.scale.setScalar(0.001);
+      scene.add(a.photonIn, a.e1s, a.e1sTrail, a.hole);
+
+      if (st.id === 'XPS') {
+        a.lblDetect = registerLabel('electron', '③', '偵測: 光電子 E_K');
+      } else if (st.id === 'AES') {
+        a.e2pDrop = new THREE.Mesh(sphereGeo, matStaticElec);
+        a.e2pDrop.scale.setScalar(0.92);
+        a.e2pDrop.castShadow = true;
+        a.e2pAuger = new THREE.Mesh(sphereGeo, matAugerElectron);
+        a.e2pAuger.castShadow = true;
+        a.augerTrail = createDottedTrajectory(NPG.teal);
+        a.lblDrop = registerLabel('electron', '③a', '2p 回填');
+        a.lblAuger = registerLabel('auger', '③b', '歐傑電子飛出');
+        scene.add(a.e2pDrop, a.e2pAuger, a.augerTrail);
+      } else if (st.id === 'XES') {
+        a.e2pDrop = new THREE.Mesh(sphereGeo, matStaticElec);
+        a.e2pDrop.scale.setScalar(0.92);
+        a.e2pDrop.castShadow = true;
+        a.photonOut = createWavePhoton(NPG.plum);
+        a.lblDrop = registerLabel('electron', '③a', '2p 回填');
+        a.lblPhotonOut = registerLabel('photon-out', '③b', '螢光光子 hν\'');
+        scene.add(a.e2pDrop, a.photonOut);
+      }
+
+      actors[st.id] = a;
+    });
+
+    // =========================================================================
+    // 7. 3-Stage Synchronized Animation Timeline (0.00 -> 1.00)
+    //    Stage 1: 0.00–0.32 (Absorption)
+    //    Stage 2: 0.32–0.65 (Transition / Ionization)
+    //    Stage 3: 0.65–1.00 (Relaxation & Signal)
+    // =========================================================================
+    const smooth = (t) => { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); };
+
+    function updateSceneByProgress(p) {
+      STATIONS.forEach(st => {
+        const a = actors[st.id];
+        const sx = a.sx;
+
+        // Reset active callouts
+        a.lblPhotonIn.active = false;
+        a.lblE1s.active = false;
+        a.lblHole.active = false;
+        if (a.lblDetect) a.lblDetect.active = false;
+        if (a.lblDrop) a.lblDrop.active = false;
+        if (a.lblAuger) a.lblAuger.active = false;
+        if (a.lblPhotonOut) a.lblPhotonOut.active = false;
+
+        // --- Stage 1 (0.00 - 0.32): Incident X-ray Photon hν ---
+        const pInStart = new THREE.Vector3(sx - 1.55, Z_EVAC + 1.35, 0.15);
+        const pInEnd   = new THREE.Vector3(sx, Z_1S, 0);
+        if (p < 0.32) {
+          const u = smooth(p / 0.32);
+          a.photonIn.visible = true;
+          a.photonIn.position.lerpVectors(pInStart, pInEnd, u);
+          a.photonIn.lookAt(pInEnd);
+          a.lblPhotonIn.active = u > 0.10 && u < 0.90;
+          a.lblPhotonIn.worldPos.copy(a.photonIn.position);
+        } else {
+          a.photonIn.visible = false;
+        }
+
+        // --- Stage 2 (0.32 - 0.65): Transition / Ionization ---
+        const eStart = new THREE.Vector3(sx, Z_1S, 0);
+        a.e1sMat.opacity = 1.0;
+
+        if (st.id === 'XAS') {
+          const eCB = new THREE.Vector3(sx, Z_CB, 0);
+          if (p < 0.32) {
+            a.e1s.position.copy(eStart);
+            a.e1s.visible = true;
+            a.e1sTrail.visible = false;
+            a.hole.scale.setScalar(0.001);
+          } else if (p < 0.65) {
+            const u = smooth((p - 0.32) / 0.33);
+            a.e1s.position.lerpVectors(eStart, eCB, u);
+            a.e1s.visible = true;
+            updateTrajectory(a.e1sTrail, eStart, eCB, u);
+            a.hole.scale.setScalar(Math.max(0.001, smooth((p - 0.32) / 0.08)));
+            a.lblE1s.active = u > 0.18;
+            a.lblE1s.worldPos.copy(a.e1s.position);
+            a.lblHole.active = u > 0.28;
+            a.lblHole.worldPos.set(sx, Z_1S, 0);
+          } else {
+            // Remains bound inside frosted CB (below E_vac)
+            a.e1s.position.copy(eCB);
+            a.e1s.visible = true;
+            a.e1sTrail.visible = false;
+            a.hole.scale.setScalar(1.0);
+            a.lblE1s.active = true;
+            a.lblE1s.worldPos.copy(eCB);
+            a.lblHole.active = true;
+            a.lblHole.worldPos.set(sx, Z_1S, 0);
+          }
+        } else {
+          // XPS / AES / XES: Primary 1s electron ejects past E_vac into infinity
+          const eInf = new THREE.Vector3(sx + 0.35, Z_INF, 0);
+          if (p < 0.32) {
+            a.e1s.position.copy(eStart);
+            a.e1s.visible = true;
+            a.e1sTrail.visible = false;
+            a.hole.scale.setScalar(0.001);
+          } else {
+            const u = smooth((p - 0.32) / 0.33);
+            a.e1s.position.lerpVectors(eStart, eInf, u);
+            a.e1s.visible = u < 0.99;
+            updateTrajectory(a.e1sTrail, eStart, eInf, u);
+
+            // Fade primary electron slightly once past E_vac in AES/XES to keep focus on Stage 3
+            if ((st.id === 'AES' || st.id === 'XES') && a.e1s.position.y > Z_EVAC) {
+              a.e1sMat.opacity = 0.42;
+            }
+
+            if (p < 0.65) {
+              a.lblE1s.active = u > 0.12 && u < 0.92;
+              a.lblE1s.worldPos.copy(a.e1s.position);
+            } else if (st.id === 'XPS') {
+              a.lblDetect.active = true;
+              a.lblDetect.worldPos.set(sx + 0.25, Z_EVAC + 0.9, 0);
+            }
+
+            // Core hole stays in XPS, vanishes in AES/XES when 2p fills it
+            const holeScale = (st.id === 'XPS' || p < 0.77)
+              ? Math.max(0.001, smooth((p - 0.32) / 0.08))
+              : Math.max(0.001, 1 - smooth((p - 0.77) / 0.06));
+            a.hole.scale.setScalar(holeScale);
+            if (holeScale > 0.45 && p >= 0.36) {
+              a.lblHole.active = true;
+              a.lblHole.worldPos.set(sx, Z_1S, 0);
+            }
+          }
+        }
+
+        // --- Stage 3 (0.65 - 1.00): Relaxation & Signal ---
+        if (st.id === 'AES') {
+          const dropStart = new THREE.Vector3(sx - 0.48, Z_2P, 0);
+          const dropEnd   = new THREE.Vector3(sx, Z_1S, 0);
+          const augStart  = new THREE.Vector3(sx + 0.48, Z_2P, 0);
+          const augEnd    = new THREE.Vector3(sx + 0.75, Z_INF, 0);
+
+          if (p < 0.65) {
+            a.e2pDrop.position.copy(dropStart);
+            a.e2pAuger.position.copy(augStart);
+            a.e2pAuger.visible = true;
+            a.augerTrail.visible = false;
+          } else {
+            const uDrop = smooth((p - 0.65) / 0.16);
+            a.e2pDrop.position.lerpVectors(dropStart, dropEnd, uDrop);
+            if (uDrop > 0.05 && uDrop < 0.92) {
+              a.lblDrop.active = true;
+              a.lblDrop.worldPos.copy(a.e2pDrop.position);
+            }
+
+            const uAug = smooth((p - 0.73) / 0.26);
+            a.e2pAuger.position.lerpVectors(augStart, augEnd, uAug);
+            a.e2pAuger.visible = uAug < 0.99;
+            updateTrajectory(a.augerTrail, augStart, augEnd, uAug);
+            if (uAug > 0.10 && uAug < 0.92) {
+              a.lblAuger.active = true;
+              a.lblAuger.worldPos.copy(a.e2pAuger.position);
+            }
+          }
+        } else if (st.id === 'XES') {
+          const dropStart = new THREE.Vector3(sx - 0.48, Z_2P, 0);
+          const dropEnd   = new THREE.Vector3(sx, Z_1S, 0);
+          const outStart  = new THREE.Vector3(sx, Z_1S, 0);
+          const outEnd    = new THREE.Vector3(sx + 2.2, Z_EVAC + 1.2, 0.15);
+
+          if (p < 0.65) {
+            a.e2pDrop.position.copy(dropStart);
+            a.photonOut.visible = false;
+          } else {
+            const uDrop = smooth((p - 0.65) / 0.16);
+            a.e2pDrop.position.lerpVectors(dropStart, dropEnd, uDrop);
+            if (uDrop > 0.05 && uDrop < 0.92) {
+              a.lblDrop.active = true;
+              a.lblDrop.worldPos.copy(a.e2pDrop.position);
+            }
+
+            const uOut = smooth((p - 0.75) / 0.24);
+            a.photonOut.visible = uOut > 0.02 && uOut < 0.99;
+            a.photonOut.position.lerpVectors(outStart, outEnd, uOut);
+            a.photonOut.lookAt(outEnd);
+            if (uOut > 0.10 && uOut < 0.92) {
+              a.lblPhotonOut.active = true;
+              a.lblPhotonOut.worldPos.copy(a.photonOut.position);
+            }
+          }
+        }
+      });
+    }
+
+    // Project active 3D callout positions to 2D screen coordinates
+    const projV = new THREE.Vector3();
+    function updateProjectedLabels() {
+      if (!state.showLabels) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      for (let i = 0; i < trackedLabels.length; i++) {
+        const item = trackedLabels[i];
+        if (!item.active) {
+          item.el.classList.remove('visible');
+          continue;
+        }
+        projV.copy(item.worldPos).project(camera);
+        if (projV.z > 1) {
+          item.el.classList.remove('visible');
+          continue;
+        }
+        item.el.style.left = `${((projV.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+        item.el.style.top = `${((-projV.y * 0.5 + 0.5) * h).toFixed(1)}px`;
+        item.el.classList.add('visible');
+      }
+    }
+
+    // =========================================================================
+    // 8. UI Controls & Event Listeners
+    // =========================================================================
+    const stepTabs = document.querySelectorAll('.step-tab');
+    const stepCaption = document.getElementById('stepCaption');
+    const scrubber = document.getElementById('scrubber');
+    const timeReadout = document.getElementById('timeReadout');
+    const btnPlay = document.getElementById('btnPlay');
+    const playIcon = document.getElementById('playIcon');
+    const playText = document.getElementById('playText');
+
+    function getStepIndex(p) {
+      if (p < 0.32) return 0;
+      if (p < 0.65) return 1;
+      return 2;
+    }
+
+    function syncStepUI() {
+      const idx = getStepIndex(state.progress);
+      stepTabs.forEach((b, i) => b.classList.toggle('active', i === idx));
+      stepCaption.innerHTML = STEP_CAPTIONS[idx];
+      scrubber.value = state.progress.toFixed(3);
+      timeReadout.textContent = `${Math.round(state.progress * 100)}%`;
+    }
+
+    function setPlaying(flag) {
+      state.playing = flag;
+      playIcon.textContent = flag ? '❚❚' : '▶';
+      playText.textContent = flag ? '暫停' : '播放';
+    }
+
+    function jumpToStep(idx) {
+      const targets = [0.16, 0.49, 0.84];
+      state.progress = targets[Math.max(0, Math.min(2, idx))];
+      setPlaying(false);
+      syncStepUI();
+    }
+
+    btnPlay.addEventListener('click', () => setPlaying(!state.playing));
+    document.getElementById('btnPrev').addEventListener('click', () => jumpToStep((getStepIndex(state.progress) + 2) % 3));
+    document.getElementById('btnNext').addEventListener('click', () => jumpToStep((getStepIndex(state.progress) + 1) % 3));
+
+    stepTabs.forEach(tab => {
+      tab.addEventListener('click', () => jumpToStep(parseInt(tab.dataset.step, 10)));
+    });
+
+    scrubber.addEventListener('input', (e) => {
+      setPlaying(false);
+      state.progress = parseFloat(e.target.value);
+      syncStepUI();
+    });
+
+    // Camera Focus Presets
+    const camSwitcher = document.getElementById('camSwitcher');
+    camSwitcher.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cam-btn');
+      if (!btn) return;
+      camSwitcher.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const preset = CAM_PRESETS[btn.dataset.focus];
+      if (preset) {
+        state.flyPos.copy(preset.pos);
+        state.flyTarget.copy(preset.target);
+        state.flyActive = true;
+      }
+    });
+
+    // Floating Callout Toggle
+    const btnToggleLabels = document.getElementById('btnToggleLabels');
+    btnToggleLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      labelsLayer.classList.toggle('hidden-labels', !state.showLabels);
+      btnToggleLabels.classList.toggle('off', !state.showLabels);
+      btnToggleLabels.textContent = state.showLabels ? '浮動標註：開' : '浮動標註：關';
+    });
+
+    // Collapsible Drawer (+ / −)
+    const drawer = document.getElementById('infoDrawer');
+    const drawerTrigger = document.getElementById('drawerTrigger');
+    const toggleSym = document.getElementById('toggleSym');
+    drawerTrigger.addEventListener('click', () => {
+      const open = drawer.classList.toggle('open');
+      drawerTrigger.setAttribute('aria-expanded', String(open));
+      toggleSym.textContent = open ? '−' : '+';
+    });
+
+    window.addEventListener('resize', () => {
+      const w = container.clientWidth, h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    // =========================================================================
+    // 9. Main Render Loop (Clean, Crisp 60fps)
+    // =========================================================================
+    let lastNow = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+
+      if (state.playing) {
+        state.progress = (state.progress + dt / state.duration) % 1.0;
+        syncStepUI();
+      }
+
+      if (state.flyActive) {
+        camera.position.lerp(state.flyPos, 0.08);
+        controls.target.lerp(state.flyTarget, 0.08);
+        if (camera.position.distanceTo(state.flyPos) < 0.04) state.flyActive = false;
+      }
+
+      controls.update();
+      updateSceneByProgress(state.progress);
+      renderer.render(scene, camera);
+      updateProjectedLabels();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+
+    syncStepUI();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
