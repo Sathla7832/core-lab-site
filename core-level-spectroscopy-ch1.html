@@ -664,9 +664,14 @@
       XES: { pos: new THREE.Vector3( 6.0, 3.9, 10.2), target: new THREE.Vector3( 5.4, 3.4, 0.0) }
     };
 
+    const energyMath = (tex, fallback) => window.katex
+      ? window.katex.renderToString(tex, {throwOnError:true})
+      : fallback;
+    const vacMath = energyMath(String.raw`E_{\mathrm{vac}}`, '<i>E</i><sub>vac</sub>');
+    const kineticMath = energyMath(String.raw`E_{\mathrm{K}}`, '<i>E</i><sub>K</sub>');
     const STEP_CAPTIONS = [
       '<strong>步驟 ① 入射激發</strong>：入射 X 光波包 hν 擊中 1s 內層電子並被吸收，於 1s 形成空穴。',
-      '<strong>步驟 ② 躍遷 / 游離</strong>：XPS / AES / XES 將電子擊飛至無窮遠 (> E_vac)；XAS 則躍遷並停留在導帶未佔據態 (CB)。',
+      '<strong>步驟 ② 躍遷 / 游離</strong>：XPS / AES / XES 的初始電子飛出樣品（能量高於 '+vacMath+'）；本圖的 XAS 電子躍遷到導帶中的未佔據態。',
       '<strong>步驟 ③ 弛豫與訊號</strong>：2p 電子回填 1s 空穴；AES 無輻射射出歐傑電子至無窮遠，XES 則放出螢光光子 hν\'。'
     ];
 
@@ -886,9 +891,9 @@
     // 6. Build Left Energy Axis & 4 Side-by-Side Stations
     // =========================================================================
     [
-      { t: 'E_vac (無窮遠)', y: Z_EVAC, c: '#B85D55' },
+      { t: '真空能階', math: 'vac', y: Z_EVAC, c: '#B85D55' },
       { t: 'CB 導帶 (未佔據)', y: Z_CB, c: '#476A7C' },
-      { t: 'E_F', y: Z_EF, c: '#64748B' },
+      { t: '費米能階', math: 'fermi', y: Z_EF, c: '#64748B' },
       { t: 'VB 價帶 (已佔據)', y: Z_VB, c: '#8F624C' },
       { t: '2p', y: Z_2P, c: '#475569' },
       { t: '1s', y: Z_1S, c: '#1E293B' }
@@ -896,6 +901,15 @@
       const sp = createEditorialSprite(lb.t, lb.c, 30, 320, 56, 'right');
       sp.position.set(-8.15, lb.y, 0);
       scene.add(sp);
+      if(lb.math){
+        // The transparent textures are typeset from the same LaTeX as the 2D diagram.
+        new THREE.TextureLoader().load('assets/images/core-level-'+lb.math+'.svg', tex=>{
+          tex.colorSpace=THREE.SRGBColorSpace;
+          const label=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
+          const h=.28, w=h*tex.image.width/tex.image.height;
+          label.scale.set(w,h,1); label.position.set(-7.25-w/2,lb.y+.28,0);scene.add(label);
+        });
+      }
     });
 
     // Shared geometries
@@ -978,7 +992,7 @@
       scene.add(a.photonIn, a.e1s, a.e1sTrail, a.hole);
 
       if (st.id === 'XPS') {
-        a.lblDetect = registerLabel('electron', '③', '偵測: 光電子 E_K');
+        a.lblDetect = registerLabel('electron', '③', '偵測：光電子動能 '+kineticMath);
       } else if (st.id === 'AES') {
         a.e2pDrop = new THREE.Mesh(sphereGeo, matStaticElec);
         a.e2pDrop.scale.setScalar(0.92);
@@ -1211,7 +1225,10 @@
     function syncStepUI() {
       const idx = getStepIndex(state.progress);
       stepTabs.forEach((b, i) => b.classList.toggle('active', i === idx));
-      stepCaption.innerHTML = STEP_CAPTIONS[idx];
+      if(stepCaption.dataset.step!==String(idx)){
+        stepCaption.dataset.step=String(idx);
+        stepCaption.innerHTML=STEP_CAPTIONS[idx];
+      }
       scrubber.value = state.progress.toFixed(3);
       timeReadout.textContent = `${Math.round(state.progress * 100)}%`;
     }

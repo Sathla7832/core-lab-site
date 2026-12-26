@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1140" height="408" viewBox="0 0 1140 408" role="img" aria-labelledby="title desc"><title id="title">內層電子光譜的四種能階路徑</title><desc id="desc">XPS 量直接飛出的光電子；AES 量電子補位時推出的另一顆電子；XAS 掃描入射光能量看吸收，本圖畫的是躍遷到未佔據態；XES 量電子補位時放出的光子。</desc><defs><marker id="el" orient="auto" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8.5" refY="5"><path d="M0 0 L9 5 L0 10 L2 5 Z" fill="#31598d"/></marker><marker id="light" orient="auto" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8.5" refY="5"><path d="M0 0 L9 5 L0 10 L2 5 Z" fill="#a85515"/></marker><marker id="axis" orient="auto" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8.5" refY="5"><path d="M0 0 L9 5 L0 10 L2 5 Z" fill="#516777"/></marker><symbol id="vac" viewBox="0 0 17 9"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="vac-figure_1">
+  
+  <g id="vac-text_1">
+   <!-- $E_{\mathrm{vac}}$ -->
+   <g style="fill: #203c50" transform="translate(0 7) scale(0.1 -0.1)">
+    <defs>
+     <path id="vac-STIXGeneral-Italic-28" d="M 4058 4179 
+L 3859 3194 
+L 3718 3206 
+Q 3738 3366 3738 3501 
+Q 3738 3789 3501 3878 
+Q 3264 3968 2509 3968 
+Q 2240 3968 2157 3939 
+Q 2074 3910 2042 3802 
+L 1619 2310 
+L 2118 2310 
+Q 2541 2310 2681 2412 
+Q 2822 2515 3008 2931 
+L 3123 2906 
+L 2688 1421 
+L 2560 1453 
+Q 2605 1651 2605 1786 
+Q 2605 1939 2560 1984 
+Q 2451 2080 2061 2080 
+L 1562 2080 
+L 1357 1363 
+Q 1126 550 1126 429 
+Q 1126 211 1632 211 
+Q 2458 211 2931 461 
+Q 3174 589 3533 1088 
+L 3635 1037 
+L 3238 0 
+L -6 0 
+L -6 102 
+Q 269 154 352 227 
+Q 435 301 512 576 
+L 1299 3405 
+Q 1370 3642 1370 3814 
+Q 1370 3942 1270 3996 
+Q 1171 4051 877 4077 
+L 877 4179 
+L 4058 4179 
+z
+" transform="scale(0.015625)"/>
+     <path id="vac-STIXGeneral-Regular-59" d="M 3053 2880 
+L 3053 2784 
+Q 2906 2771 2835 2688 
+Q 2765 2605 2637 2285 
+L 1818 230 
+Q 1690 -90 1638 -90 
+Q 1587 -90 1523 77 
+Q 1510 96 1497 141 
+Q 1485 186 1472 211 
+L 704 2048 
+Q 499 2534 403 2652 
+Q 307 2771 122 2784 
+L 122 2880 
+L 1376 2880 
+L 1376 2784 
+Q 1210 2771 1146 2732 
+Q 1082 2694 1082 2611 
+Q 1082 2509 1139 2368 
+L 1792 730 
+L 2426 2387 
+Q 2464 2483 2464 2579 
+Q 2464 2758 2163 2784 
+L 2163 2880 
+L 3053 2880 
+z
+" transform="scale(0.015625)"/>
+     <path id="vac-STIXGeneral-Regular-44" d="M 2829 422 
+L 2829 243 
+Q 2586 -64 2253 -64 
+Q 1888 -64 1843 403 
+L 1837 403 
+Q 1427 -64 909 -64 
+Q 608 -64 422 112 
+Q 237 288 237 602 
+Q 237 1050 685 1350 
+Q 992 1555 1837 1869 
+L 1837 2214 
+Q 1837 2502 1699 2646 
+Q 1562 2790 1338 2790 
+Q 1146 2790 1018 2697 
+Q 890 2605 890 2477 
+Q 890 2419 909 2348 
+Q 928 2278 928 2208 
+Q 928 2112 841 2029 
+Q 755 1946 634 1946 
+Q 525 1946 441 2029 
+Q 358 2112 358 2240 
+Q 358 2547 685 2752 
+Q 986 2944 1421 2944 
+Q 1939 2944 2176 2656 
+Q 2291 2522 2323 2384 
+Q 2355 2246 2355 1946 
+L 2355 723 
+Q 2355 301 2554 301 
+Q 2682 301 2829 422 
+z
+M 1837 813 
+L 1837 1715 
+Q 1248 1510 1018 1293 
+Q 800 1094 800 800 
+Q 800 557 921 432 
+Q 1043 307 1242 307 
+Q 1453 307 1613 410 
+Q 1747 506 1792 589 
+Q 1837 672 1837 813 
+z
+" transform="scale(0.015625)"/>
+     <path id="vac-STIXGeneral-Regular-46" d="M 2547 998 
+L 2637 941 
+Q 2362 403 2112 205 
+Q 1786 -64 1376 -64 
+Q 845 -64 502 336 
+Q 160 736 160 1357 
+Q 160 2170 698 2618 
+Q 1094 2944 1562 2944 
+Q 1965 2944 2256 2749 
+Q 2547 2554 2547 2285 
+Q 2547 2176 2457 2096 
+Q 2368 2016 2246 2016 
+Q 2022 2016 1939 2310 
+L 1901 2451 
+Q 1850 2630 1773 2694 
+Q 1696 2758 1523 2758 
+Q 1133 2758 893 2451 
+Q 653 2144 653 1645 
+Q 653 1094 928 745 
+Q 1203 397 1645 397 
+Q 1920 397 2118 528 
+Q 2317 659 2547 998 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#vac-STIXGeneral-Italic-28" transform="translate(0 0.703125)"/>
+    <use xlink:href="#vac-STIXGeneral-Regular-59" transform="translate(61.099945 -14.296875) scale(0.7)"/>
+    <use xlink:href="#vac-STIXGeneral-Regular-44" transform="translate(96.099913 -14.296875) scale(0.7)"/>
+    <use xlink:href="#vac-STIXGeneral-Regular-46" transform="translate(127.179887 -14.296875) scale(0.7)"/>
+   </g>
+  </g>
+ </g>
+</symbol><symbol id="fermi" viewBox="0 0 11 9"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="fermi-figure_1">
+  
+  <g id="fermi-text_1">
+   <!-- $E_{\mathrm{F}}$ -->
+   <g style="fill: #203c50" transform="translate(0 7) scale(0.1 -0.1)">
+    <defs>
+     <path id="fermi-STIXGeneral-Italic-28" d="M 4058 4179 
+L 3859 3194 
+L 3718 3206 
+Q 3738 3366 3738 3501 
+Q 3738 3789 3501 3878 
+Q 3264 3968 2509 3968 
+Q 2240 3968 2157 3939 
+Q 2074 3910 2042 3802 
+L 1619 2310 
+L 2118 2310 
+Q 2541 2310 2681 2412 
+Q 2822 2515 3008 2931 
+L 3123 2906 
+L 2688 1421 
+L 2560 1453 
+Q 2605 1651 2605 1786 
+Q 2605 1939 2560 1984 
+Q 2451 2080 2061 2080 
+L 1562 2080 
+L 1357 1363 
+Q 1126 550 1126 429 
+Q 1126 211 1632 211 
+Q 2458 211 2931 461 
+Q 3174 589 3533 1088 
+L 3635 1037 
+L 3238 0 
+L -6 0 
+L -6 102 
+Q 269 154 352 227 
+Q 435 301 512 576 
+L 1299 3405 
+Q 1370 3642 1370 3814 
+Q 1370 3942 1270 3996 
+Q 1171 4051 877 4077 
+L 877 4179 
+L 4058 4179 
+z
+" transform="scale(0.015625)"/>
+     <path id="fermi-STIXGeneral-Regular-29" d="M 3494 3322 
+L 3334 3322 
+Q 3264 3757 3094 3875 
+Q 2925 3994 2349 3994 
+L 1504 3994 
+Q 1370 3994 1328 3946 
+Q 1286 3898 1286 3744 
+L 1286 2355 
+L 2195 2355 
+Q 2598 2355 2736 2470 
+Q 2874 2586 2918 2963 
+L 3066 2963 
+L 3066 1472 
+L 2918 1472 
+Q 2880 1862 2745 1977 
+Q 2611 2093 2195 2093 
+L 1286 2093 
+L 1286 717 
+Q 1286 352 1392 246 
+Q 1498 141 1869 122 
+L 1869 0 
+L 70 0 
+L 70 122 
+Q 435 147 534 259 
+Q 634 371 634 787 
+L 634 3526 
+Q 634 3878 538 3984 
+Q 442 4090 77 4115 
+L 77 4237 
+L 3462 4237 
+L 3494 3322 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#fermi-STIXGeneral-Italic-28" transform="translate(0 0.703125)"/>
+    <use xlink:href="#fermi-STIXGeneral-Regular-29" transform="translate(61.099945 -14.296875) scale(0.7)"/>
+   </g>
+  </g>
+ </g>
+</symbol></defs><style>text{font-family:"Microsoft JhengHei","PingFang TC",Arial,sans-serif}.el,.light,.axis{fill:none;stroke-width:2.7;stroke-linecap:round}.el{stroke:#31598d}.light{stroke:#a85515}.axis{stroke:#516777;stroke-width:1.4}</style><rect width="1140" height="408" fill="#fff"/><text x="12" y="31" font-size="16" fill="#203c50" font-weight="400" text-anchor="start">能量</text><path d="M30 321 L30 49" class="axis" marker-end="url(#axis)"/><use href="#vac" x="53" y="115" width="37.78" height="20"/><use href="#fermi" x="53" y="181" width="24.44" height="20"/><text x="52" y="153" font-size="14" fill="#203c50" font-weight="400" text-anchor="start">真空能階</text><text x="52" y="181" font-size="14" fill="#203c50" font-weight="400" text-anchor="start">未佔據態</text><text x="52" y="221" font-size="14" fill="#203c50" font-weight="400" text-anchor="start">費米能階</text><text x="52" y="264" font-size="14" fill="#203c50" font-weight="400" text-anchor="start">較外層</text><text x="52" y="324" font-size="14" fill="#203c50" font-weight="400" text-anchor="start">內層</text><text x="160" y="34" font-size="26" fill="#203c50" font-weight="700" text-anchor="start">XPS</text><text x="160" y="61" font-size="15" fill="#516777" font-weight="400" text-anchor="start">X 光直接打出電子</text><path d="M157 140h225" stroke="#a5b5bf" stroke-width="1.4" stroke-dasharray="5 5"/><path d="M157 176h225" stroke="#a5b5bf" stroke-width="1.4"/><path d="M157 209h225" stroke="#a5b5bf" stroke-width="1.4" stroke-dasharray="5 5"/><path d="M157 259h225" stroke="#a5b5bf" stroke-width="1.4"/><path d="M157 318h225" stroke="#a5b5bf" stroke-width="1.4"/><text x="159" y="293" font-size="14" fill="#a85515" font-weight="400" text-anchor="start">入射</text><polyline points="160.00,302.00 160.75,303.73 161.59,305.06 162.60,305.73 163.80,305.61 165.16,304.81 166.62,303.62 168.09,302.44 169.45,301.64 170.65,301.52 171.66,302.19 172.50,303.52 173.25,305.25 174.00,306.98 174.84,308.31 175.85,308.98 177.05,308.86 178.41,308.06 179.88,306.88 181.34,305.69 182.70,304.89 183.90,304.77 184.91,305.44 185.75,306.77 186.50,308.50 187.25,310.23 188.09,311.56 189.10,312.23 190.30,312.11 191.66,311.31 193.12,310.12 194.59,308.94 195.95,308.14 197.15,308.02 198.16,308.69 199.00,310.02 199.75,311.75 200.50,313.48 201.34,314.81 202.35,315.48 203.55,315.36 204.91,314.56 206.38,313.38 207.84,312.19 209.20,311.39 210.40,311.27 211.41,311.94 212.25,313.27 213.00,315.00" class="light" marker-end="url(#light)"/><path d="M222 318 L222 101" class="el" marker-end="url(#el)"/><circle cx="222" cy="318" r="4.8" fill="#31598d" stroke="#31598d" stroke-width="2"/><text x="234" y="110" font-size="16" fill="#31598d" font-weight="600" text-anchor="start">光電子飛出</text><rect x="155" y="351" width="232" height="40" rx="6" fill="#edf3f6"/><text x="271" y="376" font-size="15" fill="#203c50" font-weight="700" text-anchor="middle">量光電子的動能</text><text x="406" y="34" font-size="26" fill="#203c50" font-weight="700" text-anchor="start">AES</text><text x="406" y="61" font-size="15" fill="#516777" font-weight="400" text-anchor="start">X 光造洞（也可用電子束）</text><path d="M403 140h225" stroke="#a5b5bf" stroke-width="1.4" stroke-dasharray="5 5"/><path d="M403 176h225" stroke="#a5b5bf" stroke-width="1.4"/><path d="M403 209h225" stroke="#a5b5bf" stroke-width="1.4" stroke-dasharray="5 5"/><path d="M403 259h225" stroke="#a5b5bf" stroke-width="1.4"/><path d="M403 318h225" stroke="#a5b5bf" stroke-width="1.4"/><text x="405" y="293" font-size="14" fill="#a85515" font-weight="400" text-anchor="start">入射</text><polyline points="406.00,302.00 406.75,303.73 407.59,305.06 408.60,305.73 409.80,305.61 411.16,304.81 412.62,303.62 414.09,302.44 415.45,301.64 416.65,301.52 417.66,302.19 418.50,303.52 419.25,305.25 420.00,306.98 420.84,308.31 421.85,308.98 423.05,308.86 424.41,308.06 425.88,306.88 427.34,305.69 428.70,304.89 429.90,304.77 430.91,305.44 431.75,306.77 432.50,308.50 433.25,310.23 434.09,311.56 435.10,312.23 436.30,312.11 437.66,311.31 439.12,310.12 440.59,308.94 441.95,308.14 443.15,308.02 444.16,308.69 445.00,310.02 445.75,311.75 446.50,313.48 447.34,314.81 448.35,315.48 449.55,315.36 450.91,314.56 452.38,313.38 453.84,312.19 455.20,311.39 456.40,311.27 457.41,311.94 458.25,313.27 459.00,315.00" class="light" marker-end="url(#light)"/><path d="M470 259 L470 311" class="el" marker-end="url(#el)"/><circle cx="470" cy="259" r="4.8" fill="#31598d" stroke="#31598d" stroke-width="2"/><circle cx="470" cy="318" r="4.8" fill="white" stroke="#31598d" stroke-width="2"/><text x="484" y="278" font-size="15" fill="#31598d" font-weight="400" text-anchor="start">補位</text><path d="M546 259 L546 101" class="el" marker-end="url(#el)"/><circle cx="546" cy="259" r="4.8" fill="#31598d" stroke="#31598d" stroke-width="2"/><text x="530" y="91" font-size="15" fill="#31598d" font-weight="600" text-anchor="start">另一電子飛出</text><rect x="401" y="351" width="232" height="40" rx="6" fill="#edf3f6"/><text x="517" y="376" font-size="15" fill="#203c50" font-weight="700" text-anchor="middle">量歐傑電子的動能</text><text x="652" y="34" font-size="26" fill="#203c50" font-weight="700" text-anchor="start">XAS</text><text x="652" y="61" font-size="15" fill="#516777" font-weight="400" text-anchor="start">掃描入射 X 光能量</text><path d="M649 140h225" stroke="#a5b5bf" stroke-width="1.4" stroke-dasharray="5 5"/><path d="M649 176h225" stroke="#a5b5bf" stroke-width="1.4"/><path d="M649 209h225" stroke="#a5b5bf" stroke-width="1.4" stroke-dasharray="5 5"/><path d="M649 259h225" stroke="#a5b5bf" stroke-width="1.4"/><path d="M649 318h225" stroke="#a5b5bf" stroke-width="1.4"/><text x="651" y="293" font-size="14" fill="#a85515" font-weight="400" text-anchor="start">入射</text><polyline points="652.00,302.00 652.75,303.73 653.59,305.06 654.60,305.73 655.80,305.61 657.16,304.81 658.62,303.62 660.09,302.44 661.45,301.64 662.65,301.52 663.66,302.19 664.50,303.52 665.25,305.25 666.00,306.98 666.84,308.31 667.85,308.98 669.05,308.86 670.41,308.06 671.88,306.88 673.34,305.69 674.70,304.89 675.90,304.77 676.91,305.44 677.75,306.77 678.50,308.50 679.25,310.23 680.09,311.56 681.10,312.23 682.30,312.11 683.66,311.31 685.12,310.12 686.59,308.94 687.95,308.14 689.15,308.02 690.16,308.69 691.00,310.02 691.75,311.75 692.50,313.48 693.34,314.81 694.35,315.48 695.55,315.36 696.91,314.56 698.38,313.38 699.84,312.19 701.20,311.39 702.40,311.27 703.41,311.94 704.25,313.27 705.00,315.00" class="light" marker-end="url(#light)"/><path d="M714 318 L714 176" class="el" marker-end="url(#el)"/><circle cx="714" cy="318" r="4.8" fill="#31598d" stroke="#31598d" stroke-width="2"/><text x="726" y="166" font-size="16" fill="#31598d" font-weight="600" text-anchor="start">進入空態</text><rect x="647" y="351" width="232" height="40" rx="6" fill="#edf3f6"/><text x="763" y="376" font-size="15" fill="#203c50" font-weight="700" text-anchor="middle">量吸收強度隨入射能量的變化</text><text x="898" y="34" font-size="26" fill="#203c50" font-weight="700" text-anchor="start">XES</text><text x="898" y="61" font-size="15" fill="#516777" font-weight="400" text-anchor="start">X 光先打出內層電子</text><path d="M895 140h225" stroke="#a5b5bf" stroke-width="1.4" stroke-dasharray="5 5"/><path d="M895 176h225" stroke="#a5b5bf" stroke-width="1.4"/><path d="M895 209h225" stroke="#a5b5bf" stroke-width="1.4" stroke-dasharray="5 5"/><path d="M895 259h225" stroke="#a5b5bf" stroke-width="1.4"/><path d="M895 318h225" stroke="#a5b5bf" stroke-width="1.4"/><text x="897" y="293" font-size="14" fill="#a85515" font-weight="400" text-anchor="start">入射</text><polyline points="898.00,302.00 898.75,303.73 899.59,305.06 900.60,305.73 901.80,305.61 903.16,304.81 904.62,303.62 906.09,302.44 907.45,301.64 908.65,301.52 909.66,302.19 910.50,303.52 911.25,305.25 912.00,306.98 912.84,308.31 913.85,308.98 915.05,308.86 916.41,308.06 917.88,306.88 919.34,305.69 920.70,304.89 921.90,304.77 922.91,305.44 923.75,306.77 924.50,308.50 925.25,310.23 926.09,311.56 927.10,312.23 928.30,312.11 929.66,311.31 931.12,310.12 932.59,308.94 933.95,308.14 935.15,308.02 936.16,308.69 937.00,310.02 937.75,311.75 938.50,313.48 939.34,314.81 940.35,315.48 941.55,315.36 942.91,314.56 944.38,313.38 945.84,312.19 947.20,311.39 948.40,311.27 949.41,311.94 950.25,313.27 951.00,315.00" class="light" marker-end="url(#light)"/><path d="M962 259 L962 311" class="el" marker-end="url(#el)"/><circle cx="962" cy="259" r="4.8" fill="#31598d" stroke="#31598d" stroke-width="2"/><circle cx="962" cy="318" r="4.8" fill="white" stroke="#31598d" stroke-width="2"/><text x="906" y="278" font-size="15" fill="#31598d" font-weight="400" text-anchor="start">補位</text><polyline points="967.00,298.00 968.61,298.87 970.04,299.38 971.16,299.27 971.92,298.45 972.37,296.99 972.64,295.18 972.90,293.37 973.35,291.92 974.11,291.09 975.23,290.98 976.66,291.49 978.27,292.36 979.88,293.24 981.31,293.75 982.43,293.64 983.19,292.81 983.64,291.36 983.91,289.55 984.18,287.73 984.63,286.28 985.39,285.45 986.50,285.34 987.94,285.86 989.55,286.73 991.16,287.60 992.59,288.11 993.71,288.00 994.46,287.17 994.91,285.72 995.18,283.91 995.45,282.10 995.90,280.65 996.66,279.82 997.78,279.71 999.21,280.22 1000.82,281.09 1002.43,281.96 1003.86,282.48 1004.98,282.37 1005.74,281.54 1006.19,280.08 1006.45,278.27 1006.72,276.46 1007.17,275.01 1007.93,274.18 1009.05,274.07 1010.48,274.58 1012.09,275.45 1013.70,276.33 1015.13,276.84 1016.25,276.73 1017.01,275.90 1017.46,274.45 1017.73,272.64 1018.00,270.83 1018.44,269.37 1019.20,268.54 1020.32,268.43 1021.75,268.95 1023.36,269.82 1024.97,270.69 1026.40,271.20 1027.52,271.09 1028.28,270.26 1028.73,268.81 1029.00,267.00 1029.27,265.19 1029.72,263.74 1030.48,262.91 1031.60,262.80 1033.03,263.31 1034.64,264.18 1036.25,265.05 1037.68,265.57 1038.80,265.46 1039.56,264.63 1040.00,263.17 1040.27,261.36 1040.54,259.55 1040.99,258.10 1041.75,257.27 1042.87,257.16 1044.30,257.67 1045.91,258.55 1047.52,259.42 1048.95,259.93 1050.07,259.82 1050.83,258.99 1051.28,257.54 1051.55,255.73 1051.81,253.92 1052.26,252.46 1053.02,251.63 1054.14,251.52 1055.57,252.04 1057.18,252.91 1058.79,253.78 1060.22,254.29 1061.34,254.18 1062.10,253.35 1062.55,251.90 1062.82,250.09 1063.09,248.28 1063.54,246.83 1064.29,246.00 1065.41,245.89 1066.84,246.40 1068.45,247.27 1070.06,248.14 1071.50,248.66 1072.61,248.55 1073.37,247.72 1073.82,246.27 1074.09,244.45 1074.36,242.64 1074.81,241.19 1075.57,240.36 1076.69,240.25 1078.12,240.76 1079.73,241.64 1081.34,242.51 1082.77,243.02 1083.89,242.91 1084.65,242.08 1085.10,240.63 1085.36,238.82 1085.63,237.01 1086.08,235.55 1086.84,234.73 1087.96,234.62 1089.39,235.13 1091.00,236.00" class="light" marker-end="url(#light)"/><text x="1016" y="233" font-size="15" fill="#a85515" font-weight="600" text-anchor="start">放出 X 光</text><rect x="893" y="351" width="232" height="40" rx="6" fill="#edf3f6"/><text x="1009" y="376" font-size="15" fill="#203c50" font-weight="700" text-anchor="middle">量發射 X 光的能量分布</text></svg>

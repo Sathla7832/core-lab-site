@@ -77,6 +77,14 @@
 .spectra-table td:nth-child(2){width:22%}
 .spectra-table td:nth-child(3){width:33%}
 .spectra-guide .spectra-prompt{margin:12px 0 0}
+.energy-paths{margin:20px 0 4px}
+.energy-paths figcaption{line-height:1.6;margin:0 0 8px}
+.energy-paths figcaption strong{display:block;font-size:1.18rem;color:#163c58}
+.energy-paths-scroll{overflow-x:auto;border:1px solid #cfdae1;border-radius:8px;background:white}
+.energy-paths-scroll img{display:block;width:100%;min-width:920px;height:auto}
+.energy-paths small{display:block;color:#40586a;margin-top:6px}
+.energy-swipe{display:none}
+@media(max-width:990px){.energy-swipe{display:inline}}
 .spectra-mobile-label{display:none}
 @media(max-width:700px){
  .spectra-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -168,6 +176,11 @@
         </tbody>
       </table>
       <p class="spectra-prompt"><strong>看 3D 動畫時：</strong>先比較 AES 和 XES：兩者都有電子補位，但一個放出電子，一個放出光子。再比較 XAS 和 XES：前者看樣品吸收的光，後者看樣品放出的光。</p>
+      <figure class="energy-paths" id="spectroscopy-energy-paths">
+        <figcaption><strong>沿著箭頭讀能階：哪個訊號進入偵測器？</strong>藍色直箭頭是電子，橘色波浪箭頭是光子；實心點是電子的起點，空心點是待填補的空穴。<span class="energy-swipe">小螢幕可左右滑動看四欄。</span></figcaption>
+        <div class="energy-paths-scroll" role="region" aria-label="四種光譜的能階圖，可橫向捲動" tabindex="0"><img src="assets/images/core-level-paths.svg" alt="四欄共用向上的能量軸。XPS：光使內層電子飛出真空能階，量它的動能。AES：電子補洞，把另一顆電子推出，量後者動能。XAS：電子升到未佔據態，量吸收隨入射能量的變化。XES：電子補洞放出光子，量發射光譜。" width="1140" height="408"></div>
+        <small>能階間距非按比例。AES、XES 畫的是造洞後的補位過程，省略先飛出的電子；XAS 只畫其中一種可能的終態。</small>
+      </figure>
     </div>
     <iframe id="spectroscopy-lesson" data-src="core-level-spectroscopy-ch1.html" title="Ch 1 簡介：XPS、AES、XAS、XES 的 3D 機制對照" style="height:clamp(540px,78vh,900px)"></iframe>
   </section>
