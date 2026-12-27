@@ -85,6 +85,13 @@
 .energy-paths-scroll img{display:block;width:100%;min-width:920px;height:auto}
 .energy-paths small{display:block;color:#40586a;margin-top:6px}
 .energy-swipe{display:none}
+#overview-reference{padding:16px clamp(12px,2vw,28px) 24px;line-height:1.6}
+#overview-reference h2{font-size:1.18rem;margin:0 0 12px}
+#overview-reference .table-wrap,#overview-reference .formula-item{overflow-x:auto}
+#overview-reference table{width:100%;min-width:620px;border-collapse:collapse;margin-bottom:16px}
+#overview-reference :is(td,th){padding:10px;text-align:left;border-bottom:1px solid #d6e0e4}
+#overview-reference th{background:#eaf2f6}
+#overview-reference .formula-item{background:#f2f6f8;margin:6px 0;padding:10px 12px;white-space:nowrap}
 @media(max-width:990px){.energy-swipe{display:inline}}
 .spectra-mobile-label{display:none}
 @media(max-width:700px){
@@ -258,6 +265,37 @@
   });
  });
  const models=[...document.querySelectorAll('.model-tabs button')];let model='model-overview';
+ for(const frame of document.querySelectorAll('#core-level-spectroscopy iframe')){
+   let resize;
+   frame.addEventListener('load',()=>{
+     resize?.disconnect();
+     const doc=frame.contentDocument;
+     if(!doc||!frame.hasAttribute('src'))return;
+     const reference=doc.getElementById('spectra-reference');
+     if(reference){
+       // Keep one source for the standalone lesson and embedded reference.
+       const copy=reference.cloneNode(true);
+       copy.id='overview-reference';
+       for(const math of copy.querySelectorAll('.katex')){
+         const native=math.querySelector('math');
+         if(native)math.replaceWith(native);
+       }
+       document.getElementById('overview-reference')?.remove();
+       frame.closest('#model-overview').append(copy);
+       reference.hidden=true;
+       return;
+     }
+     const shell=doc.querySelector('.page-shell');
+     if(!shell)return;
+     const fit=()=>{
+       const height=Math.ceil(shell.getBoundingClientRect().bottom);
+       if(height>0&&frame.style.height!==height+'px')frame.style.height=height+'px';
+     };
+     resize=new ResizeObserver(fit);
+     resize.observe(shell);
+     fit();
+   });
+ }
  function showModel(on){models.forEach(t=>{const p=document.getElementById(t.getAttribute('aria-controls')),active=p.id===model,f=p.querySelector('iframe');p.hidden=!active;t.tabIndex=active?0:-1;t.setAttribute('aria-selected',active);if(on&&active){if(!f.hasAttribute('src'))f.src=f.dataset.src;}else if(f.hasAttribute('src'))f.removeAttribute('src');});}
  models.forEach((t,i)=>{function choose(target){model=target.getAttribute('aria-controls');if(location.hash!=='#'+model)history.pushState(null,'','#'+model);showModel(true);}
  t.onclick=()=>choose(t);t.onkeydown=e=>{const j=({ArrowRight:(i+1)%models.length,ArrowLeft:(i+models.length-1)%models.length,Home:0,End:models.length-1})[e.key];if(j!==undefined){e.preventDefault();models[j].focus();choose(models[j]);}};});

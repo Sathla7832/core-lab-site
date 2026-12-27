@@ -52,7 +52,7 @@
 
     html, body {
       width: 100%;
-      min-height: 100vh;
+      min-height: 0;
       background-color: var(--bg-paper);
       color: var(--ink);
       font-family: var(--font-sans);
@@ -579,43 +579,9 @@
       overflow: hidden;
     }
 
-    .acc-trigger {
-      width: 100%;
-      background: transparent;
-      border: none;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--ink);
-      font-size: 0.85rem;
-      font-weight: 600;
-      font-family: var(--font-sans);
-      cursor: pointer;
-      text-align: left;
-    }
-    .acc-trigger:hover { background: #FAFBFC; }
-
-    .acc-sym {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      background: #FFFFFF;
-      flex-shrink: 0;
-    }
-
-    .acc-body {
-      display: none;
-      padding: 0 18px 18px;
-      border-top: 1px solid var(--border-hairline);
-    }
-    .accordion.open .acc-body { display: block; }
+    .accordion > h2 { padding: 14px 18px; font-size: 1rem; color: var(--ink); }
+    .acc-body { padding: 12px 18px 18px; border-top: 1px solid var(--border-hairline); }
+    .f-math { max-width:100%; overflow-x:auto; }
 
     .formula-grid {
       display: grid;
@@ -889,10 +855,7 @@
 
     <!-- 3. Bottom Default-Collapsed Drawer ("+" / "−") -->
     <section class="accordion" id="accordion">
-      <button type="button" class="acc-trigger" id="accTrigger" aria-expanded="false">
-        <span id="accTitle">＋ 展開：自旋-軌道耦合公式、s/p/d/f 面積比總表與 XPS 三大衛星峰對照表</span>
-        <span class="acc-sym" id="accSym">+</span>
-      </button>
+      <h2>自旋-軌道耦合公式、s/p/d/f 面積比總表與 XPS 三大衛星峰對照表</h2>
 
       <div class="acc-body">
         <div class="formula-grid">
@@ -1848,15 +1811,6 @@
       controls.update();
     });
 
-    const acc = document.getElementById('accordion');
-    document.getElementById('accTrigger').addEventListener('click', () => {
-      const open = acc.classList.toggle('open');
-      document.getElementById('accTrigger').setAttribute('aria-expanded', String(open));
-      document.getElementById('accSym').textContent = open ? '−' : '+';
-      document.getElementById('accTitle').textContent = open
-        ? '－ 收合：自旋-軌道耦合公式、s/p/d/f 面積比總表與 XPS 三大衛星峰對照表'
-        : '＋ 展開：自旋-軌道耦合公式、s/p/d/f 面積比總表與 XPS 三大衛星峰對照表';
-    });
 
     function handleResize() {
       const w = Math.max(stageEl.clientWidth, 240);

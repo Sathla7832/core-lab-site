@@ -406,67 +406,13 @@
       text-align: right;
     }
 
-    /* ==========================================================================
-       Bottom-Right Collapsible Drawer (Default Collapsed with "+" -> "−")
-       ========================================================================== */
-    .info-drawer {
-      position: fixed;
-      right: 16px;
-      bottom: 136px;
-      z-index: 25;
-      width: min(470px, calc(100vw - 32px));
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.09);
-    }
-
-    .drawer-trigger {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--text-primary);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.81rem;
-      font-weight: 600;
-      font-family: var(--font-sans);
-      cursor: pointer;
-    }
-    .drawer-trigger:hover { background: #F8FAFC; }
-
-    .toggle-sym {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      color: var(--text-primary);
-      background: #FFFFFF;
-    }
-
-    .drawer-body {
-      display: none;
-      max-height: 46vh;
-      overflow-y: auto;
-      padding: 0 14px 14px;
-      border-top: 1px solid var(--border-hairline);
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-      user-select: text;
-    }
-    .info-drawer.open .drawer-body { display: block; }
-
+    html,body {height:auto;overflow:visible}
+    .studio {position:relative;height:100vh;overflow:hidden;isolation:isolate}
+    #canvas-container,#labels-layer,.top-wrap,.bottom-dock{position:absolute}
+    .reference {padding:20px;user-select:text;background:white;line-height:1.6}
+    .reference h2{font-size:1.12rem}
+    .reference .formula-item,.reference .table-wrap{overflow-x:auto}
+    .reference table.npg-table{min-width:600px;font-size:.95rem}
     .npg-table {
       width: 100%;
       border-collapse: collapse;
@@ -501,12 +447,11 @@
     @media (max-width: 740px) {
       .title-card .sub { display:none }.legend-bar{border-radius:8px;gap:3px 8px;padding:4px 8px}.legend-bar svg{width:23px}
       .step-tab { font-size: 0.7rem; padding: 5px 4px; }
-      .info-drawer { bottom: 152px; }
     }
   </style>
 </head>
 <body>
-  <!-- Fullscreen 3D Studio Viewport -->
+  <div class="studio">
   <div id="canvas-container"></div>
 
   <!-- 2D Projected Editorial Callout Labels -->
@@ -538,13 +483,33 @@
     </div>
   </header>
 
-  <!-- Bottom-Right Collapsible Nature Table Drawer -->
-  <aside class="info-drawer" id="infoDrawer">
-    <button type="button" class="drawer-trigger" id="drawerTrigger" aria-expanded="false">
-      <span>四種光譜機制對照表與能量公式</span>
-      <span class="toggle-sym" id="toggleSym">+</span>
-    </button>
-    <div class="drawer-body">
+
+  <!-- Bottom Minimal Frosted-White Control Bar -->
+  <footer class="bottom-dock">
+    <div class="step-tabs" id="stepTabs">
+      <button type="button" class="step-tab active" data-step="0">① 入射激發</button>
+      <button type="button" class="step-tab" data-step="1">② 躍遷 / 游離</button>
+      <button type="button" class="step-tab" data-step="2">③ 弛豫與訊號</button>
+    </div>
+
+    <div class="step-caption" id="stepCaption">
+      <strong>步驟 ① 入射激發</strong>：入射 X 光波包 hν 擊中 1s 內層電子並被吸收，於 1s 產生空穴。
+    </div>
+
+    <div class="timeline-row">
+      <button type="button" id="btnPlay" class="tb-btn"><span id="playIcon">❚❚</span><span id="playText">暫停</span></button>
+      <button type="button" id="btnPrev" class="tb-ghost">◀ 上一步</button>
+      <button type="button" id="btnNext" class="tb-ghost">下一步 ▶</button>
+      <div class="scrubber-wrap">
+        <input id="scrubber" type="range" min="0" max="1" step="0.002" value="0" aria-label="時間軸進度" />
+        <span id="timeReadout" class="time-readout">0%</span>
+      </div>
+    </div>
+  </footer>
+  </div>
+  <aside class="reference" id="spectra-reference">
+    <h2>四種光譜的偵測訊號與能量公式</h2>
+    <div class="table-wrap">
       <table class="npg-table">
         <thead>
           <tr><th>技術</th><th>電子終態</th><th>偵測訊號</th><th>探測資訊</th></tr>
@@ -576,7 +541,9 @@
           </tr>
         </tbody>
       </table>
+    </div>
 
+    <div>
       <div class="formula-list">
         <div class="formula-item" style="border-left-color:var(--npg-navy)">
           <strong>XPS</strong>：$E_K = h\nu - E_B - \phi$
@@ -593,29 +560,6 @@
       </div>
     </div>
   </aside>
-
-  <!-- Bottom Minimal Frosted-White Control Bar -->
-  <footer class="bottom-dock">
-    <div class="step-tabs" id="stepTabs">
-      <button type="button" class="step-tab active" data-step="0">① 入射激發</button>
-      <button type="button" class="step-tab" data-step="1">② 躍遷 / 游離</button>
-      <button type="button" class="step-tab" data-step="2">③ 弛豫與訊號</button>
-    </div>
-
-    <div class="step-caption" id="stepCaption">
-      <strong>步驟 ① 入射激發</strong>：入射 X 光波包 hν 擊中 1s 內層電子並被吸收，於 1s 產生空穴。
-    </div>
-
-    <div class="timeline-row">
-      <button type="button" id="btnPlay" class="tb-btn"><span id="playIcon">❚❚</span><span id="playText">暫停</span></button>
-      <button type="button" id="btnPrev" class="tb-ghost">◀ 上一步</button>
-      <button type="button" id="btnNext" class="tb-ghost">下一步 ▶</button>
-      <div class="scrubber-wrap">
-        <input id="scrubber" type="range" min="0" max="1" step="0.002" value="0" aria-label="時間軸進度" />
-        <span id="timeReadout" class="time-readout">0%</span>
-      </div>
-    </div>
-  </footer>
 
   <script type="module">
     import * as THREE from 'three';
@@ -1267,15 +1211,6 @@
       btnToggleLabels.textContent = state.showLabels ? '浮動標註：開' : '浮動標註：關';
     });
 
-    // Collapsible Drawer (+ / −)
-    const drawer = document.getElementById('infoDrawer');
-    const drawerTrigger = document.getElementById('drawerTrigger');
-    const toggleSym = document.getElementById('toggleSym');
-    drawerTrigger.addEventListener('click', () => {
-      const open = drawer.classList.toggle('open');
-      drawerTrigger.setAttribute('aria-expanded', String(open));
-      toggleSym.textContent = open ? '−' : '+';
-    });
 
     window.addEventListener('resize', () => {
       const w = container.clientWidth, h = container.clientHeight;
