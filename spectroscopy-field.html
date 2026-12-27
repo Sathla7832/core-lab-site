@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>晶格場與光譜分峰｜內層電子光譜技術</title>
+
+  <!-- Three.js 0.160.0 ESM Import Map via jsDelivr -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Nature / Nature Reviews Materials Editorial Design System
+       Paper-white (#F6F7F9), Pure White Cards (#FFFFFF), NPG Muted Palette
+       ZERO dark mode, ZERO neon glow / UnrealBloomPass
+       ========================================================================== */
+    :root {
+      --bg-paper: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-hairline: #E2E6EC;
+      --border-strong: #CBD5E1;
+
+      --ink: #1E293B;
+      --slate: #475569;
+      --muted: #64748B;
+
+      /* Unified NPG Academic Palette */
+      --npg-blue: #2B5B84;      /* Paired electrons, 1s↓ / Kβ1,3 / main peaks */
+      --npg-coral: #C84B31;     /* Unpaired 3d↑, core holes, exchange arcs, Pauli shield, Kβ' */
+      --npg-teal: #1F8A70;      /* 3d-4p hybrid bridge, RIXS ΔE=10Dq, Auger/secondary */
+      --npg-ochre: #D9822B;     /* Incident X-ray photon hν */
+      --npg-plum: #7B4B94;      /* Emitted fluorescence photon hν' */
+      --npg-gray: #94A3B8;      /* Empty orbital, reference baseline */
+
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-math: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .math {
+      font-family: var(--font-math);
+      font-style: italic;
+      font-size: 1.04em;
+      letter-spacing: 0.01em;
+    }
+    .math sub, .math sup {
+      font-style: normal;
+      font-size: 0.72em;
+    }
+    .math-upright { font-style: normal; }
+
+    .page-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       1. Top Minimalist Header & 6 Spectroscopy Mode Tabs
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .brand .sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #F1F4F8;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-tab {
+      background: transparent;
+      color: var(--slate);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .mode-tab:hover { color: var(--ink); }
+    .mode-tab.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(30, 41, 59, 0.10);
+    }
+
+    /* ==========================================================================
+       2. Main 3-Column Responsive Grid (~27% | ~40% | ~33%)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(270px, 27fr) minmax(0, 40fr) minmax(300px, 33fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .col-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.03);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-header h2 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .card-badge {
+      font-size: 0.69rem;
+      font-family: var(--font-mono);
+      color: var(--slate);
+      background: #EFF2F6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* --- Column 1: 3D Polyhedron & Controls --- */
+    .poly-vp {
+      width: 100%;
+      height: 245px;
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--border-hairline);
+      cursor: grab;
+      touch-action: none;
+      position: relative;
+    }
+    .poly-vp:active { cursor: grabbing; }
+
+    .vp-mini-hint {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      font-size: 0.67rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      pointer-events: none;
+    }
+
+    .col1-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .ctrl-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .ctrl-head .val {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-size: 0.80rem;
+    }
+
+    .sym-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .sym-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 6px 4px;
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .sym-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .sym-btn.active {
+      background: var(--npg-blue);
+      border-color: var(--npg-blue);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* 10Dq Slider with P = 1.85 eV red marker */
+    .slider-wrap {
+      position: relative;
+      padding: 6px 0 18px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #E2E6EC;
+      cursor: pointer;
+      display: block;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--npg-blue);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.28);
+    }
+
+    /* (1.85 - 0.40) / (3.20 - 0.40) = 1.45 / 2.80 = 51.79% */
+    .p-tick {
+      position: absolute;
+      left: 51.79%;
+      top: 1px;
+      width: 2px;
+      height: 15px;
+      background: var(--npg-coral);
+      pointer-events: none;
+      border-radius: 1px;
+    }
+    .p-label {
+      position: absolute;
+      left: 51.79%;
+      top: 18px;
+      transform: translateX(-50%);
+      font-size: 0.67rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--npg-coral);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* 1s Core-Hole Spin Channel Toggle */
+    .spin-ch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .spin-ch-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 6px 6px;
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      line-height: 1.32;
+    }
+    .spin-ch-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .spin-ch-btn.active.ch-down {
+      background: var(--npg-blue);
+      border-color: var(--npg-blue);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .spin-ch-btn.active.ch-up {
+      background: var(--npg-coral);
+      border-color: var(--npg-coral);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .ch-note {
+      font-size: 0.68rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .spin-summary {
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .spin-summary.hs { background: rgba(200, 75, 49, 0.07); border-color: rgba(200, 75, 49, 0.28); }
+    .spin-summary.ls { background: rgba(43, 91, 132, 0.07); border-color: rgba(43, 91, 132, 0.28); }
+    .spin-summary.is { background: rgba(217, 130, 43, 0.08); border-color: rgba(217, 130, 43, 0.30); }
+
+    .spin-pill {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+    }
+    .spin-summary.hs .spin-pill { background: var(--npg-coral); }
+    .spin-summary.ls .spin-pill { background: var(--npg-blue); }
+    .spin-summary.is .spin-pill { background: var(--npg-ochre); }
+
+    .spin-meta {
+      font-size: 0.75rem;
+      color: var(--slate);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .spin-meta strong { color: var(--ink); font-family: var(--font-mono); }
+
+    /* --- Column 2: 3D Causal Mechanism Viewport + Compact Timeline --- */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: #FFFFFF;
+      color: var(--slate);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.70rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-mini:hover { color: var(--ink); background: #F8FAFC; }
+    .btn-mini.active { color: var(--ink); border-color: var(--ink); background: #EFF2F6; font-weight: 600; }
+
+    .mech-3d-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 440px;
+      width: 100%;
+      background: var(--bg-paper);
+      cursor: grab;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .mech-3d-wrap:active { cursor: grabbing; }
+
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.16s ease;
+    }
+    .overlay-layer.hidden { opacity: 0; }
+
+    .lvl-tag {
+      position: absolute;
+      transform: translate(-100%, -50%);
+      font-size: 0.71rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--slate);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(203, 213, 225, 0.75);
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      will-change: left, top;
+    }
+    .lvl-tag.active-lvl { color: var(--ink); font-weight: 700; border-color: var(--border-strong); }
+    .lvl-tag.evac-lvl { color: var(--npg-coral); border-color: rgba(200, 75, 49, 0.35); }
+    .lvl-tag.delta-lvl {
+      transform: translate(0%, -50%);
+      color: var(--npg-teal);
+      border-color: rgba(31, 138, 112, 0.4);
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .causal-float-badge {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      padding: 6px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--ink);
+      text-align: center;
+      width: min(94%, 440px);
+      box-shadow: 0 3px 10px rgba(30, 41, 59, 0.08);
+      pointer-events: none;
+    }
+    .causal-float-badge.coral { border-color: var(--npg-coral); color: var(--npg-coral); background: rgba(255, 247, 246, 0.97); }
+    .causal-float-badge.teal  { border-color: var(--npg-teal);  color: var(--npg-teal);  background: rgba(242, 252, 250, 0.97); }
+    .causal-float-badge.blue  { border-color: var(--npg-blue);  color: var(--npg-blue);  background: rgba(244, 248, 252, 0.97); }
+
+    .z1-badge {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(31, 138, 112, 0.45);
+      color: var(--npg-teal);
+      font-size: 0.69rem;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+    .z1-badge.show { opacity: 1; }
+
+    /* Compact Timeline Bar inside Column 2 */
+    .timeline-bar {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .tl-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 4px 11px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      min-width: 68px;
+    }
+    .btn-dark:hover { opacity: 0.9; }
+
+    .step-pills {
+      display: inline-flex;
+      background: #EFF2F6;
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .step-pill {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-radius: 5px;
+      padding: 4px 6px;
+      font-size: 0.70rem;
+      font-weight: 500;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .step-pill:hover { color: var(--ink); }
+    .step-pill.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(30, 41, 59, 0.08);
+    }
+
+    .tl-scrubber {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tl-caption {
+      font-size: 0.73rem;
+      color: var(--slate);
+      line-height: 1.4;
+      min-height: 20px;
+    }
+    .tl-caption strong { color: var(--ink); }
+
+    /* --- Column 3: 2D Spectrum + Causal Card --- */
+    .spec-wrap {
+      width: 100%;
+      height: 305px;
+      padding: 8px 8px 2px;
+      background: #FFFFFF;
+    }
+    .spec-wrap canvas { display: block; width: 100%; height: 100%; }
+
+    .spec-checks {
+      padding: 8px 14px;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 0.74rem;
+      color: var(--slate);
+    }
+
+    .chk-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 500;
+    }
+    .chk-item input { accent-color: var(--npg-blue); width: 14px; height: 14px; cursor: pointer; }
+
+    .causal-card {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      background: #FFFFFF;
+    }
+
+    .causal-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.75rem;
+      line-height: 1.48;
+      color: var(--slate);
+    }
+    .causal-row strong { color: var(--ink); font-weight: 600; }
+
+    .c-tag {
+      font-size: 0.70rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .c-tag.cause  { color: var(--npg-blue); }
+    .c-tag.mech   { color: var(--npg-ochre); }
+    .c-tag.effect { color: var(--npg-teal); }
+
+    /* ==========================================================================
+       3. Bottom Default-Collapsed Drawer ("+" / "−")
+       ========================================================================== */
+    .accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      text-align: left;
+    }
+    .acc-trigger:hover { background: #FAFBFC; }
+
+    .acc-sym {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .accordion.open .acc-body { display: block; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .f-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--npg-blue);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .f-card h3 { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+    .f-math {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    .npg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 780px;
+    }
+    .npg-table th, .npg-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--slate);
+    }
+    .npg-table th {
+      color: var(--ink);
+      font-weight: 600;
+      background: #F8FAFC;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 0.75rem;
+    }
+    .npg-table td strong { color: var(--ink); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1200px) {
+      .main-grid { grid-template-columns: 1fr 1fr; }
+      .col-card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 280px 1fr; }
+      .col-card:first-child .card-header { grid-column: 1 / -1; }
+      .poly-vp { height: 100%; min-height: 240px; border-bottom: none; border-right: 1px solid var(--border-hairline); }
+      .formula-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .col-card:first-child { display: flex; flex-direction: column; }
+      .poly-vp { height: 240px; border-right: none; border-bottom: 1px solid var(--border-hairline); }
+      .mech-3d-wrap { min-height: 390px; }
+      .formula-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<script defer src="thermo-katex.min.js"></script>
+<script defer src="assets/spectroscopy-notation.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. Top Header & 6 Spectroscopy Mode Tabs -->
+    <header class="top-header">
+      <div class="brand">
+        <h1>晶格場與內層電子光譜：3D 機制與分峰因果模擬</h1>
+        <div class="sub">Fe²⁺ (3d⁶) 配位場 · 1s/2p 核心空穴自旋演化 · 三欄同步物理機制與分峰解析</div>
+      </div>
+
+      <nav class="mode-tabs" id="modeTabs" aria-label="六大內層光譜切換">
+        <button type="button" class="mode-tab active" data-mode="xes">XES (Kβ)</button>
+        <button type="button" class="mode-tab" data-mode="xps">XPS (2p)</button>
+        <button type="button" class="mode-tab" data-mode="xas">Soft XAS (L₂,₃)</button>
+        <button type="button" class="mode-tab" data-mode="xanes">K-edge XANES</button>
+        <button type="button" class="mode-tab" data-mode="rixs">RIXS (2p3d)</button>
+        <button type="button" class="mode-tab" data-mode="aes">AES (L₃VV)</button>
+      </nav>
+    </header>
+
+    <!-- 2. Main 3-Column Responsive Grid -->
+    <main class="main-grid">
+      <!-- COLUMN 1: ① 晶格場幾何與調控 -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>① 晶格場幾何與調控</h2>
+          <span id="tagGeo" class="card-badge">Oh 八面體</span>
+        </div>
+
+        <div class="poly-vp" id="polyVp">
+          <div class="vp-mini-hint">拖曳旋轉 3D 多面體</div>
+        </div>
+
+        <div class="col1-body">
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>配位對稱性</span>
+              <span id="lblInv" class="val" style="font-size:0.71rem; color:var(--slate);">具反演中心 (i)</span>
+            </div>
+            <div class="sym-grid" id="symGrid">
+              <button type="button" class="sym-btn active" data-sym="Oh">Oh 八面體</button>
+              <button type="button" class="sym-btn" data-sym="Td">Td 四面體</button>
+              <button type="button" class="sym-btn" data-sym="D4h">D4h 四方拉長</button>
+            </div>
+          </div>
+
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>晶場強度 <span class="math">10Dq</span></span>
+              <span id="valDq" class="val">1.20 eV</span>
+            </div>
+            <div class="slider-wrap">
+              <input id="sliderDq" type="range" min="0.40" max="3.20" step="0.05" value="1.20" />
+              <div class="p-tick"></div>
+              <div class="p-label">P = 1.85 eV</div>
+            </div>
+          </div>
+
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>1s 空穴自旋通道 (<span class="math">ΔS</span> = 0)</span>
+              <span id="lblSpinCh" class="val" style="font-size:0.70rem; color:var(--npg-blue);">Kβ₁,₃ 平行通道</span>
+            </div>
+            <div class="spin-ch-grid" id="spinChGrid">
+              <button type="button" class="spin-ch-btn ch-down active" data-ch="down">擊出 1s↓ (少數自旋)</button>
+              <button type="button" class="spin-ch-btn ch-up" data-ch="up">擊出 1s↑ (多數自旋)</button>
+            </div>
+            <div id="chNote" class="ch-note">此通道直接控制 XES (Kβ) 與 K-edge XANES 的自旋守恆路徑。</div>
+          </div>
+
+          <div id="spinSummary" class="spin-summary hs">
+            <span id="spinPill" class="spin-pill">High Spin (S = 2, 4 unpaired)</span>
+            <div class="spin-meta">
+              <span>Fe²⁺ (3d⁶)：<strong id="spinConfig">t₂g⁴ eg²</strong></span>
+              <span id="spinDelta" class="num">Δo = 1.20 eV</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: ② 物理機制：躍遷與自旋耦合 3D -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>② 物理機制：躍遷與自旋耦合 3D</h2>
+          <div class="header-actions">
+            <button type="button" id="btnLabels" class="btn-mini active">標註開關</button>
+            <button type="button" id="btnResetCam" class="btn-mini">↺ 重設視角</button>
+          </div>
+        </div>
+
+        <div class="mech-3d-wrap" id="mech3dWrap">
+          <div class="overlay-layer" id="overlayLayer">
+            <div id="causalFloatBadge" class="causal-float-badge blue">通道 A：3p↓ 回填 1s↓ → 留 3p↑ 平行 3d↑ (Kβ₁,₃)</div>
+            <div id="z1Badge" class="z1-badge">Z+1 屏蔽：3d 整體下沉</div>
+          </div>
+        </div>
+
+        <div class="timeline-bar">
+          <div class="tl-top">
+            <button type="button" id="btnPlay" class="btn-dark">❚❚ 暫停</button>
+            <div class="step-pills" id="stepPills">
+              <button type="button" class="step-pill active" data-step="0">① 吸收激發</button>
+              <button type="button" class="step-pill" data-step="1">② 躍遷/游離與屏蔽</button>
+              <button type="button" class="step-pill" data-step="2">③ 弛豫與耦合訊號</button>
+            </div>
+          </div>
+          <div class="tl-scrubber">
+            <input id="scrubber" type="range" min="0" max="1" step="0.005" value="0" aria-label="動畫時間軸" />
+          </div>
+          <div id="tlCaption" class="tl-caption"><strong>步驟 ①</strong>：入射 X 光波包 hν 擊中 1s 內層電子。</div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: ③ 光譜形狀與分峰解析 -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>③ 光譜形狀與分峰解析</h2>
+          <span id="tagSpec" class="card-badge">XES Kβ₁,₃ / Kβ'</span>
+        </div>
+
+        <div class="spec-wrap">
+          <canvas id="specCanvas"></canvas>
+        </div>
+
+        <div class="spec-checks">
+          <label class="chk-item">
+            <input type="checkbox" id="chkDeconv" checked />
+            <span>顯示分峰拆解</span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" id="chkRef" checked />
+            <span>疊加 HS / LS 虛線對照</span>
+          </label>
+        </div>
+
+        <div class="causal-card">
+          <div class="causal-row">
+            <span class="c-tag cause">【因 · 晶場與自旋】</span>
+            <span id="txtCause">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag mech">【機制 · 3D 耦合/定則】</span>
+            <span id="txtMech">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag effect">【果 · 光譜形狀變化】</span>
+            <span id="txtEffect">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Bottom Default-Collapsed Drawer -->
+    <section class="accordion" id="accordion">
+      <button type="button" class="acc-trigger" id="accTrigger" aria-expanded="false">
+        <span id="accTitle">＋ 展開：六大內層光譜晶格場效應總表與核心物理公式</span>
+        <span class="acc-sym" id="accSym">+</span>
+      </button>
+
+      <div class="acc-body">
+        <div class="formula-grid">
+          <article class="f-card" style="border-left-color: var(--npg-blue);">
+            <h3>1. 晶場分裂與高低自旋競爭</h3>
+            <div class="f-math">
+              <span class="math">10Dq &lt; P</span> (HS) &nbsp;|&nbsp; <span class="math">10Dq &gt; P</span> (LS)
+            </div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-teal);">
+            <h3>2. 四面體與八面體分裂關係</h3>
+            <div class="f-math">
+              <span class="math">Δ<sub>t</sub> = (4/9) Δ<sub>o</sub></span> （恆為高自旋）
+            </div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-coral);">
+            <h3>3. Kβ / 2p 交換耦合分裂</h3>
+            <div class="f-math">
+              <span class="math">ΔE = J<sub>cp,3d</sub> (2S + 1)</span>
+            </div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-ochre);">
+            <h3>4. 偶極與四極選擇定則</h3>
+            <div class="f-math">
+              偶極 <span class="math">Δl = ±1</span> &nbsp;|&nbsp; 四極 <span class="math">Δl = ±2</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="npg-table">
+            <thead>
+              <tr>
+                <th>光譜技術</th>
+                <th>探測躍遷 (Probe)</th>
+                <th>終態 (Final State)</th>
+                <th>自旋 / 晶場敏感度</th>
+                <th>核心光譜指紋 (Fingerprint)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--npg-plum)">XES (Kβ)</strong></td>
+                <td>3p → 1s 螢光弛豫 (ΔS = 0)</td>
+                <td>3p⁵ 3d⁶（3p 空穴與 3d 交換耦合）</td>
+                <td>對未成對 3d 自旋數 (S) 極度敏感</td>
+                <td><strong>HS</strong>：3p↑ 平行得 Kβ₁,₃、3p↓ 反平行得 Kβ'；<strong>LS</strong>：Kβ' 完全消失</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-blue)">XPS (2p)</strong></td>
+                <td>2p → 無窮遠真空 (E<sub>vac</sub>)</td>
+                <td>2p⁵ 3d⁶ + 自由光電子</td>
+                <td>2p–3d 交換多重態 + 配體電荷轉移屏蔽</td>
+                <td><strong>HS</strong>：2p₃/₂ 寬大不對稱多重態與 CT 衛星峰；<strong>LS</strong>：收窄為對稱尖峰</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-teal)">Soft XAS (L₂,₃)</strong></td>
+                <td>2p → 3d 未佔據軌域 (偶極容許)</td>
+                <td>2p⁵ 3d⁷</td>
+                <td>直接反映 t₂g / eg 空軌域分佈與 10Dq</td>
+                <td><strong>HS</strong>：t₂g / eg 雙峰；<strong>LS</strong>：包立阻擋 t₂g，低能峰消失、eg 峰極尖銳</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-ochre)">K-edge XANES</strong></td>
+                <td>1s → 3d (前邊) / 4p (主邊)</td>
+                <td>1s¹ 3d⁷ 或 1s¹ 3d⁶ 4p¹</td>
+                <td>對反演對稱性 (Oh vs Td) 與 1s 自旋通道敏感</td>
+                <td><strong>Td</strong>：3d–4p 混成使前邊暴增；<strong>HS+1s↑</strong>：3d↑ 滿遭包立阻擋至 4p</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-teal)">RIXS (2p3d)</strong></td>
+                <td>2p → 3d 激發，低 3d → 2p 弛豫</td>
+                <td>3d⁶*（局域 d–d 激發態）</td>
+                <td>直接量測能量損失 ΔE = 10Dq 與四方場分裂</td>
+                <td>能量損失軸 ΔE = 10Dq 現尖銳 d–d 峰；D4h 拆為多組低能峰</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-coral)">AES (L₃VV)</strong></td>
+                <td>2p 空穴 → 3d 回填 + 3d 歐傑電子出</td>
+                <td>3d⁴（價層雙空穴排斥 U<sub>dd</sub>）</td>
+                <td>反映 3d 價帶寬度、自旋與配位屏蔽</td>
+                <td>U<sub>dd</sub> 展寬 L₃VV 峰形；Td 配位數低屏蔽弱使歐傑動能略降</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. NPG Editorial Palette & Core Physics State (Fe2+ 3d6, P = 1.85 eV)
+    // =========================================================================
+    const HEX = {
+      paper: 0xF6F7F9,
+      blue:  0x2B5B84,
+      coral: 0xC84B31,
+      teal:  0x1F8A70,
+      ochre: 0xD9822B,
+      plum:  0x7B4B94,
+      gray:  0x94A3B8,
+      ink:   0x1E293B
+    };
+
+    const CSS = {
+      blue:  '#2B5B84',
+      coral: '#C84B31',
+      teal:  '#1F8A70',
+      ochre: '#D9822B',
+      plum:  '#7B4B94',
+      gray:  '#94A3B8',
+      ink:   '#1E293B'
+    };
+
+    const PAIRING_P = 1.85;
+
+    const state = {
+      mode: 'xes',       // Default: XES (Kβ)
+      sym: 'Oh',         // 'Oh' | 'Td' | 'D4h'
+      dq: 1.20,          // 0.40 .. 3.20 eV
+      spinCh: 'down',    // 'down' (1s↓) | 'up' (1s↑)
+      showDeconv: true,
+      showRef: true,
+      showLabels: true,
+      playing: true,
+      phase: 0.0,        // 0 .. 1
+      duration: 8.5
+    };
+
+    function getPhysics() {
+      const dq = state.dq;
+      let spinType = 'HS', S = 2, unpaired = 4, deltaEff = dq, configStr = '', tiers = [];
+
+      if (state.sym === 'Oh') {
+        deltaEff = dq;
+        const isLS = dq >= PAIRING_P;
+        spinType = isLS ? 'LS' : 'HS';
+        S = isLS ? 0 : 2;
+        unpaired = isLS ? 0 : 4;
+        configStr = isLS ? 't₂g⁶ eg⁰' : 't₂g⁴ eg²';
+        tiers = [
+          { label: 't₂g', occ: isLS ? [2, 2, 2] : [2, 1, 1] },
+          { label: 'eg',  occ: isLS ? [0, 0]    : [1, 1] }
+        ];
+      } else if (state.sym === 'Td') {
+        deltaEff = (4 / 9) * dq; // Always < P = 1.85 eV
+        spinType = 'HS'; S = 2; unpaired = 4;
+        configStr = 'e³ t₂³';
+        tiers = [
+          { label: 'e',  occ: [2, 1] },
+          { label: 't₂', occ: [1, 1, 1] }
+        ];
+      } else {
+        // D4h Tetragonal Elongation (Jahn-Teller)
+        deltaEff = dq;
+        if (dq < 1.35) {
+          spinType = 'HS'; S = 2; unpaired = 4; configStr = 'eg³ b₂g¹ a₁g¹ b₁g¹';
+          tiers = [
+            { label: 'dxz,dyz', occ: [2, 1] },
+            { label: 'dxy',     occ: [1] },
+            { label: 'dz²',     occ: [1] },
+            { label: 'dx²-y²',  occ: [1] }
+          ];
+        } else if (dq < PAIRING_P) {
+          spinType = 'IS'; S = 1; unpaired = 2; configStr = 'eg⁴ b₂g¹ a₁g¹ b₁g⁰';
+          tiers = [
+            { label: 'dxz,dyz', occ: [2, 2] },
+            { label: 'dxy',     occ: [1] },
+            { label: 'dz²',     occ: [1] },
+            { label: 'dx²-y²',  occ: [0] }
+          ];
+        } else {
+          spinType = 'LS'; S = 0; unpaired = 0; configStr = 'eg⁴ b₂g² a₁g⁰ b₁g⁰';
+          tiers = [
+            { label: 'dxz,dyz', occ: [2, 2] },
+            { label: 'dxy',     occ: [2] },
+            { label: 'dz²',     occ: [0] },
+            { label: 'dx²-y²',  occ: [0] }
+          ];
+        }
+      }
+      return { spinType, S, unpaired, deltaEff, configStr, tiers };
+    }
+
+    // Safe PMREM RoomEnvironment helper with try-catch fallback
+    function applyStudioEnvironment(renderer, scene) {
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.28;
+        pmrem.dispose();
+      } catch (err) {
+        // Graceful fallback: standard HemisphereLight + DirectionalLights are already in scene
+      }
+    }
+
+    // Matte Ceramic PBR Material Factory (ZERO neon/bloom)
+    function makeCeramic(hex, opacity = 1.0) {
+      return new THREE.MeshPhysicalMaterial({
+        color: hex,
+        roughness: 0.36,
+        metalness: 0.04,
+        clearcoat: 0.14,
+        clearcoatRoughness: 0.35,
+        transparent: opacity < 1,
+        opacity
+      });
+    }
+
+    // Safe Three.js Group Cleaner
+    function clearGroup(grp) {
+      while (grp.children.length > 0) {
+        const child = grp.children[0];
+        grp.remove(child);
+        child.traverse((obj) => {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) {
+            if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+            else obj.material.dispose();
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 2. COLUMN 1: 3D Coordination Polyhedron Studio
+    // =========================================================================
+    const polyVp = document.getElementById('polyVp');
+    const polyScene = new THREE.Scene();
+    polyScene.background = new THREE.Color(HEX.paper);
+
+    const pInitW = Math.max(polyVp.clientWidth, 200);
+    const pInitH = Math.max(polyVp.clientHeight, 240);
+
+    const polyCam = new THREE.PerspectiveCamera(32, pInitW / pInitH, 0.1, 50);
+    polyCam.position.set(3.7, 2.6, 4.3);
+
+    const polyRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    polyRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    polyRenderer.setSize(pInitW, pInitH);
+    polyRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    polyRenderer.toneMappingExposure = 1.0;
+    polyVp.insertBefore(polyRenderer.domElement, polyVp.firstChild);
+
+    applyStudioEnvironment(polyRenderer, polyScene);
+
+    const polyCtrl = new OrbitControls(polyCam, polyRenderer.domElement);
+    polyCtrl.enableDamping = true;
+    polyCtrl.enablePan = false;
+    polyCtrl.minDistance = 3.4;
+    polyCtrl.maxDistance = 8.5;
+
+    polyScene.add(new THREE.HemisphereLight(0xFFFFFF, 0xDCE3EC, 1.2));
+    const pKey = new THREE.DirectionalLight(0xFFFDF8, 1.25);
+    pKey.position.set(5, 8, 6);
+    polyScene.add(pKey);
+    const pFill = new THREE.DirectionalLight(0xE8F0FA, 0.55);
+    pFill.position.set(-5, 4, -5);
+    polyScene.add(pFill);
+
+    const polyRoot = new THREE.Group();
+    polyScene.add(polyRoot);
+
+    // Central Fe2+ sphere
+    polyRoot.add(new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 24), makeCeramic(HEX.blue)));
+
+    const pLigGeo = new THREE.SphereGeometry(0.21, 24, 18);
+    function addPolyLig(grp, pos, hex, op = 1.0) {
+      const m = new THREE.Mesh(pLigGeo, makeCeramic(hex, op));
+      m.position.copy(pos);
+      grp.add(m);
+      const b = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.03, 0.03, pos.length(), 12),
+        new THREE.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.55, transparent: op < 1, opacity: op })
+      );
+      b.position.copy(pos).multiplyScalar(0.5);
+      b.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pos.clone().normalize());
+      grp.add(b);
+    }
+
+    const RB = 1.40;
+    // Oh Octahedron
+    const grpOh = new THREE.Group();
+    [[RB,0,0],[-RB,0,0],[0,RB,0],[0,-RB,0],[0,0,RB],[0,0,-RB]].forEach(v => addPolyLig(grpOh, new THREE.Vector3(...v), HEX.teal));
+    const ohGeo = new THREE.OctahedronGeometry(RB, 0);
+    grpOh.add(new THREE.Mesh(ohGeo, new THREE.MeshPhysicalMaterial({ color: 0x90B7CE, roughness: 0.3, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide })));
+    grpOh.add(new THREE.LineSegments(new THREE.EdgesGeometry(ohGeo), new THREE.LineBasicMaterial({ color: HEX.blue, transparent: true, opacity: 0.45 })));
+    polyRoot.add(grpOh);
+
+    // Td Tetrahedron
+    const grpTd = new THREE.Group();
+    const ts = RB / Math.sqrt(3);
+    const tPts = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v => new THREE.Vector3(...v).multiplyScalar(ts));
+    tPts.forEach(p => addPolyLig(grpTd, p, HEX.ochre));
+    const tHull = new THREE.BufferGeometry().setFromPoints([
+      tPts[0],tPts[1],tPts[2], tPts[0],tPts[2],tPts[3], tPts[0],tPts[3],tPts[1], tPts[1],tPts[3],tPts[2]
+    ]);
+    tHull.computeVertexNormals();
+    grpTd.add(new THREE.Mesh(tHull, new THREE.MeshPhysicalMaterial({ color: HEX.ochre, roughness: 0.3, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide })));
+    grpTd.add(new THREE.LineSegments(new THREE.EdgesGeometry(tHull), new THREE.LineBasicMaterial({ color: 0x8A6A38, transparent: true, opacity: 0.55 })));
+    polyRoot.add(grpTd);
+
+    // D4h Tetragonal Elongation (Jahn-Teller)
+    const grpD4h = new THREE.Group();
+    const eqP = [[RB,0,0],[-RB,0,0],[0,0,RB],[0,0,-RB]].map(v => new THREE.Vector3(...v));
+    eqP.forEach(p => addPolyLig(grpD4h, p, HEX.blue));
+    addPolyLig(grpD4h, new THREE.Vector3(0, RB * 1.48, 0), HEX.coral, 0.38);
+    addPolyLig(grpD4h, new THREE.Vector3(0, -RB * 1.48, 0), HEX.coral, 0.38);
+    const sqG = new THREE.BufferGeometry().setFromPoints([eqP[0],eqP[2],eqP[1], eqP[0],eqP[1],eqP[3]]);
+    sqG.computeVertexNormals();
+    grpD4h.add(new THREE.Mesh(sqG, new THREE.MeshPhysicalMaterial({ color: HEX.blue, roughness: 0.3, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide })));
+    grpD4h.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([eqP[0],eqP[2],eqP[1],eqP[3],eqP[0]]), new THREE.LineBasicMaterial({ color: HEX.blue, transparent: true, opacity: 0.6 })));
+    polyRoot.add(grpD4h);
+
+    // =========================================================================
+    // 3. COLUMN 2: 3D Causal Physics Mechanism Studio
+    // =========================================================================
+    const mechWrap = document.getElementById('mech3dWrap');
+    const overlayLayer = document.getElementById('overlayLayer');
+    const causalFloatBadge = document.getElementById('causalFloatBadge');
+    const z1Badge = document.getElementById('z1Badge');
+
+    const mScene = new THREE.Scene();
+    mScene.background = new THREE.Color(HEX.paper);
+
+    const DEF_CAM_POS = new THREE.Vector3(0.45, 4.10, 11.2);
+    const DEF_CAM_TGT = new THREE.Vector3(0.0, 3.20, 0.0);
+
+    const mInitW = Math.max(mechWrap.clientWidth, 200);
+    const mInitH = Math.max(mechWrap.clientHeight, 240);
+
+    const mCam = new THREE.PerspectiveCamera(32, mInitW / mInitH, 0.1, 80);
+    mCam.position.copy(DEF_CAM_POS);
+
+    const mRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    mRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    mRenderer.setSize(mInitW, mInitH);
+    mRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    mRenderer.toneMappingExposure = 1.0;
+    mRenderer.shadowMap.enabled = true;
+    mRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    mechWrap.insertBefore(mRenderer.domElement, overlayLayer);
+
+    applyStudioEnvironment(mRenderer, mScene);
+
+    const mCtrl = new OrbitControls(mCam, mRenderer.domElement);
+    mCtrl.enableDamping = true;
+    mCtrl.dampingFactor = 0.07;
+    mCtrl.target.copy(DEF_CAM_TGT);
+    mCtrl.minDistance = 5.5;
+    mCtrl.maxDistance = 18.0;
+
+    mScene.add(new THREE.HemisphereLight(0xFFFFFF, 0xDDE4EE, 1.2));
+    const mKey = new THREE.DirectionalLight(0xFFFDF9, 1.25);
+    mKey.position.set(5, 12, 9);
+    mKey.castShadow = true;
+    mKey.shadow.mapSize.set(1024, 1024);
+    mScene.add(mKey);
+    const mRim = new THREE.DirectionalLight(0xE6EEF8, 0.55);
+    mRim.position.set(-7, 7, -5);
+    mScene.add(mRim);
+
+    // Non-Proportional Schematic Y-Tiers (Guarantees ZERO overlap)
+    const Y = {
+      s1:   0.65,
+      p2:   1.45,
+      p3:   2.25,
+      dMin: 3.10,
+      dMax: 4.55,
+      p4:   5.35,
+      vac:  6.10,
+      inf:  7.25
+    };
+
+    // 3D Sinusoidal Wave Photon Packet
+    function createWavePhoton(hex, len = 1.30, waves = 6.5) {
+      const grp = new THREE.Group();
+      const pts = [];
+      for (let i = 0; i <= 40; i++) {
+        const u = i / 40;
+        const z = -len * (1 - u) - 0.14;
+        const y = Math.sin(u * Math.PI * waves) * 0.11 * (0.25 + 0.75 * Math.sin(u * Math.PI));
+        pts.push(new THREE.Vector3(0, y, z));
+      }
+      const mat = makeCeramic(hex);
+      grp.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 44, 0.028, 10, false), mat));
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22, 16), mat);
+      cone.rotation.x = Math.PI / 2;
+      cone.position.z = -0.04;
+      grp.add(cone);
+      return grp;
+    }
+
+    // 3D Matte Ceramic Spin Arrow
+    function createSpinArrow3D(up, hex) {
+      const grp = new THREE.Group();
+      const mat = makeCeramic(hex);
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.34, 12), mat);
+      const head = new THREE.Mesh(new THREE.ConeGeometry(0.072, 0.15, 16), mat);
+      head.position.y = up ? 0.22 : -0.22;
+      if (!up) head.rotation.x = Math.PI;
+      grp.add(shaft, head);
+      return grp;
+    }
+
+    // Static Core Level Cylinders (1s, 2p, 3p)
+    function createCoreRod(y) {
+      const geo = new THREE.CylinderGeometry(0.036, 0.036, 3.6, 20);
+      geo.rotateZ(Math.PI / 2);
+      const mesh = new THREE.Mesh(geo, makeCeramic(HEX.gray));
+      mesh.position.set(0, y, 0);
+      mScene.add(mesh);
+      return mesh;
+    }
+    createCoreRod(Y.s1);
+    createCoreRod(Y.p2);
+    createCoreRod(Y.p3);
+
+    // 4p Unoccupied Band (Frosted Acrylic Slab)
+    const p4Geo = new THREE.BoxGeometry(3.4, 0.36, 0.65);
+    const p4Slab = new THREE.Mesh(p4Geo, new THREE.MeshPhysicalMaterial({
+      color: 0xB8C7D6, roughness: 0.28, transparent: true, opacity: 0.34, depthWrite: false
+    }));
+    p4Slab.position.set(0, Y.p4, 0);
+    mScene.add(p4Slab);
+    const p4Edges = new THREE.LineSegments(new THREE.EdgesGeometry(p4Geo), new THREE.LineBasicMaterial({ color: HEX.gray, transparent: true, opacity: 0.65 }));
+    p4Edges.position.copy(p4Slab.position);
+    mScene.add(p4Edges);
+
+    // E_vac Dashed Line
+    const vacDashGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.22, 10);
+    vacDashGeo.rotateZ(Math.PI / 2);
+    const vacMat = new THREE.MeshStandardMaterial({ color: HEX.coral, roughness: 0.5 });
+    for (let i = -4; i <= 4; i++) {
+      const d = new THREE.Mesh(vacDashGeo, vacMat);
+      d.position.set(i * 0.42, Y.vac, 0);
+      mScene.add(d);
+    }
+
+    // Core Level Paired Spin Arrows (1s, 2p, 3p)
+    const coreSlotX = { up: -0.52, dn: -0.18 };
+    const coreSpins = {
+      s1Up: createSpinArrow3D(true, HEX.blue),  s1Dn: createSpinArrow3D(false, HEX.blue),
+      p2Up: createSpinArrow3D(true, HEX.blue),  p2Dn: createSpinArrow3D(false, HEX.blue),
+      p3Up: createSpinArrow3D(true, HEX.blue),  p3Dn: createSpinArrow3D(false, HEX.blue)
+    };
+    mScene.add(
+      coreSpins.s1Up, coreSpins.s1Dn,
+      coreSpins.p2Up, coreSpins.p2Dn,
+      coreSpins.p3Up, coreSpins.p3Dn
+    );
+
+    // Dynamic Actors
+    const photonIn     = createWavePhoton(HEX.ochre, 1.35, 6.5);
+    const photonOut    = createWavePhoton(HEX.plum, 1.35, 7.5);  // High-energy Kβ1,3 / RIXS
+    const photonOutLow = createWavePhoton(HEX.coral, 1.50, 4.2); // Lower-energy longer-wavelength Kβ'
+    const eMain        = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 18), makeCeramic(HEX.blue));
+    const eAuger       = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 18), makeCeramic(HEX.teal));
+    const holeMain     = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.042, 14, 28), makeCeramic(HEX.coral));
+    const holeSec      = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.042, 14, 28), makeCeramic(HEX.coral));
+    mScene.add(photonIn, photonOut, photonOutLow, eMain, eAuger, holeMain, holeSec);
+
+    // Dynamic 3d Orbital Group & Causal FX Group
+    const d3Group = new THREE.Group();
+    const fxGroup = new THREE.Group();
+    mScene.add(d3Group, fxGroup);
+
+    let padLayout = [];
+    let couplingLines = [];
+    let deltaEArrow = null;
+    let pauliShield = null;
+    let hybridBridge = null;
+    let rixsBridge = null;
+    let aesArc = null;
+    let projTags = [];
+
+    function addProjTag(text, worldPos, cls = '') {
+      const el = document.createElement('div');
+      el.className = `lvl-tag ${cls}`;
+      el.textContent = text;
+      overlayLayer.appendChild(el);
+      projTags.push({ el, pos: worldPos.clone() });
+    }
+
+    function rebuild3DMechanism(phys) {
+      clearGroup(d3Group);
+      clearGroup(fxGroup);
+      padLayout = [];
+      couplingLines = [];
+      deltaEArrow = null;
+      pauliShield = null;
+      hybridBridge = null;
+      rixsBridge = null;
+      aesArc = null;
+
+      // Clear previous projected tier labels (keep causalFloatBadge & z1Badge)
+      projTags.forEach(t => t.el.remove());
+      projTags = [];
+
+      // Static core/band projected labels
+      const lx = -1.95;
+      addProjTag('1s', new THREE.Vector3(lx, Y.s1, 0), (state.mode === 'xes' || state.mode === 'xanes') ? 'active-lvl' : '');
+      addProjTag('2p', new THREE.Vector3(lx, Y.p2, 0), (state.mode !== 'xes' && state.mode !== 'xanes') ? 'active-lvl' : '');
+      addProjTag('3p', new THREE.Vector3(lx, Y.p3, 0), state.mode === 'xes' ? 'active-lvl' : '');
+      addProjTag('4p', new THREE.Vector3(lx, Y.p4, 0), state.mode === 'xanes' ? 'active-lvl' : '');
+      addProjTag('E_vac', new THREE.Vector3(lx, Y.vac, 0), 'evac-lvl');
+
+      // Build 5 independent frosted-glass 3d orbital pads in non-proportional schematic tiers
+      const nTiers = phys.tiers.length;
+      const tierYs = [];
+      for (let i = 0; i < nTiers; i++) {
+        const frac = nTiers === 1 ? 0.5 : i / (nTiers - 1);
+        tierYs.push(Y.dMin + frac * (Y.dMax - Y.dMin));
+      }
+
+      const padGeo = new THREE.BoxGeometry(0.68, 0.11, 0.58);
+      const padEdgeGeo = new THREE.EdgesGeometry(padGeo);
+
+      phys.tiers.forEach((tier, tIdx) => {
+        const ty = tierYs[tIdx];
+        addProjTag(tier.label, new THREE.Vector3(lx, ty, 0), 'active-lvl');
+
+        const count = tier.occ.length;
+        const spacing = 0.92;
+        const startX = -((count - 1) * spacing) / 2;
+
+        tier.occ.forEach((occCnt, oIdx) => {
+          const px = startX + oIdx * spacing;
+          const pos = new THREE.Vector3(px, ty, 0);
+
+          const padColor = occCnt === 0 ? 0xE2E8F0 : (occCnt === 1 ? 0xF5D5CE : 0xD1E0EE);
+          const edgeColor = occCnt === 0 ? HEX.gray : (occCnt === 1 ? HEX.coral : HEX.blue);
+
+          const padMesh = new THREE.Mesh(padGeo, new THREE.MeshPhysicalMaterial({
+            color: padColor, roughness: 0.30, transparent: true, opacity: 0.72
+          }));
+          padMesh.position.copy(pos);
+          d3Group.add(padMesh);
+
+          const padEdge = new THREE.LineSegments(padEdgeGeo, new THREE.LineBasicMaterial({ color: edgeColor, transparent: true, opacity: 0.85 }));
+          padEdge.position.copy(pos);
+          d3Group.add(padEdge);
+
+          if (occCnt === 1) {
+            const arr = createSpinArrow3D(true, HEX.coral);
+            arr.position.set(px, ty + 0.25, 0);
+            d3Group.add(arr);
+          } else if (occCnt === 2) {
+            const aUp = createSpinArrow3D(true, HEX.blue);
+            const aDn = createSpinArrow3D(false, HEX.blue);
+            aUp.position.set(px - 0.12, ty + 0.25, 0);
+            aDn.position.set(px + 0.12, ty + 0.25, 0);
+            d3Group.add(aUp, aDn);
+          }
+
+          padLayout.push({ pos, tierIdx: tIdx, cnt: occCnt });
+        });
+      });
+
+      const yLow = tierYs[0];
+      const yHigh = tierYs[tierYs.length - 1];
+
+      // Right-side Δo / Δt numeric bracket label
+      const deltaTxt = state.sym === 'Td'
+        ? `Δt = ${phys.deltaEff.toFixed(2)} eV`
+        : `10Dq = ${phys.deltaEff.toFixed(2)} eV`;
+      addProjTag(deltaTxt, new THREE.Vector3(1.65, (yLow + yHigh) / 2, 0), 'delta-lvl');
+
+      // --- Mode-Specific 3D Causal FX ---
+      // 1. Exchange Coupling Dashed Force-Field Arcs (NOT electron migration)
+      if ((state.mode === 'xps' || state.mode === 'xes') && phys.unpaired > 0) {
+        const holeY = state.mode === 'xps' ? Y.p2 : Y.p3;
+        const isParallel = state.mode === 'xes' && state.spinCh === 'down';
+        const coupHex = isParallel ? HEX.blue : HEX.coral;
+        const originX = (state.mode === 'xes') ? (state.spinCh === 'down' ? coreSlotX.up : coreSlotX.dn) : coreSlotX.dn;
+        const origin = new THREE.Vector3(originX, holeY + 0.22, 0);
+
+        padLayout.forEach(p => {
+          if (p.cnt === 1) {
+            const ctrl = new THREE.Vector3(p.pos.x * 0.65 + 0.55, (holeY + p.pos.y) / 2, 0.55);
+            const curve = new THREE.QuadraticBezierCurve3(origin, ctrl, new THREE.Vector3(p.pos.x, p.pos.y + 0.22, 0));
+            const pts = curve.getPoints(32);
+            const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+            const lineMat = new THREE.LineDashedMaterial({
+              color: coupHex,
+              dashSize: 0.14,
+              gapSize: 0.10,
+              transparent: true,
+              opacity: 0.55
+            });
+            const dashedLine = new THREE.Line(lineGeo, lineMat);
+            dashedLine.computeLineDistances();
+            fxGroup.add(dashedLine);
+            couplingLines.push(dashedLine);
+          }
+        });
+
+        // Subtle ΔE_final stabilization (down) or destabilization (up) arrow beside 3p in XES
+        if (state.mode === 'xes') {
+          deltaEArrow = createSpinArrow3D(!isParallel, coupHex);
+          deltaEArrow.scale.setScalar(0.88);
+          deltaEArrow.position.set(1.18, Y.p3 + 0.18, 0.12);
+          fxGroup.add(deltaEArrow);
+          addProjTag(isParallel ? 'ΔE↓ 交換穩定' : 'ΔE↑ 能量代價', new THREE.Vector3(1.38, Y.p3 + 0.18, 0.12), 'delta-lvl');
+        }
+      }
+
+      // 2. Pauli Blocking Shield (Soft XAS LS t2g full OR K-edge XANES HS + 1s↑)
+      const isXanesPauli = state.mode === 'xanes' && state.spinCh === 'up' && phys.spinType === 'HS';
+      if ((state.mode === 'xas' && phys.spinType === 'LS') || isXanesPauli) {
+        const shieldGeo = new THREE.BoxGeometry(3.2, 0.11, 0.88);
+        pauliShield = new THREE.Group();
+        pauliShield.position.set(0, isXanesPauli ? yHigh + 0.52 : yLow + 0.50, 0);
+        pauliShield.add(new THREE.Mesh(shieldGeo, new THREE.MeshPhysicalMaterial({
+          color: HEX.coral, roughness: 0.25, transparent: true, opacity: 0.34, depthWrite: false
+        })));
+        pauliShield.add(new THREE.LineSegments(new THREE.EdgesGeometry(shieldGeo), new THREE.LineBasicMaterial({ color: HEX.coral })));
+        fxGroup.add(pauliShield);
+      }
+
+      // 3. K-edge XANES 3d-4p Hybridization Pillar (Td symmetry)
+      if (state.mode === 'xanes' && state.sym === 'Td') {
+        const hH = Math.max(0.32, Y.p4 - yHigh - 0.32);
+        const hGeo = new THREE.CylinderGeometry(0.42, 0.50, hH, 24, 1, true);
+        hybridBridge = new THREE.Mesh(hGeo, new THREE.MeshPhysicalMaterial({
+          color: HEX.teal, roughness: 0.22, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false
+        }));
+        hybridBridge.position.set(0.65, (Y.p4 + yHigh) / 2, 0);
+        fxGroup.add(hybridBridge);
+      }
+
+      // 4. RIXS d-d Energy Loss Bridge
+      if (state.mode === 'rixs') {
+        const rH = Math.max(0.35, yHigh - yLow);
+        rixsBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, rH, 16), makeCeramic(HEX.teal, 0.85));
+        rixsBridge.position.set(1.15, (yLow + yHigh) / 2, 0);
+        fxGroup.add(rixsBridge);
+      }
+
+      // 5. AES Double-Hole Coulomb Repulsion Dashed Arc (U_dd)
+      if (state.mode === 'aes' && padLayout.length >= 2) {
+        const pA = padLayout[0].pos;
+        const pB = padLayout[1].pos;
+        const mid = new THREE.Vector3((pA.x + pB.x) / 2, Math.max(pA.y, pB.y) + 0.62, 0.35);
+        const curve = new THREE.QuadraticBezierCurve3(
+          new THREE.Vector3(pA.x, pA.y + 0.14, 0),
+          mid,
+          new THREE.Vector3(pB.x, pB.y + 0.14, 0)
+        );
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(28));
+        aesArc = new THREE.Line(lineGeo, new THREE.LineDashedMaterial({
+          color: HEX.coral, dashSize: 0.12, gapSize: 0.08, transparent: true, opacity: 0.72
+        }));
+        aesArc.computeLineDistances();
+        fxGroup.add(aesArc);
+      }
+    }
+
+    const smooth = (t) => { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); };
+
+    function update3DAnimation(phys, p) {
+      const s1 = smooth(p / 0.33);
+      const s2 = smooth((p - 0.33) / 0.33);
+      const s3 = smooth((p - 0.66) / 0.34);
+
+      // Reset core spin arrows
+      coreSpins.s1Up.visible = true; coreSpins.s1Up.position.set(coreSlotX.up, Y.s1 + 0.22, 0);
+      coreSpins.s1Dn.visible = true; coreSpins.s1Dn.position.set(coreSlotX.dn, Y.s1 + 0.22, 0);
+      coreSpins.p2Up.visible = true; coreSpins.p2Up.position.set(coreSlotX.up, Y.p2 + 0.22, 0);
+      coreSpins.p2Dn.visible = true; coreSpins.p2Dn.position.set(coreSlotX.dn, Y.p2 + 0.22, 0);
+      coreSpins.p3Up.visible = true; coreSpins.p3Up.position.set(coreSlotX.up, Y.p3 + 0.22, 0);
+      coreSpins.p3Dn.visible = true; coreSpins.p3Dn.position.set(coreSlotX.dn, Y.p3 + 0.22, 0);
+
+      // Z+1 Core-Hole Screening dip when 1s hole exists
+      const has1sHole = (state.mode === 'xes' && p >= 0.33 && p < 0.78) || (state.mode === 'xanes' && p >= 0.33);
+      const dipTarget = has1sHole ? -0.16 : 0.0;
+      d3Group.position.y += (dipTarget - d3Group.position.y) * 0.16;
+      z1Badge.classList.toggle('show', has1sHole && state.showLabels);
+
+      // Hide dynamic actors by default
+      photonIn.visible = false;
+      photonOut.visible = false;
+      photonOutLow.visible = false;
+      eMain.visible = false;
+      eAuger.visible = false;
+      holeMain.visible = false;
+      holeSec.visible = false;
+
+      couplingLines.forEach(line => {
+        line.visible = (state.mode === 'xes' ? p >= 0.70 : p >= 0.45);
+        line.material.opacity = 0.35 + 0.25 * Math.sin(p * 20);
+      });
+      if (deltaEArrow) deltaEArrow.visible = p >= 0.70;
+      if (pauliShield) pauliShield.visible = p >= 0.33;
+      if (hybridBridge) hybridBridge.visible = p >= 0.33;
+      if (rixsBridge) rixsBridge.visible = p >= 0.66;
+      if (aesArc) aesArc.visible = p >= 0.66;
+
+      const lowPad = padLayout[0] || { pos: new THREE.Vector3(0, Y.dMin, 0) };
+      const highPad = padLayout[padLayout.length - 1] || { pos: new THREE.Vector3(0, Y.dMax, 0) };
+      const emptyLow = padLayout.find(x => x.tierIdx === 0 && x.cnt < 2);
+      const emptyHigh = padLayout.find(x => x.tierIdx === phys.tiers.length - 1 && x.cnt < 2) || highPad;
+
+      const playPhotonIn = (tx, ty) => {
+        if (p < 0.33) {
+          photonIn.visible = true;
+          const st = new THREE.Vector3(-2.3, ty + 1.35, 0.3);
+          const ed = new THREE.Vector3(tx, ty + 0.2, 0);
+          photonIn.position.lerpVectors(st, ed, s1);
+          photonIn.lookAt(ed);
+        }
+      };
+
+      const isDownCh = state.spinCh === 'down';
+      const active1sX = isDownCh ? coreSlotX.dn : coreSlotX.up;
+      const active1sArrow = isDownCh ? coreSpins.s1Dn : coreSpins.s1Up;
+      const active3pArrow = isDownCh ? coreSpins.p3Dn : coreSpins.p3Up;
+
+      if (state.mode === 'xes') {
+        playPhotonIn(active1sX, Y.s1);
+        if (p >= 0.33 && p < 0.66) {
+          holeMain.visible = true;
+          holeMain.position.set(active1sX, Y.s1 + 0.22, 0);
+          active1sArrow.visible = s2 < 0.96;
+          active1sArrow.position.set(active1sX, Y.s1 + 0.22 + s2 * (Y.inf - Y.s1), 0);
+        } else if (p >= 0.66) {
+          active1sArrow.visible = false;
+          const dropU = Math.min(1, s3 * 1.8);
+          active3pArrow.position.lerpVectors(
+            new THREE.Vector3(active1sX, Y.p3 + 0.22, 0),
+            new THREE.Vector3(active1sX, Y.s1 + 0.22, 0),
+            dropU
+          );
+          holeMain.visible = true;
+          holeMain.position.set(active1sX, dropU < 0.6 ? Y.s1 + 0.22 : Y.p3 + 0.22, 0);
+
+          const useLowPhoton = !isDownCh && phys.unpaired > 0;
+          const activeOut = useLowPhoton ? photonOutLow : photonOut;
+          activeOut.visible = s3 > 0.28 && s3 < 0.98;
+          const oSt = new THREE.Vector3(0.0, (Y.p3 + Y.s1) / 2, 0);
+          const oEd = new THREE.Vector3(2.4, Y.p3 + 0.85, 0.3);
+          activeOut.position.lerpVectors(oSt, oEd, Math.max(0, (s3 - 0.28) / 0.72));
+          activeOut.lookAt(oEd);
+        }
+      } else if (state.mode === 'xps') {
+        playPhotonIn(coreSlotX.dn, Y.p2);
+        if (p >= 0.33) {
+          holeMain.visible = true;
+          holeMain.position.set(coreSlotX.dn, Y.p2 + 0.22, 0);
+          coreSpins.p2Dn.visible = s2 < 0.98;
+          coreSpins.p2Dn.position.set(coreSlotX.dn, Y.p2 + 0.22 + s2 * (Y.inf - Y.p2), 0);
+        }
+      } else if (state.mode === 'xas') {
+        playPhotonIn(coreSlotX.dn, Y.p2);
+        if (p >= 0.33) {
+          holeMain.visible = true;
+          holeMain.position.set(coreSlotX.dn, Y.p2 + 0.22, 0);
+          const target = (emptyLow && phys.spinType !== 'LS' && Math.floor(p * 2) % 2 === 0) ? emptyLow : emptyHigh;
+          coreSpins.p2Dn.position.lerpVectors(
+            new THREE.Vector3(coreSlotX.dn, Y.p2 + 0.22, 0),
+            new THREE.Vector3(target.pos.x, target.pos.y + 0.28, 0),
+            Math.min(1, s2)
+          );
+        }
+      } else if (state.mode === 'xanes') {
+        playPhotonIn(active1sX, Y.s1);
+        if (p >= 0.33) {
+          holeMain.visible = true;
+          holeMain.position.set(active1sX, Y.s1 + 0.22, 0);
+          const pauliBlocked = !isDownCh && phys.spinType === 'HS';
+          const dest = pauliBlocked
+            ? new THREE.Vector3(0.15, Y.p4, 0)
+            : (state.sym === 'Td' || isDownCh ? new THREE.Vector3(emptyHigh.pos.x, emptyHigh.pos.y + 0.14, 0) : new THREE.Vector3(0.15, Y.p4, 0));
+          active1sArrow.position.lerpVectors(new THREE.Vector3(active1sX, Y.s1 + 0.22, 0), dest, Math.min(1, s2));
+        }
+      } else if (state.mode === 'rixs') {
+        playPhotonIn(coreSlotX.dn, Y.p2);
+        if (p >= 0.33 && p < 0.66) {
+          holeMain.visible = true;
+          holeMain.position.set(coreSlotX.dn, Y.p2 + 0.22, 0);
+          coreSpins.p2Dn.position.lerpVectors(
+            new THREE.Vector3(coreSlotX.dn, Y.p2 + 0.22, 0),
+            new THREE.Vector3(emptyHigh.pos.x, emptyHigh.pos.y + 0.24, 0),
+            s2
+          );
+        } else if (p >= 0.66) {
+          eMain.visible = true;
+          eMain.position.lerpVectors(
+            new THREE.Vector3(lowPad.pos.x, lowPad.pos.y + 0.16, 0),
+            new THREE.Vector3(coreSlotX.dn, Y.p2 + 0.22, 0),
+            Math.min(1, s3 * 1.4)
+          );
+          photonOut.visible = s3 > 0.2 && s3 < 0.98;
+          const oSt = new THREE.Vector3(-0.1, Y.p2 + 0.2, 0);
+          const oEd = new THREE.Vector3(2.4, Y.p3 + 0.7, 0.3);
+          photonOut.position.lerpVectors(oSt, oEd, Math.max(0, (s3 - 0.2) / 0.8));
+          photonOut.lookAt(oEd);
+        }
+      } else if (state.mode === 'aes') {
+        playPhotonIn(coreSlotX.dn, Y.p2);
+        if (p >= 0.33 && p < 0.66) {
+          holeMain.visible = true;
+          holeMain.position.set(coreSlotX.dn, Y.p2 + 0.22, 0);
+          coreSpins.p2Dn.visible = s2 < 0.95;
+          coreSpins.p2Dn.position.set(coreSlotX.dn, Y.p2 + 0.22 + s2 * (Y.inf - Y.p2), 0);
+        } else if (p >= 0.66) {
+          coreSpins.p2Dn.visible = false;
+          const pA = padLayout[0] ? padLayout[0].pos : new THREE.Vector3(-0.5, Y.dMin, 0);
+          const pB = padLayout[1] ? padLayout[1].pos : new THREE.Vector3(0.5, Y.dMin, 0);
+          holeMain.visible = true; holeMain.position.set(pA.x, pA.y + 0.14, 0);
+          holeSec.visible  = true; holeSec.position.set(pB.x, pB.y + 0.14, 0);
+          eMain.visible = s3 < 0.5;
+          eMain.position.lerpVectors(new THREE.Vector3(pA.x, pA.y + 0.14, 0), new THREE.Vector3(coreSlotX.dn, Y.p2 + 0.22, 0), Math.min(1, s3 * 2));
+          eAuger.visible = s3 > 0.2 && s3 < 0.98;
+          eAuger.position.lerpVectors(new THREE.Vector3(pB.x, pB.y + 0.14, 0), new THREE.Vector3(pB.x + 0.4, Y.inf, 0), Math.max(0, (s3 - 0.2) / 0.8));
+        }
+      }
+    }
+
+    const projV = new THREE.Vector3();
+    function updateProjectedTags() {
+      if (!state.showLabels) return;
+      const w = mechWrap.clientWidth, h = mechWrap.clientHeight;
+      for (let i = 0; i < projTags.length; i++) {
+        const t = projTags[i];
+        projV.copy(t.pos).project(mCam);
+        if (projV.z > 1) { t.el.style.opacity = '0'; continue; }
+        t.el.style.opacity = '1';
+        t.el.style.left = `${((projV.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+        t.el.style.top  = `${((-projV.y * 0.5 + 0.5) * h).toFixed(1)}px`;
+      }
+    }
+
+    // =========================================================================
+    // 4. COLUMN 3: High-DPI 2D Nature Spectrum + Color-Matched Deconvolution
+    // =========================================================================
+    const specCanvas = document.getElementById('specCanvas');
+    const gauss = (x, mu, sig, amp) => amp * Math.exp(-0.5 * Math.pow((x - mu) / sig, 2));
+    const lorentz = (x, mu, g, amp) => amp * (g * g) / ((x - mu) * (x - mu) + g * g);
+
+    function drawSpectrum(phys) {
+      const rect = specCanvas.parentElement.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(rect.width - 16), h = Math.floor(rect.height - 10);
+      if (specCanvas.width !== Math.floor(w * dpr) || specCanvas.height !== Math.floor(h * dpr)) {
+        specCanvas.width = Math.floor(w * dpr);
+        specCanvas.height = Math.floor(h * dpr);
+      }
+      const ctx = specCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 40, padR = 14, padT = 22, padB = 38;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const mult = phys.unpaired / 4;
+      const isLS = phys.spinType === 'LS';
+      const d = phys.deltaEff;
+
+      function plot({ minX, maxX, revX, xLabel, yLabel, ticks, comps, refFn }) {
+        const N = 220;
+        const xPx = (v) => padL + (revX ? (maxX - v) : (v - minX)) / (maxX - minX) * plotW;
+
+        // Subtle gridlines
+        ctx.strokeStyle = '#F1F4F8';
+        ctx.lineWidth = 1;
+        ticks.forEach(tk => {
+          const tx = xPx(tk.v);
+          ctx.beginPath(); ctx.moveTo(tx, padT); ctx.lineTo(tx, padT + plotH); ctx.stroke();
+        });
+
+        // HS / LS dashed reference curve
+        if (state.showRef && refFn) {
+          ctx.save();
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = CSS.gray;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          for (let i = 0; i <= N; i++) {
+            const xv = revX ? (maxX - (i / N) * (maxX - minX)) : (minX + (i / N) * (maxX - minX));
+            const y = padT + plotH - Math.min(1.04, refFn(xv)) * (plotH * 0.88);
+            if (i === 0) ctx.moveTo(xPx(xv), y); else ctx.lineTo(xPx(xv), y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Color-coded deconvolution sub-peaks
+        if (state.showDeconv) {
+          comps.forEach(cp => {
+            ctx.fillStyle = cp.fill;
+            ctx.strokeStyle = cp.color;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(padL, padT + plotH);
+            for (let i = 0; i <= N; i++) {
+              const xv = revX ? (maxX - (i / N) * (maxX - minX)) : (minX + (i / N) * (maxX - minX));
+              ctx.lineTo(xPx(xv), padT + plotH - Math.min(1.04, cp.fn(xv)) * (plotH * 0.88));
+            }
+            ctx.lineTo(padL + plotW, padT + plotH);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          });
+        }
+
+        // Total envelope curve (dark slate)
+        ctx.strokeStyle = CSS.ink;
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const xv = revX ? (maxX - (i / N) * (maxX - minX)) : (minX + (i / N) * (maxX - minX));
+          let tot = 0.02;
+          comps.forEach(cp => { tot += cp.fn(xv); });
+          const y = padT + plotH - Math.min(1.04, tot) * (plotH * 0.88);
+          if (i === 0) ctx.moveTo(xPx(xv), y); else ctx.lineTo(xPx(xv), y);
+        }
+        ctx.stroke();
+
+        // Peak labels
+        ctx.font = '600 10px "Inter", "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        comps.forEach(cp => {
+          if (cp.lbl) {
+            ctx.fillStyle = cp.color;
+            spectraText(ctx, cp.lbl, xPx(cp.lx), padT + (cp.ly || 0.06) * plotH);
+          }
+        });
+
+        // Axes & ticks
+        ctx.strokeStyle = '#64748B';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(padL + plotW, padT + plotH);
+        ctx.stroke();
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '500 10px ui-monospace, monospace';
+        ticks.forEach(tk => {
+          const tx = xPx(tk.v);
+          ctx.beginPath(); ctx.moveTo(tx, padT + plotH); ctx.lineTo(tx, padT + plotH + 4); ctx.stroke();
+          spectraText(ctx, tk.t, tx, padT + plotH + 15);
+        });
+
+        ctx.fillStyle = CSS.ink;
+        ctx.font = '600 10.5px "Inter", "Noto Sans TC", sans-serif';
+        spectraText(ctx, xLabel, padL + plotW / 2, padT + plotH + 31);
+        ctx.save();
+        ctx.translate(13, padT + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        spectraText(ctx, yLabel, 0, 0);
+        ctx.restore();
+      }
+
+      if (state.mode === 'xes') {
+        const refM = mult > 0.5 ? 0 : 1;
+        const isDown = state.spinCh === 'down';
+        plot({
+          minX: 7036, maxX: 7068, revX: false, xLabel: '放射光子能量 hν\' (eV)', yLabel: '螢光強度',
+          ticks: [{ v: 7040, t: '7040' }, { v: 7050, t: '7050' }, { v: 7060, t: '7060' }],
+          comps: [
+            { color: CSS.blue,  fill: isDown ? 'rgba(43,91,132,0.30)' : 'rgba(43,91,132,0.08)', lbl: isDown ? '★ Kβ₁,₃ (平行 S=5/2)' : 'Kβ₁,₃ 主峰', lx: 7058.0, ly: 0.05, fn: (e) => lorentz(e, 7057.4 + mult * 1.1, 1.35, 0.86) },
+            { color: CSS.coral, fill: !isDown ? 'rgba(200,75,49,0.34)' : 'rgba(200,75,49,0.12)', lbl: mult > 0.1 ? (!isDown ? '★ Kβ\' (反平行 S=3/2)' : 'Kβ\' 衛星峰') : '', lx: 7045.0, ly: 0.44, fn: (e) => lorentz(e, 7045.0, 2.4, 0.38 * mult) }
+          ],
+          refFn: (e) => 0.02 + lorentz(e, 7057.4 + refM * 1.1, 1.35, 0.86) + lorentz(e, 7045.0, 2.4, 0.38 * refM)
+        });
+      } else if (state.mode === 'xps') {
+        const refM = mult > 0.5 ? 0 : 1;
+        plot({
+          minX: 705, maxX: 732, revX: true, xLabel: '束縛能 Binding Energy (eV)', yLabel: '強度',
+          ticks: [{ v: 730, t: '730' }, { v: 720, t: '720' }, { v: 710, t: '710' }],
+          comps: [
+            { color: CSS.blue,  fill: 'rgba(43,91,132,0.16)', lbl: '2p₃/₂ 主峰', lx: 709.6, ly: 0.05, fn: (e) => lorentz(e, 709.6, 0.7, 0.76) + lorentz(e, 723.0, 0.8, 0.38) },
+            { color: CSS.coral, fill: 'rgba(200,75,49,0.22)', lbl: mult > 0.1 ? 'Multiplet' : '', lx: 711.9, ly: 0.25, fn: (e) => gauss(e, 711.0, 0.85, 0.38 * mult) + gauss(e, 712.5, 0.95, 0.20 * mult) + gauss(e, 724.5, 0.95, 0.16 * mult) },
+            { color: CSS.gray,  fill: 'rgba(148,163,184,0.15)', lbl: 'CT 衛星峰', lx: 716.0, ly: 0.56, fn: (e) => gauss(e, 716.0, 1.5, 0.22 * (0.35 + 0.65 * mult)) }
+          ],
+          refFn: (e) => 0.02 + lorentz(e, 709.6, 0.7, 0.76) + lorentz(e, 723.0, 0.8, 0.38) + gauss(e, 711.0, 0.85, 0.38 * refM) + gauss(e, 712.5, 0.95, 0.20 * refM)
+        });
+      } else if (state.mode === 'xas') {
+        const refLS = !isLS;
+        plot({
+          minX: 704, maxX: 726, revX: false, xLabel: '入射光子能量 hν (eV)', yLabel: '吸收 μ(E)',
+          ticks: [{ v: 705, t: '705' }, { v: 712, t: '712' }, { v: 720, t: '720' }, { v: 725, t: '725' }],
+          comps: [
+            { color: CSS.blue, fill: 'rgba(43,91,132,0.18)', lbl: isLS ? '' : (state.sym === 'Td' ? 'e' : 't₂g'), lx: 707.6, ly: 0.26, fn: (e) => lorentz(e, 707.6, 0.52, isLS ? 0.02 : 0.46) },
+            { color: CSS.teal, fill: 'rgba(31,138,112,0.20)', lbl: state.sym === 'Td' ? 't₂' : 'eg', lx: 707.6 + d * 0.85, ly: 0.05, fn: (e) => lorentz(e, 707.6 + d * 0.85, 0.50, isLS ? 0.90 : 0.60) },
+            { color: CSS.gray, fill: 'rgba(148,163,184,0.12)', lbl: 'L₂', lx: 721.2, ly: 0.48, fn: (e) => lorentz(e, 720.6, 0.85, 0.30) + lorentz(e, 720.6 + d * 0.7, 0.85, 0.22) }
+          ],
+          refFn: (e) => 0.02 + lorentz(e, 707.6, 0.52, refLS ? 0.02 : 0.46) + lorentz(e, 707.6 + d * 0.85, 0.50, refLS ? 0.90 : 0.60) + lorentz(e, 720.6, 0.85, 0.30)
+        });
+      } else if (state.mode === 'xanes') {
+        const isTd = state.sym === 'Td';
+        const pauliBlocked = state.spinCh === 'up' && phys.spinType === 'HS';
+        const preA = pauliBlocked ? 0.015 : (isTd ? 0.58 : (state.sym === 'D4h' ? 0.16 : 0.08));
+        const sh = isLS ? 1.2 : 0.0;
+        plot({
+          minX: 7108, maxX: 7138, revX: false, xLabel: '入射光子能量 hν (eV)', yLabel: '正規化 μ(E)',
+          ticks: [{ v: 7110, t: '7110' }, { v: 7120, t: '7120' }, { v: 7130, t: '7130' }],
+          comps: [
+            { color: pauliBlocked ? CSS.coral : CSS.teal, fill: pauliBlocked ? 'rgba(200,75,49,0.16)' : 'rgba(31,138,112,0.22)', lbl: pauliBlocked ? '⛔ 1s↑→3d 遭包立阻擋' : (isTd ? 'Pre-edge (混成增強)' : 'Pre-edge (1s↓→3d↓)'), lx: 7114.2, ly: pauliBlocked ? 0.58 : (isTd ? 0.14 : 0.60), fn: (e) => gauss(e, 7113.8, 0.95, preA) },
+            { color: CSS.ochre, fill: 'rgba(217,130,43,0.14)', lbl: '1s→4p 主吸收邊', lx: 7126.5 + sh, ly: 0.05, fn: (e) => 0.52 / (1 + Math.exp(-(e - (7121.8 + sh)) / 1.5)) + gauss(e, 7126.8 + sh, 2.3, 0.36) }
+          ],
+          refFn: (e) => 0.02 + gauss(e, 7113.8, 0.95, isTd ? 0.58 : 0.08) + 0.52 / (1 + Math.exp(-(e - 7121.8) / 1.5)) + gauss(e, 7126.8, 2.3, 0.36)
+        });
+      } else if (state.mode === 'rixs') {
+        plot({
+          minX: -0.3, maxX: 7.2, revX: false, xLabel: '能量損失 ΔE (eV)', yLabel: 'RIXS 強度',
+          ticks: [{ v: 0, t: '0' }, { v: 2, t: '2' }, { v: 4, t: '4' }, { v: 6, t: '6' }],
+          comps: [
+            { color: CSS.gray, fill: 'rgba(148,163,184,0.16)', lbl: '彈性峰', lx: 0.15, ly: 0.30, fn: (e) => lorentz(e, 0.0, 0.13, 0.50) },
+            { color: CSS.teal, fill: 'rgba(31,138,112,0.22)', lbl: `d-d peak (ΔE=${d.toFixed(2)})`, lx: d, ly: 0.05, fn: (e) => state.sym === 'D4h' ? lorentz(e, d * 0.55, 0.17, 0.36) + lorentz(e, d, 0.18, 0.72) + lorentz(e, d * 1.35, 0.2, 0.30) : lorentz(e, d, 0.18, 0.80) },
+            { color: CSS.plum, fill: 'rgba(123,75,148,0.14)', lbl: 'CT 帶', lx: 5.5, ly: 0.56, fn: (e) => gauss(e, 5.5, 0.85, 0.24) }
+          ],
+          refFn: (e) => 0.02 + lorentz(e, 0.0, 0.13, 0.50) + lorentz(e, 1.2, 0.18, 0.80) + gauss(e, 5.5, 0.85, 0.24)
+        });
+      } else if (state.mode === 'aes') {
+        const udd = state.sym === 'Td' ? 1.2 : 0.0;
+        const wMain = isLS ? 1.15 : 1.75;
+        const refW = isLS ? 1.75 : 1.15;
+        plot({
+          minX: 694, maxX: 712, revX: false, xLabel: '歐傑動能 E_K (eV)', yLabel: 'L₃VV 強度',
+          ticks: [{ v: 696, t: '696' }, { v: 702, t: '702' }, { v: 708, t: '708' }],
+          comps: [
+            { color: CSS.teal,  fill: 'rgba(31,138,112,0.20)', lbl: 'L₃VV 主峰', lx: 703.2 - udd, ly: 0.05, fn: (e) => gauss(e, 703.2 - udd, wMain, 0.82) },
+            { color: CSS.coral, fill: 'rgba(200,75,49,0.20)', lbl: '雙空穴排斥 U_dd', lx: 700.0 - udd, ly: 0.45, fn: (e) => gauss(e, 700.0 - udd, 1.4, 0.28 + 0.18 * mult) }
+          ],
+          refFn: (e) => 0.02 + gauss(e, 703.2, refW, 0.82) + gauss(e, 700.0, 1.4, 0.28)
+        });
+      }
+    }
+
+    // =========================================================================
+    // 5. Sync All UI, Timeline Caption & Causal Explanation Card
+    // =========================================================================
+    const SPEC_TAGS = {
+      xes:   'XES Kβ₁,₃ / Kβ\'',
+      xps:   'XPS 2p₃/₂ & 2p₁/₂',
+      xas:   'Soft XAS L₂,₃-edge',
+      xanes: 'K-edge XANES',
+      rixs:  'RIXS Energy Loss',
+      aes:   'AES L₃VV 歐傑能譜'
+    };
+
+    const STEP_CAPTIONS = [
+      '<strong>步驟 ① 吸收激發</strong>：入射赭黃 3D 波包 hν 擊中目標內層電子。',
+      '<strong>步驟 ② 躍遷 / 游離與屏蔽</strong>：電子躍遷至 3d/4p 或擊飛至 E_vac；1s 空穴引發 Z+1 屏蔽使 3d 下沉。',
+      '<strong>步驟 ③ 弛豫與末態耦合</strong>：虛線力場代表末態交換耦合（非電子遷移），決定 E_final 高低與放出光子能量。'
+    ];
+
+    let curPhys = getPhysics();
+
+    function updateCausalText(phys) {
+      const c = document.getElementById('txtCause');
+      const m = document.getElementById('txtMech');
+      const e = document.getElementById('txtEffect');
+
+      c.innerHTML = `<strong>${state.sym}</strong> 配位下處於 <strong>${phys.spinType} (S=${phys.S})</strong>，組態 <strong>${phys.configStr}</strong>。`;
+
+      if (state.mode === 'xes') {
+        const isDown = state.spinCh === 'down';
+        if (phys.unpaired === 0) {
+          causalFloatBadge.className = 'causal-float-badge blue';
+          causalFloatBadge.textContent = '無未成對 3d 電子（S = 0）→ 無 3p–3d 交換分裂 → 單一對稱 Kβ₁,₃ 峰';
+          m.innerHTML = `遵守 ΔS=0 回填後，因 3d 無未成對自旋，<strong>無 3p–3d 交換分裂</strong>（hν_out = E_initial − E_final 單一化）。`;
+          e.innerHTML = `<strong>Kβ' 衛星峰完全消失</strong>，兩通道重合為單一對稱 <strong>Kβ₁,₃ 主峰</strong>。`;
+        } else if (isDown) {
+          causalFloatBadge.className = 'causal-float-badge blue';
+          causalFloatBadge.textContent = '⚡ 末態交換耦合（非電子遷移）：3p↑ 與 4 顆 3d↑ 平行（S_final = 5/2）→ E_final 降低（交換穩定）→ 放出高能 Kβ₁,₃ 螢光光子';
+          m.innerHTML = `3p↓ 回填 1s↓ 後留下 <strong>3p↑ 平行 3d↑</strong>，虛線交換耦合使末態能量 <strong>E_final 降低</strong>。`;
+          e.innerHTML = `由 <strong>hν_out = E_initial − E_final</strong>，能量差變大而放出高能光子，高亮對應 <strong>Kβ₁,₃ 主峰</strong>。`;
+        } else {
+          causalFloatBadge.className = 'causal-float-badge coral';
+          causalFloatBadge.textContent = '⚡ 末態交換耦合（非電子遷移）：3p↓ 與 4 顆 3d↑ 反平行（S_final = 3/2）→ E_final 較高（能量代價）→ 放出低能 Kβ\' 螢光光子';
+          m.innerHTML = `3p↑ 回填 1s↑ 後留下 <strong>3p↓ 反平行 3d↑</strong>，缺乏交換穩定化使末態能量 <strong>E_final 較高</strong>。`;
+          e.innerHTML = `由 <strong>hν_out = E_initial − E_final</strong>，能量差變小而放出低能光子，高亮對應 <strong>Kβ' 衛星峰</strong>。`;
+        }
+      } else if (state.mode === 'xps') {
+        causalFloatBadge.className = `causal-float-badge ${phys.unpaired > 0 ? 'coral' : 'blue'}`;
+        causalFloatBadge.textContent = phys.unpaired > 0
+          ? `⚡ 末態交換耦合（非電子遷移）：2p 空穴與 3d↑ 耦合（J_2p,3d）→ 多重態分裂使 2p₃/₂ 主峰展寬`
+          : '無未成對 3d 電子（S = 0）→ 無 2p–3d 交換耦合 → 2p₃/₂ 收窄為尖銳對稱峰';
+        m.innerHTML = phys.unpaired > 0 ? `2p 空穴與 ${phys.unpaired} 顆未成對 3d↑ 自旋透過虛線力場發生交換耦合（非電子遷移）。` : `無未成對 3d 自旋，2p 空穴不發生交換耦合分裂。`;
+        e.innerHTML = phys.unpaired > 0 ? `2p₃/₂ 主峰拆出寬大不對稱的<strong>多重態子峰</strong>。` : `多重態消失，收窄為<strong>單一對稱尖峰</strong>。`;
+      } else if (state.mode === 'xas') {
+        causalFloatBadge.className = `causal-float-badge ${phys.spinType === 'LS' ? 'coral' : 'teal'}`;
+        causalFloatBadge.textContent = phys.spinType === 'LS' ? '⛔ 包立阻擋 t₂g 已滿 → 電子全數導向 eg' : '2p 電子同時躍遷至 t₂g 與 eg 空軌域';
+        m.innerHTML = phys.spinType === 'LS' ? `t₂g 全滿觸發<strong>包立不相容阻擋盾</strong>，僅開放高能 eg 空軌域。` : `高低能階皆有未佔據空位，雙躍遷通道同時開啟。`;
+        e.innerHTML = phys.spinType === 'LS' ? `L₃ 低能峰完全消失，集中形成極尖銳的 <strong>eg 主峰</strong>。` : `L₃ 呈現清楚的 <strong>t₂g / eg 雙峰結構</strong>。`;
+      } else if (state.mode === 'xanes') {
+        const pauliBlocked = state.spinCh === 'up' && phys.spinType === 'HS';
+        causalFloatBadge.className = `causal-float-badge ${pauliBlocked ? 'coral' : (state.sym === 'Td' ? 'teal' : 'blue')}`;
+        causalFloatBadge.textContent = pauliBlocked
+          ? '⛔ HS 3d↑ 全滿：1s↑ 遭包立阻擋至 4p 主邊'
+          : (state.sym === 'Td' ? 'Td 無反演中心：3d–4p 混成柱 → 前邊峰暴增' : '1s↓ → 3d↓ 允許進入空 ↓ 槽位（前邊峰）');
+        m.innerHTML = pauliBlocked
+          ? `HS 的 5 個 3d↑ 槽位已滿，<strong>1s↑ 躍遷遭包立不相容阻擋</strong>，被迫改躍遷至 4p。`
+          : (state.sym === 'Td' ? `Td 對稱破缺使 3d 與 4p 混成，打破偶極禁制並讓前邊峰大幅增強。` : `1s↓ 遵守自旋守恆進入空 3d↓ 槽位，但具反演對稱使其僅有微弱四極強度。`);
+        e.innerHTML = pauliBlocked
+          ? `此通道不貢獻前邊峰，強度全數落於 <strong>1s→4p 主吸收邊</strong>。`
+          : (state.sym === 'Td' ? `前邊峰借入偶極強度而<strong>劇增約 10 倍</strong>。` : `呈現微弱前邊峰與明顯的 <strong>1s→4p 主吸收邊</strong>。`);
+      } else if (state.mode === 'rixs') {
+        causalFloatBadge.className = 'causal-float-badge teal';
+        causalFloatBadge.textContent = `2p3d 拉曼過程：淨能量損失 ΔE = ${phys.deltaEff.toFixed(2)} eV`;
+        m.innerHTML = `2p 共振激發至高能 3d，低能 3d 回填 2p，淨留下一組 <strong>d–d 激發</strong>。`;
+        e.innerHTML = `在 <strong>ΔE = ${phys.deltaEff.toFixed(2)} eV</strong> 處現尖銳 d–d 峰，直接讀出晶場強度。`;
+      } else if (state.mode === 'aes') {
+        causalFloatBadge.className = 'causal-float-badge coral';
+        causalFloatBadge.textContent = '3d 終態雙空穴庫侖排斥 (U_dd) → 展寬歐傑峰';
+        m.innerHTML = `無輻射弛豫擊飛歐傑電子，在 3d 軌域同時留下<strong>兩個空穴</strong>並相互排斥。`;
+        e.innerHTML = `U_dd 與自旋態決定 <strong>L₃VV 歐傑峰寬</strong>，Td 配位屏蔽較弱使動能略降。`;
+      }
+    }
+
+    function syncAll() {
+      curPhys = getPhysics();
+
+      grpOh.visible  = state.sym === 'Oh';
+      grpTd.visible  = state.sym === 'Td';
+      grpD4h.visible = state.sym === 'D4h';
+
+      document.getElementById('tagGeo').textContent = state.sym === 'Oh' ? 'Oh 八面體' : (state.sym === 'Td' ? 'Td 四面體' : 'D4h 四方拉長');
+      document.getElementById('lblInv').textContent = state.sym === 'Td' ? '無反演中心 (非對稱)' : '具反演中心 (i)';
+      document.getElementById('valDq').textContent = `${state.dq.toFixed(2)} eV`;
+
+      const sumEl = document.getElementById('spinSummary');
+      sumEl.className = `spin-summary ${curPhys.spinType.toLowerCase()}`;
+      document.getElementById('spinPill').textContent = curPhys.spinType === 'LS'
+        ? 'Low Spin (S = 0, 0 unpaired)'
+        : (curPhys.spinType === 'IS' ? 'Int. Spin (S = 1, 2 unpaired)' : 'High Spin (S = 2, 4 unpaired)');
+      document.getElementById('spinConfig').textContent = curPhys.configStr;
+      document.getElementById('spinDelta').textContent = state.sym === 'Td'
+        ? `Δt = ${curPhys.deltaEff.toFixed(2)} eV`
+        : `Δo = ${curPhys.deltaEff.toFixed(2)} eV`;
+
+      document.getElementById('tagSpec').textContent = SPEC_TAGS[state.mode];
+
+      const is1sMode = state.mode === 'xes' || state.mode === 'xanes';
+      const lblCh = document.getElementById('lblSpinCh');
+      lblCh.textContent = is1sMode
+        ? (state.spinCh === 'down' ? 'Kβ₁,₃ / 前邊允許' : 'Kβ\' / 1s↑ 通道')
+        : '2p 模式（備用）';
+      lblCh.style.color = is1sMode ? (state.spinCh === 'down' ? CSS.blue : CSS.coral) : CSS.gray;
+
+      rebuild3DMechanism(curPhys);
+      update3DAnimation(curPhys, state.phase);
+      drawSpectrum(curPhys);
+      updateCausalText(curPhys);
+    }
+
+    // =========================================================================
+    // 6. Event Listeners & Safe ResizeObserver
+    // =========================================================================
+    document.getElementById('modeTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.mode-tab'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.mode = btn.dataset.mode;
+      state.phase = 0;
+      syncAll();
+    });
+
+    document.getElementById('symGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.sym-btn'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.sym-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.sym = btn.dataset.sym;
+      syncAll();
+    });
+
+    document.getElementById('sliderDq').addEventListener('input', (e) => {
+      state.dq = parseFloat(e.target.value);
+      syncAll();
+    });
+
+    document.getElementById('spinChGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.spin-ch-btn'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.spin-ch-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.spinCh = btn.dataset.ch;
+      state.phase = 0;
+      syncAll();
+    });
+
+    document.getElementById('chkDeconv').addEventListener('change', (e) => { state.showDeconv = e.target.checked; drawSpectrum(curPhys); });
+    document.getElementById('chkRef').addEventListener('change', (e) => { state.showRef = e.target.checked; drawSpectrum(curPhys); });
+
+    const btnPlay = document.getElementById('btnPlay');
+    const scrubber = document.getElementById('scrubber');
+    const stepBtns = document.querySelectorAll('#stepPills .step-pill');
+    const tlCaption = document.getElementById('tlCaption');
+
+    function setPlaying(flag) {
+      state.playing = flag;
+      btnPlay.textContent = flag ? '❚❚ 暫停' : '▶ 播放';
+    }
+
+    function syncTimelineUI() {
+      const sIdx = state.phase < 0.33 ? 0 : (state.phase < 0.66 ? 1 : 2);
+      stepBtns.forEach((b, i) => b.classList.toggle('active', i === sIdx));
+      scrubber.value = state.phase.toFixed(3);
+      tlCaption.innerHTML = STEP_CAPTIONS[sIdx];
+    }
+
+    btnPlay.addEventListener('click', () => setPlaying(!state.playing));
+
+    document.getElementById('stepPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.step-pill'); if (!btn) return;
+      const idx = parseInt(btn.dataset.step, 10);
+      state.phase = [0.16, 0.50, 0.84][idx];
+      setPlaying(false);
+      syncTimelineUI();
+      update3DAnimation(curPhys, state.phase);
+    });
+
+    scrubber.addEventListener('input', (e) => {
+      setPlaying(false);
+      state.phase = parseFloat(e.target.value);
+      syncTimelineUI();
+      update3DAnimation(curPhys, state.phase);
+    });
+
+    const btnLabels = document.getElementById('btnLabels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      overlayLayer.classList.toggle('hidden', !state.showLabels);
+      btnLabels.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btnResetCam').addEventListener('click', () => {
+      mCam.position.copy(DEF_CAM_POS);
+      mCtrl.target.copy(DEF_CAM_TGT);
+      mCtrl.update();
+      polyCam.position.set(3.7, 2.6, 4.3);
+      polyCtrl.target.set(0, 0, 0);
+      polyCtrl.update();
+    });
+
+    const acc = document.getElementById('accordion');
+    document.getElementById('accTrigger').addEventListener('click', () => {
+      const open = acc.classList.toggle('open');
+      document.getElementById('accTrigger').setAttribute('aria-expanded', String(open));
+      document.getElementById('accSym').textContent = open ? '−' : '+';
+      document.getElementById('accTitle').textContent = open
+        ? '－ 收合：六大內層光譜晶格場效應總表與核心物理公式'
+        : '＋ 展開：六大內層光譜晶格場效應總表與核心物理公式';
+    });
+
+    // Guarded resize handler (always >= 200x240)
+    function handleResize() {
+      const pw = Math.max(polyVp.clientWidth, 200);
+      const ph = Math.max(polyVp.clientHeight, 240);
+      polyCam.aspect = pw / ph;
+      polyCam.updateProjectionMatrix();
+      polyRenderer.setSize(pw, ph);
+
+      const mw = Math.max(mechWrap.clientWidth, 200);
+      const mh = Math.max(mechWrap.clientHeight, 240);
+      mCam.aspect = mw / mh;
+      mCam.updateProjectionMatrix();
+      mRenderer.setSize(mw, mh);
+
+      drawSpectrum(curPhys);
+    }
+
+    const ro = new ResizeObserver(handleResize);
+    ro.observe(polyVp);
+    ro.observe(mechWrap);
+    ro.observe(specCanvas.parentElement);
+
+    // =========================================================================
+    // 7. 60fps Main Animation Loop
+    // =========================================================================
+    let lastNow = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+
+      polyRoot.rotation.y += dt * 0.28;
+      polyCtrl.update();
+      polyRenderer.render(polyScene, polyCam);
+
+      if (state.playing) {
+        state.phase = (state.phase + dt / state.duration) % 1.0;
+        syncTimelineUI();
+      }
+
+      update3DAnimation(curPhys, state.phase);
+      mCtrl.update();
+      mRenderer.render(mScene, mCam);
+      updateProjectedTags();
+    }
+
+    // Immediate initialization + post-layout resize settle
+    syncAll();
+    syncTimelineUI();
+    handleResize();
+    requestAnimationFrame(() => {
+      handleResize();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>

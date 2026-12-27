@@ -37,9 +37,9 @@
       --text-muted: #94A3B8;
 
       /* NPG Muted Scientific Palette */
-      --npg-navy: #3C5488;       /* Core / Photoelectron */
+      --npg-navy: #31598d;       /* Core / Photoelectron */
       --npg-teal: #3A8E80;       /* Auger electron */
-      --npg-amber: #C98A32;      /* Incident X-ray photon hν */
+      --npg-amber: #a85515;      /* Incident X-ray photon hν */
       --npg-coral: #C85A53;      /* Core hole / E_vac */
       --npg-plum: #7D6296;       /* XES fluorescence photon hν' */
       --npg-sand: #D8B4A0;       /* Valence band */
@@ -127,8 +127,8 @@
     .p-label.photon-in .badge  { background: var(--npg-amber); }
     .p-label.electron .badge   { background: var(--npg-navy); }
     .p-label.hole .badge       { background: var(--npg-coral); }
-    .p-label.auger .badge      { background: var(--npg-teal); }
-    .p-label.photon-out .badge { background: var(--npg-plum); }
+    .p-label.auger .badge      { background: var(--npg-navy); }
+    .p-label.photon-out .badge { background: var(--npg-amber); }
 
     /* ==========================================================================
        Top Header: Minimal Title, Legend & Camera Focus Control
@@ -499,7 +499,7 @@
     }
 
     @media (max-width: 740px) {
-      .title-card .sub, .legend-bar { display: none; }
+      .title-card .sub { display:none }.legend-bar{border-radius:8px;gap:3px 8px;padding:4px 8px}.legend-bar svg{width:23px}
       .step-tab { font-size: 0.7rem; padding: 5px 4px; }
       .info-drawer { bottom: 152px; }
     }
@@ -530,11 +530,10 @@
     </div>
 
     <div class="legend-bar" aria-label="圖例">
-      <span class="leg-item"><span class="leg-wave" style="background:var(--npg-amber)"></span>入射光子 hν</span>
-      <span class="leg-item"><span class="leg-dot" style="background:var(--npg-navy)"></span>內層 / 光電子 e⁻</span>
-      <span class="leg-item"><span class="leg-dot" style="background:var(--npg-teal)"></span>歐傑電子 e⁻</span>
-      <span class="leg-item"><span class="leg-ring"></span>1s 空穴</span>
-      <span class="leg-item"><span class="leg-wave" style="background:var(--npg-plum)"></span>螢光光子 hν'</span>
+      <span class="leg-item"><svg aria-hidden="true" width="32" height="14" viewBox="0 0 32 14" style="color:#31598d;"><path d="M1 7H26" stroke="currentColor" fill="none" stroke-width="2"/><path d="M24 2l8 5-8 5z" fill="currentColor"/></svg>電子：沿直箭頭移動</span>
+      <span class="leg-item"><svg aria-hidden="true" width="32" height="14" viewBox="0 0 32 14" style="color:#a85515;transform:rotate(180deg)"><path d="M1 7q3-7 6 0t6 0t6 0t6 0" stroke="currentColor" fill="none" stroke-width="2"/><path d="M24 2l8 5-8 5z" fill="currentColor"/></svg>入射光：指向樣品</span>
+      <span class="leg-item"><svg aria-hidden="true" width="32" height="14" viewBox="0 0 32 14" style="color:#a85515;"><path d="M1 7q3-7 6 0t6 0t6 0t6 0" stroke="currentColor" fill="none" stroke-width="2"/><path d="M24 2l8 5-8 5z" fill="currentColor"/></svg>放出光：離開樣品</span>
+      <span class="leg-item"><span class="leg-ring"></span>空穴</span>
       <button type="button" id="btnToggleLabels" class="label-toggle-btn">浮動標註：開</button>
     </div>
   </header>
@@ -637,9 +636,9 @@
     const NPG = {
       paper: 0xF6F7F9,
       floor: 0xEDF0F4,
-      navy:  0x3C5488,
+      navy:  0x31598d,
       teal:  0x3A8E80,
-      amber: 0xC98A32,
+      amber: 0xa85515,
       coral: 0xC85A53,
       plum:  0x7D6296,
       sand:  0xD8B4A0,
@@ -672,7 +671,7 @@
     const STEP_CAPTIONS = [
       '<strong>步驟 ① 入射激發</strong>：入射 X 光波包 hν 擊中 1s 內層電子並被吸收，於 1s 形成空穴。',
       '<strong>步驟 ② 躍遷 / 游離</strong>：XPS / AES / XES 的初始電子飛出樣品（能量高於 '+vacMath+'）；本圖的 XAS 電子躍遷到導帶中的未佔據態。',
-      '<strong>步驟 ③ 弛豫與訊號</strong>：2p 電子回填 1s 空穴；AES 無輻射射出歐傑電子至無窮遠，XES 則放出螢光光子 hν\'。'
+      '<strong>步驟 ③ 弛豫與訊號</strong>：2p 電子回填 1s 空穴；AES 無輻射射出歐傑電子至無窮遠，XES 則放出放出光：離開樣品。'
     ];
 
     const state = {
@@ -771,7 +770,7 @@
 
     const matCoreElectron  = makeCeramicMat(NPG.navy, true);
     const matStaticElec    = makeCeramicMat(NPG.navy, false);
-    const matAugerElectron = makeCeramicMat(NPG.teal, false);
+    const matAugerElectron = makeCeramicMat(NPG.navy, false);
     const matHoleRing      = makeCeramicMat(NPG.coral, false);
     const matCoreBar       = new THREE.MeshStandardMaterial({ color: NPG.slate, roughness: 0.58, metalness: 0.08 });
     const matEvacDash      = new THREE.MeshStandardMaterial({ color: NPG.evac, roughness: 0.55, metalness: 0.05 });
@@ -805,16 +804,16 @@
         const z = -len * (1 - u) - 0.14; // ends right before cone base
         const env = Math.sin(u * Math.PI);
         const y = Math.sin(u * Math.PI * 6.5) * 0.13 * (0.25 + 0.75 * env);
-        pts.push(new THREE.Vector3(0, y, z));
+        pts.push(new THREE.Vector3(y, 0, z));
       }
       const curve = new THREE.CatmullRomCurve3(pts);
-      const mat = makeCeramicMat(colorHex, false);
+      const mat = new THREE.MeshBasicMaterial({color:colorHex,toneMapped:false});
 
       const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 56, 0.028, 10, false), mat);
       tube.castShadow = true;
       group.add(tube);
 
-      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22, 20), mat);
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.30, 20), mat);
       cone.rotation.x = Math.PI / 2;
       cone.position.z = -0.04;
       cone.castShadow = true;
@@ -823,34 +822,18 @@
       return group;
     }
 
-    // Crisp thin dotted trajectory line
-    function createDottedTrajectory(colorHex) {
-      const pts = [];
-      for (let i = 0; i <= 24; i++) pts.push(new THREE.Vector3());
-      const geo = new THREE.BufferGeometry().setFromPoints(pts);
-      const mat = new THREE.LineDashedMaterial({
-        color: colorHex,
-        dashSize: 0.14,
-        gapSize: 0.10,
-        transparent: true,
-        opacity: 0.65
-      });
-      const line = new THREE.Line(geo, mat);
-      line.frustumCulled = false;
-      return line;
+    // Each straight arrow extends from the starting level to the moving electron.
+    function electronArrow() {
+      const a=new THREE.ArrowHelper(new THREE.Vector3(0,1,0),new THREE.Vector3(),1,NPG.navy);
+      a.line.material.toneMapped=a.cone.material.toneMapped=false;
+      a.visible=false;return a;
     }
-
-    function updateTrajectory(line, startV, endV, p) {
-      if (p <= 0.02 || p >= 0.99) { line.visible = false; return; }
-      line.visible = true;
-      const pos = line.geometry.attributes.position;
-      for (let i = 0; i <= 24; i++) {
-        const f = (i / 24) * p;
-        const v = startV.clone().lerp(endV, f);
-        pos.setXYZ(i, v.x, v.y, v.z);
-      }
-      pos.needsUpdate = true;
-      line.computeLineDistances();
+    const direction=new THREE.Vector3();
+    function updateTrajectory(a,start,end,p){
+      const length=direction.subVectors(end,start).length()*p;
+      a.visible=length>.06;if(!a.visible)return;
+      a.position.copy(start);a.setDirection(direction.normalize());
+      a.setLength(length,Math.min(.37,length*.55),Math.min(.26,length*.4));
     }
 
     // Crisp high-DPI editorial text sprite (dark charcoal text on transparent canvas)
@@ -979,14 +962,14 @@
         e1sMat,
         photonIn: createWavePhoton(NPG.amber),
         e1s: new THREE.Mesh(sphereGeo, e1sMat),
-        e1sTrail: createDottedTrajectory(NPG.navy),
+        e1sTrail: electronArrow(),
         hole: new THREE.Mesh(holeGeo, matHoleRing),
-        lblPhotonIn: registerLabel('photon-in', '①', 'hν 入射'),
+        lblPhotonIn: registerLabel('photon-in', '①', '入射光：射向內層'),
         lblE1s: registerLabel('electron', '②', st.id === 'XAS' ? 'e⁻ 躍遷至導帶 CB' : 'e⁻ 擊飛至無窮遠'),
         lblHole: registerLabel('hole', '', '1s 空穴', true)
       };
 
-      a.e1s.castShadow = true;
+      a.e1s.scale.setScalar(.45);a.e1s.castShadow = true;
       a.hole.position.set(sx, Z_1S, 0);
       a.hole.scale.setScalar(0.001);
       scene.add(a.photonIn, a.e1s, a.e1sTrail, a.hole);
@@ -995,19 +978,19 @@
         a.lblDetect = registerLabel('electron', '③', '偵測：光電子動能 '+kineticMath);
       } else if (st.id === 'AES') {
         a.e2pDrop = new THREE.Mesh(sphereGeo, matStaticElec);
-        a.e2pDrop.scale.setScalar(0.92);
+        a.e2pDrop.scale.setScalar(.45);a.dropArrow=electronArrow();scene.add(a.dropArrow);
         a.e2pDrop.castShadow = true;
         a.e2pAuger = new THREE.Mesh(sphereGeo, matAugerElectron);
-        a.e2pAuger.castShadow = true;
-        a.augerTrail = createDottedTrajectory(NPG.teal);
+        a.e2pAuger.scale.setScalar(.45);a.e2pAuger.castShadow = true;
+        a.augerTrail = electronArrow();
         a.lblDrop = registerLabel('electron', '③a', '2p 回填');
         a.lblAuger = registerLabel('auger', '③b', '歐傑電子飛出');
         scene.add(a.e2pDrop, a.e2pAuger, a.augerTrail);
       } else if (st.id === 'XES') {
         a.e2pDrop = new THREE.Mesh(sphereGeo, matStaticElec);
-        a.e2pDrop.scale.setScalar(0.92);
+        a.e2pDrop.scale.setScalar(.45);a.dropArrow=electronArrow();scene.add(a.dropArrow);
         a.e2pDrop.castShadow = true;
-        a.photonOut = createWavePhoton(NPG.plum);
+        a.photonOut = createWavePhoton(NPG.amber);
         a.lblDrop = registerLabel('electron', '③a', '2p 回填');
         a.lblPhotonOut = registerLabel('photon-out', '③b', '螢光光子 hν\'');
         scene.add(a.e2pDrop, a.photonOut);
@@ -1096,7 +1079,7 @@
             const u = smooth((p - 0.32) / 0.33);
             a.e1s.position.lerpVectors(eStart, eInf, u);
             a.e1s.visible = u < 0.99;
-            updateTrajectory(a.e1sTrail, eStart, eInf, u);
+            updateTrajectory(a.e1sTrail, eStart, eInf, u); if(p>=.65 && st.id!=='XPS')a.e1sTrail.visible=false;
 
             // Fade primary electron slightly once past E_vac in AES/XES to keep focus on Stage 3
             if ((st.id === 'AES' || st.id === 'XES') && a.e1s.position.y > Z_EVAC) {
@@ -1131,13 +1114,13 @@
           const augEnd    = new THREE.Vector3(sx + 0.75, Z_INF, 0);
 
           if (p < 0.65) {
-            a.e2pDrop.position.copy(dropStart);
+            a.dropArrow.visible=false;a.e2pDrop.position.copy(dropStart);
             a.e2pAuger.position.copy(augStart);
             a.e2pAuger.visible = true;
             a.augerTrail.visible = false;
           } else {
             const uDrop = smooth((p - 0.65) / 0.16);
-            a.e2pDrop.position.lerpVectors(dropStart, dropEnd, uDrop);
+            a.e2pDrop.position.lerpVectors(dropStart, dropEnd, uDrop);updateTrajectory(a.dropArrow,dropStart,dropEnd,uDrop);
             if (uDrop > 0.05 && uDrop < 0.92) {
               a.lblDrop.active = true;
               a.lblDrop.worldPos.copy(a.e2pDrop.position);
@@ -1159,11 +1142,11 @@
           const outEnd    = new THREE.Vector3(sx + 2.2, Z_EVAC + 1.2, 0.15);
 
           if (p < 0.65) {
-            a.e2pDrop.position.copy(dropStart);
+            a.dropArrow.visible=false;a.e2pDrop.position.copy(dropStart);
             a.photonOut.visible = false;
           } else {
             const uDrop = smooth((p - 0.65) / 0.16);
-            a.e2pDrop.position.lerpVectors(dropStart, dropEnd, uDrop);
+            a.e2pDrop.position.lerpVectors(dropStart, dropEnd, uDrop);updateTrajectory(a.dropArrow,dropStart,dropEnd,uDrop);
             if (uDrop > 0.05 && uDrop < 0.92) {
               a.lblDrop.active = true;
               a.lblDrop.worldPos.copy(a.e2pDrop.position);

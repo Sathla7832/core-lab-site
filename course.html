@@ -66,6 +66,7 @@
 .thermo-chapter-heading h3{margin:0;font-size:1.05rem}
 .thermo-chapter-heading a{font-size:.86rem}
 .thermo-chapter iframe{display:block;width:100%;height:940px;border:0;background:#fff}
+.model-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}.model-tabs button{font:inherit;cursor:pointer;color:#294d64;background:white;border:1px solid #cbd8e1;border-radius:7px;padding:7px 12px}.model-tabs button[aria-selected="true"]{background:#315f89;color:white}.model-tabs button:focus-visible{outline:3px solid #276392;outline-offset:2px}
 .spectra-guide{padding:16px clamp(12px,2vw,28px)}
 .spectra-guide h4{margin:0 0 6px;font-size:1.2rem;color:#163c58}
 .spectra-guide p{margin:0 0 12px}
@@ -149,8 +150,18 @@
 </section>
 <section id="core-level-spectroscopy" class="course-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-core-level-spectroscopy" hidden style="margin:0 0 36px">
   <h2>內層電子光譜技術</h2>
-  <section id="core-level-spectroscopy-ch1" class="thermo-chapter" aria-labelledby="spectroscopy-intro-title">
-    <div class="thermo-chapter-heading"><h3 id="spectroscopy-intro-title">Ch 1　簡介</h3><a href="core-level-spectroscopy-ch1.html" target="_blank" rel="noopener">在新分頁開啟 3D 教材</a></div>
+  <nav class="model-tabs" role="tablist" aria-label="內層電子光譜模型">
+    <button type="button" role="tab" id="model-tab-overview" aria-controls="model-overview" aria-selected="true" tabindex="0">XPS、AES、XAS、XES 機制總覽</button>
+    <button type="button" role="tab" id="model-tab-depth" aria-controls="model-depth" aria-selected="false" tabindex="-1">X 光穿透與訊號探測深度</button>
+    <button type="button" role="tab" id="model-tab-splitting" aria-controls="model-splitting" aria-selected="false" tabindex="-1">自旋與軌道：能階為什麼分裂？</button>
+    <button type="button" role="tab" id="model-tab-doublets" aria-controls="model-doublets" aria-selected="false" tabindex="-1">XPS 雙峰面積比與衛星峰</button>
+    <button type="button" role="tab" id="model-tab-field" aria-controls="model-field" aria-selected="false" tabindex="-1">晶格場與光譜分峰</button>
+    <button type="button" role="tab" id="model-tab-scattering" aria-controls="model-scattering" aria-selected="false" tabindex="-1">XAS 光電子：單一與多重散射</button>
+    <button type="button" role="tab" id="model-tab-copper" aria-controls="model-copper" aria-selected="false" tabindex="-1">銅離子的空穴屏蔽與電荷轉移</button>
+  </nav>
+  <section id="model-overview" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-overview">
+    <div class="thermo-chapter-heading"><h3 id="spectroscopy-intro-title">XPS、AES、XAS、XES 機制總覽</h3><a href="core-level-spectroscopy-ch1.html" target="_blank" rel="noopener">在新分頁開啟 3D 教材</a></div>
+    <iframe id="spectroscopy-lesson" data-src="core-level-spectroscopy-ch1.html" title="XPS、AES、XAS、XES 的 3D 機制對照" style="height:clamp(540px,78vh,900px)"></iframe>
     <div class="spectra-guide">
       <h4 id="spectra-table-title">四種光譜怎麼分？</h4>
       <p>內層電子離開原來的位置，就留下「空穴」，也就是電子空位。讀表時留意：儀器量的是最先飛出的電子、補位時飛出的另一顆電子，還是光？</p>
@@ -162,7 +173,7 @@
             <td><span class="spectra-mobile-label" aria-hidden="true">電子</span><span>內層電子吸收 X 光，直接飛出樣品。這顆電子叫作「光電子」。</span></td>
             <td><span class="spectra-mobile-label" aria-hidden="true">訊號</span><span>量<strong>光電子的動能</strong>，再換算它原先的束縛能。</span></td></tr>
           <tr><th scope="row">AES<span>歐傑電子能譜</span></th>
-            <td><span class="spectra-mobile-label" aria-hidden="true">激發</span><span>通常用電子束打出內層電子；X 光也可以，下方動畫用的是 X 光。</span></td>
+            <td><span class="spectra-mobile-label" aria-hidden="true">激發</span><span>通常用電子束打出內層電子；X 光也可以，上方動畫用的是 X 光。</span></td>
             <td><span class="spectra-mobile-label" aria-hidden="true">電子</span><span>較外層的電子補進空穴，把釋出的能量交給另一顆電子，使它飛出樣品。</span></td>
             <td><span class="spectra-mobile-label" aria-hidden="true">訊號</span><span>量<strong>歐傑電子的動能</strong>。量的是補位時被推出的那顆，不是最先被打出的那顆。</span></td></tr>
           <tr><th scope="row">XAS<span>X 光吸收光譜</span></th>
@@ -182,7 +193,30 @@
         <small>能階間距非按比例。AES、XES 畫的是造洞後的補位過程，省略先飛出的電子；XAS 只畫其中一種可能的終態。</small>
       </figure>
     </div>
-    <iframe id="spectroscopy-lesson" data-src="core-level-spectroscopy-ch1.html" title="Ch 1 簡介：XPS、AES、XAS、XES 的 3D 機制對照" style="height:clamp(540px,78vh,900px)"></iframe>
+  </section>
+  <section id="model-depth" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-depth" hidden>
+    <div class="thermo-chapter-heading"><h3>X 光穿透與訊號探測深度</h3><a href="spectroscopy-depth.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
+    <iframe data-src="spectroscopy-depth.html" title="X 光穿透與訊號探測深度" style="height:clamp(700px,88vh,1100px)"></iframe>
+  </section>
+  <section id="model-splitting" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-splitting" hidden>
+    <div class="thermo-chapter-heading"><h3>自旋與軌道：能階為什麼分裂？</h3><a href="spectroscopy-splitting.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
+    <iframe data-src="spectroscopy-splitting.html" title="自旋與軌道：能階為什麼分裂？" style="height:clamp(700px,88vh,1100px)"></iframe>
+  </section>
+  <section id="model-doublets" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-doublets" hidden>
+    <div class="thermo-chapter-heading"><h3>XPS 雙峰面積比與衛星峰</h3><a href="spectroscopy-doublets.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
+    <iframe data-src="spectroscopy-doublets.html" title="XPS 雙峰面積比與衛星峰" style="height:clamp(700px,88vh,1100px)"></iframe>
+  </section>
+  <section id="model-field" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-field" hidden>
+    <div class="thermo-chapter-heading"><h3>晶格場與光譜分峰</h3><a href="spectroscopy-field.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
+    <iframe data-src="spectroscopy-field.html" title="晶格場與光譜分峰" style="height:clamp(700px,88vh,1100px)"></iframe>
+  </section>
+  <section id="model-scattering" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-scattering" hidden>
+    <div class="thermo-chapter-heading"><h3>XAS 光電子：單一與多重散射</h3><a href="spectroscopy-scattering.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
+    <iframe data-src="spectroscopy-scattering.html" title="XAS 光電子：單一與多重散射" style="height:clamp(700px,88vh,1100px)"></iframe>
+  </section>
+  <section id="model-copper" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-copper" hidden>
+    <div class="thermo-chapter-heading"><h3>銅離子的空穴屏蔽與電荷轉移</h3><a href="spectroscopy-copper.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
+    <iframe data-src="spectroscopy-copper.html" title="銅離子的空穴屏蔽與電荷轉移" style="height:clamp(700px,88vh,1100px)"></iframe>
   </section>
 </section>
 <section id="language" class="course-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-language" hidden style="margin:0 0 36px">
@@ -223,23 +257,26 @@
    if(next!==null){event.preventDefault();activateChapter(next,true);}
   });
  });
+ const models=[...document.querySelectorAll('.model-tabs button')];let model='model-overview';
+ function showModel(on){models.forEach(t=>{const p=document.getElementById(t.getAttribute('aria-controls')),active=p.id===model,f=p.querySelector('iframe');p.hidden=!active;t.tabIndex=active?0:-1;t.setAttribute('aria-selected',active);if(on&&active){if(!f.hasAttribute('src'))f.src=f.dataset.src;}else if(f.hasAttribute('src'))f.removeAttribute('src');});}
+ models.forEach((t,i)=>{function choose(target){model=target.getAttribute('aria-controls');if(location.hash!=='#'+model)history.pushState(null,'','#'+model);showModel(true);}
+ t.onclick=()=>choose(t);t.onkeydown=e=>{const j=({ArrowRight:(i+1)%models.length,ArrowLeft:(i+models.length-1)%models.length,Home:0,End:models.length-1})[e.key];if(j!==undefined){e.preventDefault();models[j].focus();choose(models[j]);}};});
  function select(id,focus=false){
   if(!ids.includes(id))id=ids[0];
   tabs.forEach(tab=>{const active=tab.getAttribute('aria-controls')===id;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;if(active&&focus)tab.focus();});
   if(id==='materials-thermodynamics')showChapter(currentChapter);
-  const spectroscopy=document.getElementById('spectroscopy-lesson');
-  if(id==='core-level-spectroscopy'){if(!spectroscopy.hasAttribute('src'))spectroscopy.src=spectroscopy.dataset.src;}
-  else if(spectroscopy.hasAttribute('src'))spectroscopy.removeAttribute('src');
+  showModel(id==='core-level-spectroscopy');
   if(id==='language'){const frame=document.getElementById('language-lesson');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;else frame.contentWindow.postMessage({type:'language-course-resize'},location.origin);}
  }
- function activate(index,focus=false){const id=ids[index];history.pushState(null,'','#'+(id==='materials-thermodynamics'&&currentChapter!==chapterIds[0]?currentChapter:id));select(id,focus);}
+ function activate(index,focus=false){const id=ids[index];history.pushState(null,'','#'+(id==='materials-thermodynamics'&&currentChapter!==chapterIds[0]?currentChapter:id==='core-level-spectroscopy'?model:id));select(id,focus);}
  tabs.forEach((tab,index)=>{
   tab.addEventListener('click',()=>activate(index));
   tab.addEventListener('keydown',event=>{const next=event.key==='ArrowRight'?(index+1)%tabs.length:event.key==='ArrowLeft'?(index+tabs.length-1)%tabs.length:event.key==='Home'?0:event.key==='End'?tabs.length-1:null;if(next===null)return;event.preventDefault();activate(next,true);});
  });
  const restore=()=>{
   const hash=location.hash.slice(1);
-  if(hash==='core-level-spectroscopy-ch1'){select('core-level-spectroscopy');}
+  if(models.some(t=>t.getAttribute('aria-controls')===hash)){model=hash;select('core-level-spectroscopy');}
+  else if(hash==='core-level-spectroscopy-ch1'||hash==='core-level-spectroscopy'){model='model-overview';select('core-level-spectroscopy');}
   else if(chapterIds.includes(hash)){currentChapter=hash;select('materials-thermodynamics');}
   else if(hash==='differential-thermodynamics'||hash==='materials-thermodynamics'){
    currentChapter=chapterIds[0];select('materials-thermodynamics');

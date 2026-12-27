@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XAS 光電子：單一與多重散射｜內層電子光譜技術</title>
+
+  <!-- KaTeX CDN for publication-grade LaTeX math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="thermo-katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Three.js 0.160.0 ESM Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Nature / Nature Reviews Materials Editorial Design System
+       Paper-white (#F7F8FA), Pure White Cards (#FFFFFF), NPG Muted Palette
+       ZERO dark mode, ZERO neon glow / Bloom
+       ========================================================================== */
+    :root {
+      --bg-paper: #F7F8FA;
+      --bg-stage: #F3F5F8;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-hairline: #E2E6EC;
+      --border-strong: #CBD5E1;
+
+      --ink: #334155;
+      --ink-dark: #1E293B;
+      --slate: #64748B;
+      --muted: #94A3B8;
+
+      /* NPG Muted Scientific Palette */
+      --npg-blue: #2B5C8F;     /* Absorber M & Single Scattering (SS, 2-leg) */
+      --npg-coral: #C85A4A;    /* Multiple Scattering (MS, 3/4-leg) & Forward Focusing */
+      --npg-teal: #2A8C7D;     /* 1st-shell Ligand L & Outgoing Spherical Wave */
+      --npg-ochre: #C98A2C;    /* 2nd-shell Atom M' & Incident X-ray */
+
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       1. Top Minimalist Header & 3-Mode Tab Switcher
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1rem, 1.45vw, 1.16rem);
+      font-weight: 700;
+      color: var(--ink-dark);
+      letter-spacing: -0.015em;
+    }
+
+    .brand .sub {
+      font-size: 0.74rem;
+      color: var(--slate);
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #F1F4F8;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-tab {
+      background: transparent;
+      color: var(--slate);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.79rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .mode-tab:hover { color: var(--ink-dark); }
+    .mode-tab.active {
+      background: var(--bg-card);
+      color: var(--ink-dark);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    /* ==========================================================================
+       2. Three-Column Editorial Card Grid (300px | 1fr | 420px)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr) 420px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .col-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-header h2 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .card-badge {
+      font-size: 0.69rem;
+      font-family: var(--font-mono);
+      color: var(--slate);
+      background: #EFF2F6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* --- Column 1: Structure & Energy Controls --- */
+    .col1-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .ctrl-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .ctrl-head .val {
+      font-family: var(--font-mono);
+      font-size: 0.80rem;
+      color: var(--ink-dark);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #E2E6EC;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--npg-blue);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    }
+    input[type="range"].coral-thumb::-webkit-slider-thumb {
+      background: var(--npg-coral);
+    }
+
+    /* Live Physics Readout Grid */
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .readout-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 6px 6px;
+      text-align: center;
+    }
+
+    .readout-box .r-lbl {
+      font-size: 0.66rem;
+      color: var(--slate);
+      display: block;
+    }
+
+    .readout-box .r-val {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    /* SS vs MS Contribution Bar */
+    .ratio-block {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ratio-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.71rem;
+      font-weight: 600;
+    }
+
+    .ratio-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: #E2E6EC;
+    }
+
+    .ratio-ss {
+      background: var(--npg-blue);
+      transition: width 0.16s ease;
+    }
+
+    .ratio-ms {
+      background: var(--npg-coral);
+      transition: width 0.16s ease;
+    }
+
+    /* Symmetry Buttons */
+    .sym-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .sym-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 6px 4px;
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .sym-btn:hover { border-color: var(--border-strong); color: var(--ink-dark); }
+    .sym-btn.active {
+      background: var(--npg-blue);
+      border-color: var(--npg-blue);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Path Checkboxes */
+    .path-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px solid #F1F4F8;
+    }
+
+    .chk-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-row input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--npg-blue);
+      cursor: pointer;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .focus-alert {
+      font-size: 0.72rem;
+      padding: 6px 9px;
+      border-radius: var(--radius-md);
+      background: rgba(200, 90, 74, 0.08);
+      border: 1px solid rgba(200, 90, 74, 0.28);
+      color: var(--npg-coral);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* --- Column 2: 3D Interactive Viewport --- */
+    .stage-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 510px;
+      width: 100%;
+      background: var(--bg-stage);
+      cursor: grab;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .stage-wrap:active { cursor: grabbing; }
+
+    .labels-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.16s ease;
+    }
+    .labels-overlay.hidden-labels { opacity: 0; }
+
+    .p-tag {
+      position: absolute;
+      transform: translate(-50%, -135%);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid var(--border-strong);
+      font-size: 0.70rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      will-change: left, top;
+    }
+    .p-tag.blue  { border-color: rgba(43, 92, 143, 0.45); color: var(--npg-blue); }
+    .p-tag.teal  { border-color: rgba(42, 140, 125, 0.45); color: var(--npg-teal); }
+    .p-tag.ochre { border-color: rgba(201, 138, 44, 0.45); color: var(--npg-ochre); }
+    .p-tag.coral { border-color: rgba(200, 90, 74, 0.45); color: var(--npg-coral); }
+
+    .stage-controls {
+      padding: 9px 14px;
+      border-top: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-dark {
+      background: var(--ink-dark);
+      color: #FFFFFF;
+      border: 1px solid var(--ink-dark);
+      border-radius: var(--radius-md);
+      padding: 5px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      min-width: 74px;
+    }
+    .btn-dark:hover { opacity: 0.9; }
+
+    .btn-ghost {
+      background: #FFFFFF;
+      color: var(--slate);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .btn-ghost:hover { color: var(--ink-dark); background: #F8FAFC; }
+    .btn-ghost.active { color: var(--ink-dark); border-color: var(--ink-dark); background: #EFF2F6; font-weight: 600; }
+
+    .stage-hint {
+      font-size: 0.70rem;
+      color: var(--muted);
+    }
+
+    /* --- Column 3: 2D Spectrum Decomposition & Causal Card --- */
+    .spec-wrap {
+      width: 100%;
+      height: 355px;
+      padding: 8px 8px 2px;
+      background: #FFFFFF;
+    }
+    .spec-wrap canvas { display: block; width: 100%; height: 100%; }
+
+    .causal-card {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .causal-row {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 8px;
+      align-items: baseline;
+      padding: 6px 9px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.75rem;
+      line-height: 1.48;
+      color: var(--slate);
+    }
+    .causal-row strong { color: var(--ink-dark); font-weight: 600; }
+
+    .c-tag {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 4px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .c-tag.cause  { background: rgba(43, 92, 143, 0.12); color: var(--npg-blue); }
+    .c-tag.mech   { background: rgba(201, 138, 44, 0.14); color: var(--npg-ochre); }
+    .c-tag.effect { background: rgba(200, 90, 74, 0.12); color: var(--npg-coral); }
+
+    /* ==========================================================================
+       3. Bottom Default-Collapsed Accordion ("+" / "−")
+       ========================================================================== */
+    .accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      text-align: left;
+    }
+    .acc-trigger:hover { background: #FAFBFC; }
+
+    .acc-sym {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      background: #FFFFFF;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .accordion.open .acc-body { display: block; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .f-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--npg-blue);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .f-card h3 { font-size: 0.80rem; font-weight: 600; color: var(--ink-dark); }
+    .f-math {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 6px 8px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    .npg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.79rem;
+      min-width: 720px;
+    }
+    .npg-table th, .npg-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--slate);
+    }
+    .npg-table th {
+      color: var(--ink-dark);
+      font-weight: 600;
+      background: #F8FAFC;
+      border-top: 1.5px solid var(--ink-dark);
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 0.76rem;
+    }
+    .npg-table td strong { color: var(--ink-dark); }
+
+    .katex { font-size: 0.94em; color: var(--ink-dark); }
+    .katex-display { margin: 0.15em 0 !important; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .main-grid { grid-template-columns: 290px 1fr; }
+      .col-card:last-child { grid-column: 1 / -1; }
+      .formula-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .stage-wrap { min-height: 360px; }
+      .spec-wrap { height: 320px; }
+    }
+  </style>
+<script defer src="assets/spectroscopy-notation.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. Top Minimalist Header & 3-Mode Tab Switcher -->
+    <header class="top-header">
+      <div class="brand">
+        <h1>XAS 光電子單一散射（SS）與多重散射（MS）機制對照</h1>
+        <div class="sub">光電子波長 λe · 平均自由徑 λ(E) · 三維配位幾何與共線前向聚焦效應</div>
+      </div>
+
+      <nav class="mode-tabs" id="modeTabs" aria-label="散射模式切換">
+        <button type="button" class="mode-tab active" data-mode="xanes">XANES 低動能區 (MS 主導)</button>
+        <button type="button" class="mode-tab" data-mode="exafs">EXAFS 高動能區 (SS 主導)</button>
+        <button type="button" class="mode-tab" data-mode="collinear">共線聚焦效應 (M–L–M' 鍵角)</button>
+      </nav>
+    </header>
+
+    <!-- 2. Three-Column Editorial Card Grid -->
+    <main class="main-grid">
+      <!-- COLUMN 1: Structure & Energy Controls (300px) -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>① 結構與能量調控</h2>
+          <span id="badgeMode" class="card-badge">XANES 區</span>
+        </div>
+
+        <div class="col1-body">
+          <!-- Photoelectron Kinetic Energy Slider -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>光電子動能 $E_K$</span>
+              <span id="valEk" class="val">20 eV</span>
+            </div>
+            <input id="sliderEk" type="range" min="5" max="500" step="1" value="20" />
+          </div>
+
+          <!-- Live Physics Readouts -->
+          <div class="readout-grid">
+            <div class="readout-box">
+              <span class="r-lbl">波向量 $k$</span>
+              <span id="valK" class="r-val">2.29 Å⁻¹</span>
+            </div>
+            <div class="readout-box">
+              <span class="r-lbl">波長 $\lambda_e$</span>
+              <span id="valLamE" class="r-val">2.74 Å</span>
+            </div>
+            <div class="readout-box">
+              <span class="r-lbl">自由徑 $\lambda$</span>
+              <span id="valImfp" class="r-val">9.1 Å</span>
+            </div>
+          </div>
+
+          <!-- SS vs MS Contribution Ratio Bar -->
+          <div class="ratio-block">
+            <div class="ratio-head">
+              <span style="color:var(--npg-blue);">SS 單一散射 <span id="pctSS" class="num">28%</span></span>
+              <span style="color:var(--npg-coral);">MS 多重散射 <span id="pctMS" class="num">72%</span></span>
+            </div>
+            <div class="ratio-bar">
+              <div id="barSS" class="ratio-ss" style="width:28%;"></div>
+              <div id="barMS" class="ratio-ms" style="width:72%;"></div>
+            </div>
+          </div>
+
+          <!-- Mode-Specific Geometry: Symmetry (XANES / EXAFS) -->
+          <div class="ctrl-block" id="blkSymmetry">
+            <div class="ctrl-head">
+              <span>三維配位對稱性</span>
+              <span id="valSym" class="val" style="font-size:0.72rem; color:var(--slate);">Oh 八面體</span>
+            </div>
+            <div class="sym-grid" id="symGrid">
+              <button type="button" class="sym-btn active" data-sym="Oh">Oh 八面體</button>
+              <button type="button" class="sym-btn" data-sym="Td">Td 四面體</button>
+              <button type="button" class="sym-btn" data-sym="D4h">D4h 四方</button>
+            </div>
+          </div>
+
+          <!-- Mode-Specific Geometry: Bridging Angle (Collinear Focusing) -->
+          <div class="ctrl-block hidden" id="blkAngle">
+            <div class="ctrl-head">
+              <span>橋聯鍵角 $\theta(\text{M–L–M'})$</span>
+              <span id="valTheta" class="val" style="color:var(--npg-coral);">180°</span>
+            </div>
+            <input id="sliderTheta" class="coral-thumb" type="range" min="110" max="180" step="1" value="180" />
+            <div id="focusAlert" class="focus-alert">★ 前向聚焦啟動（θ ≥ 160°）：MS 振幅暴增</div>
+          </div>
+
+          <!-- 1st Shell Bond Length R1 -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>第一殼層鍵長 $R_1$</span>
+              <span id="valR1" class="val">2.00 Å</span>
+            </div>
+            <input id="sliderR1" type="range" min="1.80" max="2.30" step="0.02" value="2.00" />
+          </div>
+
+          <!-- Scattering Path Visibility Checkboxes -->
+          <div class="path-list">
+            <div class="ctrl-head" style="margin-bottom:2px;"><span>散射路徑顯示（3D &amp; 光譜連動）</span></div>
+            <label class="chk-row">
+              <input type="checkbox" id="chkSS" checked />
+              <span class="swatch" style="background:var(--npg-blue);"></span>
+              <span>單一散射 SS (2-leg: M→L→M)</span>
+            </label>
+            <label class="chk-row">
+              <input type="checkbox" id="chkMSTri" checked />
+              <span class="swatch" style="background:var(--npg-teal);"></span>
+              <span>三角多重散射 MS (3-leg: M→L₁→L₂→M)</span>
+            </label>
+            <label class="chk-row">
+              <input type="checkbox" id="chkMSCol" checked />
+              <span class="swatch" style="background:var(--npg-coral);"></span>
+              <span>共線聚焦 MS (3/4-leg: M→L→M'→L→M)</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: 3D Photoelectron Wave & Scattering Paths (Three.js ESM) -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>② 3D 光電子波與散射路徑</h2>
+          <span id="badge3d" class="card-badge">λe = 2.74 Å ｜ 長波長多重散射</span>
+        </div>
+
+        <div class="stage-wrap" id="stage3d">
+          <div class="labels-overlay" id="labelsOverlay"></div>
+        </div>
+
+        <div class="stage-controls">
+          <div class="btn-group">
+            <button type="button" id="btnPlay" class="btn-dark">❚❚ 暫停</button>
+            <button type="button" id="btnLabels" class="btn-ghost active">標註：開</button>
+            <button type="button" id="btnResetCam" class="btn-ghost">↺ 重設視角</button>
+          </div>
+          <span class="stage-hint">左鍵拖曳旋轉 · 滾輪縮放</span>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: Journal-Grade 2D Spectrum Decomposition (420px) -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>③ 光譜拆解：單一 vs. 多重散射</h2>
+          <span id="badgeSpec" class="card-badge">XANES μ(E) &amp; IMFP</span>
+        </div>
+
+        <div class="spec-wrap">
+          <canvas id="specCanvas"></canvas>
+        </div>
+
+        <div class="causal-card">
+          <div class="causal-row">
+            <span class="c-tag cause">因</span>
+            <span id="txtCause">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag mech">機制</span>
+            <span id="txtMech">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag effect">果</span>
+            <span id="txtEffect">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Bottom Default-Collapsed Accordion ("+" / "−") -->
+    <section class="accordion" id="accordion">
+      <button type="button" class="acc-trigger" id="accTrigger" aria-expanded="false">
+        <span>單一散射 (SS) vs. 多重散射 (MS) 核心對照表與完整物理公式</span>
+        <span class="acc-sym" id="accSym">+</span>
+      </button>
+
+      <div class="acc-body">
+        <div class="formula-grid">
+          <article class="f-card" style="border-left-color: var(--npg-blue);">
+            <h3>1. EXAFS 多路徑展開方程式</h3>
+            <div class="f-math">$$\chi(k) = \sum_{\Gamma} \frac{N_{\Gamma} S_0^2 F_{\Gamma}(k,\theta)}{k R_{\text{eff}}^2} e^{-2R_{\text{eff}}/\lambda(k)} e^{-2k^2\sigma_{\Gamma}^2} \sin\!\big(2kR_{\text{eff}} + \phi_{\Gamma}(k)\big)$$</div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-teal);">
+            <h3>2. 光電子德布羅意波向量與波長</h3>
+            <div class="f-math">$$k = \sqrt{\frac{2m_e}{\hbar^2}(E - E_0)} \approx \sqrt{0.2625\,E_K}, \qquad \lambda_e = \frac{2\pi}{k}$$</div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-coral);">
+            <h3>3. Natoli 規則（XANES 多重散射共振）</h3>
+            <div class="f-math">$$(E_{\text{res}} - E_0)\,R^2 = \text{const.}$$</div>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="npg-table">
+            <thead>
+              <tr>
+                <th>比較維度</th>
+                <th>單一散射 (Single Scattering, SS)</th>
+                <th>多重散射 (Multiple Scattering, MS)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>散射路徑與腿數</strong></td>
+                <td>2-leg 往返路徑（M → L → M），半徑 $R_{\text{eff}} = R_1$</td>
+                <td>3-leg 三角路徑（M → L₁ → L₂ → M）或 3/4-leg 共線路徑（M → L → M' → L → M）</td>
+              </tr>
+              <tr>
+                <td><strong>主導能量區間</strong></td>
+                <td><strong>EXAFS 高動能區</strong>（$E_K \approx 50\text{–}500\text{ eV}$），波長短、IMFP 短</td>
+                <td><strong>XANES 低動能區</strong>（$E_K \approx 5\text{–}45\text{ eV}$），長波長且平均自由徑長；或高動能下的<strong>共線結構</strong></td>
+              </tr>
+              <tr>
+                <td><strong>幾何結構敏感度</strong></td>
+                <td>僅對<strong>徑向距離（鍵長 $R$）</strong>與配位數 $N$ 敏感，無法分辨鍵角</td>
+                <td>對<strong>三維配位對稱性（Oh / Td / D4h）</strong>與<strong>鍵角 $\theta(\text{M–L–M'})$</strong> 極度敏感</td>
+              </tr>
+              <tr>
+                <td><strong>共線前向聚焦效應</strong></td>
+                <td>無前向聚焦；第二殼層 SS 峰隨 $1/R_2^2$ 快速衰減</td>
+                <td>當 $\theta \ge 160^\circ$ 時，中間原子 L 如透鏡般將光電子波前向聚焦至 M'，使 3/4-leg 振幅暴增數倍</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. NPG Editorial Palette & Simulation State
+    // =========================================================================
+    const HEX = {
+      stage: 0xF3F5F8,
+      blue:  0x2B5C8F,
+      coral: 0xC85A4A,
+      teal:  0x2A8C7D,
+      ochre: 0xC98A2C,
+      slate: 0x334155,
+      gray:  0x94A3B8
+    };
+
+    const CSS = {
+      blue:  '#2B5C8F',
+      coral: '#C85A4A',
+      teal:  '#2A8C7D',
+      ochre: '#C98A2C',
+      slate: '#334155',
+      gray:  '#94A3B8'
+    };
+
+    const state = {
+      mode: 'xanes',     // 'xanes' | 'exafs' | 'collinear'
+      ek: 20,            // 5..500 eV
+      sym: 'Oh',         // 'Oh' | 'Td' | 'D4h'
+      theta: 180,        // 110..180 deg
+      r1: 2.00,          // 1.80..2.30 Å
+      showSS: true,
+      showMSTri: true,
+      showMSCol: true,
+      playing: true,
+      showLabels: true,
+      time: 0
+    };
+
+    // Physics calculations: k, lambda_e, IMFP (Å), Forward Focusing factor, SS/MS ratio
+    function calcIMFP(ek) {
+      // Universal curve in Ångströms: minimum ~5.0 Å near 50-70 eV, rises at low & high Ek
+      return 380 * Math.pow(Math.max(ek, 4), -1.45) + 0.14 * Math.pow(ek, 0.72) + 2.2;
+    }
+
+    function computePhysics() {
+      const ek = state.ek;
+      const k = Math.sqrt(0.2625 * ek);
+      const lamE = (2 * Math.PI) / k;
+      const imfp = calcIMFP(ek);
+
+      // Forward focusing enhancement factor for M-L-M' (sharp peak near 180 deg)
+      const degDiff = 180 - state.theta;
+      const focusFactor = Math.exp(-Math.pow(degDiff / 16.5, 2)); // 1.0 at 180°, ~0.23 at 160°, ~0.01 at 140°
+
+      // Relative MS vs SS weight
+      let msFrac;
+      if (state.mode === 'collinear') {
+        msFrac = 0.14 + 0.66 * focusFactor;
+      } else {
+        const lowEBoost = 1 / (1 + Math.exp((ek - 46) / 14));
+        const symBoost = state.sym === 'Oh' ? 0.06 : (state.sym === 'D4h' ? 0.03 : 0.0);
+        msFrac = Math.min(0.86, Math.max(0.10, 0.12 + 0.68 * lowEBoost + symBoost));
+      }
+      const ssFrac = 1 - msFrac;
+
+      return { ek, k, lamE, imfp, focusFactor, ssFrac, msFrac };
+    }
+
+    // =========================================================================
+    // 2. Three.js 3D Studio Setup (Soft Plaster Background, Matte Ceramics)
+    // =========================================================================
+    const stageEl = document.getElementById('stage3d');
+    const labelsOverlay = document.getElementById('labelsOverlay');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(HEX.stage);
+
+    const DEF_CAM_POS = new THREE.Vector3(4.6, 3.6, 6.2);
+    const DEF_CAM_TGT = new THREE.Vector3(0.0, 0.0, 0.0);
+
+    const camera = new THREE.PerspectiveCamera(32, stageEl.clientWidth / stageEl.clientHeight, 0.1, 100);
+    camera.position.copy(DEF_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(stageEl.clientWidth, stageEl.clientHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    stageEl.insertBefore(renderer.domElement, labelsOverlay);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.28;
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.copy(DEF_CAM_TGT);
+    controls.minDistance = 4.2;
+    controls.maxDistance = 16.0;
+
+    // Soft Editorial Studio Lighting
+    scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xDCE3EC, 1.15));
+    const keyLight = new THREE.DirectionalLight(0xFFFDF8, 1.25);
+    keyLight.position.set(6, 10, 8);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xE8F0FA, 0.5);
+    fillLight.position.set(-7, 5, -5);
+    scene.add(fillLight);
+
+    const makeCeramic = (hex, opacity = 1.0) => new THREE.MeshPhysicalMaterial({
+      color: hex,
+      roughness: 0.40,
+      metalness: 0.04,
+      clearcoat: 0.14,
+      clearcoatRoughness: 0.35,
+      transparent: opacity < 1,
+      opacity
+    });
+
+    // Dynamic Scene Groups
+    const geomGroup = new THREE.Group();
+    const waveGroup = new THREE.Group();
+    const pathGroup = new THREE.Group();
+    scene.add(geomGroup, waveGroup, pathGroup);
+
+    // Outgoing Spherical Photoelectron Wavefronts (4 concentric shells)
+    const waveShells = [];
+    for (let i = 0; i < 4; i++) {
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1.0, 32, 24),
+        new THREE.MeshPhysicalMaterial({
+          color: HEX.teal,
+          roughness: 0.25,
+          transparent: true,
+          opacity: 0.16,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        })
+      );
+      waveGroup.add(mesh);
+      waveShells.push(mesh);
+    }
+
+    // Moving wavepacket beads
+    const beadGeo = new THREE.SphereGeometry(0.11, 20, 16);
+    const beadSS = new THREE.Mesh(beadGeo, makeCeramic(HEX.blue));
+    const beadMSTri = new THREE.Mesh(beadGeo, makeCeramic(HEX.teal));
+    const beadMSCol = new THREE.Mesh(beadGeo, makeCeramic(HEX.coral));
+    scene.add(beadSS, beadMSTri, beadMSCol);
+
+    // Tracked paths & 2D projected labels
+    let activePaths = { ss: null, msTri: null, msCol: null };
+    let projLabels = [];
+
+    function clearGroup(grp) {
+      while (grp.children.length > 0) {
+        const c = grp.children[0];
+        grp.remove(c);
+        if (c.geometry) c.geometry.dispose();
+        if (c.material) {
+          if (Array.isArray(c.material)) c.material.forEach(m => m.dispose());
+          else c.material.dispose();
+        }
+      }
+    }
+
+    function addLabel(text, pos, cls = '') {
+      const el = document.createElement('div');
+      el.className = `p-tag ${cls}`;
+      el.textContent = text;
+      labelsOverlay.appendChild(el);
+      projLabels.push({ el, pos: pos.clone() });
+    }
+
+    function addBond(grp, p1, p2) {
+      const diff = new THREE.Vector3().subVectors(p2, p1);
+      const len = diff.length();
+      const mesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.032, 0.032, len, 12),
+        new THREE.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.55 })
+      );
+      mesh.position.copy(p1).addScaledVector(diff, 0.5);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), diff.normalize());
+      grp.add(mesh);
+    }
+
+    function addPathTube(pts, hex, radius = 0.028, opacity = 0.82) {
+      const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.15);
+      const mesh = new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 48, radius, 10, false),
+        makeCeramic(hex, opacity)
+      );
+      pathGroup.add(mesh);
+      return curve;
+    }
+
+    function rebuild3DGeometry() {
+      clearGroup(geomGroup);
+      clearGroup(pathGroup);
+      labelsOverlay.innerHTML = '';
+      projLabels = [];
+      activePaths = { ss: null, msTri: null, msCol: null };
+
+      const scaleR = state.r1 * 0.92; // Visual scale (~1.65..2.12 units)
+      const posM = new THREE.Vector3(0, 0, 0);
+
+      // Central Absorber M (Steel Blue)
+      const meshM = new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 24), makeCeramic(HEX.blue));
+      meshM.castShadow = true;
+      geomGroup.add(meshM);
+      addLabel('M 吸收原子', new THREE.Vector3(0, 0.42, 0), 'blue');
+
+      let ligPositions = [];
+      let posM2 = null;
+
+      if (state.mode === 'collinear') {
+        // Bridging M - L - M' geometry with controllable angle theta
+        const posL = new THREE.Vector3(scaleR, 0, 0);
+        const rad = ((180 - state.theta) * Math.PI) / 180;
+        posM2 = new THREE.Vector3(
+          scaleR + scaleR * Math.cos(rad),
+          scaleR * Math.sin(rad),
+          0
+        );
+        // Add 2 auxiliary equatorial ligands on M for 3D depth reference
+        ligPositions = [posL, new THREE.Vector3(-scaleR, 0, 0), new THREE.Vector3(0, 0, scaleR), new THREE.Vector3(0, 0, -scaleR)];
+
+        ligPositions.forEach((p, idx) => {
+          const m = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 18), makeCeramic(HEX.teal, idx === 0 ? 1.0 : 0.45));
+          m.position.copy(p);
+          geomGroup.add(m);
+          addBond(geomGroup, posM, p);
+        });
+
+        const meshM2 = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 24), makeCeramic(HEX.ochre));
+        meshM2.position.copy(posM2);
+        geomGroup.add(meshM2);
+        addBond(geomGroup, posL, posM2);
+
+        addLabel('L 第一殼層', posL.clone().add(new THREE.Vector3(0, -0.38, 0)), 'teal');
+        addLabel('M\' 第二殼層', posM2.clone().add(new THREE.Vector3(0, 0.42, 0)), 'ochre');
+
+        // Forward Focusing Cone behind L when theta >= 160 deg
+        if (state.theta >= 160 && state.showMSCol) {
+          const focusStrength = (state.theta - 158) / 22; // 0..1
+          const dirLM2 = new THREE.Vector3().subVectors(posM2, posL).normalize();
+          const coneLen = scaleR * 0.86;
+          const coneGeo = new THREE.ConeGeometry(0.46, coneLen, 28, 1, true);
+          const coneMat = new THREE.MeshPhysicalMaterial({
+            color: HEX.coral,
+            roughness: 0.25,
+            transparent: true,
+            opacity: 0.14 + 0.18 * focusStrength,
+            side: THREE.DoubleSide,
+            depthWrite: false
+          });
+          const cone = new THREE.Mesh(coneGeo, coneMat);
+          cone.position.copy(posL).addScaledVector(dirLM2, coneLen * 0.52);
+          cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dirLM2);
+          pathGroup.add(cone);
+        }
+
+        // Paths in Collinear Mode
+        if (state.showSS) {
+          const off = new THREE.Vector3(0, 0.14, 0.14);
+          activePaths.ss = addPathTube([posM, posL.clone().add(off), posM], HEX.blue, 0.026, 0.85);
+          addLabel('SS (2-leg)', posL.clone().multiplyScalar(0.5).add(new THREE.Vector3(0, 0.35, 0.18)), 'blue');
+        }
+        if (state.showMSTri) {
+          const pL2 = ligPositions[2];
+          activePaths.msTri = addPathTube([posM, posL, pL2, posM], HEX.teal, 0.022, 0.65);
+        }
+        if (state.showMSCol) {
+          const midLift = new THREE.Vector3(0, -0.14, 0.12);
+          activePaths.msCol = addPathTube([posM, posL, posM2, posL.clone().add(midLift), posM], HEX.coral, 0.032, 0.90);
+          const msLblPos = posL.clone().lerp(posM2, 0.5).add(new THREE.Vector3(0, -0.35, 0.15));
+          addLabel('MS 共線聚焦 (3/4-leg)', msLblPos, 'coral');
+        }
+      } else {
+        // Oh / Td / D4h 3D Coordination Cluster
+        if (state.sym === 'Oh') {
+          ligPositions = [
+            new THREE.Vector3(scaleR, 0, 0), new THREE.Vector3(-scaleR, 0, 0),
+            new THREE.Vector3(0, scaleR, 0), new THREE.Vector3(0, -scaleR, 0),
+            new THREE.Vector3(0, 0, scaleR), new THREE.Vector3(0, 0, -scaleR)
+          ];
+        } else if (state.sym === 'Td') {
+          const s = scaleR / Math.sqrt(3);
+          ligPositions = [
+            new THREE.Vector3( s,  s,  s), new THREE.Vector3( s, -s, -s),
+            new THREE.Vector3(-s,  s, -s), new THREE.Vector3(-s, -s,  s)
+          ];
+        } else {
+          ligPositions = [
+            new THREE.Vector3(scaleR, 0, 0), new THREE.Vector3(-scaleR, 0, 0),
+            new THREE.Vector3(0, 0, scaleR), new THREE.Vector3(0, 0, -scaleR),
+            new THREE.Vector3(0, scaleR * 1.32, 0), new THREE.Vector3(0, -scaleR * 1.32, 0)
+          ];
+        }
+
+        ligPositions.forEach((p, idx) => {
+          const isAxial = state.sym === 'D4h' && idx >= 4;
+          const m = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 18), makeCeramic(HEX.teal, isAxial ? 0.55 : 1.0));
+          m.position.copy(p);
+          geomGroup.add(m);
+          addBond(geomGroup, posM, p);
+        });
+
+        // Subtle second-shell atom M' along +x for collinear path reference
+        posM2 = new THREE.Vector3(scaleR * 2.0, 0, 0);
+        if (state.sym !== 'Td') {
+          const meshM2 = new THREE.Mesh(new THREE.SphereGeometry(0.30, 28, 20), makeCeramic(HEX.ochre, 0.72));
+          meshM2.position.copy(posM2);
+          geomGroup.add(meshM2);
+          addBond(geomGroup, ligPositions[0], posM2);
+          addLabel('M\' 第二殼層', posM2.clone().add(new THREE.Vector3(0, 0.38, 0)), 'ochre');
+        }
+
+        addLabel('L 第一殼層', ligPositions[0].clone().add(new THREE.Vector3(0, -0.35, 0)), 'teal');
+
+        // Paths
+        if (state.showSS) {
+          const pL = ligPositions[0];
+          const off = new THREE.Vector3(0, 0.14, 0.14);
+          activePaths.ss = addPathTube([posM, pL.clone().add(off), posM], HEX.blue, 0.026, 0.85);
+          addLabel('SS (2-leg)', pL.clone().multiplyScalar(0.5).add(new THREE.Vector3(0, 0.34, 0.16)), 'blue');
+        }
+        if (state.showMSTri && ligPositions.length >= 3) {
+          const p1 = ligPositions[0];
+          const p2 = ligPositions[2];
+          activePaths.msTri = addPathTube([posM, p1, p2, posM], HEX.teal, 0.024, 0.82);
+          const midTri = p1.clone().add(p2).multiplyScalar(0.5);
+          addLabel('MS 三角 (3-leg)', midTri.add(new THREE.Vector3(0, 0.25, 0)), 'teal');
+        }
+        if (state.showMSCol && state.sym !== 'Td') {
+          const p1 = ligPositions[0];
+          activePaths.msCol = addPathTube([posM, p1, posM2, p1.clone().add(new THREE.Vector3(0, -0.14, 0.1)), posM], HEX.coral, 0.026, 0.75);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. Column 3: High-DPI 2D Nature-Grade Spectrum Decomposition
+    // =========================================================================
+    const specCanvas = document.getElementById('specCanvas');
+    const gauss = (x, mu, sig, amp) => amp * Math.exp(-0.5 * Math.pow((x - mu) / sig, 2));
+
+    function drawAxes(ctx, padL, padT, plotW, plotH, xLabel, yLabel, ticks) {
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + plotH);
+      ctx.lineTo(padL + plotW, padT + plotH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 9.5px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ticks.forEach(tk => {
+        const x = padL + tk.f * plotW;
+        ctx.beginPath(); ctx.moveTo(x, padT + plotH); ctx.lineTo(x, padT + plotH + 3.5); ctx.stroke();
+        spectraText(ctx, tk.t, x, padT + plotH + 13);
+      });
+
+      ctx.fillStyle = CSS.slate;
+      ctx.font = '600 10px "Inter", "Noto Sans TC", sans-serif';
+      spectraText(ctx, xLabel, padL + plotW / 2, padT + plotH + 27);
+
+      ctx.save();
+      ctx.translate(12, padT + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      spectraText(ctx, yLabel, 0, 0);
+      ctx.restore();
+    }
+
+    function drawSpectra(phys) {
+      const rect = specCanvas.parentElement.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(rect.width - 16), h = Math.floor(rect.height - 10);
+      if (specCanvas.width !== Math.floor(w * dpr) || specCanvas.height !== Math.floor(h * dpr)) {
+        specCanvas.width = Math.floor(w * dpr);
+        specCanvas.height = Math.floor(h * dpr);
+      }
+      const ctx = specCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 38, padR = 12;
+      const plotW = w - padL - padR;
+      const halfH = Math.floor(h * 0.52);
+
+      // --- MODE 1: XANES μ(E) (Top) + IMFP λ(E) & MS Weight (Bottom) ---
+      if (state.mode === 'xanes') {
+        const tPadT = 18, tPadB = 32;
+        const tPlotH = halfH - tPadT - tPadB;
+        const minE = 0, maxE = 80;
+        const eRes = 22 * Math.pow(2.00 / state.r1, 2); // Natoli's rule: E_r ∝ 1/R^2
+
+        const evalSS = (e) => 0.05 + 0.56 / (1 + Math.exp(-(e - 10) / 2.2));
+        const evalMS = (e) => {
+          const symMul = state.sym === 'Oh' ? 1.0 : (state.sym === 'D4h' ? 0.85 : 0.65);
+          const p1 = gauss(e, eRes, 4.5, 0.34 * symMul);
+          const p2 = gauss(e, eRes + 19, 6.5, 0.15 * symMul);
+          return (state.showMSTri || state.showMSCol) ? (p1 + p2) : 0;
+        };
+
+        // Shaded MS contribution
+        if (state.showMSTri || state.showMSCol) {
+          ctx.fillStyle = 'rgba(200, 90, 74, 0.22)';
+          ctx.beginPath();
+          for (let i = 0; i <= 180; i++) {
+            const e = minE + (i / 180) * (maxE - minE);
+            const x = padL + (i / 180) * plotW;
+            const yTot = tPadT + tPlotH - Math.min(1.05, (state.showSS ? evalSS(e) : 0.05) + evalMS(e)) * (tPlotH * 0.88);
+            if (i === 0) ctx.moveTo(x, yTot); else ctx.lineTo(x, yTot);
+          }
+          for (let i = 180; i >= 0; i--) {
+            const e = minE + (i / 180) * (maxE - minE);
+            const x = padL + (i / 180) * plotW;
+            const ySS = tPadT + tPlotH - Math.min(1.05, state.showSS ? evalSS(e) : 0.05) * (tPlotH * 0.88);
+            ctx.lineTo(x, ySS);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Pure SS baseline (steel blue dashed)
+        if (state.showSS) {
+          ctx.save();
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = CSS.blue;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          for (let i = 0; i <= 180; i++) {
+            const e = minE + (i / 180) * (maxE - minE);
+            const x = padL + (i / 180) * plotW;
+            const y = tPadT + tPlotH - Math.min(1.05, evalSS(e)) * (tPlotH * 0.88);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Total μ(E)
+        ctx.strokeStyle = CSS.slate;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const e = minE + (i / 180) * (maxE - minE);
+          const x = padL + (i / 180) * plotW;
+          const y = tPadT + tPlotH - Math.min(1.05, (state.showSS ? evalSS(e) : 0.05) + evalMS(e)) * (tPlotH * 0.88);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Live Ek cursor
+        const curE = Math.min(maxE, state.ek);
+        const cx = padL + ((curE - minE) / (maxE - minE)) * plotW;
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = CSS.ochre;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(cx, tPadT); ctx.lineTo(cx, tPadT + tPlotH); ctx.stroke();
+        ctx.restore();
+
+        // Natoli resonance label
+        const rx = padL + ((Math.min(maxE - 6, eRes) - minE) / (maxE - minE)) * plotW;
+        ctx.fillStyle = CSS.coral;
+        ctx.font = '600 9.5px "Inter", "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        spectraText(ctx, `MS 共振峰 (${eRes.toFixed(0)} eV, Natoli)`, rx, tPadT + 10);
+
+        drawAxes(ctx, padL, tPadT, plotW, tPlotH, '光電子動能 E − E₀ (eV)', 'μ(E)', [
+          { f: 0, t: '0' }, { f: 0.25, t: '20' }, { f: 0.5, t: '40' }, { f: 0.75, t: '60' }, { f: 1, t: '80' }
+        ]);
+
+        // Bottom: IMFP λ(E) & MS Weight
+        const bPadT = halfH + 12, bPadB = 32;
+        const bPlotH = h - bPadT - bPadB;
+        const maxLogE = Math.log10(500), minLogE = Math.log10(5);
+        const eToX = (e) => padL + ((Math.log10(e) - minLogE) / (maxLogE - minLogE)) * plotW;
+
+        // IMFP curve (teal)
+        ctx.strokeStyle = CSS.teal;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        for (let i = 0; i <= 140; i++) {
+          const e = Math.pow(10, minLogE + (i / 140) * (maxLogE - minLogE));
+          const l = calcIMFP(e);
+          const x = eToX(e);
+          const y = bPadT + bPlotH - Math.min(1.0, l / 22) * (bPlotH * 0.9);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Live Ek dot on IMFP
+        const lx = eToX(state.ek);
+        const ly = bPadT + bPlotH - Math.min(1.0, phys.imfp / 22) * (bPlotH * 0.9);
+        ctx.fillStyle = CSS.coral;
+        ctx.beginPath(); ctx.arc(lx, ly, 4, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = CSS.teal;
+        ctx.font = '600 9.5px "Inter", "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'right';
+        spectraText(ctx, `IMFP λ(E) = ${phys.imfp.toFixed(1)} Å`, padL + plotW - 4, bPadT + 12);
+
+        drawAxes(ctx, padL, bPadT, plotW, bPlotH, '動能 E_K (eV, log)', 'λ (Å)', [
+          { f: 0, t: '5' }, { f: 0.35, t: '25' }, { f: 0.65, t: '100' }, { f: 1, t: '500' }
+        ]);
+      }
+
+      // --- MODE 2 & 3: k²χ(k) Oscillations (Top) + FT |χ(R)| (Bottom) ---
+      else {
+        const tPadT = 18, tPadB = 32;
+        const tPlotH = halfH - tPadT - tPadB;
+        const midY = tPadT + tPlotH / 2;
+
+        const r1 = state.r1;
+        const rad = ((180 - state.theta) * Math.PI) / 180;
+        const r2 = state.mode === 'collinear'
+          ? Math.sqrt(r1 * r1 + r1 * r1 + 2 * r1 * r1 * Math.cos(rad))
+          : r1 * 2.0;
+        const msAmp = state.mode === 'collinear'
+          ? (0.12 + 0.72 * phys.focusFactor)
+          : (0.18 * (1 + phys.msFrac));
+
+        const evalSSk = (k) => state.showSS ? (0.68 * Math.exp(-0.012 * k * k) * Math.sin(2 * k * r1 - 0.5)) : 0;
+        const evalMSk = (k) => (state.showMSCol || state.showMSTri)
+          ? (msAmp * Math.exp(-0.018 * k * k) * Math.sin(2 * k * r2 - 0.9))
+          : 0;
+
+        ctx.strokeStyle = '#E2E6EC';
+        ctx.beginPath(); ctx.moveTo(padL, midY); ctx.lineTo(padL + plotW, midY); ctx.stroke();
+
+        // SS component (blue)
+        if (state.showSS) {
+          ctx.strokeStyle = CSS.blue;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          for (let i = 0; i <= 200; i++) {
+            const k = 2 + (i / 200) * 10;
+            const x = padL + (i / 200) * plotW;
+            const y = midY - evalSSk(k) * (tPlotH * 0.40);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // MS component (coral)
+        if (state.showMSCol || state.showMSTri) {
+          ctx.strokeStyle = CSS.coral;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          for (let i = 0; i <= 200; i++) {
+            const k = 2 + (i / 200) * 10;
+            const x = padL + (i / 200) * plotW;
+            const y = midY - evalMSk(k) * (tPlotH * 0.40);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // Total k²χ(k) (slate)
+        ctx.strokeStyle = CSS.slate;
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        for (let i = 0; i <= 200; i++) {
+          const k = 2 + (i / 200) * 10;
+          const x = padL + (i / 200) * plotW;
+          const y = midY - (evalSSk(k) + evalMSk(k)) * (tPlotH * 0.34);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Legend
+        ctx.font = '600 9.5px "Inter", "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = CSS.slate; spectraText(ctx, '— 總和', padL + plotW - 108, tPadT + 10);
+        ctx.fillStyle = CSS.blue;  spectraText(ctx, '— SS', padL + plotW - 60, tPadT + 10);
+        ctx.fillStyle = CSS.coral; spectraText(ctx, '— MS', padL + plotW - 6, tPadT + 10);
+
+        drawAxes(ctx, padL, tPadT, plotW, tPlotH, '波向量 k (Å⁻¹)', 'k²χ(k)', [
+          { f: 0, t: '2' }, { f: 0.5, t: '7' }, { f: 1, t: '12' }
+        ]);
+
+        // Bottom: FT |χ(R)| Radial Distribution
+        const bPadT = halfH + 12, bPadB = 32;
+        const bPlotH = h - bPadT - bPadB;
+        const maxR = 4.6;
+        const r1Pk = r1 - 0.32;
+        const r2Pk = r2 - 0.32;
+
+        const ssPeak1 = (r) => state.showSS ? gauss(r, r1Pk, 0.16, 0.85) : 0;
+        const ssPeak2 = (r) => state.showSS ? gauss(r, r2Pk, 0.20, 0.16) : 0;
+        const msPeak  = (r) => (state.showMSCol || state.showMSTri)
+          ? gauss(r, r2Pk + 0.04, 0.18, state.mode === 'collinear' ? (0.05 + 0.78 * phys.focusFactor) : 0.14)
+          : 0;
+
+        // Fill SS 1st shell
+        ctx.fillStyle = 'rgba(43, 92, 143, 0.16)';
+        ctx.beginPath();
+        ctx.moveTo(padL, bPadT + bPlotH);
+        for (let i = 0; i <= 180; i++) {
+          const r = (i / 180) * maxR;
+          ctx.lineTo(padL + (i / 180) * plotW, bPadT + bPlotH - (ssPeak1(r) + ssPeak2(r)) * (bPlotH * 0.88));
+        }
+        ctx.lineTo(padL + plotW, bPadT + bPlotH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Fill MS focusing peak
+        ctx.fillStyle = 'rgba(200, 90, 74, 0.24)';
+        ctx.beginPath();
+        ctx.moveTo(padL, bPadT + bPlotH);
+        for (let i = 0; i <= 180; i++) {
+          const r = (i / 180) * maxR;
+          ctx.lineTo(padL + (i / 180) * plotW, bPadT + bPlotH - msPeak(r) * (bPlotH * 0.88));
+        }
+        ctx.lineTo(padL + plotW, bPadT + bPlotH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Total |χ(R)| envelope
+        ctx.strokeStyle = CSS.slate;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const r = (i / 180) * maxR;
+          const val = Math.min(1.05, ssPeak1(r) + ssPeak2(r) + msPeak(r));
+          const x = padL + (i / 180) * plotW;
+          const y = bPadT + bPlotH - val * (bPlotH * 0.88);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Peak annotations
+        ctx.font = '600 9.5px "Inter", "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = CSS.blue;
+        spectraText(ctx, '1st SS', padL + (r1Pk / maxR) * plotW, bPadT + 10);
+        ctx.fillStyle = CSS.coral;
+        spectraText(ctx, state.mode === 'collinear' ? `MS 聚焦峰 (θ=${state.theta}°)` : '2nd SS + 弱 MS', padL + (r2Pk / maxR) * plotW, bPadT + 10);
+
+        drawAxes(ctx, padL, bPadT, plotW, bPlotH, '徑向距離 R + Δ (Å)', '|χ(R)|', [
+          { f: 0, t: '0' }, { f: 0.22, t: '1' }, { f: 0.43, t: '2' }, { f: 0.65, t: '3' }, { f: 0.87, t: '4' }
+        ]);
+      }
+    }
+
+    // =========================================================================
+    // 4. Sync UI, Readouts & Causal Explanation Card
+    // =========================================================================
+    let curPhys = computePhysics();
+
+    function syncAll() {
+      curPhys = computePhysics();
+
+      // Readouts
+      document.getElementById('valEk').textContent = `${state.ek} eV`;
+      document.getElementById('valK').textContent = `${curPhys.k.toFixed(2)} Å⁻¹`;
+      document.getElementById('valLamE').textContent = `${curPhys.lamE.toFixed(2)} Å`;
+      document.getElementById('valImfp').textContent = `${curPhys.imfp.toFixed(1)} Å`;
+      document.getElementById('valR1').textContent = `${state.r1.toFixed(2)} Å`;
+      document.getElementById('valTheta').textContent = `${state.theta}°`;
+
+      const pSS = Math.round(curPhys.ssFrac * 100);
+      const pMS = 100 - pSS;
+      document.getElementById('pctSS').textContent = `${pSS}%`;
+      document.getElementById('pctMS').textContent = `${pMS}%`;
+      document.getElementById('barSS').style.width = `${pSS}%`;
+      document.getElementById('barMS').style.width = `${pMS}%`;
+
+      // Mode-specific visibility
+      const isCol = state.mode === 'collinear';
+      document.getElementById('blkSymmetry').classList.toggle('hidden', isCol);
+      document.getElementById('blkAngle').classList.toggle('hidden', !isCol);
+
+      const focusAlert = document.getElementById('focusAlert');
+      if (state.theta >= 160) {
+        focusAlert.textContent = `★ 前向聚焦啟動（θ = ${state.theta}°）：3/4-leg MS 振幅暴增`;
+        focusAlert.style.color = CSS.coral;
+      } else {
+        focusAlert.textContent = `鍵角彎折（θ = ${state.theta}°）：前向聚焦效應已崩塌`;
+        focusAlert.style.color = CSS.slate;
+      }
+
+      // Badges
+      document.getElementById('badgeMode').textContent = state.mode === 'xanes' ? 'XANES 低動能' : (state.mode === 'exafs' ? 'EXAFS 高動能' : 'M–L–M\' 共線聚焦');
+      document.getElementById('badge3d').textContent = `λe = ${curPhys.lamE.toFixed(2)} Å ｜ λ = ${curPhys.imfp.toFixed(1)} Å`;
+      document.getElementById('badgeSpec').textContent = state.mode === 'xanes' ? 'XANES μ(E) & IMFP' : 'k²χ(k) & FT |χ(R)|';
+
+      // Causal Card
+      const c = document.getElementById('txtCause');
+      const m = document.getElementById('txtMech');
+      const e = document.getElementById('txtEffect');
+
+      if (state.mode === 'xanes') {
+        c.innerHTML = `低動能 <strong>E_K = ${state.ek} eV</strong>，光電子波長 <strong>λe = ${curPhys.lamE.toFixed(2)} Å</strong> 與鍵長 R₁ 相當，且自由徑長。`;
+        m.innerHTML = `光電子波在 <strong>${state.sym}</strong> 配位殼層間多次反彈干涉（MS 主導），並遵循 Natoli 規則 E_r ∝ 1/R²。`;
+        e.innerHTML = `XANES 呈現強烈多重散射共振峰，對<strong>三維配位對稱性與鍵長</strong>高度敏感。`;
+      } else if (state.mode === 'exafs') {
+        c.innerHTML = `高動能 <strong>E_K = ${state.ek} eV</strong>，波長縮短至 <strong>${curPhys.lamE.toFixed(2)} Å</strong>，平均自由徑降至 ${curPhys.imfp.toFixed(1)} Å。`;
+        m.innerHTML = `長路徑多重散射因指數衰減 <strong>e^(-2R_eff/λ)</strong> 與高 k 背向散射減弱而迅速消失。`;
+        e.innerHTML = `k²χ(k) 與 |χ(R)| 由第一殼層 <strong>2-leg 單一散射 (SS)</strong> 主導，可直接精確擬合鍵長 R₁ 與配位數。`;
+      } else {
+        c.innerHTML = `橋聯結構 M–L–M' 之鍵角為 <strong>θ = ${state.theta}°</strong>（R₁ = ${state.r1.toFixed(2)} Å）。`;
+        m.innerHTML = state.theta >= 160
+          ? `中間原子 L 的庫侖勢場如透鏡般產生<strong>前向散射聚焦</strong>，將電子波強烈導向 M'。`
+          : `鍵角偏離 180° 使前向散射振幅急劇下降，無法形成有效聚焦路徑。`;
+        e.innerHTML = state.theta >= 160
+          ? `FT |χ(R)| 第二殼層處出現異常強烈的 <strong>3/4-leg 共線 MS 聚焦峰</strong>。`
+          : `第二殼層 MS 聚焦峰迅速崩塌，僅剩微弱的純 SS 訊號。`;
+      }
+
+      rebuild3DGeometry();
+      drawSpectra(curPhys);
+    }
+
+    // =========================================================================
+    // 5. Event Listeners
+    // =========================================================================
+    document.getElementById('modeTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.mode-tab'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.mode = btn.dataset.mode;
+
+      // Auto-tune Ek to representative energy for each regime
+      if (state.mode === 'xanes' && state.ek > 45) state.ek = 20;
+      else if (state.mode === 'exafs' && state.ek < 60) state.ek = 180;
+      else if (state.mode === 'collinear' && state.ek < 80) state.ek = 160;
+      document.getElementById('sliderEk').value = state.ek;
+
+      syncAll();
+    });
+
+    document.getElementById('sliderEk').addEventListener('input', (e) => {
+      state.ek = parseInt(e.target.value, 10);
+      syncAll();
+    });
+
+    document.getElementById('symGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.sym-btn'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.sym-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.sym = btn.dataset.sym;
+      document.getElementById('valSym').textContent = btn.textContent;
+      syncAll();
+    });
+
+    document.getElementById('sliderTheta').addEventListener('input', (e) => {
+      state.theta = parseInt(e.target.value, 10);
+      syncAll();
+    });
+
+    document.getElementById('sliderR1').addEventListener('input', (e) => {
+      state.r1 = parseFloat(e.target.value);
+      syncAll();
+    });
+
+    document.getElementById('chkSS').addEventListener('change', (e) => { state.showSS = e.target.checked; syncAll(); });
+    document.getElementById('chkMSTri').addEventListener('change', (e) => { state.showMSTri = e.target.checked; syncAll(); });
+    document.getElementById('chkMSCol').addEventListener('change', (e) => { state.showMSCol = e.target.checked; syncAll(); });
+
+    const btnPlay = document.getElementById('btnPlay');
+    btnPlay.addEventListener('click', () => {
+      state.playing = !state.playing;
+      btnPlay.textContent = state.playing ? '❚❚ 暫停' : '▶ 播放';
+    });
+
+    const btnLabels = document.getElementById('btnLabels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      labelsOverlay.classList.toggle('hidden-labels', !state.showLabels);
+      btnLabels.classList.toggle('active', state.showLabels);
+      btnLabels.textContent = state.showLabels ? '標註：開' : '標註：關';
+    });
+
+    document.getElementById('btnResetCam').addEventListener('click', () => {
+      camera.position.copy(DEF_CAM_POS);
+      controls.target.copy(DEF_CAM_TGT);
+      controls.update();
+    });
+
+    const acc = document.getElementById('accordion');
+    document.getElementById('accTrigger').addEventListener('click', () => {
+      const open = acc.classList.toggle('open');
+      document.getElementById('accTrigger').setAttribute('aria-expanded', String(open));
+      document.getElementById('accSym').textContent = open ? '−' : '+';
+    });
+
+    const ro = new ResizeObserver(() => {
+      const w = stageEl.clientWidth, h = stageEl.clientHeight;
+      if (w > 10 && h > 10) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      drawSpectra(curPhys);
+    });
+    ro.observe(stageEl);
+    ro.observe(specCanvas.parentElement);
+
+    // =========================================================================
+    // 6. 60fps Animation Loop
+    // =========================================================================
+    const projV = new THREE.Vector3();
+    let lastNow = performance.now();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+
+      if (state.playing) {
+        state.time += dt;
+      }
+
+      // Animate expanding spherical photoelectron wavefronts
+      const maxWaveR = Math.min(4.6, 1.5 + curPhys.imfp * 0.25);
+      const waveSpeed = 0.28 + Math.min(0.65, curPhys.k * 0.05);
+      waveShells.forEach((sh, idx) => {
+        const p = (state.time * waveSpeed + idx * 0.25) % 1.0;
+        const r = 0.35 + p * maxWaveR;
+        sh.scale.setScalar(r);
+        sh.material.opacity = Math.max(0, 0.16 * (1 - p));
+      });
+
+      // Animate ceramic wavepacket beads along active 3D scattering paths
+      const tBead = (state.time * 0.42) % 1.0;
+      if (activePaths.ss) {
+        beadSS.visible = true;
+        beadSS.position.copy(activePaths.ss.getPointAt(tBead));
+      } else { beadSS.visible = false; }
+
+      if (activePaths.msTri) {
+        beadMSTri.visible = true;
+        beadMSTri.position.copy(activePaths.msTri.getPointAt((tBead + 0.33) % 1.0));
+      } else { beadMSTri.visible = false; }
+
+      if (activePaths.msCol) {
+        beadMSCol.visible = true;
+        beadMSCol.position.copy(activePaths.msCol.getPointAt((tBead + 0.66) % 1.0));
+      } else { beadMSCol.visible = false; }
+
+      controls.update();
+      renderer.render(scene, camera);
+
+      // Update 2D projected labels
+      if (state.showLabels) {
+        const w = stageEl.clientWidth, h = stageEl.clientHeight;
+        for (let i = 0; i < projLabels.length; i++) {
+          const item = projLabels[i];
+          projV.copy(item.pos).project(camera);
+          if (projV.z > 1) { item.el.style.opacity = '0'; continue; }
+          item.el.style.opacity = '1';
+          item.el.style.left = `${((projV.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+          item.el.style.top  = `${((-projV.y * 0.5 + 0.5) * h).toFixed(1)}px`;
+        }
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+
+    syncAll();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

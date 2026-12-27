@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X 光穿透與訊號探測深度｜內層電子光譜技術</title>
+
+  <!-- Three.js 0.160.0 ESM Import Map via jsDelivr -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Nature / Nature Reviews Materials Editorial Design System
+       Paper-white (#F6F7F9), Pure White Cards (#FFFFFF), NPG Muted Palette
+       ZERO dark mode, ZERO neon glow / UnrealBloomPass
+       ========================================================================== */
+    :root {
+      --bg-paper: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-hairline: #E2E6EC;
+      --border-strong: #CBD5E1;
+
+      --ink: #1E293B;
+      --slate: #475569;
+      --muted: #64748B;
+
+      /* Unified NPG Academic Palette */
+      --npg-blue: #2B5B84;      /* Shallow escaping electrons (XPS / TEY) */
+      --npg-teal: #1F8A70;      /* Auger electrons (AES) */
+      --npg-ochre: #D9822B;     /* Incident X-ray beam & Reaction Volume */
+      --npg-coral: #C84B31;     /* Deep trapped electrons / Total External Reflection */
+      --npg-plum: #7B4B94;      /* Deep escaping fluorescence photons (TFY / XES) */
+      --npg-gray: #94A3B8;      /* Neutral / bulk matrix */
+
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-math: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .math { font-family: var(--font-math); font-style: italic; font-size: 1.04em; }
+    .math sub, .math sup { font-style: normal; font-size: 0.72em; }
+
+    .page-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       1. Top Minimalist Header & 4 Spectroscopy Mode Tabs
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .brand .sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #F1F4F8;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-tab {
+      background: transparent;
+      color: var(--slate);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .mode-tab:hover { color: var(--ink); }
+    .mode-tab.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(30, 41, 59, 0.10);
+    }
+
+    /* ==========================================================================
+       2. Three-Column Editorial Grid (~27% | ~41% | ~32%)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 27fr) minmax(0, 41fr) minmax(320px, 32fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .col-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.03);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-header h2 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .card-badge {
+      font-size: 0.69rem;
+      font-family: var(--font-mono);
+      color: var(--slate);
+      background: #EFF2F6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* --- Column 1: Material, Energy & Grazing Angle Controls --- */
+    .col1-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .ctrl-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .ctrl-head .val {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-size: 0.79rem;
+    }
+
+    .mat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .mat-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 6px 3px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      line-height: 1.25;
+    }
+    .mat-btn span {
+      display: block;
+      font-size: 0.63rem;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+    .mat-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .mat-btn.active {
+      background: var(--npg-blue);
+      border-color: var(--npg-blue);
+      color: #FFFFFF;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+
+    .quick-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 5px 6px;
+      font-size: 0.70rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .quick-btn:hover { border-color: var(--border-strong); color: var(--ink); background: #FFFFFF; }
+    .quick-btn.coral { color: var(--npg-coral); border-color: rgba(200, 75, 49, 0.30); background: rgba(200, 75, 49, 0.05); }
+    .quick-btn.ochre { color: #A6601A; border-color: rgba(217, 130, 43, 0.32); background: rgba(217, 130, 43, 0.06); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #E2E6EC;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--npg-blue);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.25);
+    }
+    input[type="range"].ochre-thumb::-webkit-slider-thumb { background: var(--npg-ochre); }
+    input[type="range"].coral-thumb::-webkit-slider-thumb { background: var(--npg-coral); }
+
+    .ctrl-hint {
+      font-size: 0.68rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* Live Physics Summary Box */
+    .summary-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.73rem;
+      color: var(--slate);
+    }
+    .sum-row strong {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    .regime-pill {
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+    }
+    .regime-pill.normal { color: var(--npg-ochre); border-color: rgba(217, 130, 43, 0.38); background: rgba(217, 130, 43, 0.07); }
+    .regime-pill.refl   { color: var(--npg-coral); border-color: rgba(200, 75, 49, 0.42); background: rgba(200, 75, 49, 0.08); }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-md);
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row:hover { border-color: var(--border-strong); background: #FFFFFF; }
+    .toggle-row input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--npg-teal);
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+
+    /* --- Column 2: 3D Reaction Volume & Electron Escape Studio --- */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: #FFFFFF;
+      color: var(--slate);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.70rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .btn-mini:hover { color: var(--ink); background: #F8FAFC; }
+    .btn-mini.active { color: var(--ink); border-color: var(--ink); background: #EFF2F6; font-weight: 600; }
+
+    .stage-3d {
+      position: relative;
+      flex: 1;
+      min-height: 465px;
+      width: 100%;
+      background: var(--bg-paper);
+      cursor: grab;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .stage-3d:active { cursor: grabbing; }
+
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.16s ease;
+    }
+    .overlay-layer.hidden { opacity: 0; }
+
+    .float-banner {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      font-size: 0.71rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      text-align: center;
+      width: min(94%, 460px);
+      box-shadow: 0 3px 10px rgba(30, 41, 59, 0.08);
+    }
+    .float-banner.coral { border-color: var(--npg-coral); color: var(--npg-coral); background: rgba(255, 247, 246, 0.97); }
+    .float-banner.blue  { border-color: var(--npg-blue);  color: var(--npg-blue);  background: rgba(244, 248, 252, 0.97); }
+    .float-banner.plum  { border-color: var(--npg-plum);  color: var(--npg-plum);  background: rgba(250, 246, 253, 0.97); }
+
+    .p-tag {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid var(--border-strong);
+      font-size: 0.68rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--ink);
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(30, 41, 59, 0.07);
+      will-change: left, top;
+    }
+    .p-tag.ochre { border-color: rgba(217, 130, 43, 0.50); color: #A6601A; }
+    .p-tag.blue  { border-color: rgba(43, 91, 132, 0.48); color: var(--npg-blue); }
+    .p-tag.teal  { border-color: rgba(31, 138, 112, 0.48); color: var(--npg-teal); }
+    .p-tag.coral { border-color: rgba(200, 75, 49, 0.48); color: var(--npg-coral); }
+    .p-tag.plum  { border-color: rgba(123, 75, 148, 0.48); color: var(--npg-plum); }
+
+    .stage-footer {
+      padding: 9px 14px;
+      border-top: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 4px 11px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      min-width: 68px;
+    }
+    .btn-dark:hover { opacity: 0.9; }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      font-size: 0.70rem;
+      color: var(--slate);
+      align-items: center;
+    }
+
+    .sw {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    /* --- Column 3: Penetration Curve & Log Depth Comparison --- */
+    .charts-wrap {
+      width: 100%;
+      height: 350px;
+      padding: 8px 8px 2px;
+      background: #FFFFFF;
+    }
+    .charts-wrap canvas { display: block; width: 100%; height: 100%; }
+
+    .causal-card {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      background: #FFFFFF;
+    }
+
+    .causal-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.74rem;
+      line-height: 1.48;
+      color: var(--slate);
+    }
+    .causal-row strong { color: var(--ink); font-weight: 600; }
+
+    .c-tag { font-size: 0.69rem; font-weight: 700; }
+    .c-tag.xray { color: #A6601A; }
+    .c-tag.spec { color: var(--npg-blue); }
+
+    /* ==========================================================================
+       3. Bottom Default-Collapsed Drawer ("+" / "−")
+       ========================================================================== */
+    .accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      text-align: left;
+    }
+    .acc-trigger:hover { background: #FAFBFC; }
+
+    .acc-sym {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .accordion.open .acc-body { display: block; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .f-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--npg-ochre);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .f-card h3 { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+    .f-math {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 0.83rem;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    .npg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 740px;
+    }
+    .npg-table th, .npg-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--slate);
+    }
+    .npg-table th {
+      color: var(--ink);
+      font-weight: 600;
+      background: #F8FAFC;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 0.75rem;
+    }
+    .npg-table td strong { color: var(--ink); }
+
+    @media (max-width: 1180px) {
+      .main-grid { grid-template-columns: 290px 1fr; }
+      .col-card:last-child { grid-column: 1 / -1; }
+      .formula-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .stage-3d { min-height: 390px; }
+      .formula-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<script defer src="thermo-katex.min.js"></script>
+<script defer src="assets/spectroscopy-notation.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. Top Minimalist Header & 4 Spectroscopy Mode Tabs -->
+    <header class="top-header">
+      <div class="brand">
+        <h1>X 光穿透深度、反應體積與光譜探測深度 3D 模擬</h1>
+        <div class="sub">能量 E（吸收邊驟降）· 掠射角 α（全外反射臨界角 α_c）· 材料 Z / ρ / μ · 淺層逃逸 vs. 深層受困電子</div>
+      </div>
+
+      <nav class="mode-tabs" id="modeTabs" aria-label="光譜技術對照切換">
+        <button type="button" class="mode-tab active" data-mode="xps">XPS / HAXPES (電子出)</button>
+        <button type="button" class="mode-tab" data-mode="aes">AES (極淺層歐傑)</button>
+        <button type="button" class="mode-tab" data-mode="xas">XAS (TEY 電子 vs. TFY 螢光)</button>
+        <button type="button" class="mode-tab" data-mode="xes">XES (光子進·光子出)</button>
+      </nav>
+    </header>
+
+    <!-- 2. Three-Column Editorial Grid -->
+    <main class="main-grid">
+      <!-- COLUMN 1: Material, Energy & Angle Controls -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>① 材料、能量與掠射角調控</h2>
+          <span id="badgeMat" class="card-badge">Fe (Z=26)</span>
+        </div>
+
+        <div class="col1-body">
+          <!-- Material Presets -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>材料種類（原子序 <span class="math">Z</span> 與吸收邊）</span>
+              <span id="lblEdge" class="val" style="font-size:0.70rem; color:var(--npg-coral);">K-edge 7.11 keV</span>
+            </div>
+            <div class="mat-grid" id="matGrid">
+              <button type="button" class="mat-btn" data-mat="C">C<span>Z=6</span></button>
+              <button type="button" class="mat-btn" data-mat="Si">Si<span>Z=14</span></button>
+              <button type="button" class="mat-btn active" data-mat="Fe">Fe<span>Z=26</span></button>
+              <button type="button" class="mat-btn" data-mat="Au">Au<span>Z=79</span></button>
+            </div>
+          </div>
+
+          <!-- Quick Demo Jumps -->
+          <div class="ctrl-block">
+            <div class="ctrl-head"><span>教學一鍵示範</span></div>
+            <div class="quick-grid">
+              <button type="button" id="qPreEdge" class="quick-btn ochre">吸收邊前 (深穿透)</button>
+              <button type="button" id="qPostEdge" class="quick-btn coral">吸收邊後 (驟降!)</button>
+              <button type="button" id="qTotalRefl" class="quick-btn coral">全反射 (&lt; α_c)</button>
+              <button type="button" id="qNormalAng" class="quick-btn">高角度 (45°)</button>
+            </div>
+          </div>
+
+          <!-- X-ray Energy E Slider -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>X 光能量 <span class="math">E</span></span>
+              <span id="valE" class="val">7.50 keV</span>
+            </div>
+            <input id="sliderE" class="ochre-thumb" type="range" min="0.50" max="15.00" step="0.05" value="7.50" />
+            <div class="ctrl-hint">整體趨勢 <span class="math">d<sub>X</sub> ∝ E³</span>，但跨越吸收邊時 <span class="math">μ</span> 暴增、穿透深度瞬間驟降。</div>
+          </div>
+
+          <!-- Grazing Angle α Slider (Nonlinear mapping for ultra-fine control near α_c) -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>掠射角 <span class="math">α</span>（與表面夾角）</span>
+              <span id="valAlpha" class="val">35.0°</span>
+            </div>
+            <input id="sliderAlpha" class="coral-thumb" type="range" min="0" max="100" step="0.5" value="72" />
+            <div class="ctrl-hint">當 <span class="math">α &lt; α<sub>c</sub></span> 時發生<strong>全外反射</strong>，反應體積壓縮至表層數奈米消逝波。</div>
+          </div>
+
+          <!-- Material Density ρ Multiplier -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>材料密度 <span class="math">ρ</span>（多孔膜 ↔ 緻密塊材）</span>
+              <span id="valRho" class="val">7.87 g/cm³</span>
+            </div>
+            <input id="sliderRho" type="range" min="0.30" max="1.50" step="0.05" value="1.00" />
+          </div>
+
+          <!-- Toggleable SEM Electron-Beam Comparison -->
+          <label class="toggle-row" for="chkEbeam">
+            <span>顯示電子束 (SEM/EDS) 梨形體積對照</span>
+            <input id="chkEbeam" type="checkbox" />
+          </label>
+
+          <!-- Live Physics Readout Box -->
+          <div class="summary-box">
+            <div class="sum-row">
+              <span>線性吸收係數 <span class="math">μ = ρ·(μ/ρ)</span></span>
+              <strong id="outMu">2840 cm⁻¹</strong>
+            </div>
+            <div class="sum-row">
+              <span>全外反射臨界角 <span class="math">α<sub>c</sub></span></span>
+              <strong id="outAc" style="color:var(--npg-coral);">0.35°</strong>
+            </div>
+            <div class="sum-row">
+              <span>X 光穿透深度 <span class="math">d<sub>X</sub></span>（反應體積）</span>
+              <strong id="outDx" style="color:#A6601A;">2.02 μm</strong>
+            </div>
+            <div class="sum-row hidden" id="rowRko">
+              <span>電子束作用深度 <span class="math">R<sub>KO</sub></span>（SEM 梨形）</span>
+              <strong id="outRko" style="color:var(--npg-teal);">0.38 μm</strong>
+            </div>
+            <div class="sum-row">
+              <span id="lblOutProbe">目前 XPS 探測深度 (3λ<sub>e</sub>)</span>
+              <strong id="outProbe" style="color:var(--npg-blue);">24.5 nm</strong>
+            </div>
+            <div id="regimePill" class="regime-pill normal">
+              正常穿透：反應體積深達體相（淺層電子逃逸、深層電子受困）
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: 3D Cross-Section, Reaction Volume & Escaping vs. Trapped Electrons -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2 id="col2Title">② 3D 截面：X 光直線反應柱與電子逃逸</h2>
+          <div class="header-actions">
+            <button type="button" id="btnEbeam" class="btn-mini">電子束對照：關</button>
+            <button type="button" id="btnLabels" class="btn-mini active">標註開關</button>
+            <button type="button" id="btnResetCam" class="btn-mini">↺ 重設視角</button>
+          </div>
+        </div>
+
+        <div class="stage-3d" id="stage3d">
+          <div class="overlay-layer" id="overlayLayer">
+            <div id="floatBanner" class="float-banner blue">
+              X 光反應體積雖深達微米級，但深層電子皆因非彈性散射受困體相，僅淺層 3λ_e 電子能無損逃逸形成訊號
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <button type="button" id="btnPlay" class="btn-dark">❚❚ 暫停</button>
+          <div class="legend-inline">
+            <span><i class="sw" style="background:var(--npg-ochre);"></i>X 光直線柱 (e<sup>−μs</sup>)</span>
+            <span id="legEbeam" class="hidden"><i class="sw" style="background:var(--npg-teal);"></i>電子束梨形 (SEM R<sub>KO</sub>)</span>
+            <span><i class="sw" style="background:var(--npg-blue);"></i>淺層逃逸電子</span>
+            <span><i class="sw" style="background:var(--npg-coral);"></i>深層受困電子</span>
+            <span><i class="sw" style="background:var(--npg-plum);"></i>深層螢光光子</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: X-ray Penetration Curve & Spectroscopy Probing Depth Comparison -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>③ 穿透深度曲線 d_X(E) 與各光譜量級對照</h2>
+          <span id="badgeRatio" class="card-badge">d_X / d_probe ≈ 82×</span>
+        </div>
+
+        <div class="charts-wrap">
+          <canvas id="chartsCanvas"></canvas>
+        </div>
+
+        <div class="causal-card">
+          <div class="causal-row">
+            <span class="c-tag xray">【X 光反應體積 · 能量 / 角度 / 材料 Z, ρ】</span>
+            <span id="txtXray">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag spec">【訊號逃逸深度 · 淺層電子 vs. 深層受困 vs. 螢光光子】</span>
+            <span id="txtSpec">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Bottom Default-Collapsed Accordion ("+" / "−") -->
+    <section class="accordion" id="accordion">
+      <button type="button" class="acc-trigger" id="accTrigger" aria-expanded="false">
+        <span id="accTitle">＋ 展開：X 光吸收係數、臨界角公式與 XPS / AES / XAS / XES 探測深度總表</span>
+        <span class="acc-sym" id="accSym">+</span>
+      </button>
+
+      <div class="acc-body">
+        <div class="formula-grid">
+          <article class="f-card" style="border-left-color: var(--npg-ochre);">
+            <h3>1. Beer-Lambert 穿透深度</h3>
+            <div class="f-math"><span class="math">d<sub>X</sub> = (sin α) / μ</span> &nbsp;（1/e 衰減深度）</div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-blue);">
+            <h3>2. 線性吸收係數標度律</h3>
+            <div class="f-math"><span class="math">μ = ρ · (μ/ρ) ∝ ρ Z⁴ / E³</span></div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-coral);">
+            <h3>3. 全外反射臨界角</h3>
+            <div class="f-math"><span class="math">α<sub>c</sub> ≈ √(2δ) ∝ √ρ / E</span> &nbsp;（α &lt; α<sub>c</sub> → ~3 nm）</div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-plum);">
+            <h3>4. 電子束射程 (Kanaya-Okayama)</h3>
+            <div class="f-math"><span class="math">R<sub>KO</sub> = 0.0276 A E<sup>1.67</sup> / (Z<sup>0.89</sup> ρ)</span> &nbsp;（梨形/半球形）</div>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="npg-table">
+            <thead>
+              <tr>
+                <th>光譜技術</th>
+                <th>入射 → 偵測訊號</th>
+                <th>逃逸粒子瓶頸</th>
+                <th>典型探測深度 (高角度)</th>
+                <th>調至掠射角 (α &lt; α<sub>c</sub>) 效應</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--npg-blue);">XPS / HAXPES</strong></td>
+                <td>X 光 → 光電子 (e⁻)</td>
+                <td>電子平均自由徑 <span class="math">3λ<sub>e</sub></span>（深層電子散射受困）</td>
+                <td>軟 X 光 ~2–5 nm；HAXPES ~15–30 nm</td>
+                <td>反應體積壓縮至表層 ~3 nm，進一步抑制體相背景</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-teal);">AES</strong></td>
+                <td>X 光/電子 → 歐傑電子</td>
+                <td>固定動能之電子 <span class="math">3λ<sub>Auger</sub></span></td>
+                <td>極表面 ~1–4 nm（不隨入射 E 變深）</td>
+                <td>表層激發密度提高，表面訊雜比增強</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-blue);">XAS (TEY 模式)</strong></td>
+                <td>X 光 → 二次電子產率</td>
+                <td>低能二次電子逃逸深度 ~5–10 nm</td>
+                <td>表面敏感 ~5–15 nm</td>
+                <td>壓縮至 ~2–3 nm 超薄表面層</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-plum);">XAS (TFY) / XES</strong></td>
+                <td>X 光 → 螢光光子 (hν')</td>
+                <td>螢光 X 光自吸收（不受電子 IMFP 限制）</td>
+                <td>體相敏感 ~數百 nm 至數十 μm</td>
+                <td><strong>GI-XAS / GI-XES</strong>：即使收螢光也能做到 ~3 nm 表面敏感！</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-teal);">SEM / EDS (對照)</strong></td>
+                <td>電子束 → 二次電子 / 特徵 X 光</td>
+                <td>入射電子大角度彈性散射形成<strong>梨形／半球形反應體積</strong></td>
+                <td>SE ~5–20 nm；EDS 視 <span class="math">R<sub>KO</sub></span> 約 0.1–3 μm</td>
+                <td>與 X 光「直線指數衰減柱」不同：低 Z 呈深梨形、高 Z（如 Au）呈淺寬半球形</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. NPG Palette, Material Database & X-ray Physics Engine
+    // =========================================================================
+    const HEX = {
+      paper: 0xF6F7F9,
+      blue:  0x2B5B84,
+      teal:  0x1F8A70,
+      ochre: 0xD9822B,
+      coral: 0xC84B31,
+      plum:  0x7B4B94,
+      gray:  0x94A3B8,
+      ink:   0x1E293B
+    };
+
+    const CSS = {
+      blue:  '#2B5B84',
+      teal:  '#1F8A70',
+      ochre: '#D9822B',
+      coral: '#C84B31',
+      plum:  '#7B4B94',
+      gray:  '#94A3B8',
+      ink:   '#1E293B'
+    };
+    // Representative materials with realistic mass attenuation scaling, atomic mass A & absorption edges
+    const MATERIALS = {
+      C:  { name: 'C (石墨)', Z: 6,  A: 12.01,  rho0: 2.26,  edgeE: 0.284,  edgeName: 'K-edge 0.28 keV', jump: 12.0, cPre: 0.35,  cPost: 4.2,    augerD: 2.2, teyD: 7.5 },
+      Si: { name: 'Si (矽)',  Z: 14, A: 28.09,  rho0: 2.33,  edgeE: 1.839,  edgeName: 'K-edge 1.84 keV', jump: 10.5, cPre: 5.5,   cPost: 58.0,   augerD: 2.4, teyD: 7.0 },
+      Fe: { name: 'Fe (鐵)',  Z: 26, A: 55.85,  rho0: 7.87,  edgeE: 7.112,  edgeName: 'K-edge 7.11 keV', jump: 7.8,  cPre: 48.0,  cPost: 375.0,  augerD: 1.9, teyD: 5.5 },
+      Au: { name: 'Au (金)',  Z: 79, A: 196.97, rho0: 19.32, edgeE: 11.919, edgeName: 'L₃-edge 11.92 keV', jump: 2.6, cPre: 880.0, cPost: 2280.0, augerD: 1.6, teyD: 4.5 }
+    };
+
+    const state = {
+      mode: 'xps',      // 'xps' | 'aes' | 'xas' | 'xes'
+      matKey: 'Fe',
+      energy: 7.50,     // keV (0.5 .. 15.0)
+      alpha: 35.0,      // degrees (0.05 .. 90)
+      rhoMul: 1.0,      // 0.30 .. 1.50
+      showEbeam: false, // Toggleable side-by-side SEM Electron Beam teardrop comparison
+      playing: true,
+      showLabels: true,
+      time: 0
+    };
+
+    // Nonlinear slider mapping (0..100 -> 0.05°..90°) for fine resolution around α_c (0.1°..1.0°)
+    function sliderToAlpha(v) {
+      return 0.05 * Math.pow(90 / 0.05, v / 100);
+    }
+    function alphaToSlider(a) {
+      return 100 * Math.log(Math.max(0.05, a) / 0.05) / Math.log(90 / 0.05);
+    }
+
+    // Mass attenuation coefficient μ/ρ (cm²/g) at energy E (keV)
+    function calcMuOverRho(mat, E) {
+      const eSafe = Math.max(0.2, E);
+      const base = (eSafe < mat.edgeE) ? mat.cPre : mat.cPost;
+      return base * Math.pow(eSafe / 5.0, -2.85) + 0.18; // photoelectric E^-2.85 + Compton floor
+    }
+
+    function computePhysics() {
+      const mat = MATERIALS[state.matKey];
+      const rho = mat.rho0 * state.rhoMul;
+      const E = state.energy;
+      const alpha = state.alpha;
+      const rad = (alpha * Math.PI) / 180;
+
+      const muRho = calcMuOverRho(mat, E);
+      const mu = rho * muRho; // cm^-1
+
+      // Critical angle for Total External Reflection: α_c (deg) ≈ 0.095 * sqrt(rho) / E(keV) * 10
+      const alphaC = Math.min(4.5, Math.max(0.06, (0.95 * Math.sqrt(rho)) / E));
+      const isTotalRefl = alpha < alphaC;
+
+      // X-ray 1/e penetration depth d_X in nm
+      let dNm;
+      if (isTotalRefl) {
+        // Evanescent wave decay depth (~2.5 to 12 nm)
+        const ratio = Math.min(0.96, alpha / alphaC);
+        dNm = 2.6 / Math.sqrt(Math.max(0.04, 1 - ratio * ratio)) * (1.2 / Math.sqrt(Math.max(0.5, rho / 5.0)));
+        dNm = Math.min(35, Math.max(2.2, dNm));
+      } else {
+        const dCm = Math.sin(rad) / Math.max(0.01, mu);
+        dNm = dCm * 1e7; // 1 cm = 10^7 nm
+      }
+
+      // Electron escape depth 3*λ_e for XPS/HAXPES (depends on kinetic energy ~ E*1000 - Eb)
+      const ekEv = Math.max(80, E * 1000 - 300);
+      const imfpNm = 0.011 * Math.pow(ekEv, 0.74) * (1.15 / Math.pow(Math.max(0.4, rho / 4.0), 0.18));
+      const dXpsRaw = Math.min(60, Math.max(1.5, 3 * imfpNm));
+
+      // Effective probing depths (harmonic combination with incident X-ray depth d_X!)
+      const comb = (dOut) => 1 / (1 / dNm + 1 / dOut);
+      const dXps = comb(dXpsRaw);
+      const dAes = comb(mat.augerD / Math.pow(state.rhoMul, 0.25));
+      const dTey = comb(mat.teyD / Math.pow(state.rhoMul, 0.2));
+
+      // Fluorescence outgoing depth (slightly lower energy than incident E -> slightly shorter)
+      const muFluo = rho * calcMuOverRho(mat, Math.max(0.4, E * 0.85));
+      const dFluoOutNm = (1 / Math.max(0.01, muFluo)) * 1e7 * 0.7;
+      const dTfy = comb(dFluoOutNm);
+      const dXes = comb(dFluoOutNm * 0.92);
+
+      // Electron-beam Kanaya-Okayama interaction range R_KO (μm -> nm) at same energy E (keV)
+      const rKoUm = (0.0276 * mat.A * Math.pow(E, 1.67)) / (Math.pow(mat.Z, 0.89) * rho);
+      const rKoNm = Math.max(5.0, rKoUm * 1000.0);
+
+      // Grazing incidence elliptical footprint elongation (∝ 1/sin α, capped for slab visual)
+      const footprintElong = Math.min(3.4, 1.0 / Math.max(0.28, Math.sin(rad)));
+
+      return { mat, rho, E, alpha, rad, mu, alphaC, isTotalRefl, dNm, dXps, dAes, dTey, dTfy, dXes, rKoNm, footprintElong };
+    }
+
+    function fmtDepth(nm) {
+      if (nm >= 1e6) return `${(nm / 1e6).toFixed(2)} mm`;
+      if (nm >= 1000) return `${(nm / 1000).toFixed(2)} μm`;
+      if (nm >= 10) return `${nm.toFixed(1)} nm`;
+      return `${nm.toFixed(2)} nm`;
+    }
+
+    // Logarithmic visual depth mapper (1 nm -> 0.08 units, 100 μm -> 2.72 units)
+    const SLAB_W = 5.4, SLAB_H = 3.0, SLAB_D = 2.6;
+    function depthNmToVis(nm) {
+      const logV = Math.log10(Math.max(1.0, nm)); // 0 (1 nm) .. 5.5 (316 μm)
+      return Math.min(SLAB_H - 0.16, Math.max(0.08, (logV / 5.2) * (SLAB_H - 0.22)));
+    }
+
+    function applyStudioEnv(renderer, scene) {
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.28;
+        pmrem.dispose();
+      } catch (e) {}
+    }
+
+    function makeCeramic(hex, opacity = 1.0) {
+      return new THREE.MeshPhysicalMaterial({
+        color: hex,
+        roughness: 0.36,
+        metalness: 0.04,
+        clearcoat: 0.14,
+        clearcoatRoughness: 0.35,
+        transparent: opacity < 1,
+        opacity
+      });
+    }
+
+    // =========================================================================
+    // 2. COLUMN 2: 3D Cross-Section, X-ray Reaction Volume & Particle Escape
+    // =========================================================================
+    const stageEl = document.getElementById('stage3d');
+    const overlayLayer = document.getElementById('overlayLayer');
+    const floatBanner = document.getElementById('floatBanner');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(HEX.paper);
+
+    const DEF_CAM_POS = new THREE.Vector3(3.4, 2.6, 8.2);
+    const DEF_CAM_TGT = new THREE.Vector3(0.0, -0.75, 0.0);
+
+    const initW = Math.max(stageEl.clientWidth, 240);
+    const initH = Math.max(stageEl.clientHeight, 300);
+
+    const camera = new THREE.PerspectiveCamera(32, initW / initH, 0.1, 80);
+    camera.position.copy(DEF_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(initW, initH);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    stageEl.insertBefore(renderer.domElement, overlayLayer);
+
+    applyStudioEnv(renderer, scene);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.copy(DEF_CAM_TGT);
+    controls.minDistance = 4.5;
+    controls.maxDistance = 16.0;
+
+    scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xDDE4EE, 1.2));
+    const keyL = new THREE.DirectionalLight(0xFFFDF8, 1.25);
+    keyL.position.set(6, 10, 8);
+    scene.add(keyL);
+    const fillL = new THREE.DirectionalLight(0xE8F0FA, 0.55);
+    fillL.position.set(-6, 5, -5);
+    scene.add(fillL);
+
+    // --- 3D Material Slab (Surface at y = 0, Bulk down to y = -SLAB_H) ---
+    const slabGeo = new THREE.BoxGeometry(SLAB_W, SLAB_H, SLAB_D);
+    const slabMat = new THREE.MeshPhysicalMaterial({
+      color: 0xD8E1EC,
+      roughness: 0.35,
+      transparent: true,
+      opacity: 0.24,
+      depthWrite: false
+    });
+    const slabMesh = new THREE.Mesh(slabGeo, slabMat);
+    slabMesh.position.set(0, -SLAB_H / 2, 0);
+    scene.add(slabMesh);
+
+    const slabEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(slabGeo),
+      new THREE.LineBasicMaterial({ color: 0x94A3B8, transparent: true, opacity: 0.65 })
+    );
+    slabEdges.position.copy(slabMesh.position);
+    scene.add(slabEdges);
+
+    // Subtle Surface Plane highlight at y = 0
+    const surfMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(SLAB_W, SLAB_D),
+      new THREE.MeshBasicMaterial({ color: 0xCBD5E1, transparent: true, opacity: 0.22, side: THREE.DoubleSide })
+    );
+    surfMesh.rotation.x = -Math.PI / 2;
+    scene.add(surfMesh);
+
+    // --- X-ray Penetration Depth Reference Slice (Subtle Horizontal Guide) ---
+    const xrayZoneMat = new THREE.MeshPhysicalMaterial({
+      color: HEX.ochre, roughness: 0.30, transparent: true, opacity: 0.06, depthWrite: false
+    });
+    const xrayZoneMesh = new THREE.Mesh(new THREE.BoxGeometry(SLAB_W * 0.96, 1.0, SLAB_D * 0.94), xrayZoneMat);
+    scene.add(xrayZoneMesh);
+
+    // Procedural Beer-Lambert Exponential Decay Alpha Texture (Surface opaque -> Deep transparent)
+    function createExpDecayTexture() {
+      const c = document.createElement('canvas');
+      c.width = 16; c.height = 128;
+      const ctx = c.getContext('2d');
+      for (let y = 0; y < 128; y++) {
+        // y=0 is top of cylinder (surface, s=0), y=127 is deep end
+        const frac = y / 127;
+        const alpha = Math.round(255 * Math.exp(-2.6 * frac));
+        ctx.fillStyle = `rgb(${alpha},${alpha},${alpha})`;
+        ctx.fillRect(0, y, 16, 1);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+    const expAlphaTex = createExpDecayTexture();
+
+    // --- 3D X-ray Reaction Volume (Uniform-Width Straight Column with Beer-Lambert e^-μs Fade) ---
+    const reactionVolGroup = new THREE.Group();
+    scene.add(reactionVolGroup);
+
+    const reactCylGeo = new THREE.CylinderGeometry(0.32, 0.32, 1.0, 28, 1, true);
+    const reactVolMat = new THREE.MeshPhysicalMaterial({
+      color: HEX.ochre,
+      roughness: 0.28,
+      transparent: true,
+      opacity: 0.48,
+      alphaMap: expAlphaTex,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    });
+    const reactVolMesh = new THREE.Mesh(reactCylGeo, reactVolMat);
+    reactionVolGroup.add(reactVolMesh);
+
+    // Surface Elliptical Illuminated Footprint (elongates as 1/sin α at grazing angles)
+    const footprintMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(0.34, 32),
+      new THREE.MeshBasicMaterial({ color: HEX.ochre, transparent: true, opacity: 0.36, side: THREE.DoubleSide, depthWrite: false })
+    );
+    footprintMesh.rotation.x = -Math.PI / 2;
+    footprintMesh.position.y = 0.006;
+    scene.add(footprintMesh);
+
+    // Evanescent-wave thin surface pancake (shown only during Total External Reflection α < α_c)
+    const evanPancakeMat = new THREE.MeshPhysicalMaterial({
+      color: HEX.coral, roughness: 0.25, transparent: true, opacity: 0.36, depthWrite: false
+    });
+    const evanPancake = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.08, 32), evanPancakeMat);
+    evanPancake.visible = false;
+    scene.add(evanPancake);
+
+    // --- 3D Electron Beam Teardrop / Hemisphere Reaction Volume (SEM / EDS Comparison) ---
+    const ebeamGroup = new THREE.Group();
+    ebeamGroup.position.set(1.55, 0.0, 0.0);
+    scene.add(ebeamGroup);
+
+    // Focused vertical incident electron beam
+    const ebeamIn = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.032, 0.032, 2.1, 14),
+      makeCeramic(HEX.teal, 0.90)
+    );
+    ebeamIn.position.set(0, 1.05, 0);
+    ebeamGroup.add(ebeamIn);
+
+    // Pear / Teardrop LatheGeometry (normalized depth = 1.0 from y=0 down to y=-1.0)
+    const pearPts = [
+      new THREE.Vector2(0.03,  0.00),
+      new THREE.Vector2(0.11, -0.08),
+      new THREE.Vector2(0.32, -0.22),
+      new THREE.Vector2(0.54, -0.44),
+      new THREE.Vector2(0.58, -0.66),
+      new THREE.Vector2(0.42, -0.86),
+      new THREE.Vector2(0.18, -0.97),
+      new THREE.Vector2(0.00, -1.00)
+    ];
+    const pearGeo = new THREE.LatheGeometry(pearPts, 32);
+    const pearMesh = new THREE.Mesh(
+      pearGeo,
+      new THREE.MeshPhysicalMaterial({
+        color: HEX.teal, roughness: 0.28, transparent: true, opacity: 0.26, depthWrite: false, side: THREE.DoubleSide
+      })
+    );
+    const pearWire = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.LatheGeometry(pearPts, 14)),
+      new THREE.LineBasicMaterial({ color: HEX.teal, transparent: true, opacity: 0.42 })
+    );
+
+    // Internal Monte Carlo-style deflected random-walk electron trajectories inside teardrop
+    const walkVerts = [];
+    for (let k = 0; k < 8; k++) {
+      const ang0 = (k / 8) * Math.PI * 2 + 0.3;
+      let px = 0, py = 0, pz = 0;
+      const steps = [
+        [Math.cos(ang0) * 0.08, -0.16, Math.sin(ang0) * 0.08],
+        [Math.cos(ang0 + 0.5) * 0.28, -0.38, Math.sin(ang0 + 0.5) * 0.28],
+        [Math.cos(ang0 - 0.4) * 0.44, -0.62, Math.sin(ang0 - 0.4) * 0.44],
+        [Math.cos(ang0 + 0.9) * 0.24, -0.84, Math.sin(ang0 + 0.9) * 0.24]
+      ];
+      steps.forEach(([nx, ny, nz]) => {
+        walkVerts.push(px, py, pz, nx, ny, nz);
+        px = nx; py = ny; pz = nz;
+      });
+    }
+    const walkGeo = new THREE.BufferGeometry();
+    walkGeo.setAttribute('position', new THREE.Float32BufferAttribute(walkVerts, 3));
+    const walkLines = new THREE.LineSegments(
+      walkGeo,
+      new THREE.LineBasicMaterial({ color: HEX.teal, transparent: true, opacity: 0.55 })
+    );
+
+    const ebeamVolHolder = new THREE.Group();
+    ebeamVolHolder.add(pearMesh, pearWire, walkLines);
+    ebeamGroup.add(ebeamVolHolder);
+
+    // --- Active Spectroscopy Probing Depth Zone ---
+    const probeZoneMat = new THREE.MeshPhysicalMaterial({
+      color: HEX.blue, roughness: 0.28, transparent: true, opacity: 0.14, depthWrite: false
+    });
+    const probeZoneMesh = new THREE.Mesh(new THREE.BoxGeometry(SLAB_W * 0.97, 1.0, SLAB_D * 0.95), probeZoneMat);
+    scene.add(probeZoneMesh);
+
+    // --- Incident, Reflected & Penetrating X-ray Beams ---
+    const beamCylGeo = new THREE.CylinderGeometry(0.055, 0.055, 1.0, 16);
+    const beamIn   = new THREE.Mesh(beamCylGeo, makeCeramic(HEX.ochre, 0.92));
+    const beamRefl = new THREE.Mesh(beamCylGeo, makeCeramic(HEX.coral, 0.88));
+    const beamPen  = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 1.0, 14), makeCeramic(HEX.ochre, 0.55));
+    scene.add(beamIn, beamRefl, beamPen);
+
+    function placeBeam(mesh, p1, p2) {
+      const diff = new THREE.Vector3().subVectors(p2, p1);
+      const len = diff.length();
+      mesh.visible = len > 0.02;
+      if (!mesh.visible) return;
+      mesh.position.copy(p1).addScaledVector(diff, 0.5);
+      mesh.scale.set(1, len, 1);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), diff.normalize());
+    }
+
+    const reactStartPt = new THREE.Vector3(-0.95, 0, 0);
+    const reactEndPt   = new THREE.Vector3(0.25, -1.6, 0);
+
+    // --- Particle Pools: Shallow Escaping Electrons, Deep Trapped Electrons & Deep Photons ---
+    const pSphereGeo = new THREE.SphereGeometry(0.075, 16, 12);
+    const scRingGeo  = new THREE.TorusGeometry(0.11, 0.018, 10, 24);
+
+    const shallowElecs = [];
+    for (let i = 0; i < 10; i++) {
+      const mat = makeCeramic(HEX.blue, 0.94);
+      const mesh = new THREE.Mesh(pSphereGeo, mat);
+      scene.add(mesh);
+      shallowElecs.push({
+        mesh, mat,
+        seed: i / 10,
+        rOff: ((i % 3) - 1) * 0.14,
+        zOff: (((i * 7) % 5) - 2) * 0.10
+      });
+    }
+
+    const deepTrappedElecs = [];
+    for (let i = 0; i < 12; i++) {
+      const mat = makeCeramic(HEX.coral, 0.88);
+      const mesh = new THREE.Mesh(pSphereGeo, mat);
+      const scRingMat = new THREE.MeshBasicMaterial({ color: HEX.coral, transparent: true, opacity: 0.7 });
+      const scRing = new THREE.Mesh(scRingGeo, scRingMat);
+      scRing.visible = false;
+      scene.add(mesh, scRing);
+      const ang = (i / 12) * Math.PI * 2 + 0.4;
+      deepTrappedElecs.push({
+        mesh, mat, scRing, scRingMat,
+        seed: (i + 0.35) / 12,
+        depthFrac: (i + 0.5) / 12,
+        rOff: ((i % 3) - 1) * 0.12,
+        zOff: (((i * 5) % 5) - 2) * 0.09,
+        deflectX: Math.cos(ang) * 0.42,
+        deflectY: -0.18 - (i % 3) * 0.08,
+        deflectZ: Math.sin(ang) * 0.35
+      });
+    }
+
+    const deepPhotons = [];
+    for (let i = 0; i < 8; i++) {
+      const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.085, 0), makeCeramic(HEX.plum, 0.92));
+      scene.add(mesh);
+      deepPhotons.push({
+        mesh,
+        seed: i / 8,
+        depthFrac: (i + 0.4) / 8,
+        rOff: ((i % 3) - 1) * 0.12,
+        zOff: (((i * 3) % 5) - 2) * 0.10
+      });
+    }
+
+    // --- 2D Projected Labels ---
+    const projTags = [];
+    function createTag(text, cls = '') {
+      const el = document.createElement('div');
+      el.className = `p-tag ${cls}`;
+      el.textContent = text;
+      overlayLayer.appendChild(el);
+      const obj = { el, pos: new THREE.Vector3(), visible: true };
+      projTags.push(obj);
+      return obj;
+    }
+
+    const tagIn      = createTag('入射 X 光', 'ochre');
+    const tagRefl    = createTag('★ 全外反射光束', 'coral');
+    const tagReact   = createTag('X 光反應柱 (直線 e⁻μs 衰減)', 'ochre');
+    const tagEbeam   = createTag('電子束梨形體積 (SEM R_KO)', 'teal');
+    const tagShallow = createTag('淺層電子：無損逃逸 → 訊號', 'blue');
+    const tagDeep    = createTag('深層電子：非彈性散射 → 受困體相', 'coral');
+    const tagDx      = createTag('X 光穿透深度 d_X', 'ochre');
+    const tagProbe   = createTag('探測深度', 'blue');
+
+    function update3DStatic(phys) {
+      const visDx = depthNmToVis(phys.dNm);
+      const rad = Math.max(0.012, phys.rad);
+      const hitX = state.showEbeam ? -1.15 : -0.95;
+      const hitPt = new THREE.Vector3(hitX, 0.0, 0.0);
+      // Unit propagation direction of incident X-ray (n ≈ 1 - 10^-5 -> ZERO visible refraction!)
+      const dir = new THREE.Vector3(Math.cos(rad), -Math.sin(rad), 0.0);
+      const inStart = hitPt.clone().addScaledVector(dir, -2.75);
+      placeBeam(beamIn, inStart, hitPt);
+
+      // Horizontal X-ray penetration depth reference guide
+      xrayZoneMesh.scale.set(1, visDx, 1);
+      xrayZoneMesh.position.set(0, -visDx / 2, 0);
+      xrayZoneMat.color.setHex(phys.isTotalRefl ? HEX.coral : HEX.ochre);
+
+      // Update Surface Elliptical Footprint (∝ 1/sin α)
+      footprintMesh.position.set(hitPt.x, 0.006, 0);
+      footprintMesh.scale.set(phys.footprintElong, 1.0, 1.0);
+      footprintMesh.material.color.setHex(phys.isTotalRefl ? HEX.coral : HEX.ochre);
+
+      // Reflected beam vs Penetrating beam & Straight Uniform-Width X-ray Reaction Column
+      reactStartPt.copy(hitPt);
+      if (phys.isTotalRefl) {
+        const reflDir = new THREE.Vector3(Math.cos(rad), Math.sin(rad), 0.0);
+        const reflEnd = hitPt.clone().addScaledVector(reflDir, 2.75);
+        placeBeam(beamRefl, hitPt, reflEnd);
+        beamPen.visible = false;
+        reactionVolGroup.visible = false;
+        evanPancake.visible = true;
+        evanPancake.position.set(hitPt.x + 0.25, -Math.max(0.05, visDx * 0.5), 0);
+        evanPancake.scale.set(1, Math.max(0.6, visDx / 0.08), 1);
+        reactEndPt.set(hitPt.x + 0.25, -visDx, 0);
+
+        tagRefl.visible = true;
+        tagRefl.pos.copy(reflEnd).lerp(hitPt, 0.45).add(new THREE.Vector3(0, 0.32, 0));
+        tagReact.visible = true;
+        tagReact.el.textContent = `表層消逝波反應區 (${fmtDepth(phys.dNm)})`;
+        tagReact.el.className = 'p-tag coral';
+        tagReact.pos.set(hitPt.x + 0.25, -visDx - 0.26, 0.55);
+      } else {
+        beamRefl.visible = false;
+        tagRefl.visible = false;
+        evanPancake.visible = false;
+
+        // Strictly collinear penetration (exact same angle α as incident beam, clipped cleanly to slab)
+        const maxPenX = state.showEbeam ? 0.35 : SLAB_W * 0.47;
+        const sDepth = visDx / Math.max(0.012, Math.sin(rad));
+        const sWall  = (maxPenX - hitPt.x) / Math.max(0.001, Math.cos(rad));
+        const sPen   = Math.max(0.08, Math.min(sDepth, sWall));
+        const penEnd = hitPt.clone().addScaledVector(dir, sPen);
+
+        reactEndPt.copy(penEnd);
+        placeBeam(beamPen, hitPt, penEnd);
+
+        const diff = new THREE.Vector3().subVectors(penEnd, hitPt);
+        const volLen = diff.length();
+        reactionVolGroup.visible = volLen > 0.08;
+        if (reactionVolGroup.visible) {
+          reactionVolGroup.position.copy(hitPt).addScaledVector(diff, 0.5);
+          // Cylinder top (y=+0.5, opaque) aligns with hitPt; bottom (y=-0.5, transparent) aligns with penEnd
+          reactionVolGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), diff.clone().normalize());
+          reactionVolGroup.scale.set(1.0, volLen, 1.0);
+        }
+
+        tagReact.visible = true;
+        tagReact.el.textContent = `X 光直線反應柱 (無偏折 · e⁻μs 衰減)`;
+        tagReact.el.className = 'p-tag ochre';
+        tagReact.pos.copy(hitPt).lerp(penEnd, 0.58).add(new THREE.Vector3(-0.35, 0.05, 0.58));
+      }
+
+      // --- Update Side-by-Side Electron Beam Teardrop / Hemisphere Volume ---
+      ebeamGroup.visible = state.showEbeam;
+      tagEbeam.visible = state.showEbeam;
+      if (state.showEbeam) {
+        const visRko = depthNmToVis(phys.rKoNm);
+        // Low Z (C, Si) -> narrower deep pear; High Z (Au) -> wider shallow hemisphere!
+        const zFrac = Math.min(1, (phys.mat.Z - 6) / 73);
+        const latScale = Math.min(1.45, Math.max(0.55, (0.65 + 0.72 * zFrac) * Math.min(1.25, 0.55 + visRko * 0.45)));
+        ebeamVolHolder.scale.set(latScale, visRko, latScale);
+
+        const shapeDesc = phys.mat.Z >= 50 ? '高Z半球形' : (phys.mat.Z <= 14 ? '低Z深梨形' : '中Z梨形');
+        tagEbeam.el.textContent = `電子束 ${shapeDesc} (R_KO = ${fmtDepth(phys.rKoNm)})`;
+        tagEbeam.pos.set(ebeamGroup.position.x, -visRko - 0.24, 0.45);
+      }
+
+      // Active Spectroscopy Probing Zone
+      let probeNm = phys.dTfy;
+      let probeHex = HEX.plum;
+      let probeTagTxt = `TFY 探測深度 ${fmtDepth(phys.dTfy)}`;
+      let probeCls = 'plum';
+
+      if (state.mode === 'xps') {
+        probeNm = phys.dXps; probeHex = HEX.blue; probeCls = 'blue';
+        probeTagTxt = `淺層逃逸區 3λ_e = ${fmtDepth(phys.dXps)}`;
+      } else if (state.mode === 'aes') {
+        probeNm = phys.dAes; probeHex = HEX.teal; probeCls = 'teal';
+        probeTagTxt = `極淺層逃逸區 = ${fmtDepth(phys.dAes)}`;
+      } else if (state.mode === 'xes') {
+        probeNm = phys.dXes; probeHex = HEX.plum; probeCls = 'plum';
+        probeTagTxt = `XES 螢光體相 ${fmtDepth(phys.dXes)}`;
+      } else {
+        probeNm = phys.dTey; probeHex = HEX.blue; probeCls = 'blue';
+        probeTagTxt = `TEY 淺層電子 ${fmtDepth(phys.dTey)} (vs TFY ${fmtDepth(phys.dTfy)})`;
+      }
+
+      const visProbe = depthNmToVis(probeNm);
+      probeZoneMesh.scale.set(1, visProbe, 1);
+      probeZoneMesh.position.set(0, -visProbe / 2, 0);
+      probeZoneMat.color.setHex(probeHex);
+
+      // Update projected tags
+      tagIn.pos.copy(inStart).lerp(hitPt, 0.45).add(new THREE.Vector3(0, 0.34, 0));
+      tagIn.el.textContent = `入射 X 光 (${phys.E.toFixed(2)} keV, α=${phys.alpha < 2 ? phys.alpha.toFixed(2) : phys.alpha.toFixed(1)}°)`;
+
+      tagDx.pos.set(SLAB_W * 0.44, -visDx, 0.3);
+      tagDx.el.textContent = phys.isTotalRefl
+        ? `消逝波 d_X = ${fmtDepth(phys.dNm)}`
+        : `X 光穿透 d_X = ${fmtDepth(phys.dNm)}`;
+      tagDx.el.className = `p-tag ${phys.isTotalRefl ? 'coral' : 'ochre'}`;
+
+      tagProbe.pos.set(-SLAB_W * 0.34, -Math.max(0.18, visProbe), 0.5);
+      tagProbe.el.textContent = probeTagTxt;
+      tagProbe.el.className = `p-tag ${probeCls}`;
+
+      const showElecContrast = (state.mode === 'xps' || state.mode === 'aes' || state.mode === 'xas');
+      const visElecCut = depthNmToVis(state.mode === 'xps' ? phys.dXps : (state.mode === 'aes' ? phys.dAes : phys.dTey));
+      const hasDeepTrapped = showElecContrast && !phys.isTotalRefl && (visDx > visElecCut + 0.14);
+
+      tagShallow.visible = showElecContrast;
+      tagShallow.el.className = `p-tag ${state.mode === 'aes' ? 'teal' : 'blue'}`;
+      tagShallow.pos.set(hitPt.x + 0.18, 0.92, 0.35);
+
+      tagDeep.visible = hasDeepTrapped;
+      const deepMid = reactStartPt.clone().lerp(reactEndPt, 0.68);
+      tagDeep.pos.set(deepMid.x - 0.55, Math.min(-visElecCut - 0.25, deepMid.y), 0.55);
+    }
+
+    function updateEscapingParticles(t, phys) {
+      const showElec = (state.mode === 'xps' || state.mode === 'aes' || state.mode === 'xas');
+      const showPhot = (state.mode === 'xes' || state.mode === 'xas');
+
+      const visDx   = depthNmToVis(phys.dNm);
+      const visElec = depthNmToVis(state.mode === 'xps' ? phys.dXps : (state.mode === 'aes' ? phys.dAes : phys.dTey));
+      const visPhot = depthNmToVis(phys.dTfy);
+      const hasDeepTrapped = showElec && !phys.isTotalRefl && (visDx > visElec + 0.12);
+
+      // 1) Shallow-Layer Electrons -> clean ballistic escape into vacuum!
+      const elecHex = state.mode === 'aes' ? HEX.teal : HEX.blue;
+      shallowElecs.forEach((pt, idx) => {
+        pt.mesh.visible = showElec;
+        if (!showElec) return;
+
+        const u = (t * 0.48 + pt.seed) % 1.0;
+        const startDepth = 0.04 + ((idx * 0.23) % 0.85) * Math.min(visElec, visDx);
+        const beamFrac = Math.min(1, startDepth / Math.max(0.08, visDx));
+        const bx = reactStartPt.x + (reactEndPt.x - reactStartPt.x) * beamFrac + pt.rOff;
+        const bz = pt.zOff;
+
+        pt.mat.color.setHex(elecHex);
+        const y = -startDepth + u * (startDepth + 1.55);
+        const x = bx + u * 0.22;
+        pt.mesh.position.set(x, y, bz);
+        pt.mesh.scale.setScalar(u > 0.84 ? Math.max(0.01, 1 - (u - 0.84) / 0.16) : 1.0);
+      });
+
+      // 2) Deep-Layer Electrons -> Inelastic scattering collision ring + deflection + trapped!
+      deepTrappedElecs.forEach((pt) => {
+        if (!hasDeepTrapped) {
+          pt.mesh.visible = false;
+          pt.scRing.visible = false;
+          return;
+        }
+        pt.mesh.visible = true;
+
+        const u = (t * 0.42 + pt.seed) % 1.0;
+        const startDepth = visElec + 0.10 + pt.depthFrac * Math.max(0.10, visDx - visElec - 0.14);
+        const beamFrac = Math.min(1, startDepth / Math.max(0.1, visDx));
+        const sx = reactStartPt.x + (reactEndPt.x - reactStartPt.x) * beamFrac + pt.rOff;
+        const sy = -startDepth;
+        const sz = pt.zOff;
+
+        const hitU = 0.36;
+        const travelUp = Math.min(0.28, Math.max(0.08, startDepth - visElec * 0.55));
+
+        if (u < hitU) {
+          const f = u / hitU;
+          pt.mesh.position.set(sx, sy + f * travelUp, sz);
+          pt.mat.color.setHex(elecHex);
+          pt.mat.opacity = 0.85;
+          pt.mesh.scale.setScalar(0.95);
+          pt.scRing.visible = false;
+        } else {
+          const f = (u - hitU) / (1 - hitU);
+          const cx = sx;
+          const cy = sy + travelUp;
+          const cz = sz;
+
+          pt.mesh.position.set(
+            cx + pt.deflectX * f,
+            Math.min(-0.08, cy + pt.deflectY * f),
+            cz + pt.deflectZ * f
+          );
+          pt.mat.color.setHex(f < 0.45 ? HEX.coral : HEX.gray);
+          pt.mat.opacity = Math.max(0.05, 0.90 * (1 - f));
+          pt.mesh.scale.setScalar(Math.max(0.15, 1.0 - f * 0.72));
+
+          if (f < 0.45) {
+            pt.scRing.visible = true;
+            pt.scRing.position.set(cx, cy, cz);
+            pt.scRing.lookAt(camera.position);
+            pt.scRing.scale.setScalar(0.5 + f * 3.2);
+            pt.scRingMat.opacity = 0.75 * (1 - f / 0.45);
+          } else {
+            pt.scRing.visible = false;
+          }
+        }
+      });
+
+      // 3) Deep Fluorescence Photons (TFY-XAS / XES) -> escape straight out!
+      deepPhotons.forEach((pt) => {
+        pt.mesh.visible = showPhot;
+        if (!showPhot) return;
+
+        const u = (t * 0.44 + pt.seed) % 1.0;
+        const maxD = Math.min(visPhot, visDx);
+        const startDepth = 0.10 + pt.depthFrac * Math.max(0.08, maxD - 0.10);
+        const beamFrac = Math.min(1, startDepth / Math.max(0.08, visDx));
+        const sx = reactStartPt.x + (reactEndPt.x - reactStartPt.x) * beamFrac + pt.rOff;
+        const sz = pt.zOff;
+
+        const y = -startDepth + u * (startDepth + 1.65);
+        const x = sx + u * 0.95;
+        pt.mesh.position.set(x, y, sz);
+        pt.mesh.scale.setScalar(u > 0.85 ? Math.max(0.01, 1 - (u - 0.85) / 0.15) : 1.0);
+      });
+    }
+
+    const projV = new THREE.Vector3();
+    function updateProjectedTags() {
+      if (!state.showLabels) return;
+      const w = stageEl.clientWidth, h = stageEl.clientHeight;
+      for (let i = 0; i < projTags.length; i++) {
+        const t = projTags[i];
+        if (!t.visible) { t.el.style.display = 'none'; continue; }
+        projV.copy(t.pos).project(camera);
+        if (projV.z > 1) { t.el.style.display = 'none'; continue; }
+        t.el.style.display = 'block';
+        t.el.style.left = `${((projV.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+        t.el.style.top  = `${((-projV.y * 0.5 + 0.5) * h).toFixed(1)}px`;
+      }
+    }
+
+    // =========================================================================
+    // 3. COLUMN 3: Dual 2D Charts (Top: d_X vs. E log-log | Bottom: Log Depth Bars)
+    // =========================================================================
+    const chartsCanvas = document.getElementById('chartsCanvas');
+
+    function drawCharts(phys) {
+      const rect = chartsCanvas.parentElement.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(rect.width - 16), h = Math.floor(rect.height - 10);
+      if (chartsCanvas.width !== Math.floor(w * dpr) || chartsCanvas.height !== Math.floor(h * dpr)) {
+        chartsCanvas.width = Math.floor(w * dpr);
+        chartsCanvas.height = Math.floor(h * dpr);
+      }
+      const ctx = chartsCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 46, padR = 14;
+      const plotW = w - padL - padR;
+      const halfH = Math.floor(h * 0.52);
+
+      // --- TOP PANEL: X-ray Penetration Depth d_X(E) at current angle α ---
+      const tPadT = 18, tPadB = 30;
+      const tPlotH = halfH - tPadT - tPadB;
+      const minE = 0.5, maxE = 15.0;
+      const minLogD = 0.0, maxLogD = 6.0; // 1 nm .. 1 mm
+
+      const eToX = (e) => padL + ((e - minE) / (maxE - minE)) * plotW;
+      const dToY = (nm) => {
+        const lv = Math.max(minLogD, Math.min(maxLogD, Math.log10(Math.max(1, nm))));
+        return tPadT + tPlotH - ((lv - minLogD) / (maxLogD - minLogD)) * tPlotH;
+      };
+
+      // Subtle horizontal log grid
+      ctx.strokeStyle = '#F1F4F8';
+      ctx.lineWidth = 1;
+      [1, 100, 10000, 1000000].forEach(val => {
+        const y = dToY(val);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+      });
+
+      // Plot d_X(E) curve
+      ctx.strokeStyle = CSS.ochre;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      const sinA = Math.sin(phys.rad);
+      for (let i = 0; i <= 180; i++) {
+        const e = minE + (i / 180) * (maxE - minE);
+        const ac = Math.min(4.5, Math.max(0.06, (0.95 * Math.sqrt(phys.rho)) / e));
+        let nm;
+        if (phys.alpha < ac) {
+          nm = 3.2;
+        } else {
+          const mu = phys.rho * calcMuOverRho(phys.mat, e);
+          nm = (sinA / Math.max(0.01, mu)) * 1e7;
+        }
+        const x = eToX(e), y = dToY(nm);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Absorption edge marker line
+      if (phys.mat.edgeE >= minE && phys.mat.edgeE <= maxE) {
+        const ex = eToX(phys.mat.edgeE);
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = 'rgba(200, 75, 49, 0.55)';
+        ctx.beginPath(); ctx.moveTo(ex, tPadT); ctx.lineTo(ex, tPadT + tPlotH); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = CSS.coral;
+        ctx.font = '600 8.8px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        spectraText(ctx, phys.mat.edgeName.split(' ')[0], ex, tPadT + 8);
+      }
+
+      // Current (E, d_X) point
+      const cx = eToX(phys.E), cy = dToY(phys.dNm);
+      ctx.fillStyle = phys.isTotalRefl ? CSS.coral : CSS.ochre;
+      ctx.beginPath(); ctx.arc(cx, cy, 4.2, 0, Math.PI * 2); ctx.fill();
+
+      // Axes & Ticks
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(padL, tPadT); ctx.lineTo(padL, tPadT + tPlotH); ctx.lineTo(padL + plotW, tPadT + tPlotH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 8.8px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      spectraText(ctx, '1 mm', padL - 4, dToY(1e6) + 3);
+      spectraText(ctx, '10 μm', padL - 4, dToY(1e4) + 3);
+      spectraText(ctx, '100 nm', padL - 4, dToY(100) + 3);
+      spectraText(ctx, '1 nm', padL - 4, dToY(1) + 3);
+
+      ctx.textAlign = 'center';
+      [1, 5, 10, 15].forEach(ev => {
+        const x = eToX(ev);
+        spectraText(ctx, `${ev}`, x, tPadT + tPlotH + 12);
+      });
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '600 9.5px "Inter", "Noto Sans TC", sans-serif';
+      spectraText(ctx, 'X 光能量 E (keV) — 穿透深度 d_X(E)', padL + plotW / 2, tPadT + tPlotH + 24);
+
+      // --- BOTTOM PANEL: Log-Scale Probing Depth Horizontal Bar Comparison ---
+      const bPadT = halfH + 10, bPadB = 22;
+      const bPlotH = h - bPadT - bPadB;
+      const items = [
+        { key: 'dx',  lbl: 'X光 d_X', val: phys.dNm,  color: phys.isTotalRefl ? CSS.coral : CSS.ochre },
+        { key: 'xps', lbl: 'XPS',     val: phys.dXps, color: CSS.blue },
+        { key: 'aes', lbl: 'AES',     val: phys.dAes, color: CSS.teal },
+        { key: 'xas', lbl: 'TEY-XAS', val: phys.dTey, color: '#4B83A6' },
+        { key: 'xes', lbl: 'TFY/XES', val: phys.dTfy, color: CSS.plum }
+      ];
+
+      const rowH = bPlotH / items.length;
+      const barH = Math.max(9, rowH * 0.56);
+
+      items.forEach((it, idx) => {
+        const yMid = bPadT + idx * rowH + rowH / 2;
+        const lv = Math.max(0.05, Math.min(6.0, Math.log10(Math.max(1, it.val))));
+        const bw = (lv / 6.0) * (plotW - 56);
+
+        // Label
+        const isSel = (it.key === state.mode) || (state.mode === 'xas' && (it.key === 'xas' || it.key === 'xes'));
+        ctx.fillStyle = isSel ? CSS.ink : '#64748B';
+        ctx.font = isSel ? '700 9.2px "Inter", "Noto Sans TC", sans-serif' : '500 9.0px "Inter", "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'right';
+        spectraText(ctx, it.lbl, padL - 5, yMid + 3);
+
+        // Bar
+        ctx.fillStyle = it.color;
+        ctx.globalAlpha = isSel || it.key === 'dx' ? 0.90 : 0.45;
+        ctx.beginPath();
+        ctx.roundRect(padL, yMid - barH / 2, Math.max(4, bw), barH, 3);
+        ctx.fill();
+        ctx.globalAlpha = 1.0;
+
+        // Value text
+        ctx.fillStyle = CSS.ink;
+        ctx.font = '600 8.8px ui-monospace, monospace';
+        ctx.textAlign = 'left';
+        spectraText(ctx, fmtDepth(it.val), padL + Math.max(4, bw) + 5, yMid + 3);
+      });
+
+      // Bottom log scale ticks
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 8.5px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      [0, 2, 4, 6].forEach(lv => {
+        const x = padL + (lv / 6.0) * (plotW - 56);
+        const txt = lv === 0 ? '1 nm' : (lv === 2 ? '100 nm' : (lv === 4 ? '10 μm' : '1 mm'));
+        spectraText(ctx, txt, x, h - 5);
+      });
+    }
+
+    // =========================================================================
+    // 4. Sync All UI, Readouts & Event Listeners
+    // =========================================================================
+    let curPhys = computePhysics();
+
+    function syncAll() {
+      const p = computePhysics();
+      curPhys = p;
+
+      document.getElementById('badgeMat').textContent = `${p.mat.name} (Z=${p.mat.Z})`;
+      document.getElementById('lblEdge').textContent = p.mat.edgeName;
+      document.getElementById('valE').textContent = `${p.E.toFixed(2)} keV`;
+      document.getElementById('valAlpha').textContent = p.alpha < 2 ? `${p.alpha.toFixed(2)}°` : `${p.alpha.toFixed(1)}°`;
+      document.getElementById('valRho').textContent = `${p.rho.toFixed(2)} g/cm³`;
+
+      document.getElementById('outMu').textContent = `${p.mu.toFixed(0)} cm⁻¹`;
+      document.getElementById('outAc').textContent = `${p.alphaC.toFixed(2)}°`;
+      document.getElementById('outDx').textContent = fmtDepth(p.dNm);
+      document.getElementById('outRko').textContent = fmtDepth(p.rKoNm);
+
+      // Sync electron-beam comparison toggle UI
+      document.getElementById('chkEbeam').checked = state.showEbeam;
+      document.getElementById('rowRko').classList.toggle('hidden', !state.showEbeam);
+      document.getElementById('legEbeam').classList.toggle('hidden', !state.showEbeam);
+      const btnEb = document.getElementById('btnEbeam');
+      btnEb.classList.toggle('active', state.showEbeam);
+      btnEb.textContent = state.showEbeam ? '電子束對照：開' : '電子束對照：關';
+      document.getElementById('col2Title').textContent = state.showEbeam
+        ? '② 3D 截面：X 光直線反應柱 vs. 電子束梨形體積'
+        : '② 3D 截面：X 光直線反應柱與電子逃逸';
+      let activeProbe = p.dXps, probeLabel = '目前 XPS 探測深度 (3λ_e)', probeColor = CSS.blue;
+      if (state.mode === 'aes') { activeProbe = p.dAes; probeLabel = '目前 AES 探測深度'; probeColor = CSS.teal; }
+      else if (state.mode === 'xes') { activeProbe = p.dXes; probeLabel = '目前 XES 螢光探測深度'; probeColor = CSS.plum; }
+      else if (state.mode === 'xas') { activeProbe = p.dTey; probeLabel = 'XAS TEY / TFY 探測深度'; probeColor = CSS.blue; }
+
+      document.getElementById('lblOutProbe').textContent = probeLabel;
+      const outP = document.getElementById('outProbe');
+      outP.textContent = state.mode === 'xas' ? `${fmtDepth(p.dTey)} / ${fmtDepth(p.dTfy)}` : fmtDepth(activeProbe);
+      outP.style.color = probeColor;
+
+      const ratio = p.dNm / Math.max(0.1, activeProbe);
+      document.getElementById('badgeRatio').textContent = `d_X / d_probe ≈ ${ratio >= 10 ? ratio.toFixed(0) : ratio.toFixed(1)}×`;
+
+      // Regime Pill & Floating Banner
+      const pill = document.getElementById('regimePill');
+      if (p.isTotalRefl) {
+        pill.className = 'regime-pill refl';
+        pill.textContent = `★ 全外反射 (α < ${p.alphaC.toFixed(2)}°)：反應體積壓縮至表層 ${fmtDepth(p.dNm)}`;
+        floatBanner.className = 'float-banner coral';
+        floatBanner.textContent = `★ 全外反射啟動 (α = ${p.alpha.toFixed(2)}° < α_c)：X 光被反射，僅剩表層 ${fmtDepth(p.dNm)} 消逝波激發`;
+      } else if (state.mode === 'xes') {
+        pill.className = 'regime-pill normal';
+        pill.textContent = `正常穿透 (d_X = ${fmtDepth(p.dNm)})：螢光光子可直接從深層逃逸`;
+        floatBanner.className = 'float-banner plum';
+        floatBanner.textContent = `XES 光子進·光子出：整個 ${fmtDepth(p.dNm)} 反應體積內的螢光光子皆可穿透逃逸（體相敏感）`;
+      } else {
+        pill.className = 'regime-pill normal';
+        pill.textContent = `正常穿透 (d_X = ${fmtDepth(p.dNm)})：淺層電子逃逸、深層電子受困`;
+        floatBanner.className = 'float-banner blue';
+        floatBanner.textContent = `X 光反應體積深達 ${fmtDepth(p.dNm)}，但深層電子皆因非彈性散射受困體相，僅淺層 ${fmtDepth(activeProbe)} 電子能逃逸`;
+      }
+
+      document.getElementById('txtXray').innerHTML = p.isTotalRefl
+        ? `掠射角 <strong>α = ${p.alpha.toFixed(2)}° &lt; α_c (${p.alphaC.toFixed(2)}°)</strong> 觸發全外反射，X 光反應體積壓縮為表層 <strong>${fmtDepth(p.dNm)}</strong> 消逝波。`
+        : (state.showEbeam
+          ? `<strong>X 光折射率 n ≈ 1 − 10⁻⁵</strong>，大於 α<sub>c</sub> 時<strong>不偏折</strong>、沿原入射角 α 直線衰減（深 <strong>${fmtDepth(p.dNm)}</strong>）；右側同能量 <strong>SEM 電子束</strong>則因大角度彈性散射形成梨形／半球形反應體積（<strong>R<sub>KO</sub> = ${fmtDepth(p.rKoNm)}</strong>）。`
+          : `<strong>X 光不帶電且折射率 n ≈ 1 − 10⁻⁵</strong>，大於 α<sub>c</sub> 時<strong>幾乎無偏折</strong>，沿原入射角 α 依 Beer-Lambert 定律 (e<sup>−μs</sup>) 直線穿透並指數衰減（深 <strong>${fmtDepth(p.dNm)}</strong>）；可勾選左側開關對照 SEM 電子束梨形體積。`);
+
+      document.getElementById('txtSpec').innerHTML = state.mode === 'xps'
+        ? `<strong>XPS / HAXPES</strong>：X 光反應體積雖深達 ${fmtDepth(p.dNm)}，但<strong>深層電子在出來前皆發生非彈性散射受困體相</strong>，僅淺層 <strong>${fmtDepth(p.dXps)}</strong> 電子能無損逃逸形成主峰。`
+        : (state.mode === 'aes'
+          ? `<strong>AES</strong>：歐傑電子動能固定，深層激發的歐傑電子全數散射受困，僅最淺層 <strong>${fmtDepth(p.dAes)}</strong> 能逃逸。`
+          : (state.mode === 'xes'
+            ? `<strong>XES</strong>：整個 X 光反應體積內產生的螢光光子皆不受電子 IMFP 限制，可直接穿透深層逃逸（深度 <strong>${fmtDepth(p.dXes)}</strong>）。`
+            : `<strong>XAS</strong>：同一個 X 光反應體積中，<strong>TEY (${fmtDepth(p.dTey)})</strong> 只收淺層逃逸電子（深層電子散射受困），<strong>TFY (${fmtDepth(p.dTfy)})</strong> 則可收到深層逃逸的螢光光子！`));
+
+      update3DStatic(p);
+      drawCharts(p);
+    }
+
+    // Event Listeners
+    document.getElementById('modeTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.mode-tab'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.mode = btn.dataset.mode;
+      syncAll();
+    });
+
+    document.getElementById('matGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.mat-btn'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.mat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.matKey = btn.dataset.mat;
+      syncAll();
+    });
+
+    const sliderE = document.getElementById('sliderE');
+    const sliderAlpha = document.getElementById('sliderAlpha');
+    const sliderRho = document.getElementById('sliderRho');
+
+    sliderE.addEventListener('input', (e) => {
+      state.energy = parseFloat(e.target.value);
+      syncAll();
+    });
+
+    sliderAlpha.addEventListener('input', (e) => {
+      state.alpha = sliderToAlpha(parseFloat(e.target.value));
+      syncAll();
+    });
+
+    sliderRho.addEventListener('input', (e) => {
+      state.rhoMul = parseFloat(e.target.value);
+      syncAll();
+    });
+
+    // Quick Demo Jump Buttons
+    document.getElementById('qPreEdge').addEventListener('click', () => {
+      const mat = MATERIALS[state.matKey];
+      state.energy = Math.max(0.5, Math.min(14.5, mat.edgeE * 0.94));
+      state.alpha = Math.max(state.alpha, 30.0);
+      sliderE.value = state.energy.toFixed(2);
+      sliderAlpha.value = alphaToSlider(state.alpha).toFixed(1);
+      syncAll();
+    });
+
+    document.getElementById('qPostEdge').addEventListener('click', () => {
+      const mat = MATERIALS[state.matKey];
+      state.energy = Math.max(0.55, Math.min(15.0, mat.edgeE * 1.04));
+      state.alpha = Math.max(state.alpha, 30.0);
+      sliderE.value = state.energy.toFixed(2);
+      sliderAlpha.value = alphaToSlider(state.alpha).toFixed(1);
+      syncAll();
+    });
+
+    document.getElementById('qTotalRefl').addEventListener('click', () => {
+      const ac = computePhysics().alphaC;
+      state.alpha = Math.max(0.06, ac * 0.55);
+      sliderAlpha.value = alphaToSlider(state.alpha).toFixed(1);
+      syncAll();
+    });
+
+    document.getElementById('qNormalAng').addEventListener('click', () => {
+      state.alpha = 45.0;
+      sliderAlpha.value = alphaToSlider(state.alpha).toFixed(1);
+      syncAll();
+    });
+
+    const btnPlay = document.getElementById('btnPlay');
+    btnPlay.addEventListener('click', () => {
+      state.playing = !state.playing;
+      btnPlay.textContent = state.playing ? '❚❚ 暫停' : '▶ 播放';
+    });
+
+    const btnEbeam = document.getElementById('btnEbeam');
+    const chkEbeam = document.getElementById('chkEbeam');
+    function setShowEbeam(flag) {
+      state.showEbeam = flag;
+      syncAll();
+    }
+    btnEbeam.addEventListener('click', () => setShowEbeam(!state.showEbeam));
+    chkEbeam.addEventListener('change', (e) => setShowEbeam(e.target.checked));
+
+    const btnLabels = document.getElementById('btnLabels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      overlayLayer.classList.toggle('hidden', !state.showLabels);
+      btnLabels.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btnResetCam').addEventListener('click', () => {
+      camera.position.copy(DEF_CAM_POS);
+      controls.target.copy(DEF_CAM_TGT);
+      controls.update();
+    });
+
+    const acc = document.getElementById('accordion');
+    document.getElementById('accTrigger').addEventListener('click', () => {
+      const open = acc.classList.toggle('open');
+      document.getElementById('accTrigger').setAttribute('aria-expanded', String(open));
+      document.getElementById('accSym').textContent = open ? '−' : '+';
+      document.getElementById('accTitle').textContent = open
+        ? '－ 收合：X 光吸收係數、臨界角公式與 XPS / AES / XAS / XES 探測深度總表'
+        : '＋ 展開：X 光吸收係數、臨界角公式與 XPS / AES / XAS / XES 探測深度總表';
+    });
+
+    function handleResize() {
+      const w = Math.max(stageEl.clientWidth, 240);
+      const h = Math.max(stageEl.clientHeight, 300);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      drawCharts(curPhys);
+    }
+
+    const ro = new ResizeObserver(handleResize);
+    ro.observe(stageEl);
+    ro.observe(chartsCanvas.parentElement);
+
+    // 60fps Main Animation Loop
+    let lastNow = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+
+      if (state.playing) {
+        state.time += dt;
+      }
+
+      updateEscapingParticles(state.time, curPhys);
+      controls.update();
+      renderer.render(scene, camera);
+      updateProjectedTags();
+    }
+
+    // Initialize slider position & start
+    sliderAlpha.value = alphaToSlider(state.alpha).toFixed(1);
+    syncAll();
+    handleResize();
+    requestAnimationFrame(() => {
+      handleResize();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>

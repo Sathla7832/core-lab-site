@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XPS 雙峰面積比與衛星峰｜內層電子光譜技術</title>
+
+  <!-- Three.js 0.160.0 ESM Import Map via jsDelivr -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Nature / Nature Reviews Materials Editorial Design System
+       Paper-white (#F6F7F9), Pure White Cards (#FFFFFF), NPG Muted Palette
+       ZERO dark mode, ZERO neon glow / UnrealBloomPass
+       ========================================================================== */
+    :root {
+      --bg-paper: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-hairline: #E2E6EC;
+      --border-strong: #CBD5E1;
+
+      --ink: #1E293B;
+      --slate: #475569;
+      --muted: #64748B;
+
+      /* Unified NPG Academic Palette */
+      --npg-blue: #2B5B84;      /* Orbital L / j = l + 1/2 main peak */
+      --npg-coral: #C84B31;     /* Spin S / j = l - 1/2 peak / Shake-up satellite */
+      --npg-teal: #1F8A70;      /* Total J / Plasmon ripple / m_j quantization */
+      --npg-ochre: #D9822B;     /* Incident X-ray hν / Kα3,4 ghost peak */
+      --npg-plum: #7B4B94;      /* Z^4 scaling highlight */
+      --npg-gray: #94A3B8;      /* Neutral axes / reference */
+
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-math: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .math { font-family: var(--font-math); font-style: italic; font-size: 1.04em; }
+    .math sub, .math sup { font-style: normal; font-size: 0.72em; }
+    .vec { font-family: var(--font-math); font-weight: 700; font-style: normal; }
+
+    .page-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       1. Top Minimalist Header & 2 Main Perspective Tabs
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .brand .sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #F1F4F8;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-tab {
+      background: transparent;
+      color: var(--slate);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-size: 0.79rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .mode-tab:hover { color: var(--ink); }
+    .mode-tab.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(30, 41, 59, 0.10);
+    }
+
+    /* ==========================================================================
+       2. Three-Column Editorial Grid (~27% | ~41% | ~32%)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 27fr) minmax(0, 41fr) minmax(320px, 32fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .col-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.03);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-header h2 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .card-badge {
+      font-size: 0.69rem;
+      font-family: var(--font-mono);
+      color: var(--slate);
+      background: #EFF2F6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* --- Column 1: Controls & Live Quantum Readouts --- */
+    .col1-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .hidden { display: none !important; }
+
+    .ctrl-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .ctrl-head .val {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-size: 0.80rem;
+    }
+
+    .orb-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .orb-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 7px 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      line-height: 1.25;
+    }
+    .orb-btn span {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+    .orb-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .orb-btn.active {
+      background: var(--npg-blue);
+      border-color: var(--npg-blue);
+      color: #FFFFFF;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .preset-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 6px 4px;
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .preset-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .preset-btn.active {
+      background: var(--npg-teal);
+      border-color: var(--npg-teal);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .sat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sat-btn {
+      text-align: left;
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sat-btn:hover { border-color: var(--border-strong); }
+    .sat-btn .s-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sat-btn .s-sub {
+      font-size: 0.69rem;
+      color: var(--muted);
+    }
+    .sat-btn .s-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #EFF2F6;
+      color: var(--slate);
+    }
+    .sat-btn.active {
+      background: #FFFFFF;
+      border-color: var(--npg-coral);
+      box-shadow: 0 0 0 1px var(--npg-coral);
+    }
+    .sat-btn.active.teal { border-color: var(--npg-teal); box-shadow: 0 0 0 1px var(--npg-teal); }
+    .sat-btn.active.ochre { border-color: var(--npg-ochre); box-shadow: 0 0 0 1px var(--npg-ochre); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #E2E6EC;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--npg-blue);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.25);
+    }
+    input[type="range"].plum-thumb::-webkit-slider-thumb { background: var(--npg-plum); }
+    input[type="range"].coral-thumb::-webkit-slider-thumb { background: var(--npg-coral); }
+
+    .ctrl-hint {
+      font-size: 0.69rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* Live Quantum Summary Box */
+    .summary-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.74rem;
+      color: var(--slate);
+    }
+    .sum-row strong {
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .ratio-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* --- Column 2: 3D Vector Precession & Satellite Mechanism Studio --- */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: #FFFFFF;
+      color: var(--slate);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.70rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .btn-mini:hover { color: var(--ink); background: #F8FAFC; }
+    .btn-mini.active { color: var(--ink); border-color: var(--ink); background: #EFF2F6; font-weight: 600; }
+
+    .stage-3d {
+      position: relative;
+      flex: 1;
+      min-height: 450px;
+      width: 100%;
+      background: var(--bg-paper);
+      cursor: grab;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .stage-3d:active { cursor: grabbing; }
+
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.16s ease;
+    }
+    .overlay-layer.hidden { opacity: 0; }
+
+    .float-banner {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      text-align: center;
+      width: min(94%, 460px);
+      box-shadow: 0 3px 10px rgba(30, 41, 59, 0.08);
+    }
+    .float-banner.blue  { border-color: var(--npg-blue);  color: var(--npg-blue);  background: rgba(244, 248, 252, 0.97); }
+    .float-banner.coral { border-color: var(--npg-coral); color: var(--npg-coral); background: rgba(255, 247, 246, 0.97); }
+    .float-banner.teal  { border-color: var(--npg-teal);  color: var(--npg-teal);  background: rgba(242, 252, 250, 0.97); }
+    .float-banner.ochre { border-color: var(--npg-ochre); color: var(--npg-ochre); background: rgba(255, 250, 242, 0.97); }
+
+    .p-tag {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid var(--border-strong);
+      font-size: 0.69rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--ink);
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(30, 41, 59, 0.07);
+      will-change: left, top;
+    }
+    .p-tag.blue  { border-color: rgba(43, 91, 132, 0.45); color: var(--npg-blue); }
+    .p-tag.coral { border-color: rgba(200, 75, 49, 0.45); color: var(--npg-coral); }
+    .p-tag.teal  { border-color: rgba(31, 138, 112, 0.45); color: var(--npg-teal); }
+    .p-tag.ochre { border-color: rgba(217, 130, 43, 0.45); color: var(--npg-ochre); }
+
+    .stage-footer {
+      padding: 9px 14px;
+      border-top: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 4px 11px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      min-width: 68px;
+    }
+    .btn-dark:hover { opacity: 0.9; }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.71rem;
+      color: var(--slate);
+      align-items: center;
+    }
+
+    .sw {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    /* --- Column 3: 2D Spectrum & Causal Card --- */
+    .spec-wrap {
+      width: 100%;
+      height: 315px;
+      padding: 8px 8px 2px;
+      background: #FFFFFF;
+    }
+    .spec-wrap canvas { display: block; width: 100%; height: 100%; }
+
+    .spec-checks {
+      padding: 8px 14px;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 0.74rem;
+      color: var(--slate);
+    }
+
+    .chk-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 500;
+    }
+    .chk-item input { accent-color: var(--npg-blue); width: 14px; height: 14px; cursor: pointer; }
+
+    .causal-card {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      background: #FFFFFF;
+    }
+
+    .causal-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.75rem;
+      line-height: 1.48;
+      color: var(--slate);
+    }
+    .causal-row strong { color: var(--ink); font-weight: 600; }
+
+    .c-tag { font-size: 0.70rem; font-weight: 700; }
+    .c-tag.cause  { color: var(--npg-blue); }
+    .c-tag.mech   { color: var(--npg-teal); }
+    .c-tag.effect { color: var(--npg-coral); }
+
+    /* ==========================================================================
+       3. Bottom Default-Collapsed Drawer ("+" / "−")
+       ========================================================================== */
+    .accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      text-align: left;
+    }
+    .acc-trigger:hover { background: #FAFBFC; }
+
+    .acc-sym {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .accordion.open .acc-body { display: block; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .f-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--npg-blue);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .f-card h3 { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+    .f-math {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    .npg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 740px;
+    }
+    .npg-table th, .npg-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--slate);
+    }
+    .npg-table th {
+      color: var(--ink);
+      font-weight: 600;
+      background: #F8FAFC;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 0.75rem;
+    }
+    .npg-table td strong { color: var(--ink); }
+
+    @media (max-width: 1180px) {
+      .main-grid { grid-template-columns: 290px 1fr; }
+      .col-card:last-child { grid-column: 1 / -1; }
+      .formula-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .stage-3d { min-height: 380px; }
+      .formula-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<script defer src="thermo-katex.min.js"></script>
+<script defer src="assets/spectroscopy-notation.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. Top Minimalist Header & 2 Main Perspective Tabs -->
+    <header class="top-header">
+      <div class="brand">
+        <h1>自旋-軌道耦合 (L·S)、面積比與 XPS 衛星峰成因</h1>
+        <div class="sub">3D 向量進動圓錐 · 2j+1 空間簡併度 (2:1 / 3:2 / 4:3) · 重元素 Z⁴ 效應 · 衛星峰三大物理起源</div>
+      </div>
+
+      <nav class="mode-tabs" id="modeTabs" aria-label="主題切換">
+        <button type="button" class="mode-tab active" data-mode="soc">① 自旋-軌道耦合 (L·S) 與面積比</button>
+        <button type="button" class="mode-tab" data-mode="sat">② 為何 XPS 會有衛星峰？(三大機制)</button>
+      </nav>
+    </header>
+
+    <!-- 2. Three-Column Editorial Grid -->
+    <main class="main-grid">
+      <!-- COLUMN 1: Controls & Live Quantum Readouts -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2 id="col1Title">① 量子數與原子序調控</h2>
+          <span id="col1Badge" class="card-badge">p 軌域 (l = 1)</span>
+        </div>
+
+        <div class="col1-body">
+          <!-- === PANEL A: Spin-Orbit Coupling Controls === -->
+          <div id="ctrlSOC" style="display:flex; flex-direction:column; gap:13px; flex:1;">
+            <div class="ctrl-block">
+              <div class="ctrl-head">
+                <span>選擇角動量軌域 (<span class="math">l</span>)</span>
+                <span id="valL" class="val">l = 1</span>
+              </div>
+              <div class="orb-grid" id="orbGrid">
+                <button type="button" class="orb-btn" data-orb="s">s<span>l = 0</span></button>
+                <button type="button" class="orb-btn active" data-orb="p">p<span>l = 1</span></button>
+                <button type="button" class="orb-btn" data-orb="d">d<span>l = 2</span></button>
+                <button type="button" class="orb-btn" data-orb="f">f<span>l = 3</span></button>
+              </div>
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-head">
+                <span>典型元素預設 (體驗 <span class="math">Z⁴</span> 效應)</span>
+                <span id="lblPreset" class="val" style="font-size:0.71rem; color:var(--npg-teal);">Cu 2p (Z=29)</span>
+              </div>
+              <div class="preset-grid" id="presetGrid">
+                <button type="button" class="preset-btn" data-orb="p" data-z="14" data-name="Si 2p (Z=14)">Si 2p</button>
+                <button type="button" class="preset-btn" data-orb="p" data-z="22" data-name="Ti 2p (Z=22)">Ti 2p</button>
+                <button type="button" class="preset-btn active" data-orb="p" data-z="29" data-name="Cu 2p (Z=29)">Cu 2p</button>
+                <button type="button" class="preset-btn" data-orb="d" data-z="47" data-name="Ag 3d (Z=47)">Ag 3d</button>
+                <button type="button" class="preset-btn" data-orb="f" data-z="78" data-name="Pt 4f (Z=78)">Pt 4f</button>
+                <button type="button" class="preset-btn" data-orb="f" data-z="79" data-name="Au 4f (Z=79)">Au 4f</button>
+              </div>
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-head">
+                <span>原子序 <span class="math">Z</span>（重元素 <span class="math">Z⁴</span> 分裂急劇拉大）</span>
+                <span id="valZ" class="val">Z = 29</span>
+              </div>
+              <input id="sliderZ" class="plum-thumb" type="range" min="10" max="82" step="1" value="29" />
+              <div class="ctrl-hint">核電荷越大，電子繞核相對論磁場越強：<span class="math">ΔE<sub>SO</sub> ∝ Z<sub>eff</sub>⁴ / n³</span>。</div>
+            </div>
+
+            <div class="summary-box">
+              <div class="sum-row">
+                <span>平行態 <span class="math">j<sub>+</sub> = l + 1/2</span>（低 E<sub>B</sub>）</span>
+                <strong id="sumJPlus" style="color:var(--npg-blue);">3/2 → 4 態</strong>
+              </div>
+              <div class="sum-row">
+                <span>反平行態 <span class="math">j<sub>−</sub> = l − 1/2</span>（高 E<sub>B</sub>）</span>
+                <strong id="sumJMinus" style="color:var(--npg-coral);">1/2 → 2 態</strong>
+              </div>
+              <div class="ratio-pill">
+                <span>精確面積比 (2j<sub>+</sub>+1) : (2j<sub>−</sub>+1)</span>
+                <span id="sumRatio" class="num" style="color:var(--npg-teal); font-size:0.86rem;">4 : 2 = 2 : 1</span>
+              </div>
+              <div class="sum-row">
+                <span>自旋-軌道分裂能 <span class="math">ΔE<sub>SO</sub></span></span>
+                <strong id="sumSplit" style="color:var(--npg-plum);">19.80 eV</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- === PANEL B: XPS Satellite Mechanism Controls === -->
+          <div id="ctrlSat" class="hidden" style="display:flex; flex-direction:column; gap:13px; flex:1;">
+            <div class="ctrl-block">
+              <div class="ctrl-head">
+                <span>選擇 XPS 衛星峰物理起源</span>
+              </div>
+              <div class="sat-list" id="satList">
+                <button type="button" class="sat-btn active" data-sat="shakeup">
+                  <span class="s-title">1. Shake-up / CT 衛星峰 <span class="s-tag" style="color:var(--npg-coral);">高 E_B 側</span></span>
+                  <span class="s-sub">光電子離去瞬間分走能量激發價電子（如 Cu²⁺ 2p、π→π*）</span>
+                </button>
+                <button type="button" class="sat-btn teal" data-sat="plasmon">
+                  <span class="s-title">2. Plasmon 電漿子損失 <span class="s-tag" style="color:var(--npg-teal);">週期高 E_B</span></span>
+                  <span class="s-sub">逃逸電子激發金屬自由電子海集體震盪（損失 n·ℏω_p）</span>
+                </button>
+                <button type="button" class="sat-btn ochre" data-sat="xray">
+                  <span class="s-title">3. X 光陽極衛星峰 (Kα₃,₄) <span class="s-tag" style="color:var(--npg-ochre);">低 E_B 鬼峰!</span></span>
+                  <span class="s-sub">未使用單色器時，高能雜散 X 光打出更快電子（假低 E_B）</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ctrl-block">
+              <div class="ctrl-head">
+                <span id="lblSatParam">衛星峰耦合強度 / 機率</span>
+                <span id="valSatParam" class="val">70%</span>
+              </div>
+              <input id="sliderSat" class="coral-thumb" type="range" min="0" max="100" step="2" value="70" />
+              <div id="satParamHint" class="ctrl-hint">調為 0% 可對照無衛星峰（如閉殼層 Cu⁺ 或開啟單色器）的乾淨主峰。</div>
+            </div>
+
+            <div class="summary-box">
+              <div class="sum-row">
+                <span>衛星峰出現方向（相對主峰）</span>
+                <strong id="satDir" style="color:var(--npg-coral);">+ΔE_B（高束縛能側）</strong>
+              </div>
+              <div class="sum-row">
+                <span>光電子動能變化 <span class="math">ΔE<sub>K</sub></span></span>
+                <strong id="satEk" style="color:var(--npg-blue);">−8.5 eV（變慢）</strong>
+              </div>
+              <div class="sum-row">
+                <span>本質分類</span>
+                <strong id="satClass" style="color:var(--ink);">內在多電子末態效應</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: 3D Vector Precession Cones / Satellite Mechanism Studio -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2 id="col2Title">② 3D 向量進動圓錐與 2j+1 空間投影</h2>
+          <div class="header-actions">
+            <button type="button" id="btnLabels" class="btn-mini active">標註開關</button>
+            <button type="button" id="btnResetCam" class="btn-mini">↺ 重設視角</button>
+          </div>
+        </div>
+
+        <div class="stage-3d" id="stage3d">
+          <div class="overlay-layer" id="overlayLayer">
+            <div id="floatBanner" class="float-banner blue">p 軌域 (l=1)：左為平行 j=3/2（4 個 m_j 投影態），右為反平行 j=1/2（2 個 m_j 投影態）→ 面積比 2:1</div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <button type="button" id="btnPlay" class="btn-dark">❚❚ 暫停</button>
+          <div id="legendSOC" class="legend-inline">
+            <span><i class="sw" style="background:var(--npg-blue);"></i>軌道角動量 L</span>
+            <span><i class="sw" style="background:var(--npg-coral);"></i>自旋 S</span>
+            <span><i class="sw" style="background:var(--npg-teal);"></i>總角動量 J 與 m_j 投影點</span>
+          </div>
+          <div id="legendSat" class="legend-inline hidden">
+            <span><i class="sw" style="background:var(--npg-ochre);"></i>入射 X 光 hν</span>
+            <span><i class="sw" style="background:var(--npg-blue);"></i>主光電子</span>
+            <span><i class="sw" style="background:var(--npg-coral);"></i>能量損失 / 衛星通道</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: 2D Nature-Grade XPS Spectrum & Causal Card -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2 id="col3Title">③ XPS 光譜雙峰面積比與 Z⁴ 分裂</h2>
+          <span id="col3Badge" class="card-badge">2p₃/₂ : 2p₁/₂ = 2 : 1</span>
+        </div>
+
+        <div class="spec-wrap">
+          <canvas id="specCanvas"></canvas>
+        </div>
+
+        <div class="spec-checks">
+          <label class="chk-item">
+            <input type="checkbox" id="chkFill" checked />
+            <span>顯示分峰積分面積著色</span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" id="chkCounts" checked />
+            <span>顯示 2j+1 簡併格點 / 位移標註</span>
+          </label>
+        </div>
+
+        <div class="causal-card">
+          <div class="causal-row">
+            <span class="c-tag cause">【因 · 量子數 / 激發條件】</span>
+            <span id="txtCause">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag mech">【機制 · 3D 角動量耦合 / 能量收支】</span>
+            <span id="txtMech">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag effect">【果 · XPS 光譜面積比與峰位特徵】</span>
+            <span id="txtEffect">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Bottom Default-Collapsed Drawer ("+" / "−") -->
+    <section class="accordion" id="accordion">
+      <button type="button" class="acc-trigger" id="accTrigger" aria-expanded="false">
+        <span id="accTitle">＋ 展開：自旋-軌道耦合公式、s/p/d/f 面積比總表與 XPS 三大衛星峰對照表</span>
+        <span class="acc-sym" id="accSym">+</span>
+      </button>
+
+      <div class="acc-body">
+        <div class="formula-grid">
+          <article class="f-card" style="border-left-color: var(--npg-blue);">
+            <h3>1. 自旋-軌道交互作用能量</h3>
+            <div class="f-math"><span class="math">H<sub>SO</sub> = ξ(r) L·S = ½ξ [j(j+1) − l(l+1) − s(s+1)]</span></div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-teal);">
+            <h3>2. 空間簡併度與雙峰面積比</h3>
+            <div class="f-math"><span class="math">I(j<sub>+</sub>) / I(j<sub>−</sub>) = (2j<sub>+</sub> + 1) / (2j<sub>−</sub> + 1) = (l + 1) / l</span></div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-plum);">
+            <h3>3. 重元素分裂能 Z⁴ 標度律</h3>
+            <div class="f-math"><span class="math">ΔE<sub>SO</sub> ∝ Z<sub>eff</sub>⁴ / [n³ l(l + 1)]</span></div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-coral);">
+            <h3>4. 衛星峰束縛能位移公式</h3>
+            <div class="f-math"><span class="math">E<sub>B,sat</sub> = E<sub>B,main</sub> + ΔE<sub>loss</sub></span>（損失能量 → 高 E<sub>B</sub>）</div>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="npg-table">
+            <thead>
+              <tr>
+                <th>軌域</th>
+                <th>角動量 l</th>
+                <th>總角動量 j = l ± ½</th>
+                <th>空間投影態數 (2j+1)</th>
+                <th>XPS 精確面積比</th>
+                <th>實驗代表與分裂能 ΔE<sub>SO</sub></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>s 軌域</strong></td>
+                <td class="num">0</td>
+                <td class="num">1/2（不分裂）</td>
+                <td class="num">2</td>
+                <td><strong>單峰 (無分裂)</strong></td>
+                <td>C 1s (284.8 eV)、O 1s (530.0 eV) — ΔE<sub>SO</sub> = 0 eV</td>
+              </tr>
+              <tr>
+                <td><strong>p 軌域</strong></td>
+                <td class="num">1</td>
+                <td class="num">3/2, 1/2</td>
+                <td class="num">4 vs. 2</td>
+                <td><strong style="color:var(--npg-blue);">2 : 1</strong></td>
+                <td>Si 2p (0.61 eV) → Ti 2p (5.7 eV) → Cu 2p (19.8 eV)</td>
+              </tr>
+              <tr>
+                <td><strong>d 軌域</strong></td>
+                <td class="num">2</td>
+                <td class="num">5/2, 3/2</td>
+                <td class="num">6 vs. 4</td>
+                <td><strong style="color:var(--npg-teal);">3 : 2</strong></td>
+                <td>Mo 3d (3.1 eV) → Ag 3d (6.0 eV) → Pt 4d (16.8 eV)</td>
+              </tr>
+              <tr>
+                <td><strong>f 軌域</strong></td>
+                <td class="num">3</td>
+                <td class="num">7/2, 5/2</td>
+                <td class="num">8 vs. 6</td>
+                <td><strong style="color:var(--npg-plum);">4 : 3</strong></td>
+                <td>W 4f (2.18 eV) → Pt 4f (3.33 eV) → Au 4f (3.67 eV)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table class="npg-table">
+            <thead>
+              <tr>
+                <th>XPS 衛星峰類型</th>
+                <th>出現位置</th>
+                <th>物理機制</th>
+                <th>實驗如何辨別或消除？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--npg-coral);">Shake-up / CT 衛星峰</strong></td>
+                <td>主峰<strong>高 E<sub>B</sub> 側</strong> (+4 ~ +10 eV)</td>
+                <td>核心空穴驟生，順帶把價電子激發至空軌域（或未獲配體屏蔽），搶走部分動能</td>
+                <td>為材料本質指紋，無法消除；常用來區分 <strong>Cu²⁺ (有) vs. Cu⁺ (無)</strong> 或芳香族 π→π*</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-teal);">Plasmon 電漿子損失峰</strong></td>
+                <td>主峰<strong>高 E<sub>B</sub> 側</strong> (+n·ℏω<sub>p</sub>)</td>
+                <td>逃逸光電子穿過金屬自由電子海，激發集體電漿震盪（體電漿 / 表面電漿）</td>
+                <td>呈等間距週期性衰減峰（如 Al 2p 每隔 ~15.3 eV）；氧化物無自由電子海故極弱</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-ochre);">X 光源衛星峰 (Kα₃,₄)</strong></td>
+                <td>主峰<strong>低 E<sub>B</sub> 側</strong> (−8.4 ~ −11.8 eV)</td>
+                <td>非單色 Al/Mg 陽極含微量高能 Kα₃,₄ 譜線，打出動能較高的電子</td>
+                <td>使用<strong>單色化 X 光源（Monochromated Al Kα）</strong>即可 100% 完全消除</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. NPG Palette, Quantum Physics & State
+    // =========================================================================
+    const HEX = {
+      paper: 0xF6F7F9,
+      blue:  0x2B5B84,
+      coral: 0xC84B31,
+      teal:  0x1F8A70,
+      ochre: 0xD9822B,
+      plum:  0x7B4B94,
+      gray:  0x94A3B8,
+      ink:   0x1E293B
+    };
+
+    const CSS = {
+      blue:  '#2B5B84',
+      coral: '#C84B31',
+      teal:  '#1F8A70',
+      ochre: '#D9822B',
+      plum:  '#7B4B94',
+      gray:  '#94A3B8',
+      ink:   '#1E293B'
+    };
+
+    const ORB_INFO = {
+      s: { l: 0, n: 1, name: '1s', jP: '1/2', jM: '—',  dP: 2, dM: 0, ratio: '單峰 (不分裂)', baseBE: 284.8 },
+      p: { l: 1, n: 2, name: '2p', jP: '3/2', jM: '1/2', dP: 4, dM: 2, ratio: '4 : 2 = 2 : 1', baseBE: 932.6 },
+      d: { l: 2, n: 3, name: '3d', jP: '5/2', jM: '3/2', dP: 6, dM: 4, ratio: '6 : 4 = 3 : 2', baseBE: 368.2 },
+      f: { l: 3, n: 4, name: '4f', jP: '7/2', jM: '5/2', dP: 8, dM: 6, ratio: '8 : 6 = 4 : 3', baseBE: 84.0 }
+    };
+
+    const state = {
+      mode: 'soc',      // 'soc' | 'sat'
+      orb: 'p',         // 's' | 'p' | 'd' | 'f'
+      Z: 29,            // 10 .. 82
+      satType: 'shakeup', // 'shakeup' | 'plasmon' | 'xray'
+      satStrength: 70,  // 0 .. 100
+      showFill: true,
+      showCounts: true,
+      showLabels: true,
+      playing: true,
+      time: 0
+    };
+
+    // Realistic Z^4 spin-orbit splitting calculator (calibrated to Si 2p, Ti 2p, Cu 2p, Ag 3d, Pt/Au 4f)
+    function computeSOC() {
+      const info = ORB_INFO[state.orb];
+      const Z = state.Z;
+      let split = 0;
+      if (state.orb === 'p') {
+        const zeff = Math.max(2, Z - 4.2);
+        split = 5.23e-5 * Math.pow(zeff, 4);
+      } else if (state.orb === 'd') {
+        const zeff = Math.max(3, Z - 14.0);
+        split = 5.06e-6 * Math.pow(zeff, 4);
+      } else if (state.orb === 'f') {
+        const zeff = Math.max(4, Z - 34.0);
+        split = 8.95e-7 * Math.pow(zeff, 4);
+      }
+      split = Math.min(42.0, Math.max(0, split));
+
+      // Representative BE for clean display
+      let mainBE = info.baseBE;
+      if (state.orb === 'p') mainBE = Z === 14 ? 99.4 : (Z === 22 ? 458.8 : (Z === 29 ? 932.6 : 50 + Z * 28));
+      else if (state.orb === 'd') mainBE = Z === 47 ? 368.2 : 120 + Z * 5.2;
+      else if (state.orb === 'f') mainBE = Z === 78 ? 71.2 : (Z === 79 ? 84.0 : 40 + (Z - 50) * 1.5);
+
+      return { ...info, Z, split, mainBE };
+    }
+
+    function applyStudioEnv(renderer, scene) {
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.28;
+        pmrem.dispose();
+      } catch (e) {}
+    }
+
+    function makeCeramic(hex, opacity = 1.0) {
+      return new THREE.MeshPhysicalMaterial({
+        color: hex,
+        roughness: 0.36,
+        metalness: 0.04,
+        clearcoat: 0.14,
+        clearcoatRoughness: 0.35,
+        transparent: opacity < 1,
+        opacity
+      });
+    }
+
+    function clearGroup(grp) {
+      while (grp.children.length > 0) {
+        const c = grp.children[0];
+        grp.remove(c);
+        c.traverse((o) => {
+          if (o.geometry) o.geometry.dispose();
+          if (o.material) {
+            if (Array.isArray(o.material)) o.material.forEach(m => m.dispose());
+            else o.material.dispose();
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 2. COLUMN 2: 3D Vector Precession Cones & Satellite Mechanisms
+    // =========================================================================
+    const stageEl = document.getElementById('stage3d');
+    const overlayLayer = document.getElementById('overlayLayer');
+    const floatBanner = document.getElementById('floatBanner');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(HEX.paper);
+
+    const DEF_CAM_POS = new THREE.Vector3(0.0, 2.5, 9.8);
+    const DEF_CAM_TGT = new THREE.Vector3(0.0, 0.25, 0.0);
+
+    const initW = Math.max(stageEl.clientWidth, 240);
+    const initH = Math.max(stageEl.clientHeight, 300);
+
+    const camera = new THREE.PerspectiveCamera(32, initW / initH, 0.1, 80);
+    camera.position.copy(DEF_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(initW, initH);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    stageEl.insertBefore(renderer.domElement, overlayLayer);
+
+    applyStudioEnv(renderer, scene);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.copy(DEF_CAM_TGT);
+    controls.minDistance = 5.0;
+    controls.maxDistance = 17.0;
+
+    scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xDDE4EE, 1.2));
+    const keyL = new THREE.DirectionalLight(0xFFFDF8, 1.25);
+    keyL.position.set(5, 10, 8);
+    scene.add(keyL);
+    const fillL = new THREE.DirectionalLight(0xE8F0FA, 0.55);
+    fillL.position.set(-6, 5, -5);
+    scene.add(fillL);
+
+    // 3D Vector Arrow Helper (from origin to target vector)
+    function createVectorArrow(vec, hex, radius = 0.036) {
+      const grp = new THREE.Group();
+      const len = vec.length();
+      if (len < 0.05) return grp;
+      const headLen = Math.min(0.26, len * 0.28);
+      const shaftLen = Math.max(0.05, len - headLen);
+      const mat = makeCeramic(hex);
+
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, shaftLen, 14), mat);
+      shaft.position.y = shaftLen / 2;
+      const head = new THREE.Mesh(new THREE.ConeGeometry(radius * 2.5, headLen, 18), mat);
+      head.position.y = shaftLen + headLen / 2;
+
+      const inner = new THREE.Group();
+      inner.add(shaft, head);
+      inner.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vec.clone().normalize());
+      grp.add(inner);
+      return grp;
+    }
+
+    // 3D Sinusoidal Wave Photon
+    function createWavePhoton(hex, len = 1.35, waves = 6.5) {
+      const grp = new THREE.Group();
+      const pts = [];
+      for (let i = 0; i <= 36; i++) {
+        const u = i / 36;
+        const z = -len * (1 - u) - 0.14;
+        const y = Math.sin(u * Math.PI * waves) * 0.10 * (0.25 + 0.75 * Math.sin(u * Math.PI));
+        pts.push(new THREE.Vector3(0, y, z));
+      }
+      const mat = makeCeramic(hex);
+      grp.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.025, 10, false), mat));
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.20, 16), mat);
+      cone.rotation.x = Math.PI / 2;
+      cone.position.z = -0.04;
+      grp.add(cone);
+      return grp;
+    }
+
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    let precessSpinners = [];
+    let satAnim = null;
+    let projTags = [];
+
+    function clearTags() {
+      projTags.forEach(t => t.el.remove());
+      projTags = [];
+    }
+
+    function addTag(text, pos, cls = '') {
+      const el = document.createElement('div');
+      el.className = `p-tag ${cls}`;
+      el.textContent = text;
+      overlayLayer.appendChild(el);
+      const obj = { el, pos: pos.clone(), visible: true };
+      projTags.push(obj);
+      return obj;
+    }
+
+    // Build one 3D Vector Precession Cone + (2j+1) m_j quantization ladder
+    function buildPrecessionUnit(cx, lVal, isPlus, degCount, titleText, accentHex, tagCls) {
+      const unit = new THREE.Group();
+      unit.position.set(cx, 0.15, 0);
+      rootGroup.add(unit);
+
+      // Subtle circular pedestal base
+      const base = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.52, 1.58, 0.07, 36),
+        new THREE.MeshStandardMaterial({ color: 0xEAEEF4, roughness: 0.85 })
+      );
+      base.position.y = -1.65;
+      unit.add(base);
+
+      // Vertical z-axis rod
+      const zRod = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.015, 0.015, 3.1, 10),
+        new THREE.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.6 })
+      );
+      unit.add(zRod);
+
+      // Translucent frosted quantization sphere
+      const sphereR = 1.30;
+      unit.add(new THREE.Mesh(
+        new THREE.SphereGeometry(sphereR, 28, 22),
+        new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, roughness: 0.25, transparent: true, opacity: 0.14, depthWrite: false })
+      ));
+
+      // Draw (2j+1) discrete m_j spatial projection rings & ceramic beads along the z-axis!
+      const jVal = isPlus ? (lVal + 0.5) : Math.max(0.5, lVal - 0.5);
+      for (let idx = 0; idx < degCount; idx++) {
+        const mj = jVal - idx; // +j, j-1, ..., -j
+        const yPos = (mj / (jVal + 0.35)) * (sphereR * 0.92);
+        const rRing = Math.sqrt(Math.max(0.04, sphereR * sphereR - yPos * yPos));
+
+        // Faint horizontal quantization latitude ring
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(rRing, 0.009, 8, 48),
+          new THREE.MeshBasicMaterial({ color: accentHex, transparent: true, opacity: 0.32 })
+        );
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = yPos;
+        unit.add(ring);
+
+        // Tactile ceramic m_j state bead on the front-right edge of each latitude ring
+        const bead = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), makeCeramic(accentHex));
+        bead.position.set(rRing * 0.86, yPos, rRing * 0.50);
+        unit.add(bead);
+      }
+
+      // Vector J (Resultant Total Angular Momentum) tilted cleanly
+      const jLen = lVal === 0 ? 0.95 : (isPlus ? 1.48 : 1.05);
+      const jTilt = isPlus ? 0.42 : 0.62;
+      const jVec = new THREE.Vector3(Math.sin(jTilt) * jLen, Math.cos(jTilt) * jLen, 0);
+      unit.add(createVectorArrow(jVec, HEX.teal, 0.040));
+
+      // Precessing L & S around J (only if l > 0; for s orbital L=0 so S = J)
+      if (lVal > 0) {
+        const jAxis = jVec.clone().normalize();
+        const spinner = new THREE.Group();
+        spinner.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), jAxis);
+        unit.add(spinner);
+
+        const sAngle = isPlus ? 0.48 : 2.35; // Parallel-like vs Antiparallel-like
+        const lAngle = isPlus ? -0.26 : -0.34;
+        const lLen = 1.15;
+        const sLen = 0.62;
+
+        const lVec = new THREE.Vector3(Math.sin(lAngle) * lLen, Math.cos(lAngle) * lLen, 0);
+        const sVec = new THREE.Vector3(Math.sin(sAngle) * sLen, Math.cos(sAngle) * sLen, 0);
+
+        spinner.add(createVectorArrow(lVec, HEX.blue, 0.036));
+        // Place S starting from tip of L (or origin — from origin makes precession cones clearest!)
+        spinner.add(createVectorArrow(sVec, HEX.coral, 0.032));
+
+        // Translucent frosted precession cone for L
+        const coneH = Math.abs(lVec.y);
+        const coneR = Math.abs(lVec.x);
+        const coneMesh = new THREE.Mesh(
+          new THREE.ConeGeometry(coneR, coneH, 32, 1, true),
+          new THREE.MeshPhysicalMaterial({
+            color: HEX.blue, roughness: 0.25, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false
+          })
+        );
+        coneMesh.rotation.x = Math.PI;
+        coneMesh.position.y = coneH / 2;
+        spinner.add(coneMesh);
+
+        // Precession orbit rim circle for S
+        const sRim = new THREE.Mesh(
+          new THREE.TorusGeometry(Math.abs(sVec.x), 0.012, 8, 36),
+          new THREE.MeshBasicMaterial({ color: HEX.coral, transparent: true, opacity: 0.45 })
+        );
+        sRim.rotation.x = Math.PI / 2;
+        sRim.position.y = sVec.y;
+        spinner.add(sRim);
+
+        precessSpinners.push({ grp: spinner, speed: isPlus ? 1.5 : -1.9 });
+      } else {
+        // s orbital: L = 0, single spin vector
+        unit.add(createVectorArrow(new THREE.Vector3(0, 0.95, 0), HEX.coral, 0.036));
+      }
+
+      addTag(titleText, new THREE.Vector3(cx, 1.85, 0), tagCls);
+      addTag(`2j+1 = ${degCount} 個 m_j 簡併態`, new THREE.Vector3(cx, -1.72, 0.4), tagCls);
+    }
+
+    function rebuild3D() {
+      clearGroup(rootGroup);
+      clearTags();
+      precessSpinners = [];
+      satAnim = null;
+
+      if (state.mode === 'soc') {
+        const soc = computeSOC();
+        if (soc.l === 0) {
+          buildPrecessionUnit(0, 0, true, 2, '1s (l=0, L=0 → 僅 j=1/2)', HEX.blue, 'blue');
+        } else {
+          buildPrecessionUnit(-1.95, soc.l, true, soc.dP, `${soc.name} (j = ${soc.jP}, L∥S 較低 E_B)`, HEX.blue, 'blue');
+          buildPrecessionUnit( 1.95, soc.l, false, soc.dM, `${soc.name} (j = ${soc.jM}, L∦S 較高 E_B)`, HEX.coral, 'coral');
+        }
+      } else {
+        // === MODE 2: 3D XPS Satellite Mechanisms ===
+        const base = new THREE.Mesh(
+          new THREE.BoxGeometry(5.6, 0.08, 2.0),
+          new THREE.MeshStandardMaterial({ color: 0xEAEEF4, roughness: 0.85 })
+        );
+        base.position.set(0, -1.65, 0);
+        rootGroup.add(base);
+
+        // Core level rod & valence band frosted slab
+        const rodGeo = new THREE.CylinderGeometry(0.035, 0.035, 3.6, 18);
+        rodGeo.rotateZ(Math.PI / 2);
+        const coreRod = new THREE.Mesh(rodGeo, makeCeramic(HEX.gray));
+        coreRod.position.set(-0.6, -1.05, 0);
+        rootGroup.add(coreRod);
+
+        const vbGeo = new THREE.BoxGeometry(3.4, 0.45, 0.8);
+        const vbSlab = new THREE.Mesh(vbGeo, new THREE.MeshPhysicalMaterial({
+          color: 0xD1E0EE, roughness: 0.28, transparent: true, opacity: 0.45, depthWrite: false
+        }));
+        vbSlab.position.set(-0.6, 0.15, 0);
+        rootGroup.add(vbSlab);
+        rootGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(vbGeo), new THREE.LineBasicMaterial({ color: HEX.blue, transparent: true, opacity: 0.45 })).translateX(-0.6).translateY(0.15));
+
+        const cbGeo = new THREE.BoxGeometry(3.4, 0.42, 0.8);
+        const cbSlab = new THREE.Mesh(cbGeo, new THREE.MeshPhysicalMaterial({
+          color: 0xCBE8DF, roughness: 0.28, transparent: true, opacity: 0.35, depthWrite: false
+        }));
+        cbSlab.position.set(-0.6, 1.05, 0);
+        rootGroup.add(cbSlab);
+
+        const pIn1 = createWavePhoton(HEX.ochre, 1.3, 6.0);
+        const pIn2 = createWavePhoton(HEX.coral, 1.3, 8.2); // Higher energy Kα3,4
+        const eMain = new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 18), makeCeramic(HEX.blue));
+        const eSat  = new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 18), makeCeramic(HEX.coral));
+        const eVal  = new THREE.Mesh(new THREE.SphereGeometry(0.14, 24, 18), makeCeramic(HEX.teal));
+        const hole  = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.045, 14, 28), makeCeramic(HEX.coral));
+        hole.position.set(-0.6, -1.05, 0);
+
+        // Plasmon expanding collective ripple rings
+        const ripples = [];
+        for (let i = 0; i < 3; i++) {
+          const rMesh = new THREE.Mesh(
+            new THREE.TorusGeometry(0.45, 0.032, 12, 36),
+            new THREE.MeshPhysicalMaterial({ color: HEX.teal, roughness: 0.25, transparent: true, opacity: 0.65 })
+          );
+          rMesh.rotation.x = Math.PI / 2;
+          rMesh.position.set(-0.6, 0.15, 0);
+          rootGroup.add(rMesh);
+          ripples.push(rMesh);
+        }
+
+        rootGroup.add(pIn1, pIn2, eMain, eSat, eVal, hole);
+
+        const tagCore = addTag('內層軌域 (Core)', new THREE.Vector3(-2.5, -1.05, 0), 'blue');
+        const tagVB   = addTag(state.satType === 'plasmon' ? '金屬自由電子海' : '價帶 (佔據態)', new THREE.Vector3(-2.5, 0.15, 0), 'teal');
+        const tagCB   = addTag('空軌域 (LUMO)', new THREE.Vector3(-2.5, 1.05, 0), 'teal');
+        const tagDyn  = addTag('', new THREE.Vector3(1.5, 1.2, 0), 'coral');
+
+        satAnim = { pIn1, pIn2, eMain, eSat, eVal, hole, ripples, tagDyn };
+      }
+    }
+
+    function updateSat3D(t) {
+      if (!satAnim) return;
+      const p = (t * 0.26) % 1.0;
+      const s1 = Math.min(1, p / 0.30);
+      const s2 = Math.max(0, Math.min(1, (p - 0.30) / 0.70));
+      const { pIn1, pIn2, eMain, eSat, eVal, hole, ripples, tagDyn } = satAnim;
+
+      pIn1.visible = p < 0.30;
+      pIn1.position.lerpVectors(new THREE.Vector3(-2.6, 0.6, 0.4), new THREE.Vector3(-0.6, -1.05, 0), s1);
+      pIn1.lookAt(-0.6, -1.05, 0);
+
+      pIn2.visible = (state.satType === 'xray') && p < 0.30 && state.satStrength > 2;
+      pIn2.position.lerpVectors(new THREE.Vector3(-2.4, 1.15, 0.6), new THREE.Vector3(-0.3, -1.05, 0), s1);
+      pIn2.lookAt(-0.3, -1.05, 0);
+
+      hole.visible = p >= 0.30;
+      eMain.visible = p >= 0.30;
+      eMain.position.set(-0.9 + s2 * 2.2, -1.05 + s2 * 3.1, 0);
+
+      eSat.visible = false;
+      eVal.visible = false;
+      ripples.forEach(r => { r.visible = false; });
+
+      if (state.satType === 'shakeup') {
+        eVal.visible = p >= 0.30 && state.satStrength > 2;
+        eVal.position.set(0.35, 0.15 + Math.min(1, s2 * 1.5) * 0.90, 0.25);
+
+        eSat.visible = p >= 0.30 && state.satStrength > 2;
+        // Slower escaping photoelectron (lost ΔE to valence shake-up)
+        eSat.position.set(-0.2 + s2 * 1.55, -1.05 + s2 * 2.25, 0.2);
+
+        tagDyn.el.textContent = '分走能量 ΔE → 電子變慢 (高 E_B 衛星峰)';
+        tagDyn.el.className = 'p-tag coral';
+        tagDyn.pos.set(1.2, 0.85, 0.2);
+      } else if (state.satType === 'plasmon') {
+        eSat.visible = p >= 0.30 && state.satStrength > 2;
+        eSat.position.set(-0.2 + s2 * 1.65, -1.05 + s2 * 2.35, 0.2);
+
+        if (p >= 0.40 && state.satStrength > 2) {
+          ripples.forEach((r, idx) => {
+            r.visible = true;
+            const rp = ((p - 0.40) * 2.2 + idx * 0.33) % 1.0;
+            r.scale.setScalar(0.5 + rp * 2.4);
+            r.material.opacity = Math.max(0, 0.65 * (1 - rp));
+          });
+        }
+        tagDyn.el.textContent = '激發電漿震盪 ℏω_p → 損失動能 (週期高 E_B)';
+        tagDyn.el.className = 'p-tag teal';
+        tagDyn.pos.set(1.3, 0.65, 0.2);
+      } else {
+        // X-ray Kα3,4 satellite: HIGHER energy photon -> FASTER electron -> LOWER apparent BE!
+        eSat.visible = p >= 0.30 && state.satStrength > 2;
+        eSat.position.set(0.1 + s2 * 2.75, -1.05 + s2 * 3.65, 0.25);
+        tagDyn.el.textContent = 'Kα₃,₄ 能量更高 → 電子更快 (低 E_B 鬼峰!)';
+        tagDyn.el.className = 'p-tag ochre';
+        tagDyn.pos.set(1.5, 1.35, 0.25);
+      }
+    }
+
+    const projV = new THREE.Vector3();
+    function updateProjectedTags() {
+      if (!state.showLabels) return;
+      const w = stageEl.clientWidth, h = stageEl.clientHeight;
+      for (let i = 0; i < projTags.length; i++) {
+        const t = projTags[i];
+        projV.copy(t.pos).project(camera);
+        if (projV.z > 1) { t.el.style.display = 'none'; continue; }
+        t.el.style.display = 'block';
+        t.el.style.left = `${((projV.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+        t.el.style.top  = `${((-projV.y * 0.5 + 0.5) * h).toFixed(1)}px`;
+      }
+    }
+
+    // =========================================================================
+    // 3. COLUMN 3: High-DPI 2D Nature-Grade XPS Spectrum
+    // =========================================================================
+    const specCanvas = document.getElementById('specCanvas');
+    const gauss = (x, mu, sig, amp) => amp * Math.exp(-0.5 * Math.pow((x - mu) / sig, 2));
+    const lorentz = (x, mu, g, amp) => amp * (g * g) / ((x - mu) * (x - mu) + g * g);
+
+    function drawAxes(ctx, padL, padT, plotW, plotH, xLabel, yLabel, ticks, minX, maxX) {
+      // Standard XPS reversed Binding Energy axis (High BE on LEFT)
+      const xPx = (v) => padL + ((maxX - v) / (maxX - minX)) * plotW;
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.05;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(padL + plotW, padT + plotH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '500 9.5px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ticks.forEach(tk => {
+        const x = xPx(tk.v);
+        ctx.beginPath(); ctx.moveTo(x, padT + plotH); ctx.lineTo(x, padT + plotH + 3.5); ctx.stroke();
+        spectraText(ctx, tk.t, x, padT + plotH + 14);
+      });
+
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '600 10px "Inter", "Noto Sans TC", sans-serif';
+      spectraText(ctx, xLabel, padL + plotW / 2, padT + plotH + 29);
+      ctx.save();
+      ctx.translate(12, padT + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      spectraText(ctx, yLabel, 0, 0);
+      ctx.restore();
+    }
+
+    function drawSpectrum() {
+      const rect = specCanvas.parentElement.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(rect.width - 16), h = Math.floor(rect.height - 10);
+      if (specCanvas.width !== Math.floor(w * dpr) || specCanvas.height !== Math.floor(h * dpr)) {
+        specCanvas.width = Math.floor(w * dpr);
+        specCanvas.height = Math.floor(h * dpr);
+      }
+      const ctx = specCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 38, padR = 14, padT = 22, padB = 36;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+
+      if (state.mode === 'soc') {
+        const soc = computeSOC();
+        // Dynamic window centered around mainBE and mainBE + split
+        const span = Math.max(8.0, soc.split * 1.9 + 6.0);
+        const minX = soc.mainBE - span * 0.28;
+        const maxX = minX + span;
+        const xPx = (v) => padL + ((maxX - v) / (maxX - minX)) * plotW;
+
+        const widthG = Math.max(0.45, span * 0.038);
+        const ampP = 0.85;
+        const ampM = soc.l === 0 ? 0 : ampP * (soc.dM / soc.dP);
+        const fnP = (e) => lorentz(e, soc.mainBE, widthG, ampP);
+        const fnM = (e) => soc.l === 0 ? 0 : lorentz(e, soc.mainBE + soc.split, widthG, ampM);
+
+        if (state.showFill) {
+          ctx.fillStyle = 'rgba(43, 91, 132, 0.22)';
+          ctx.beginPath();
+          ctx.moveTo(padL, padT + plotH);
+          for (let i = 0; i <= 220; i++) {
+            const e = maxX - (i / 220) * (maxX - minX);
+            ctx.lineTo(xPx(e), padT + plotH - Math.min(1.04, fnP(e)) * (plotH * 0.86));
+          }
+          ctx.lineTo(padL + plotW, padT + plotH);
+          ctx.closePath();
+          ctx.fill();
+
+          if (soc.l > 0) {
+            ctx.fillStyle = 'rgba(200, 75, 49, 0.22)';
+            ctx.beginPath();
+            ctx.moveTo(padL, padT + plotH);
+            for (let i = 0; i <= 220; i++) {
+              const e = maxX - (i / 220) * (maxX - minX);
+              ctx.lineTo(xPx(e), padT + plotH - Math.min(1.04, fnM(e)) * (plotH * 0.86));
+            }
+            ctx.lineTo(padL + plotW, padT + plotH);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+
+        // Total envelope
+        ctx.strokeStyle = CSS.ink;
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        for (let i = 0; i <= 240; i++) {
+          const e = maxX - (i / 240) * (maxX - minX);
+          const y = padT + plotH - Math.min(1.04, 0.02 + fnP(e) + fnM(e)) * (plotH * 0.86);
+          if (i === 0) ctx.moveTo(xPx(e), y); else ctx.lineTo(xPx(e), y);
+        }
+        ctx.stroke();
+
+        // Peak labels & ΔE_SO bracket
+        ctx.font = '600 9.8px "Inter", "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = CSS.blue;
+        spectraText(ctx, soc.l === 0 ? `${soc.name} 單峰` : `${soc.name}_${soc.jP} (${soc.dP}態)`, xPx(soc.mainBE), padT + 10);
+
+        if (soc.l > 0) {
+          const x1 = xPx(soc.mainBE);
+          const x2 = xPx(soc.mainBE + soc.split);
+          ctx.fillStyle = CSS.coral;
+          spectraText(ctx, `${soc.name}_${soc.jM} (${soc.dM}態)`, x2, padT + plotH * (1 - ampM * 0.86) - 8);
+
+          if (state.showCounts && Math.abs(x1 - x2) > 22) {
+            const by = padT + 26;
+            ctx.strokeStyle = CSS.plum;
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(x2, by); ctx.lineTo(x1, by);
+            ctx.moveTo(x2, by - 4); ctx.lineTo(x2, by + 4);
+            ctx.moveTo(x1, by - 4); ctx.lineTo(x1, by + 4);
+            ctx.stroke();
+            ctx.fillStyle = CSS.plum;
+            ctx.font = '700 9.5px ui-monospace, monospace';
+            spectraText(ctx, `ΔE = ${soc.split.toFixed(2)} eV`, (x1 + x2) / 2, by - 5);
+          }
+        }
+
+        const t1 = Math.round(maxX - span * 0.15);
+        const t2 = Math.round((minX + maxX) / 2);
+        const t3 = Math.round(minX + span * 0.15);
+        drawAxes(ctx, padL, padT, plotW, plotH, '束縛能 Binding Energy (eV，高能在左)', '光電子強度', [
+          { v: t1, t: `${t1}` }, { v: t2, t: `${t2}` }, { v: t3, t: `${t3}` }
+        ], minX, maxX);
+      } else {
+        // === MODE 2: XPS Satellite Spectrum ===
+        const str = state.satStrength / 100;
+        let minX = 918, maxX = 955, mainE = 933.5;
+        let fnMain, fnSat, satColor, satFill, satLabel, satLx, ticks;
+
+        if (state.satType === 'shakeup') {
+          minX = 924; maxX = 952; mainE = 933.6;
+          fnMain = (e) => lorentz(e, mainE, 1.0, 0.85);
+          fnSat  = (e) => str * (gauss(e, 941.8, 1.5, 0.58) + gauss(e, 944.0, 1.2, 0.28));
+          satColor = CSS.coral; satFill = 'rgba(200, 75, 49, 0.25)';
+          satLabel = 'Shake-up / CT 衛星峰 (+8.2 eV)'; satLx = 942.5;
+          ticks = [{ v: 950, t: '950' }, { v: 940, t: '940' }, { v: 930, t: '930' }];
+        } else if (state.satType === 'plasmon') {
+          minX = 68; maxX = 122; mainE = 72.8;
+          fnMain = (e) => lorentz(e, mainE, 0.75, 0.88);
+          fnSat  = (e) => str * (gauss(e, 88.1, 1.8, 0.42) + gauss(e, 103.4, 2.4, 0.22) + gauss(e, 118.7, 2.8, 0.10));
+          satColor = CSS.teal; satFill = 'rgba(31, 138, 112, 0.24)';
+          satLabel = 'Plasmon (+15.3, +30.6 eV)'; satLx = 96;
+          ticks = [{ v: 115, t: '115' }, { v: 95, t: '95' }, { v: 75, t: '75' }];
+        } else {
+          minX = 266; maxX = 294; mainE = 284.8;
+          fnMain = (e) => lorentz(e, mainE, 0.9, 0.88);
+          fnSat  = (e) => str * (lorentz(e, 276.4, 0.9, 0.24) + lorentz(e, 275.0, 0.9, 0.14));
+          satColor = CSS.ochre; satFill = 'rgba(217, 130, 43, 0.28)';
+          satLabel = 'Kα₃,₄ 鬼峰 (−8.4, −9.8 eV)'; satLx = 275.5;
+          ticks = [{ v: 290, t: '290' }, { v: 280, t: '280' }, { v: 270, t: '270' }];
+        }
+
+        const xPx = (v) => padL + ((maxX - v) / (maxX - minX)) * plotW;
+
+        if (state.showFill) {
+          ctx.fillStyle = 'rgba(43, 91, 132, 0.18)';
+          ctx.beginPath(); ctx.moveTo(padL, padT + plotH);
+          for (let i = 0; i <= 220; i++) {
+            const e = maxX - (i / 220) * (maxX - minX);
+            ctx.lineTo(xPx(e), padT + plotH - Math.min(1.04, fnMain(e)) * (plotH * 0.86));
+          }
+          ctx.lineTo(padL + plotW, padT + plotH); ctx.closePath(); ctx.fill();
+
+          ctx.fillStyle = satFill;
+          ctx.beginPath(); ctx.moveTo(padL, padT + plotH);
+          for (let i = 0; i <= 220; i++) {
+            const e = maxX - (i / 220) * (maxX - minX);
+            ctx.lineTo(xPx(e), padT + plotH - Math.min(1.04, fnSat(e)) * (plotH * 0.86));
+          }
+          ctx.lineTo(padL + plotW, padT + plotH); ctx.closePath(); ctx.fill();
+        }
+
+        ctx.strokeStyle = CSS.ink;
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        for (let i = 0; i <= 240; i++) {
+          const e = maxX - (i / 240) * (maxX - minX);
+          const y = padT + plotH - Math.min(1.04, 0.02 + fnMain(e) + fnSat(e)) * (plotH * 0.86);
+          if (i === 0) ctx.moveTo(xPx(e), y); else ctx.lineTo(xPx(e), y);
+        }
+        ctx.stroke();
+
+        ctx.font = '600 9.6px "Inter", "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = CSS.blue;
+        spectraText(ctx, `主峰 (${mainE.toFixed(1)} eV)`, xPx(mainE), padT + 10);
+        if (str > 0.05) {
+          ctx.fillStyle = satColor;
+          spectraText(ctx, satLabel, xPx(satLx), padT + plotH * 0.34);
+        }
+
+        drawAxes(ctx, padL, padT, plotW, plotH, '束縛能 Binding Energy (eV，高能在左)', '光電子強度', ticks, minX, maxX);
+      }
+    }
+
+    // =========================================================================
+    // 4. Sync UI, Causal Cards & Event Listeners
+    // =========================================================================
+    function syncAll() {
+      const isSOC = state.mode === 'soc';
+      document.getElementById('ctrlSOC').classList.toggle('hidden', !isSOC);
+      document.getElementById('ctrlSat').classList.toggle('hidden', isSOC);
+      document.getElementById('legendSOC').classList.toggle('hidden', !isSOC);
+      document.getElementById('legendSat').classList.toggle('hidden', isSOC);
+
+      const c = document.getElementById('txtCause');
+      const m = document.getElementById('txtMech');
+      const e = document.getElementById('txtEffect');
+
+      if (isSOC) {
+        const soc = computeSOC();
+        document.getElementById('col1Title').textContent = '① 量子數與原子序調控';
+        document.getElementById('col1Badge').textContent = `${state.orb} 軌域 (l = ${soc.l})`;
+        document.getElementById('col2Title').textContent = '② 3D 向量進動圓錐與 2j+1 空間投影';
+        document.getElementById('col3Title').textContent = '③ XPS 光譜雙峰面積比與 Z⁴ 分裂';
+        document.getElementById('col3Badge').textContent = soc.l === 0 ? 's 軌域單峰' : `${soc.name} 面積比 ${soc.ratio.split('= ').pop()}`;
+
+        document.getElementById('valL').textContent = `l = ${soc.l}`;
+        document.getElementById('valZ').textContent = `Z = ${soc.Z}`;
+        document.getElementById('sumJPlus').textContent = `${soc.jP} → ${soc.dP} 個 m_j 態`;
+        document.getElementById('sumJMinus').textContent = soc.l === 0 ? '無 (l = 0)' : `${soc.jM} → ${soc.dM} 個 m_j 態`;
+        document.getElementById('sumRatio').textContent = soc.ratio;
+        document.getElementById('sumSplit').textContent = `${soc.split.toFixed(2)} eV`;
+
+        if (soc.l === 0) {
+          floatBanner.className = 'float-banner blue';
+          floatBanner.textContent = 's 軌域 (l = 0)：無軌道角動量 (L = 0) → 無法與自旋 S 耦合 → XPS 永遠呈現單一峰';
+          c.innerHTML = `<strong>s 軌域</strong>的軌道角動量量子數 <strong>l = 0</strong>（球對稱分布）。`;
+          m.innerHTML = `因 <strong>L = 0</strong>，自旋-軌道交互作用項 <strong>L·S = 0</strong>，不產生能階分裂。`;
+          e.innerHTML = `C 1s、O 1s、N 1s 在 XPS 中皆為<strong>單峰</strong>（僅在順磁系統可能出現微弱交換分裂）。`;
+        } else {
+          floatBanner.className = 'float-banner blue';
+          floatBanner.textContent = `${soc.name} 軌域 (l=${soc.l}, Z=${soc.Z})：空間投影態數 ${soc.dP} vs ${soc.dM} → 面積比必為 ${soc.ratio.split('= ').pop()}，分裂能 ΔE = ${soc.split.toFixed(2)} eV`;
+          c.innerHTML = `<strong>${soc.name} 軌域 (l = ${soc.l})</strong> 失去一顆電子後，未成對自旋 S 與軌道 L 耦合形成 <strong>j = ${soc.jP}</strong> 與 <strong>j = ${soc.jM}</strong>。`;
+          m.innerHTML = `每個總角動量 j 在空間有 <strong>2j+1</strong> 個簡併投影態（m_j），且重元素核電荷 <strong>Z = ${soc.Z}</strong> 透過 <strong>Z⁴ 效應</strong>大幅放大相對論磁場。`;
+          e.innerHTML = `XPS 必然呈現精確的 <strong>${soc.ratio}</strong> 積分面積比，且 <strong>j = ${soc.jP}</strong> 位於較低 E_B、分裂能 <strong>ΔE_SO = ${soc.split.toFixed(2)} eV</strong>。`;
+        }
+      } else {
+        document.getElementById('col1Title').textContent = '① XPS 衛星峰機制切換';
+        document.getElementById('col2Title').textContent = '② 3D 衛星峰能量損失與逃逸過程';
+        document.getElementById('col3Title').textContent = '③ XPS 主峰與衛星峰位移解析';
+        document.getElementById('valSatParam').textContent = `${state.satStrength}%`;
+
+        if (state.satType === 'shakeup') {
+          document.getElementById('col1Badge').textContent = 'Shake-up / CT';
+          document.getElementById('col3Badge').textContent = '高 E_B 側 (+ΔE)';
+          document.getElementById('satDir').textContent = '+8.2 eV（高 E_B 側）';
+          document.getElementById('satDir').style.color = CSS.coral;
+          document.getElementById('satEk').textContent = '−8.2 eV（電子變慢）';
+          document.getElementById('satClass').textContent = '內在多電子末態效應';
+          floatBanner.className = 'float-banner coral';
+          floatBanner.textContent = 'Shake-up / CT 衛星峰：光電子被擊飛時分走部分能量激發價電子 → E_K 變小 → 落在高 E_B 側！';
+          c.innerHTML = `內層空穴驟然產生（突變近似），周圍價電子感受到庫侖勢場劇變（如 <strong>Cu²⁺ 3d⁹</strong> 或芳香環 π 鍵）。`;
+          m.innerHTML = `離去光電子把一部分動能 <strong>ΔE</strong> 交給價電子躍遷至未佔據態（或留於未屏蔽高能末態）。`;
+          e.innerHTML = `分析儀測得較低動能 E_K，換算 <strong>E_B = hν − E_K − φ</strong> 後在主峰左側（<strong>高 E_B</strong>）出現強烈衛星峰。`;
+        } else if (state.satType === 'plasmon') {
+          document.getElementById('col1Badge').textContent = 'Plasmon Loss';
+          document.getElementById('col3Badge').textContent = '週期高 E_B (+nℏω_p)';
+          document.getElementById('satDir').textContent = '+15.3 / +30.6 eV（高 E_B）';
+          document.getElementById('satDir').style.color = CSS.teal;
+          document.getElementById('satEk').textContent = '−n·ℏω_p（階梯減速）';
+          document.getElementById('satClass').textContent = '外在傳輸能量損失';
+          floatBanner.className = 'float-banner teal';
+          floatBanner.textContent = 'Plasmon 電漿子衛星峰：逃逸光電子在金屬中激發自由電子海集體震盪 → 週期性高 E_B 損失峰';
+          c.innerHTML = `金屬導體（如 <strong>Al、Mg、Na</strong>）具有高密度自由電子海，存在特徵集體震盪頻率 <strong>ℏω_p ≈ 15.3 eV</strong>。`;
+          m.innerHTML = `光電子向表面逃逸途中與電子海耦合，連續損失 1 個、2 個… 整數倍電漿子能量量子。`;
+          e.innerHTML = `主峰高 E_B 側出現<strong>等間距衰減的週期性衛星峰</strong>；氧化成絕緣體（Al₂O₃）後電漿峰即大幅減弱。`;
+        } else {
+          document.getElementById('col1Badge').textContent = 'X-ray Kα₃,₄';
+          document.getElementById('col3Badge').textContent = '低 E_B 側鬼峰 (−ΔE)';
+          document.getElementById('satDir').textContent = '−8.4 / −9.8 eV（低 E_B!）';
+          document.getElementById('satDir').style.color = CSS.ochre;
+          document.getElementById('satEk').textContent = '+9.8 eV（電子更快）';
+          document.getElementById('satClass').textContent = '儀器光源雜訊（可消除）';
+          floatBanner.className = 'float-banner ochre';
+          floatBanner.textContent = '★ 唯一出現在「低 E_B 側」的衛星峰：非單色 Al/Mg 陽極混入較高能 Kα₃,₄ 光子，打出更快電子！';
+          c.innerHTML = `未使用晶體單色器的傳統 Al/Mg X 光源，除主譜線 Kα₁,₂ 外還混有 5–8% 能量更高的 <strong>Kα₃,₄ 譜線</strong>。`;
+          m.innerHTML = `較高能光子打出<strong>動能 E_K 更高</strong>的光電子，但軟體仍以主線 hν 換算束縛能。`;
+          e.innerHTML = `在主峰右側（<strong>低 E_B 側約 −8.4 ~ −10 eV</strong>）產生假鬼峰；開啟<strong>單色化光源</strong>即可完全消除。`;
+        }
+      }
+
+      rebuild3D();
+      drawSpectrum();
+    }
+
+    // Event Listeners
+    document.getElementById('modeTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.mode-tab'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.mode = btn.dataset.mode;
+      syncAll();
+    });
+
+    document.getElementById('orbGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.orb-btn'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.orb-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.orb = btn.dataset.orb;
+      document.querySelectorAll('#presetGrid .preset-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('lblPreset').textContent = `自訂 ${ORB_INFO[state.orb].name} (Z=${state.Z})`;
+      syncAll();
+    });
+
+    document.getElementById('presetGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.preset-btn'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.orb = btn.dataset.orb;
+      state.Z = parseInt(btn.dataset.z, 10);
+      document.getElementById('sliderZ').value = state.Z;
+      document.getElementById('lblPreset').textContent = btn.dataset.name;
+      document.querySelectorAll('#orbGrid .orb-btn').forEach(b => b.classList.toggle('active', b.dataset.orb === state.orb));
+      syncAll();
+    });
+
+    document.getElementById('sliderZ').addEventListener('input', (e) => {
+      state.Z = parseInt(e.target.value, 10);
+      document.querySelectorAll('#presetGrid .preset-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('lblPreset').textContent = `自訂 ${ORB_INFO[state.orb].name} (Z=${state.Z})`;
+      syncAll();
+    });
+
+    document.getElementById('satList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.sat-btn'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.sat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.satType = btn.dataset.sat;
+      syncAll();
+    });
+
+    document.getElementById('sliderSat').addEventListener('input', (e) => {
+      state.satStrength = parseInt(e.target.value, 10);
+      syncAll();
+    });
+
+    document.getElementById('chkFill').addEventListener('change', (e) => { state.showFill = e.target.checked; drawSpectrum(); });
+    document.getElementById('chkCounts').addEventListener('change', (e) => { state.showCounts = e.target.checked; drawSpectrum(); });
+
+    const btnPlay = document.getElementById('btnPlay');
+    btnPlay.addEventListener('click', () => {
+      state.playing = !state.playing;
+      btnPlay.textContent = state.playing ? '❚❚ 暫停' : '▶ 播放';
+    });
+
+    const btnLabels = document.getElementById('btnLabels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      overlayLayer.classList.toggle('hidden', !state.showLabels);
+      btnLabels.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btnResetCam').addEventListener('click', () => {
+      camera.position.copy(DEF_CAM_POS);
+      controls.target.copy(DEF_CAM_TGT);
+      controls.update();
+    });
+
+    const acc = document.getElementById('accordion');
+    document.getElementById('accTrigger').addEventListener('click', () => {
+      const open = acc.classList.toggle('open');
+      document.getElementById('accTrigger').setAttribute('aria-expanded', String(open));
+      document.getElementById('accSym').textContent = open ? '−' : '+';
+      document.getElementById('accTitle').textContent = open
+        ? '－ 收合：自旋-軌道耦合公式、s/p/d/f 面積比總表與 XPS 三大衛星峰對照表'
+        : '＋ 展開：自旋-軌道耦合公式、s/p/d/f 面積比總表與 XPS 三大衛星峰對照表';
+    });
+
+    function handleResize() {
+      const w = Math.max(stageEl.clientWidth, 240);
+      const h = Math.max(stageEl.clientHeight, 300);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      drawSpectrum();
+    }
+
+    const ro = new ResizeObserver(handleResize);
+    ro.observe(stageEl);
+    ro.observe(specCanvas.parentElement);
+
+    // 60fps Main Loop
+    let lastNow = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+
+      if (state.playing) {
+        state.time += dt;
+        precessSpinners.forEach(sp => {
+          sp.grp.rotateOnAxis(new THREE.Vector3(0, 1, 0), dt * sp.speed);
+        });
+        if (state.mode === 'sat') updateSat3D(state.time);
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+      updateProjectedTags();
+    }
+
+    syncAll();
+    handleResize();
+    requestAnimationFrame(() => {
+      handleResize();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>

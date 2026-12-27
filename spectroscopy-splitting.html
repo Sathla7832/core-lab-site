@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自旋與軌道：能階為什麼分裂？｜內層電子光譜技術</title>
+
+  <!-- Three.js 0.160.0 ESM Import Map via jsDelivr -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Nature / Nature Reviews Materials Editorial Design System
+       Paper-white (#F6F7F9), Pure White Cards (#FFFFFF), NPG Muted Palette
+       ZERO dark mode, ZERO neon glow / Bloom
+       ========================================================================== */
+    :root {
+      --bg-paper: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-hairline: #E2E6EC;
+      --border-strong: #CBD5E1;
+
+      --ink: #1E293B;
+      --slate: #475569;
+      --muted: #64748B;
+
+      /* Unified NPG Academic Palette */
+      --npg-blue: #2B5B84;      /* Electron / j = l + 1/2 (lower E_B) */
+      --npg-coral: #C84B31;     /* Nucleus +Ze / j = l - 1/2 (higher E_B) / Spin S */
+      --npg-teal: #1F8A70;      /* Orbital Magnetic Field B_orb & Current Loop */
+      --npg-ochre: #D9822B;     /* Orbital Angular Momentum L */
+      --npg-plum: #7B4B94;      /* Spin Magnetic Moment μ_s (Compass) */
+      --npg-gray: #94A3B8;      /* Neutral axes */
+
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-math: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .math { font-family: var(--font-math); font-style: italic; font-size: 1.04em; }
+    .math sub, .math sup { font-style: normal; font-size: 0.72em; }
+    .vec { font-family: var(--font-math); font-weight: 700; font-style: normal; }
+
+    .page-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       1. Top Minimalist Header & Orbital Tabs (s / p / d / f)
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .brand .sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .orb-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #F1F4F8;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .orb-tab {
+      background: transparent;
+      color: var(--slate);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .orb-tab:hover { color: var(--ink); }
+    .orb-tab.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(30, 41, 59, 0.10);
+    }
+
+    /* ==========================================================================
+       2. Three-Column Editorial Grid (~27% | ~41% | ~32%)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 27fr) minmax(0, 41fr) minmax(320px, 32fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .col-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.03);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-header h2 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .card-badge {
+      font-size: 0.69rem;
+      font-family: var(--font-mono);
+      color: var(--slate);
+      background: #EFF2F6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* --- Column 1: Reference Frame & Spin Compass Controls --- */
+    .col1-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .ctrl-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .ctrl-head .val {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-size: 0.80rem;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .choice-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 8px 7px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      line-height: 1.32;
+      text-align: center;
+    }
+    .choice-btn span {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 400;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+    .choice-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .choice-btn.active.teal  { background: var(--npg-teal);  border-color: var(--npg-teal);  color: #FFFFFF; }
+    .choice-btn.active.blue  { background: var(--npg-blue);  border-color: var(--npg-blue);  color: #FFFFFF; }
+    .choice-btn.active.coral { background: var(--npg-coral); border-color: var(--npg-coral); color: #FFFFFF; }
+    .choice-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #E2E6EC;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--npg-teal);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.25);
+    }
+
+    .ctrl-hint {
+      font-size: 0.69rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Live Quantum Derivation Box */
+    .deriv-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    .deriv-title {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 5px;
+    }
+
+    .deriv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.74rem;
+      color: var(--slate);
+      gap: 8px;
+    }
+    .deriv-row strong {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .energy-pill {
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+    }
+    .energy-pill.blue  { color: var(--npg-blue);  border-color: rgba(43, 91, 132, 0.35); background: rgba(43, 91, 132, 0.06); }
+    .energy-pill.coral { color: var(--npg-coral); border-color: rgba(200, 75, 49, 0.35); background: rgba(200, 75, 49, 0.06); }
+    .energy-pill.gray  { color: var(--slate);     border-color: var(--border-strong);     background: #F1F5F9; }
+
+    /* --- Column 2: 3D Magnetic Field & Spin Compass Studio --- */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: #FFFFFF;
+      color: var(--slate);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.70rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .btn-mini:hover { color: var(--ink); background: #F8FAFC; }
+    .btn-mini.active { color: var(--ink); border-color: var(--ink); background: #EFF2F6; font-weight: 600; }
+
+    .stage-3d {
+      position: relative;
+      flex: 1;
+      min-height: 455px;
+      width: 100%;
+      background: var(--bg-paper);
+      cursor: grab;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .stage-3d:active { cursor: grabbing; }
+
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.16s ease;
+    }
+    .overlay-layer.hidden { opacity: 0; }
+
+    .float-banner {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--ink);
+      text-align: center;
+      width: min(94%, 460px);
+      box-shadow: 0 3px 10px rgba(30, 41, 59, 0.08);
+    }
+    .float-banner.blue  { border-color: var(--npg-blue);  color: var(--npg-blue);  background: rgba(244, 248, 252, 0.97); }
+    .float-banner.coral { border-color: var(--npg-coral); color: var(--npg-coral); background: rgba(255, 247, 246, 0.97); }
+    .float-banner.teal  { border-color: var(--npg-teal);  color: var(--npg-teal);  background: rgba(242, 252, 250, 0.97); }
+
+    .p-tag {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid var(--border-strong);
+      font-size: 0.69rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--ink);
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(30, 41, 59, 0.07);
+      will-change: left, top;
+    }
+    .p-tag.blue  { border-color: rgba(43, 91, 132, 0.45); color: var(--npg-blue); }
+    .p-tag.coral { border-color: rgba(200, 75, 49, 0.45); color: var(--npg-coral); }
+    .p-tag.teal  { border-color: rgba(31, 138, 112, 0.45); color: var(--npg-teal); }
+    .p-tag.plum  { border-color: rgba(123, 75, 148, 0.45); color: var(--npg-plum); }
+    .p-tag.ochre { border-color: rgba(217, 130, 43, 0.45); color: var(--npg-ochre); }
+
+    .stage-footer {
+      padding: 9px 14px;
+      border-top: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 4px 11px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      min-width: 68px;
+    }
+    .btn-dark:hover { opacity: 0.9; }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.71rem;
+      color: var(--slate);
+      align-items: center;
+    }
+
+    .sw {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    /* --- Column 3: Energy Splitting Ladder & XPS Mapping --- */
+    .ladder-wrap {
+      width: 100%;
+      height: 325px;
+      padding: 8px 8px 2px;
+      background: #FFFFFF;
+    }
+    .ladder-wrap canvas { display: block; width: 100%; height: 100%; }
+
+    .causal-card {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      background: #FFFFFF;
+    }
+
+    .causal-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.75rem;
+      line-height: 1.48;
+      color: var(--slate);
+    }
+    .causal-row strong { color: var(--ink); font-weight: 600; }
+
+    .c-tag { font-size: 0.70rem; font-weight: 700; }
+    .c-tag.cause  { color: var(--npg-teal); }
+    .c-tag.mech   { color: var(--npg-plum); }
+    .c-tag.effect { color: var(--npg-blue); }
+
+    /* ==========================================================================
+       3. Bottom Default-Collapsed Accordion ("+" / "−")
+       ========================================================================== */
+    .accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      text-align: left;
+    }
+    .acc-trigger:hover { background: #FAFBFC; }
+
+    .acc-sym {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .accordion.open .acc-body { display: block; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .f-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--npg-teal);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .f-card h3 { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+    .f-math {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    .npg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 740px;
+    }
+    .npg-table th, .npg-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--slate);
+    }
+    .npg-table th {
+      color: var(--ink);
+      font-weight: 600;
+      background: #F8FAFC;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 0.75rem;
+    }
+    .npg-table td strong { color: var(--ink); }
+
+    @media (max-width: 1180px) {
+      .main-grid { grid-template-columns: 290px 1fr; }
+      .col-card:last-child { grid-column: 1 / -1; }
+      .formula-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .stage-3d { min-height: 380px; }
+      .formula-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<script defer src="thermo-katex.min.js"></script>
+<script defer src="assets/spectroscopy-notation.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. Top Minimalist Header & Orbital Tabs -->
+    <header class="top-header">
+      <div class="brand">
+        <h1>為什麼軌域會分裂成 2p₁/₂ 與 2p₃/₂？（3d、4f 軌域分裂起源）</h1>
+        <div class="sub">電子視角下的軌道電流磁場 B_orb · 自旋小磁針 μ_s 順向/逆向能量差 · 半整數 j = l ± ½ 的物理起源</div>
+      </div>
+
+      <nav class="orb-tabs" id="orbTabs" aria-label="軌域切換">
+        <button type="button" class="orb-tab" data-orb="s">1s (l=0 · 不分裂)</button>
+        <button type="button" class="orb-tab active" data-orb="p">2p (l=1 → ½, 3/2)</button>
+        <button type="button" class="orb-tab" data-orb="d">3d (l=2 → 3/2, 5/2)</button>
+        <button type="button" class="orb-tab" data-orb="f">4f (l=3 → 5/2, 7/2)</button>
+      </nav>
+    </header>
+
+    <!-- 2. Three-Column Editorial Grid -->
+    <main class="main-grid">
+      <!-- COLUMN 1: Reference Frame & Spin Alignment Controls -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>① 參考系與自旋磁針切換</h2>
+          <span id="badgeOrb" class="card-badge">2p 軌域 (l = 1)</span>
+        </div>
+
+        <div class="col1-body">
+          <!-- Reference Frame Switcher -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>觀察參考系（磁場從哪裡來？）</span>
+            </div>
+            <div class="choice-grid" id="frameGrid">
+              <button type="button" class="choice-btn teal active" data-frame="electron">
+                電子靜止視角
+                <span>原子核繞電子 → 產生 B_orb</span>
+              </button>
+              <button type="button" class="choice-btn blue" data-frame="lab">
+                實驗室視角
+                <span>電子繞原子核運動</span>
+              </button>
+            </div>
+            <div class="ctrl-hint">切到「<strong>電子靜止視角</strong>」最直觀：帶正電的原子核繞著電子轉，就像一圈電流產生磁場 <span class="vec">B</span><sub>orb</sub>！</div>
+          </div>
+
+          <!-- Spin Orientation Switcher (j = l + 1/2 vs j = l - 1/2) -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>自旋小磁針擺向（決定分裂能階）</span>
+            </div>
+            <div class="choice-grid" id="alignGrid">
+              <button type="button" id="btnJPlus" class="choice-btn blue active" data-align="plus">
+                2p₃/₂ (j = l + ½)
+                <span>S ∥ L · 磁針逆向 → 低 E_B</span>
+              </button>
+              <button type="button" id="btnJMinus" class="choice-btn coral" data-align="minus">
+                2p₁/₂ (j = l − ½)
+                <span>S ∦ L · 磁針順向 → 高 E_B</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Nuclear Charge Z Slider -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>原子核正電荷 <span class="math">+Ze</span>（放大磁場強度）</span>
+              <span id="valZ" class="val">Z = 29 (Cu)</span>
+            </div>
+            <input id="sliderZ" type="range" min="10" max="82" step="1" value="29" />
+            <div class="ctrl-hint">核電荷越大，繞行電流越強，<span class="vec">B</span><sub>orb</sub> 越強，分裂間距急劇拉大。</div>
+          </div>
+
+          <!-- Live Step-by-Step Quantum Derivation Card -->
+          <div class="deriv-box">
+            <div class="deriv-title">即時量子數與磁位能推算</div>
+            <div class="deriv-row">
+              <span>總角動量 <span class="math">j = l ± s</span></span>
+              <strong id="dJ">1 + ½ = 3/2</strong>
+            </div>
+            <div class="deriv-row">
+              <span>軌道磁場 <span class="vec">B</span><sub>orb</sub></span>
+              <strong id="dB" style="color:var(--npg-teal);">向上 (∥ L)</strong>
+            </div>
+            <div class="deriv-row">
+              <span>自旋磁矩 <span class="vec">μ</span><sub>s</sub> (= −g<span class="math">μ</span><sub>B</sub><span class="vec">S</span>)</span>
+              <strong id="dMu" style="color:var(--npg-plum);">向下 (逆著 B_orb)</strong>
+            </div>
+            <div class="deriv-row">
+              <span>磁位能 <span class="math">U = −μ<sub>s</sub> · B<sub>orb</sub></span></span>
+              <strong id="dU" style="color:var(--npg-blue);">+ΔU (較不穩定)</strong>
+            </div>
+            <div id="energyPill" class="energy-pill blue">
+              電子較鬆散 → 較容易擊飛 → <strong>較低束縛能 E_B</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: 3D Orbital Current Loop, Magnetic Field B_orb & Spin Compass μ_s -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>② 3D 物理起源：軌道磁場 B_orb 與自旋小磁針 μ_s</h2>
+          <div class="header-actions">
+            <button type="button" id="btnLabels" class="btn-mini active">標註開關</button>
+            <button type="button" id="btnResetCam" class="btn-mini">↺ 重設視角</button>
+          </div>
+        </div>
+
+        <div class="stage-3d" id="stage3d">
+          <div class="overlay-layer" id="overlayLayer">
+            <div id="floatBanner" class="float-banner blue">
+              2p₃/₂ (j = 1 + ½)：電子帶負電故 μ_s 與 S 反向 → 磁針逆著 B_orb 排列（能量較高、束縛較弱 → 低 E_B）
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <button type="button" id="btnPlay" class="btn-dark">❚❚ 暫停</button>
+          <div class="legend-inline">
+            <span><i class="sw" style="background:var(--npg-coral);"></i>原子核 +Ze / 自旋 S</span>
+            <span><i class="sw" style="background:var(--npg-teal);"></i>軌道磁場 B_orb</span>
+            <span><i class="sw" style="background:var(--npg-plum);"></i>自旋磁針 μ_s</span>
+            <span><i class="sw" style="background:var(--npg-blue);"></i>電子 e⁻</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: Energy Splitting Ladder & XPS Mapping -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>③ 能階分裂階梯與 XPS 雙峰對應</h2>
+          <span id="badgeSplit" class="card-badge">ΔE_SO = 19.8 eV</span>
+        </div>
+
+        <div class="ladder-wrap">
+          <canvas id="ladderCanvas"></canvas>
+        </div>
+
+        <div class="causal-card">
+          <div class="causal-row">
+            <span class="c-tag cause">【1. 為什麼有半整數下標？】</span>
+            <span id="txtWhyHalf">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag mech">【2. 為什麼會裂成兩個不同能量？】</span>
+            <span id="txtWhySplit">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag effect">【3. 為什麼大 j (如 2p₃/₂) 總是低 E_B？】</span>
+            <span id="txtWhyOrder">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Bottom Default-Collapsed Accordion ("+" / "−") -->
+    <section class="accordion" id="accordion">
+      <button type="button" class="acc-trigger" id="accTrigger" aria-expanded="false">
+        <span id="accTitle">＋ 展開：s / p / d / f 軌域分裂完整對照表與核心物理公式</span>
+        <span class="acc-sym" id="accSym">+</span>
+      </button>
+
+      <div class="acc-body">
+        <div class="formula-grid">
+          <article class="f-card" style="border-left-color: var(--npg-teal);">
+            <h3>1. 電子視角下的軌道磁場</h3>
+            <div class="f-math"><span class="vec">B</span><sub>orb</sub> = (<span class="math">1 / c²</span>)(<span class="vec">E</span> × <span class="vec">v</span>) ∝ (<span class="math">Z / r³</span>) <span class="vec">L</span></div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-plum);">
+            <h3>2. 電子自旋磁矩（帶負號！）</h3>
+            <div class="f-math"><span class="vec">μ</span><sub>s</sub> = −<span class="math">g<sub>s</sub> (e / 2m<sub>e</sub>)</span> <span class="vec">S</span> &nbsp;（與 <span class="vec">S</span> 反向）</div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-coral);">
+            <h3>3. 磁偶極交互作用能（含 Thomas 因子 ½）</h3>
+            <div class="f-math"><span class="math">U<sub>SO</sub> = −½ μ<sub>s</sub> · B<sub>orb</sub> = ξ(r)</span> <span class="vec">L · S</span></div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-blue);">
+            <h3>4. 總角動量量子化規則</h3>
+            <div class="f-math"><span class="math">j = |l − ½| , l + ½</span> &nbsp;（半整數）</div>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="npg-table">
+            <thead>
+              <tr>
+                <th>軌域</th>
+                <th>軌道角動量 l</th>
+                <th>電子自旋 s</th>
+                <th>總角動量 j = l ± ½</th>
+                <th>軌域命名</th>
+                <th>較低 E_B 峰（磁針逆場）</th>
+                <th>較高 E_B 峰（磁針順場）</th>
+                <th>面積比 (2j+1)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>s 軌域</strong></td>
+                <td class="num">0</td>
+                <td class="num">1/2</td>
+                <td class="num">僅 1/2</td>
+                <td><strong>1s, 2s, 3s</strong>（不標下標）</td>
+                <td colspan="2">因 <strong>l = 0 → B<sub>orb</sub> = 0</strong>，磁針怎麼轉能量都一樣 → <strong>永遠單峰不分裂</strong></td>
+                <td class="num">單峰</td>
+              </tr>
+              <tr>
+                <td><strong>p 軌域</strong></td>
+                <td class="num">1</td>
+                <td class="num">1/2</td>
+                <td class="num">3/2, 1/2</td>
+                <td><strong style="color:var(--npg-blue);">2p₃/₂</strong> 與 <strong style="color:var(--npg-coral);">2p₁/₂</strong></td>
+                <td>2p₃/₂（4 態）</td>
+                <td>2p₁/₂（2 態）</td>
+                <td class="num"><strong>2 : 1</strong></td>
+              </tr>
+              <tr>
+                <td><strong>d 軌域</strong></td>
+                <td class="num">2</td>
+                <td class="num">1/2</td>
+                <td class="num">5/2, 3/2</td>
+                <td><strong style="color:var(--npg-blue);">3d₅/₂</strong> 與 <strong style="color:var(--npg-coral);">3d₃/₂</strong></td>
+                <td>3d₅/₂（6 態）</td>
+                <td>3d₃/₂（4 態）</td>
+                <td class="num"><strong>3 : 2</strong></td>
+              </tr>
+              <tr>
+                <td><strong>f 軌域</strong></td>
+                <td class="num">3</td>
+                <td class="num">1/2</td>
+                <td class="num">7/2, 5/2</td>
+                <td><strong style="color:var(--npg-blue);">4f₇/₂</strong> 與 <strong style="color:var(--npg-coral);">4f₅/₂</strong></td>
+                <td>4f₇/₂（8 態）</td>
+                <td>4f₅/₂（6 態）</td>
+                <td class="num"><strong>4 : 3</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. NPG Palette, Orbital Definitions & State
+    // =========================================================================
+    const HEX = {
+      paper: 0xF6F7F9,
+      blue:  0x2B5B84,
+      coral: 0xC84B31,
+      teal:  0x1F8A70,
+      ochre: 0xD9822B,
+      plum:  0x7B4B94,
+      gray:  0x94A3B8,
+      ink:   0x1E293B
+    };
+
+    const CSS = {
+      blue:  '#2B5B84',
+      coral: '#C84B31',
+      teal:  '#1F8A70',
+      ochre: '#D9822B',
+      plum:  '#7B4B94',
+      gray:  '#94A3B8',
+      ink:   '#1E293B'
+    };
+
+    const ORBS = {
+      s: { l: 0, name: '1s', jP: '1/2', jM: '—',  lblP: '1s',     lblM: '無分裂', dP: 2, dM: 0, ratio: '單峰', defZ: 14 },
+      p: { l: 1, name: '2p', jP: '3/2', jM: '1/2', lblP: '2p₃/₂', lblM: '2p₁/₂', dP: 4, dM: 2, ratio: '2 : 1', defZ: 29 },
+      d: { l: 2, name: '3d', jP: '5/2', jM: '3/2', lblP: '3d₅/₂', lblM: '3d₃/₂', dP: 6, dM: 4, ratio: '3 : 2', defZ: 47 },
+      f: { l: 3, name: '4f', jP: '7/2', jM: '5/2', lblP: '4f₇/₂', lblM: '4f₅/₂', dP: 8, dM: 6, ratio: '4 : 3', defZ: 79 }
+    };
+
+    const ELEM_NAMES = { 14: 'Si', 22: 'Ti', 26: 'Fe', 29: 'Cu', 42: 'Mo', 47: 'Ag', 74: 'W', 78: 'Pt', 79: 'Au', 82: 'Pb' };
+
+    const state = {
+      orb: 'p',           // 's' | 'p' | 'd' | 'f'
+      frame: 'electron',  // 'electron' (nucleus orbits e-) | 'lab' (e- orbits nucleus)
+      align: 'plus',      // 'plus' (j = l + 1/2) | 'minus' (j = l - 1/2)
+      Z: 29,              // 10 .. 82
+      playing: true,
+      showLabels: true,
+      time: 0,
+      spinTiltCur: 0.0    // Smoothly interpolated angle for compass flip (0 = S up / μ down, PI = S down / μ up)
+    };
+
+    function computeSplit() {
+      const info = ORBS[state.orb];
+      const Z = state.Z;
+      let split = 0;
+      if (state.orb === 'p') split = 5.23e-5 * Math.pow(Math.max(2, Z - 4.2), 4);
+      else if (state.orb === 'd') split = 5.06e-6 * Math.pow(Math.max(3, Z - 14.0), 4);
+      else if (state.orb === 'f') split = 8.95e-7 * Math.pow(Math.max(4, Z - 34.0), 4);
+      split = Math.min(42.0, Math.max(0, split));
+      return { ...info, Z, split };
+    }
+
+    function applyStudioEnv(renderer, scene) {
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.28;
+        pmrem.dispose();
+      } catch (e) {}
+    }
+
+    function makeCeramic(hex, opacity = 1.0) {
+      return new THREE.MeshPhysicalMaterial({
+        color: hex,
+        roughness: 0.36,
+        metalness: 0.04,
+        clearcoat: 0.14,
+        clearcoatRoughness: 0.35,
+        transparent: opacity < 1,
+        opacity
+      });
+    }
+
+    function clearGroup(grp) {
+      while (grp.children.length > 0) {
+        const c = grp.children[0];
+        grp.remove(c);
+        c.traverse(o => {
+          if (o.geometry) o.geometry.dispose();
+          if (o.material) {
+            if (Array.isArray(o.material)) o.material.forEach(m => m.dispose());
+            else o.material.dispose();
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 2. COLUMN 2: 3D Orbital Magnetic Field B_orb & Spin Compass μ_s
+    // =========================================================================
+    const stageEl = document.getElementById('stage3d');
+    const overlayLayer = document.getElementById('overlayLayer');
+    const floatBanner = document.getElementById('floatBanner');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(HEX.paper);
+
+    const DEF_CAM_POS = new THREE.Vector3(3.4, 3.0, 6.2);
+    const DEF_CAM_TGT = new THREE.Vector3(0.0, 0.05, 0.0);
+
+    const initW = Math.max(stageEl.clientWidth, 240);
+    const initH = Math.max(stageEl.clientHeight, 300);
+
+    const camera = new THREE.PerspectiveCamera(32, initW / initH, 0.1, 80);
+    camera.position.copy(DEF_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(initW, initH);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    stageEl.insertBefore(renderer.domElement, overlayLayer);
+
+    applyStudioEnv(renderer, scene);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.copy(DEF_CAM_TGT);
+    controls.minDistance = 4.2;
+    controls.maxDistance = 14.0;
+
+    scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xDDE4EE, 1.2));
+    const keyL = new THREE.DirectionalLight(0xFFFDF8, 1.25);
+    keyL.position.set(5, 9, 7);
+    scene.add(keyL);
+    const fillL = new THREE.DirectionalLight(0xE8F0FA, 0.55);
+    fillL.position.set(-6, 5, -5);
+    scene.add(fillL);
+
+    // 3D Arrow Helper
+    function createArrow(len, hex, radius = 0.038) {
+      const grp = new THREE.Group();
+      const headLen = Math.min(0.28, len * 0.30);
+      const shaftLen = Math.max(0.05, len - headLen);
+      const mat = makeCeramic(hex);
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, shaftLen, 14), mat);
+      shaft.position.y = shaftLen / 2;
+      const head = new THREE.Mesh(new THREE.ConeGeometry(radius * 2.5, headLen, 18), mat);
+      head.position.y = shaftLen + headLen / 2;
+      grp.add(shaft, head);
+      return grp;
+    }
+
+    // 3D Miniature Bar-Magnet / Compass Needle (Two-tone Plum N-pole & Soft Gray S-pole)
+    function createCompassNeedle() {
+      const grp = new THREE.Group();
+      const matN = makeCeramic(HEX.plum);
+      const matS = makeCeramic(0xCBD5E1);
+      const coneN = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.52, 18), matN);
+      coneN.position.y = 0.26;
+      const coneS = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.52, 18), matS);
+      coneS.rotation.x = Math.PI;
+      coneS.position.y = -0.26;
+      grp.add(coneN, coneS);
+      return grp;
+    }
+
+    // Dynamic Scene Root
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    let orbiterMesh = null;
+    let spinAssembly = null;
+    let bFieldGroup = null;
+    let orbitRadius = 1.95;
+    let projTags = [];
+
+    function clearTags() {
+      projTags.forEach(t => t.el.remove());
+      projTags = [];
+    }
+
+    function addTag(text, pos, cls = '') {
+      const el = document.createElement('div');
+      el.className = `p-tag ${cls}`;
+      el.textContent = text;
+      overlayLayer.appendChild(el);
+      const obj = { el, pos: pos.clone(), visible: true };
+      projTags.push(obj);
+      return obj;
+    }
+
+    let tagOrbiter = null;
+    let tagCenter = null;
+    let tagS = null;
+    let tagMu = null;
+    let tagB = null;
+
+    function rebuild3D() {
+      clearGroup(rootGroup);
+      clearTags();
+      orbiterMesh = null;
+      spinAssembly = null;
+      bFieldGroup = null;
+
+      const isS = state.orb === 's';
+      const isElecFrame = state.frame === 'electron';
+
+      // Subtle studio base disc
+      const base = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.55, 2.62, 0.06, 48),
+        new THREE.MeshStandardMaterial({ color: 0xEAEEF4, roughness: 0.86 })
+      );
+      base.position.y = -1.75;
+      rootGroup.add(base);
+
+      // Electron + Spin Assembly (Spin S arrow + Opposite Magnetic Compass μ_s)
+      const elecGroup = new THREE.Group();
+      const elecSphere = new THREE.Mesh(new THREE.SphereGeometry(0.28, 32, 24), makeCeramic(HEX.blue));
+      elecGroup.add(elecSphere);
+
+      spinAssembly = new THREE.Group();
+      // Spin S vector (Coral) pointing UP in local frame
+      const arrowS = createArrow(1.05, HEX.coral, 0.036);
+      arrowS.position.y = 0.25;
+      spinAssembly.add(arrowS);
+
+      // Magnetic moment μ_s compass (Plum) pointing OPPOSITE to S (DOWN in local frame) because charge = -e!
+      const compass = createCompassNeedle();
+      compass.rotation.z = Math.PI; // Points downward (-Y) when S points upward (+Y)
+      compass.position.set(0.32, 0, 0); // Offset slightly to the right so S and μ_s are both crystal clear
+      spinAssembly.add(compass);
+
+      elecGroup.add(spinAssembly);
+
+      // Nucleus (+Ze) Sphere
+      const nucScale = 0.28 + ((state.Z - 10) / 72) * 0.16;
+      const nucMesh = new THREE.Mesh(new THREE.SphereGeometry(nucScale, 32, 24), makeCeramic(HEX.coral));
+
+      if (isS) {
+        // s orbital (l = 0): Spherically symmetric cloud, NO orbital loop, B_orb = 0!
+        rootGroup.add(nucMesh);
+        const sCloud = new THREE.Mesh(
+          new THREE.SphereGeometry(1.55, 32, 24),
+          new THREE.MeshPhysicalMaterial({ color: HEX.blue, roughness: 0.3, transparent: true, opacity: 0.14, depthWrite: false })
+        );
+        rootGroup.add(sCloud);
+        elecGroup.position.set(0.95, 0.2, 0);
+        rootGroup.add(elecGroup);
+
+        tagCenter = addTag(`原子核 +${state.Z}e`, new THREE.Vector3(0, -0.52, 0), 'coral');
+        tagOrbiter = addTag('s 軌域 (l = 0)：無軌道電流 → B_orb = 0', new THREE.Vector3(0, 1.68, 0), 'blue');
+        return;
+      }
+
+      // Orbit Track Ring (Current Loop!)
+      orbitRadius = 1.95;
+      const trackMat = new THREE.MeshPhysicalMaterial({
+        color: isElecFrame ? HEX.teal : HEX.gray,
+        roughness: 0.35,
+        transparent: true,
+        opacity: isElecFrame ? 0.65 : 0.45
+      });
+      const track = new THREE.Mesh(new THREE.TorusGeometry(orbitRadius, isElecFrame ? 0.032 : 0.018, 12, 64), trackMat);
+      track.rotation.x = Math.PI / 2;
+      rootGroup.add(track);
+
+      // Magnetic Field Lines B_orb (Dipole loops generated by the orbiting positive nucleus!)
+      bFieldGroup = new THREE.Group();
+      const bStrength = 0.45 + ((state.Z - 10) / 72) * 0.55;
+      const bMat = new THREE.MeshPhysicalMaterial({
+        color: HEX.teal,
+        roughness: 0.3,
+        transparent: true,
+        opacity: isElecFrame ? (0.38 + 0.35 * bStrength) : 0.16
+      });
+
+      // Central B_orb main vector arrow pointing UP (+Y, parallel to L)
+      const bMainArrow = createArrow(1.65, HEX.teal, 0.042);
+      bMainArrow.position.set(-0.42, -0.82, 0);
+      bFieldGroup.add(bMainArrow);
+
+      // 4 symmetric 3D dipole magnetic field loops curving around the current loop
+      for (let i = 0; i < 4; i++) {
+        const ang = (i / 4) * Math.PI * 2 + Math.PI / 4;
+        const pts = [];
+        for (let k = 0; k <= 32; k++) {
+          const u = (k / 32) * Math.PI * 2;
+          const rx = orbitRadius * 0.95 + Math.cos(u) * 0.72;
+          const ry = Math.sin(u) * 1.15;
+          pts.push(new THREE.Vector3(Math.cos(ang) * rx, ry, Math.sin(ang) * rx));
+        }
+        const curve = new THREE.CatmullRomCurve3(pts, true);
+        const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 44, 0.014, 8, true), bMat);
+        bFieldGroup.add(tube);
+      }
+      rootGroup.add(bFieldGroup);
+
+      if (isElecFrame) {
+        // Electron sits stationary at origin; Nucleus (+Ze) orbits around it!
+        elecGroup.position.set(0, 0, 0);
+        rootGroup.add(elecGroup);
+        nucMesh.position.set(orbitRadius, 0, 0);
+        rootGroup.add(nucMesh);
+        orbiterMesh = nucMesh;
+
+        tagCenter  = addTag('電子 e⁻ (靜止視角)', new THREE.Vector3(0, -0.52, 0), 'blue');
+        tagOrbiter = addTag(`繞行原子核 +${state.Z}e (等效正電流)`, new THREE.Vector3(orbitRadius, 0.48, 0), 'coral');
+        tagB       = addTag('軌道磁場 B_orb ↑ (∥ L)', new THREE.Vector3(-0.95, 1.05, 0), 'teal');
+        tagS       = addTag('自旋 S', new THREE.Vector3(0, 1.40, 0), 'coral');
+        tagMu      = addTag('磁針 μ_s (與 S 反向!)', new THREE.Vector3(0.65, -0.75, 0), 'plum');
+      } else {
+        // Lab Frame: Nucleus sits at origin; Electron orbits around it!
+        nucMesh.position.set(0, 0, 0);
+        rootGroup.add(nucMesh);
+        elecGroup.position.set(orbitRadius, 0, 0);
+        rootGroup.add(elecGroup);
+        orbiterMesh = elecGroup;
+
+        // Show Orbital Angular Momentum L vector at origin
+        const lArrow = createArrow(1.55, HEX.ochre, 0.04);
+        rootGroup.add(lArrow);
+
+        tagCenter  = addTag(`原子核 +${state.Z}e`, new THREE.Vector3(0, -0.55, 0), 'coral');
+        tagOrbiter = addTag('繞核電子 e⁻', new THREE.Vector3(orbitRadius, 0.55, 0), 'blue');
+        tagB       = addTag(`軌道角動量 L (l = ${ORBS[state.orb].l})`, new THREE.Vector3(0, 1.72, 0), 'ochre');
+      }
+    }
+
+    const projV = new THREE.Vector3();
+    function updateProjectedTags() {
+      if (!state.showLabels) return;
+      const w = stageEl.clientWidth, h = stageEl.clientHeight;
+      for (let i = 0; i < projTags.length; i++) {
+        const t = projTags[i];
+        if (!t.visible) { t.el.style.display = 'none'; continue; }
+        projV.copy(t.pos).project(camera);
+        if (projV.z > 1) { t.el.style.display = 'none'; continue; }
+        t.el.style.display = 'block';
+        t.el.style.left = `${((projV.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+        t.el.style.top  = `${((-projV.y * 0.5 + 0.5) * h).toFixed(1)}px`;
+      }
+    }
+
+    // =========================================================================
+    // 3. COLUMN 3: Energy Splitting Ladder & XPS Binding Energy Mapping
+    // =========================================================================
+    const ladderCanvas = document.getElementById('ladderCanvas');
+
+    function drawLadder() {
+      const rect = ladderCanvas.parentElement.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(rect.width - 16), h = Math.floor(rect.height - 10);
+      if (ladderCanvas.width !== Math.floor(w * dpr) || ladderCanvas.height !== Math.floor(h * dpr)) {
+        ladderCanvas.width = Math.floor(w * dpr);
+        ladderCanvas.height = Math.floor(h * dpr);
+      }
+      const ctx = ladderCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+
+      const info = computeSplit();
+      const padL = 22, padR = 16, padT = 26, padB = 22;
+      const midY = padT + (h - padT - padB) * 0.40;
+
+      // Vertical Energy Axis on Far Left (Energy E increases UP, Binding Energy E_B increases DOWN)
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT + (h - padT - padB) * 0.72);
+      ctx.lineTo(padL, padT);
+      ctx.stroke();
+      // Arrowheads
+      ctx.fillStyle = '#64748B';
+      ctx.beginPath();
+      ctx.moveTo(padL, padT - 4); ctx.lineTo(padL - 3.5, padT + 4); ctx.lineTo(padL + 3.5, padT + 4);
+      ctx.closePath(); ctx.fill();
+
+      ctx.font = '600 9.5px "Inter", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = CSS.blue;
+      spectraText(ctx, '能階較高 (低 E_B)', padL + 6, padT + 4);
+      ctx.fillStyle = CSS.coral;
+      spectraText(ctx, '能階較低 (高 E_B · 更穩)', padL + 6, padT + (h - padT - padB) * 0.74);
+
+      // Left Unsplit Bar
+      const x1L = padL + 18, x1R = padL + (w - padL - padR) * 0.34;
+      ctx.strokeStyle = CSS.ink;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(x1L, midY); ctx.lineTo(x1R, midY); ctx.stroke();
+
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '700 11px "Inter", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      spectraText(ctx, `${info.name} (無耦合)`, (x1L + x1R) / 2, midY - 9);
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 9.5px ui-monospace, monospace';
+      spectraText(ctx, `l = ${info.l}`, (x1L + x1R) / 2, midY + 14);
+
+      // Right Split Levels
+      const x2L = padL + (w - padL - padR) * 0.54, x2R = w - padR - 8;
+      if (info.l === 0) {
+        // No splitting for s orbital
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(x1R + 4, midY); ctx.lineTo(x2L - 4, midY); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = CSS.blue;
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(x2L, midY); ctx.lineTo(x2R, midY); ctx.stroke();
+        ctx.fillStyle = CSS.blue;
+        ctx.font = '700 11px "Inter", "Noto Sans TC", sans-serif';
+        spectraText(ctx, '1s (B_orb = 0 · 不分裂)', (x2L + x2R) / 2, midY - 10);
+      } else {
+        const halfGap = Math.min(62, Math.max(24, 22 + info.split * 1.4));
+        const yPlus  = midY - halfGap * 0.72; // Upper level = j = l + 1/2 (Less bound = Lower E_B)
+        const yMinus = midY + halfGap * 1.05; // Lower level = j = l - 1/2 (More bound = Higher E_B)
+
+        // Dashed connecting lines
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(x1R + 3, midY); ctx.lineTo(x2L - 3, yPlus);
+        ctx.moveTo(x1R + 3, midY); ctx.lineTo(x2L - 3, yMinus);
+        ctx.stroke();
+        ctx.restore();
+
+        // Highlight active bar
+        const isPlus = state.align === 'plus';
+
+        // Upper level: j = l + 1/2
+        if (isPlus) {
+          ctx.fillStyle = 'rgba(43, 91, 132, 0.10)';
+          ctx.beginPath(); ctx.roundRect(x2L - 6, yPlus - 20, (x2R - x2L) + 12, 36, 7); ctx.fill();
+        }
+        ctx.strokeStyle = CSS.blue;
+        ctx.lineWidth = isPlus ? 3.4 : 2.0;
+        ctx.beginPath(); ctx.moveTo(x2L, yPlus); ctx.lineTo(x2R, yPlus); ctx.stroke();
+
+        ctx.fillStyle = CSS.blue;
+        ctx.font = '700 11px "Inter", "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        spectraText(ctx, `${info.lblP}  (j = ${info.jP} · 低 E_B)`, (x2L + x2R) / 2, yPlus - 7);
+        ctx.font = '500 9.2px ui-monospace, monospace';
+        spectraText(ctx, `μ_s 逆著 B_orb · ${info.dP} 態`, (x2L + x2R) / 2, yPlus + 12);
+
+        // Lower level: j = l - 1/2
+        if (!isPlus) {
+          ctx.fillStyle = 'rgba(200, 75, 49, 0.10)';
+          ctx.beginPath(); ctx.roundRect(x2L - 6, yMinus - 20, (x2R - x2L) + 12, 36, 7); ctx.fill();
+        }
+        ctx.strokeStyle = CSS.coral;
+        ctx.lineWidth = !isPlus ? 3.4 : 2.0;
+        ctx.beginPath(); ctx.moveTo(x2L, yMinus); ctx.lineTo(x2R, yMinus); ctx.stroke();
+
+        ctx.fillStyle = CSS.coral;
+        ctx.font = '700 11px "Inter", "Noto Sans TC", sans-serif';
+        spectraText(ctx, `${info.lblM}  (j = ${info.jM} · 高 E_B)`, (x2L + x2R) / 2, yMinus - 7);
+        ctx.font = '500 9.2px ui-monospace, monospace';
+        spectraText(ctx, `μ_s 順著 B_orb · ${info.dM} 態`, (x2L + x2R) / 2, yMinus + 12);
+
+        // ΔE_SO double-headed bracket
+        const bx = x2L - 14;
+        ctx.strokeStyle = CSS.teal;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(bx, yPlus); ctx.lineTo(bx, yMinus);
+        ctx.moveTo(bx - 3, yPlus); ctx.lineTo(bx + 3, yPlus);
+        ctx.moveTo(bx - 3, yMinus); ctx.lineTo(bx + 3, yMinus);
+        ctx.stroke();
+
+        // Bottom Mini XPS Projection Strip (High E_B on Left -> Low E_B on Right)
+        const xpsY = h - 18;
+        const xpsTop = h - 66;
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.0;
+        ctx.beginPath(); ctx.moveTo(padL, xpsY); ctx.lineTo(w - padR, xpsY); ctx.stroke();
+
+        const pLeft = padL + (w - padL - padR) * 0.34;
+        const pRight = padL + (w - padL - padR) * 0.68;
+        const hP = 38;
+        const hM = hP * (info.dM / info.dP);
+
+        // Mini Lorentzian doublet
+        const lor = (x, mu, g, a) => a * (g * g) / ((x - mu) * (x - mu) + g * g);
+        ctx.strokeStyle = CSS.ink;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        for (let i = 0; i <= 140; i++) {
+          const x = padL + (i / 140) * (w - padL - padR);
+          const y = xpsY - (lor(x, pRight, 9, hP) + lor(x, pLeft, 9, hM));
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.font = '600 9.2px "Inter", "Noto Sans TC", sans-serif';
+        ctx.fillStyle = CSS.coral;
+        spectraText(ctx, `${info.lblM} (高 E_B)`, pLeft, xpsY - hM - 4);
+        ctx.fillStyle = CSS.blue;
+        spectraText(ctx, `${info.lblP} (低 E_B)`, pRight, xpsY - hP - 4);
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = '500 9px "Inter", "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'left';
+        spectraText(ctx, '← 高束縛能 E_B (XPS)', padL, xpsY + 12);
+        ctx.textAlign = 'right';
+        spectraText(ctx, '低束縛能 E_B →', w - padR, xpsY + 12);
+      }
+    }
+
+    // =========================================================================
+    // 4. Sync UI & Causal Cards
+    // =========================================================================
+    function syncAll() {
+      const info = computeSplit();
+      const isS = info.l === 0;
+      const isPlus = state.align === 'plus';
+      const elName = ELEM_NAMES[info.Z] ? ` (${ELEM_NAMES[info.Z]})` : '';
+
+      document.getElementById('badgeOrb').textContent = `${info.name} 軌域 (l = ${info.l})`;
+      document.getElementById('valZ').textContent = `Z = ${info.Z}${elName}`;
+      document.getElementById('badgeSplit').textContent = isS ? 'ΔE_SO = 0 eV (不分裂)' : `ΔE_SO = ${info.split.toFixed(2)} eV`;
+
+      // Update spin alignment buttons dynamically for p / d / f
+      const btnP = document.getElementById('btnJPlus');
+      const btnM = document.getElementById('btnJMinus');
+      btnP.disabled = isS;
+      btnM.disabled = isS;
+      if (isS) {
+        btnP.innerHTML = '1s (僅 j = ½)<span>無軌道磁場</span>';
+        btnM.innerHTML = '無反平行態<span>l = 0 不分裂</span>';
+      } else {
+        btnP.innerHTML = `${info.lblP} (j = ${info.jP})<span>S ∥ L · 磁針逆向 → 低 E_B</span>`;
+        btnM.innerHTML = `${info.lblM} (j = ${info.jM})<span>S ∦ L · 磁針順向 → 高 E_B</span>`;
+      }
+
+      // Live Derivation Box
+      const dJ = document.getElementById('dJ');
+      const dB = document.getElementById('dB');
+      const dMu = document.getElementById('dMu');
+      const dU = document.getElementById('dU');
+      const pill = document.getElementById('energyPill');
+
+      if (isS) {
+        dJ.textContent = '0 + ½ = 1/2（唯一）';
+        dB.textContent = '0 (無繞行電流)';
+        dMu.textContent = '任意方向皆同能';
+        dU.textContent = '0 eV (無磁位能差)';
+        pill.className = 'energy-pill gray';
+        pill.innerHTML = '<strong>s 軌域無軌道角動量 (l=0)</strong> → 永遠不會分裂！';
+      } else if (isPlus) {
+        dJ.textContent = `${info.l} + ½ = ${info.jP}`;
+        dB.textContent = '向上 ↑ (∥ L)';
+        dMu.textContent = '向下 ↓ (逆著 B_orb)';
+        dU.textContent = '+ΔU (排斥 · 較高能)';
+        dU.style.color = CSS.blue;
+        pill.className = 'energy-pill blue';
+        pill.innerHTML = `電子束縛較弱 → 較容易擊飛 → <strong>${info.lblP} 位於低 E_B</strong>`;
+      } else {
+        dJ.textContent = `${info.l} − ½ = ${info.jM}`;
+        dB.textContent = '向上 ↑ (∥ L)';
+        dMu.textContent = '向上 ↑ (順著 B_orb)';
+        dU.textContent = '−ΔU (吸引 · 較低能)';
+        dU.style.color = CSS.coral;
+        pill.className = 'energy-pill coral';
+        pill.innerHTML = `電子束縛更緊 → 較難擊飛 → <strong>${info.lblM} 位於高 E_B</strong>`;
+      }
+
+      // Banner
+      if (isS) {
+        floatBanner.className = 'float-banner teal';
+        floatBanner.textContent = '1s 軌域 (l = 0)：球對稱無淨軌道運動 → 原子核不會繞著電子產生磁場 (B_orb = 0) → 永遠單峰不分裂';
+      } else if (state.frame === 'lab') {
+        floatBanner.className = 'float-banner teal';
+        floatBanner.textContent = `實驗室視角：電子繞核產生軌道角動量 L (l=${info.l})。試著切回「電子靜止視角」，馬上就能看見內部磁場 B_orb！`;
+      } else if (isPlus) {
+        floatBanner.className = 'float-banner blue';
+        floatBanner.textContent = `${info.lblP} (j = ${info.l} + ½)：電子帶負電故 μ_s 與 S 反向 → 磁針逆著 B_orb（較不穩、束縛較弱 → 低 E_B）`;
+      } else {
+        floatBanner.className = 'float-banner coral';
+        floatBanner.textContent = `${info.lblM} (j = ${info.l} − ½)：S 向下使 μ_s 向上順著 B_orb → 磁針像指南針般處於最低能態（束縛更緊 → 高 E_B）`;
+      }
+
+      // Causal Card
+      document.getElementById('txtWhyHalf').innerHTML = isS
+        ? `軌道角動量 <strong>l = 0</strong>，加上電子自旋 <strong>s = ½</strong>，只剩下唯一值 <strong>j = ½</strong>（故 1s 不標下標）。`
+        : `軌域角動量為整數 <strong>l = ${info.l}</strong>，電子自旋恆為 <strong>s = ½</strong>；兩向量相加減必得兩個半整數 <strong>j = ${info.l} + ½ = ${info.jP}</strong> 與 <strong>${info.l} − ½ = ${info.jM}</strong>。`;
+
+      document.getElementById('txtWhySplit').innerHTML = isS
+        ? `因為 <strong>l = 0</strong> 沒有淨軌道電流，內部磁場 <strong>B_orb = 0</strong>，電子自旋小磁針朝哪裡能量都相同。`
+        : `在電子視角下，帶正電的原子核 <strong>+${info.Z}e</strong> 繞著電子旋轉，形成電流環與內部磁場 <strong>B_orb</strong>；電子自旋像小磁針 <strong>μ_s</strong>，順場與逆場存在磁位能差 <strong>ΔE = ${info.split.toFixed(2)} eV</strong>。`;
+
+      document.getElementById('txtWhyOrder').innerHTML = isS
+        ? `同理可推：凡是 <strong>l &gt; 0</strong>（p、d、f）都會分裂成兩組半整數能階，且面積比為 (2j+1) 之比。`
+        : `因電子帶<strong>負電</strong>，μ_s 與 S 方向相反：<strong>${info.lblP}</strong>（S∥L）反而讓磁針逆著磁場、能量較高（較鬆散），打飛所需能量較少，因此必定落在 <strong>較低 E_B</strong>！`;
+
+      rebuild3D();
+      drawLadder();
+    }
+
+    // Event Listeners
+    document.getElementById('orbTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.orb-tab'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.orb-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.orb = btn.dataset.orb;
+      state.Z = ORBS[state.orb].defZ;
+      document.getElementById('sliderZ').value = state.Z;
+      syncAll();
+    });
+
+    document.getElementById('frameGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.choice-btn'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.frame = btn.dataset.frame;
+      syncAll();
+    });
+
+    document.getElementById('alignGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.choice-btn'); if (!btn || btn.disabled) return;
+      e.currentTarget.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.align = btn.dataset.align;
+      syncAll();
+    });
+
+    document.getElementById('sliderZ').addEventListener('input', (e) => {
+      state.Z = parseInt(e.target.value, 10);
+      syncAll();
+    });
+
+    const btnPlay = document.getElementById('btnPlay');
+    btnPlay.addEventListener('click', () => {
+      state.playing = !state.playing;
+      btnPlay.textContent = state.playing ? '❚❚ 暫停' : '▶ 播放';
+    });
+
+    const btnLabels = document.getElementById('btnLabels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      overlayLayer.classList.toggle('hidden', !state.showLabels);
+      btnLabels.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btnResetCam').addEventListener('click', () => {
+      camera.position.copy(DEF_CAM_POS);
+      controls.target.copy(DEF_CAM_TGT);
+      controls.update();
+    });
+
+    const acc = document.getElementById('accordion');
+    document.getElementById('accTrigger').addEventListener('click', () => {
+      const open = acc.classList.toggle('open');
+      document.getElementById('accTrigger').setAttribute('aria-expanded', String(open));
+      document.getElementById('accSym').textContent = open ? '−' : '+';
+      document.getElementById('accTitle').textContent = open
+        ? '－ 收合：s / p / d / f 軌域分裂完整對照表與核心物理公式'
+        : '＋ 展開：s / p / d / f 軌域分裂完整對照表與核心物理公式';
+    });
+
+    function handleResize() {
+      const w = Math.max(stageEl.clientWidth, 240);
+      const h = Math.max(stageEl.clientHeight, 300);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      drawLadder();
+    }
+
+    const ro = new ResizeObserver(handleResize);
+    ro.observe(stageEl);
+    ro.observe(ladderCanvas.parentElement);
+
+    // 60fps Main Loop
+    let lastNow = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+
+      if (state.playing) {
+        state.time += dt;
+      }
+
+      // Smoothly flip spin & compass needle when toggling j = l + 1/2 vs j = l - 1/2
+      const targetTilt = (state.align === 'plus' || state.orb === 's') ? 0.0 : Math.PI;
+      state.spinTiltCur += (targetTilt - state.spinTiltCur) * Math.min(1, dt * 8.0);
+      if (spinAssembly) {
+        spinAssembly.rotation.z = state.spinTiltCur;
+      }
+
+      // Orbiting nucleus (electron frame) or electron (lab frame)
+      if (orbiterMesh) {
+        const speed = 1.1 + (ORBS[state.orb].l * 0.25);
+        // Counter-clockwise when viewed from +Y produces +Y magnetic field for positive charge!
+        const ang = state.time * speed;
+        const ox = Math.cos(ang) * orbitRadius;
+        const oz = -Math.sin(ang) * orbitRadius;
+        orbiterMesh.position.set(ox, 0, oz);
+        if (tagOrbiter) tagOrbiter.pos.set(ox, 0.55, oz);
+      }
+
+      // Update S and μ_s tag positions dynamically when flipped in electron frame
+      if (state.frame === 'electron' && state.orb !== 's' && tagS && tagMu) {
+        const isPlus = state.align === 'plus';
+        tagS.pos.set(0.0, isPlus ? 1.42 : -1.35, 0);
+        tagMu.pos.set(0.68, isPlus ? -0.78 : 0.78, 0);
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+      updateProjectedTags();
+    }
+
+    syncAll();
+    handleResize();
+    requestAnimationFrame(() => {
+      handleResize();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>
