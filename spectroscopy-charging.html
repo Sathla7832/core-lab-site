@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XPS 絕緣體荷電效應與中和電子槍｜內層電子光譜技術</title>
+
+  <!-- Three.js 0.160.0 ESM Import Map via jsDelivr -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Nature / Nature Reviews Materials Editorial Design System
+       Paper-white (#F6F7F9), Pure White Cards (#FFFFFF), NPG Muted Palette
+       ZERO dark mode, ZERO neon glow / UnrealBloomPass
+       ========================================================================== */
+    :root {
+      --bg-paper: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-hairline: #E2E6EC;
+      --border-strong: #CBD5E1;
+
+      --ink: #1E293B;
+      --slate: #475569;
+      --muted: #64748B;
+
+      /* Unified NPG Academic Palette */
+      --npg-blue: #2B5B84;      /* Unretarded photoelectrons / True spectrum */
+      --npg-coral: #C84B31;     /* Positive surface charge +q / Retarding E-field */
+      --npg-teal: #1F8A70;      /* Flood Gun low-energy electron cloud / Grounding */
+      --npg-ochre: #D9822B;     /* Incident Al Kα X-ray beam */
+      --npg-plum: #7B4B94;      /* Over-compensation (negative surface potential) */
+      --npg-gray: #94A3B8;      /* Neutral substrate / reference dashed curve */
+
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-math: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .math { font-family: var(--font-math); font-style: italic; font-size: 1.04em; }
+    .math sub, .math sup { font-style: normal; font-size: 0.72em; }
+
+    .page-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       1. Top Minimalist Header & Sample Conductivity Tabs
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .brand .sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .sample-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #F1F4F8;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .sample-tab {
+      background: transparent;
+      color: var(--slate);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .sample-tab:hover { color: var(--ink); }
+    .sample-tab.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(30, 41, 59, 0.10);
+    }
+
+    /* ==========================================================================
+       2. Three-Column Editorial Grid (~27% | ~41% | ~32%)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 27fr) minmax(0, 41fr) minmax(320px, 32fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .col-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.03);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-header h2 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .card-badge {
+      font-size: 0.69rem;
+      font-family: var(--font-mono);
+      color: var(--slate);
+      background: #EFF2F6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* --- Column 1: Flood Gun & Charging Controls --- */
+    .col1-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .ctrl-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .ctrl-head .val {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-size: 0.80rem;
+    }
+
+    /* Prominent Flood Gun Master Toggle Button */
+    .flood-master-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--npg-coral);
+      background: rgba(200, 75, 49, 0.07);
+      color: var(--npg-coral);
+      font-family: var(--font-sans);
+      font-size: 0.80rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.16s ease;
+    }
+    .flood-master-btn:hover { filter: brightness(0.97); }
+    .flood-master-btn.on {
+      border-color: var(--npg-teal);
+      background: var(--npg-teal);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(31, 138, 112, 0.25);
+    }
+
+    .flood-pill {
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--npg-coral);
+    }
+    .flood-master-btn.on .flood-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+
+    .quick-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 6px 4px;
+      font-size: 0.70rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .quick-btn:hover { border-color: var(--border-strong); color: var(--ink); background: #FFFFFF; }
+    .quick-btn.teal { color: var(--npg-teal); border-color: rgba(31, 138, 112, 0.35); background: rgba(31, 138, 112, 0.06); }
+    .quick-btn.blue { color: var(--npg-blue); border-color: rgba(43, 91, 132, 0.35); background: rgba(43, 91, 132, 0.06); }
+    .quick-btn.plum { color: var(--npg-plum); border-color: rgba(123, 75, 148, 0.35); background: rgba(123, 75, 148, 0.06); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #E2E6EC;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--npg-teal);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.25);
+    }
+    input[type="range"].ochre-thumb::-webkit-slider-thumb { background: var(--npg-ochre); }
+    input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .ctrl-hint {
+      font-size: 0.68rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* Live Physics Summary Box */
+    .summary-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.73rem;
+      color: var(--slate);
+    }
+    .sum-row strong {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    .status-pill {
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+    }
+    .status-pill.charged { color: var(--npg-coral); border-color: rgba(200, 75, 49, 0.40); background: rgba(200, 75, 49, 0.08); }
+    .status-pill.neutral { color: var(--npg-teal);  border-color: rgba(31, 138, 112, 0.40); background: rgba(31, 138, 112, 0.08); }
+    .status-pill.over    { color: var(--npg-plum);  border-color: rgba(123, 75, 148, 0.40); background: rgba(123, 75, 148, 0.08); }
+
+    /* --- Column 2: 3D Charging & Flood Gun Viewport --- */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: #FFFFFF;
+      color: var(--slate);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.70rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .btn-mini:hover { color: var(--ink); background: #F8FAFC; }
+    .btn-mini.active { color: var(--ink); border-color: var(--ink); background: #EFF2F6; font-weight: 600; }
+
+    .stage-3d {
+      position: relative;
+      flex: 1;
+      min-height: 465px;
+      width: 100%;
+      background: var(--bg-paper);
+      cursor: grab;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .stage-3d:active { cursor: grabbing; }
+
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.16s ease;
+    }
+    .overlay-layer.hidden { opacity: 0; }
+
+    .float-banner {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      font-size: 0.71rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      text-align: center;
+      width: min(94%, 470px);
+      box-shadow: 0 3px 10px rgba(30, 41, 59, 0.08);
+    }
+    .float-banner.coral { border-color: var(--npg-coral); color: var(--npg-coral); background: rgba(255, 247, 246, 0.97); }
+    .float-banner.teal  { border-color: var(--npg-teal);  color: var(--npg-teal);  background: rgba(242, 252, 250, 0.97); }
+    .float-banner.plum  { border-color: var(--npg-plum);  color: var(--npg-plum);  background: rgba(250, 246, 253, 0.97); }
+
+    .p-tag {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid var(--border-strong);
+      font-size: 0.68rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--ink);
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(30, 41, 59, 0.07);
+      will-change: left, top;
+    }
+    .p-tag.ochre { border-color: rgba(217, 130, 43, 0.50); color: #A6601A; }
+    .p-tag.blue  { border-color: rgba(43, 91, 132, 0.48); color: var(--npg-blue); }
+    .p-tag.teal  { border-color: rgba(31, 138, 112, 0.48); color: var(--npg-teal); }
+    .p-tag.coral { border-color: rgba(200, 75, 49, 0.48); color: var(--npg-coral); }
+    .p-tag.plum  { border-color: rgba(123, 75, 148, 0.48); color: var(--npg-plum); }
+
+    .stage-footer {
+      padding: 9px 14px;
+      border-top: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 4px 11px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      min-width: 68px;
+    }
+    .btn-dark:hover { opacity: 0.9; }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      font-size: 0.70rem;
+      color: var(--slate);
+      align-items: center;
+    }
+
+    .sw {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    /* --- Column 3: Live XPS Spectrum & Causal Card --- */
+    .spec-wrap {
+      width: 100%;
+      height: 365px;
+      padding: 8px 8px 2px;
+      background: #FFFFFF;
+    }
+    .spec-wrap canvas { display: block; width: 100%; height: 100%; }
+
+    .spec-checks {
+      padding: 8px 14px;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 0.73rem;
+      color: var(--slate);
+    }
+
+    .chk-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 500;
+    }
+    .chk-item input { accent-color: var(--npg-blue); width: 14px; height: 14px; cursor: pointer; }
+
+    .causal-card {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+      background: #FFFFFF;
+    }
+
+    .causal-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.73rem;
+      line-height: 1.46;
+      color: var(--slate);
+    }
+    .causal-row strong { color: var(--ink); font-weight: 600; }
+
+    .c-tag { font-size: 0.69rem; font-weight: 700; }
+    .c-tag.cause  { color: var(--npg-coral); }
+    .c-tag.mech   { color: var(--npg-teal); }
+    .c-tag.effect { color: var(--npg-blue); }
+
+    /* ==========================================================================
+       3. Bottom Default-Collapsed Accordion ("+" / "−")
+       ========================================================================== */
+    .accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      text-align: left;
+    }
+    .acc-trigger:hover { background: #FAFBFC; }
+
+    .acc-sym {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .accordion.open .acc-body { display: block; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .f-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--npg-coral);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .f-card h3 { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+    .f-math {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 0.83rem;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    .npg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 740px;
+    }
+    .npg-table th, .npg-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--slate);
+    }
+    .npg-table th {
+      color: var(--ink);
+      font-weight: 600;
+      background: #F8FAFC;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 0.75rem;
+    }
+    .npg-table td strong { color: var(--ink); }
+
+    @media (max-width: 1180px) {
+      .main-grid { grid-template-columns: 290px 1fr; }
+      .col-card:last-child { grid-column: 1 / -1; }
+      .formula-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .stage-3d { min-height: 390px; }
+      .formula-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile fit & expanded accordion for embedded course iframe */
+    .col-card, .f-card { min-width: 0; }
+    .card-header, .header-actions, .btn-group { flex-wrap: wrap; }
+    .accordion > h2 { padding: 14px 18px; font-size: 1rem; color: var(--ink); }
+    .acc-body { display: block !important; padding: 12px 18px 18px; border-top: 1px solid var(--border-hairline); }
+    .f-math { max-width: 100%; overflow-x: auto; }
+    @media (max-width: 820px) {
+      .main-grid, .formula-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+    @media (max-width: 640px) {
+      .page-shell { padding: 10px 10px 20px; }
+      .preset-tabs, .sample-tabs, .metal-tabs { border-radius: 10px; width: 100%; }
+      .preset-tab, .sample-tab, .metal-tab { white-space: normal; text-align: center; flex: 1 1 auto; padding: 6px 10px; font-size: 0.74rem; }
+      .btn-mini { white-space: nowrap; flex-shrink: 0; }
+      .float-banner { font-size: 0.66rem; padding: 4px 8px; top: 6px; }
+    }
+  </style>
+  <script defer src="thermo-katex.min.js"></script>
+  <script defer src="assets/spectroscopy-notation.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. Top Minimalist Header & Sample Conductivity Tabs -->
+    <header class="top-header">
+      <div class="brand">
+        <h1>XPS 絕緣體荷電效應 (Charging) 與中和電子槍 (Flood Gun) 3D 模擬</h1>
+        <div class="sub">表面正電荷 +q 累積 · 珊瑚紅減速電場拉回光電子 · 均勻荷電 vs. 差動荷電展寬 · 低能電子雲中和校正</div>
+      </div>
+
+      <nav class="sample-tabs" id="sampleTabs" aria-label="樣品導電類型切換">
+        <button type="button" class="sample-tab" data-sample="metal">金屬導體 (Au · 接地基準)</button>
+        <button type="button" class="sample-tab active" data-sample="insulator">均勻絕緣體 (SiO₂ / Al₂O₃)</button>
+        <button type="button" class="sample-tab" data-sample="diff">不均勻催化劑 (Pt/Al₂O₃ 差動荷電)</button>
+      </nav>
+    </header>
+
+    <!-- 2. Main 3-Column Editorial Grid -->
+    <main class="main-grid">
+      <!-- COLUMN 1: Flood Gun & Charging Controls -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>① 荷電條件與中和槍調控</h2>
+          <span id="badgeSample" class="card-badge">均勻絕緣體</span>
+        </div>
+
+        <div class="col1-body">
+          <!-- Flood Gun Master Switch -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>低能中和電子槍（Flood Gun）</span>
+            </div>
+            <button type="button" id="btnFlood" class="flood-master-btn">
+              <span id="floodBtnTxt">點擊開啟 Flood Gun 中和電荷</span>
+              <span id="floodPill" class="flood-pill">OFF</span>
+            </button>
+          </div>
+
+          <!-- Flood Gun Current Slider -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>中和電子槍通量（低能 1–5 eV e⁻）</span>
+              <span id="valFlood" class="val">100%</span>
+            </div>
+            <input id="sliderFlood" type="range" min="0" max="150" step="2" value="100" disabled />
+            <div class="quick-grid">
+              <button type="button" id="qUnder" class="quick-btn">不足 (40%)</button>
+              <button type="button" id="qOpt" class="quick-btn teal">剛好中和 (100%)</button>
+              <button type="button" id="qMicroOver" class="quick-btn blue">實務微過中和 (118%)</button>
+              <button type="button" id="qOver" class="quick-btn plum">過強 (145%)</button>
+            </div>
+            <div class="ctrl-hint"><strong>實務心法</strong>：先調到 <strong>FWHM 最窄且對稱</strong>（寧可均勻微過中和 −0.8~−1.5 V 再以 C 1s 平移，絕不中和不足）。</div>
+          </div>
+
+          <!-- X-ray Flux Slider -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>單色 X 光通量（Al Kα 1486.7 eV）</span>
+              <span id="valFlux" class="val">100%</span>
+            </div>
+            <input id="sliderFlux" class="ochre-thumb" type="range" min="30" max="150" step="5" value="100" />
+            <div class="ctrl-hint">X 光越強，每秒逃離絕緣體表面的光電子越多，累積的正電位 <span class="math">+V<sub>s</sub></span> 越高。</div>
+          </div>
+
+          <!-- Live Physics Readout Box -->
+          <div class="summary-box">
+            <div class="sum-row">
+              <span>表面淨電位 <span class="math">V<sub>s</sub></span></span>
+              <strong id="outVs" style="color:var(--npg-coral);">+5.20 V</strong>
+            </div>
+            <div class="sum-row">
+              <span>實測光電子動能 <span class="math">E<sub>K</sub></span></span>
+              <strong id="outEk">1192.5 eV</strong>
+            </div>
+            <div class="sum-row">
+              <span>表觀 C 1s 束縛能 <span class="math">E<sub>B</sub></span></span>
+              <strong id="outEb" style="color:var(--npg-coral);">290.0 eV (+5.2)</strong>
+            </div>
+            <div class="sum-row">
+              <span>光譜峰寬 FWHM / 對稱性</span>
+              <strong id="outFwhm">2.15 eV（偏寬）</strong>
+            </div>
+            <div class="sum-row">
+              <span>微調電流診斷（斜率測試）</span>
+              <strong id="outDiag" style="color:var(--npg-coral);">大幅跳動（不足）</strong>
+            </div>
+            <div id="statusPill" class="status-pill charged">
+              表面累積正電荷 +q → 減速電場拉慢電子 → 往高 E_B 漂移！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: 3D Surface Positive Charges, Retarding E-Field & Flood Gun -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>② 3D 物理機制：表面正電、減速電場與 Flood Gun</h2>
+          <div class="header-actions">
+            <button type="button" id="btnLabels" class="btn-mini active">標註開關</button>
+            <button type="button" id="btnResetCam" class="btn-mini">↺ 重設視角</button>
+          </div>
+        </div>
+
+        <div class="stage-3d" id="stage3d">
+          <div class="overlay-layer" id="overlayLayer">
+            <div id="floatBanner" class="float-banner coral">
+              絕緣體無法從接地補充電子 → 表面累積正電荷 +q 形成珊瑚紅減速電場 → 光電子變慢 (E_K ↓) → 光譜往高 E_B 漂移！
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <button type="button" id="btnPlay" class="btn-dark">❚❚ 暫停</button>
+          <div class="legend-inline">
+            <span><i class="sw" style="background:var(--npg-ochre);"></i>X 光束</span>
+            <span><i class="sw" style="background:var(--npg-blue);"></i>正常光電子</span>
+            <span><i class="sw" style="background:var(--npg-coral);"></i>正電荷 +q / 減速電場</span>
+            <span><i class="sw" style="background:var(--npg-teal);"></i>Flood Gun 中和電子雲</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: Live XPS Spectrum & Causal Card -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>③ 即時 XPS 光譜與 FWHM 調槍診斷曲線</h2>
+          <span id="badgeShift" class="card-badge">ΔE_B = +5.20 eV</span>
+        </div>
+
+        <div class="spec-wrap">
+          <canvas id="specCanvas"></canvas>
+        </div>
+
+        <div class="spec-checks">
+          <label class="chk-item">
+            <input type="checkbox" id="chkRef" checked />
+            <span>顯示真實未荷電參考峰 (284.8 eV)</span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" id="chkC1sCal" />
+            <span>套用軟體 C 1s 平移校正</span>
+          </label>
+        </div>
+
+        <div class="causal-card">
+          <div class="causal-row">
+            <span class="c-tag cause">【因 · 樣品導電性與電流收支】</span>
+            <span id="txtCause">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag mech">【機制 · 減速電場與 Flood Gun 中和】</span>
+            <span id="txtMech">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag effect">【果 · XPS 光譜峰位與峰形變化】</span>
+            <span id="txtEffect">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Bottom Default-Collapsed Accordion ("+" / "−") -->
+    <section class="accordion" id="accordion">
+      <h2>XPS 荷電效應物理公式與四種荷電情境對照表</h2>
+
+      <div class="acc-body">
+        <div class="formula-grid">
+          <article class="f-card" style="border-left-color: var(--npg-coral);">
+            <h3>1. 荷電下的實測光電子動能</h3>
+            <div class="f-math"><span class="math">E<sub>K</sub><sup>meas</sup> = hν − E<sub>B</sub><sup>true</sup> − φ<sub>spec</sub> − eV<sub>s</sub></span></div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-blue);">
+            <h3>2. 換算後的表觀束縛能漂移</h3>
+            <div class="f-math"><span class="math">E<sub>B</sub><sup>meas</sup> = E<sub>B</sub><sup>true</sup> + eV<sub>s</sub></span> &nbsp;（+V<sub>s</sub> → 高 E<sub>B</sub>）</div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-teal);">
+            <h3>3. 表面穩態電流平衡條件</h3>
+            <div class="f-math"><span class="math">I<sub>photo</sub> + I<sub>sec</sub> = I<sub>ground</sub> + I<sub>flood</sub></span></div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-plum);">
+            <h3>4. 差動荷電（不均勻電位展寬）</h3>
+            <div class="f-math"><span class="math">V<sub>s</sub>(x,y)</span> 不均 → 峰形不對稱展寬／假雙峰</div>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="npg-table">
+            <thead>
+              <tr>
+                <th>情境類型</th>
+                <th>表面電位 V<sub>s</sub></th>
+                <th>光譜特徵</th>
+                <th>解決與校正方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--npg-teal);">金屬導體（良好接地）</strong></td>
+                <td class="num">0 V</td>
+                <td>峰位準確（284.8 eV）、峰形尖銳對稱</td>
+                <td>接地電流 <span class="math">I<sub>ground</sub></span> 瞬間補足失去的電子，無需 Flood Gun</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-coral);">均勻絕緣體（未開槍）</strong></td>
+                <td class="num">+3 ~ +10 V</td>
+                <td>全譜整體向<strong>高 E<sub>B</sub> 漂移</strong>，微幅展寬</td>
+                <td>開啟 Flood Gun 中和，並搭配外源碳 C 1s (284.8 eV) 精修</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-coral);">不均勻催化劑（差動荷電）</strong></td>
+                <td class="num">空間分布不均 (+2 ~ +9 V)</td>
+                <td><strong>嚴重不對稱拖尾、展寬，甚至裂出假雙峰</strong></td>
+                <td><strong>無法靠軟體平移校正！</strong>必須開啟雙束低能電子（1–5 eV）與超低能 Ar⁺ 離子（約 5–15 eV）中和槍，由 Ar⁺ 導走多餘負電荷，將整片絕緣表面釘在均勻電位</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-plum);">實務微過中和 vs. 過強</strong></td>
+                <td class="num">−0.8 ~ −1.5 V（均勻鎖定）<br>過強：&lt; −2.0 V</td>
+                <td><strong>微過中和（105–122%）</strong>：FWHM 鎖定在最窄極小值且完全對稱；<br><strong>過強（&gt;130%）</strong>：C 1s 掉到 283 eV 以下</td>
+                <td>現代 XPS 實務心法：<strong>寧可均勻微過中和＋事後 C 1s 內標平移，也不要中和不足</strong>（避免差動荷電無法救回）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. NPG Editorial Palette & Charging Physics State
+    // =========================================================================
+    const HEX = {
+      paper: 0xF6F7F9,
+      blue:  0x2B5B84,
+      coral: 0xC84B31,
+      teal:  0x1F8A70,
+      ochre: 0xD9822B,
+      plum:  0x7B4B94,
+      gray:  0x94A3B8,
+      ink:   0x1E293B
+    };
+
+    const CSS = {
+      blue:  '#2B5B84',
+      coral: '#C84B31',
+      teal:  '#1F8A70',
+      ochre: '#D9822B',
+      plum:  '#7B4B94',
+      gray:  '#94A3B8',
+      ink:   '#1E293B'
+    };
+
+    const HV = 1486.7;
+    const PHI_SPEC = 4.2;
+    const TRUE_EB = 284.8; // C 1s reference
+    const TRUE_EK = HV - TRUE_EB - PHI_SPEC; // 1197.7 eV
+
+    const state = {
+      sample: 'insulator', // 'metal' | 'insulator' | 'diff'
+      floodOn: false,
+      floodLevel: 100,     // 0 .. 150 (%)
+      xrayFlux: 100,       // 30 .. 150 (%)
+      showRef: true,
+      c1sCal: false,
+      showLabels: true,
+      playing: true,
+      time: 0,
+      vsSmooth: 5.20       // Smoothly interpolated surface potential for dramatic Flood Gun snap-back!
+    };
+
+    function computeTargetPhysics() {
+      const fluxFactor = state.xrayFlux / 100.0;
+      let targetVs = 0.0;
+      let diffSpread = 0.0; // Differential charging potential spread (eV)
+
+      if (state.sample === 'metal') {
+        targetVs = 0.0;
+        diffSpread = 0.0;
+      } else {
+        const baseVs = (state.sample === 'diff' ? 5.6 : 5.2) * Math.pow(fluxFactor, 0.78);
+        if (!state.floodOn) {
+          targetVs = baseVs;
+          diffSpread = state.sample === 'diff' ? (3.2 * fluxFactor) : 0.65;
+        } else {
+          // Neutralization: 100% cancels baseVs; >100% creates negative over-compensation potential!
+          const ratio = state.floodLevel / 100.0;
+          if (ratio <= 1.0) {
+            targetVs = baseVs * (1.0 - ratio);
+          } else {
+            targetVs = -(ratio - 1.0) * 4.2; // up to ~ -2.1 V over-compensation
+          }
+          const residual = Math.abs(1.0 - Math.min(1.0, ratio));
+          diffSpread = state.sample === 'diff' ? (0.15 + 3.05 * residual) : (0.10 + 0.55 * residual);
+        }
+      }
+      return { targetVs, diffSpread };
+    }
+
+    // Evaluate surface potential Vs and peak FWHM at any Flood Gun % for the live lab tuning curve
+    function evalTuningPoint(levelPct) {
+      if (state.sample === 'metal') return { vs: 0.0, fwhm: 1.30 };
+      const fluxFactor = state.xrayFlux / 100.0;
+      const baseVs = (state.sample === 'diff' ? 5.6 : 5.2) * Math.pow(fluxFactor, 0.78);
+      const ratio = levelPct / 100.0;
+      const vs = ratio <= 1.0 ? baseVs * (1.0 - ratio) : -(ratio - 1.0) * 4.2;
+      const residual = Math.abs(1.0 - Math.min(1.0, ratio));
+      const diffSpread = state.sample === 'diff' ? (0.15 + 3.05 * residual) : (0.10 + 0.55 * residual);
+      // Notice: between 100% and 122% (uniform mild over-compensation), FWHM stays flat at its minimum ~1.30 eV!
+      const overPenalty = ratio > 1.25 ? (ratio - 1.25) * 0.65 : 0.0;
+      const fwhm = state.sample === 'diff' && diffSpread > 0.35
+        ? (1.30 + diffSpread * 1.15)
+        : (1.30 + Math.max(0, vs) * 0.19 + overPenalty);
+      return { vs, fwhm };
+    }
+
+    function makeCeramic(hex, opacity = 1.0) {
+      return new THREE.MeshPhysicalMaterial({
+        color: hex,
+        roughness: 0.36,
+        metalness: 0.04,
+        clearcoat: 0.14,
+        clearcoatRoughness: 0.35,
+        transparent: opacity < 1,
+        opacity
+      });
+    }
+
+    function applyStudioEnv(renderer, scene) {
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.28;
+        pmrem.dispose();
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 2. COLUMN 2: 3D Surface Positive Charges, Retarding E-Field & Flood Gun
+    // =========================================================================
+    const stageEl = document.getElementById('stage3d');
+    const overlayLayer = document.getElementById('overlayLayer');
+    const floatBanner = document.getElementById('floatBanner');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(HEX.paper);
+
+    const DEF_CAM_POS = new THREE.Vector3(3.6, 3.1, 7.6);
+    const DEF_CAM_TGT = new THREE.Vector3(0.0, 0.85, 0.0);
+
+    const initW = Math.max(stageEl.clientWidth, 240);
+    const initH = Math.max(stageEl.clientHeight, 300);
+
+    const camera = new THREE.PerspectiveCamera(32, initW / initH, 0.1, 80);
+    camera.position.copy(DEF_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(initW, initH);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    stageEl.insertBefore(renderer.domElement, overlayLayer);
+
+    applyStudioEnv(renderer, scene);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.copy(DEF_CAM_TGT);
+    controls.minDistance = 4.5;
+    controls.maxDistance = 15.0;
+
+    scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xDDE4EE, 1.2));
+    const keyL = new THREE.DirectionalLight(0xFFFDF8, 1.25);
+    keyL.position.set(5, 10, 7);
+    scene.add(keyL);
+    const fillL = new THREE.DirectionalLight(0xE8F0FA, 0.55);
+    fillL.position.set(-6, 5, -5);
+    scene.add(fillL);
+
+    // --- Grounded Sample Holder & Sample Block (Top surface at y = 0) ---
+    const holderMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(4.2, 0.30, 2.7),
+      makeCeramic(0x94A3B8)
+    );
+    holderMesh.position.set(0, -0.95, 0);
+    scene.add(holderMesh);
+
+    const sampleMat = makeCeramic(0xE6ECF3);
+    const sampleMesh = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.80, 2.2), sampleMat);
+    sampleMesh.position.set(0, -0.40, 0);
+    scene.add(sampleMesh);
+
+    // Conductive Pt nanoparticle islands (only visible in differential charging mode)
+    const ptIslands = new THREE.Group();
+    const ptMat = makeCeramic(0x475569);
+    ptMat.metalness = 0.35;
+    [[-1.1, 0.06, -0.45], [-0.85, 0.06, 0.42], [-0.45, 0.06, -0.15], [-0.20, 0.06, 0.55]].forEach(p => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.16, 18, 14), ptMat);
+      m.scale.set(1.2, 0.55, 1.2);
+      m.position.set(...p);
+      ptIslands.add(m);
+    });
+    ptIslands.visible = false;
+    scene.add(ptIslands);
+
+    // Grounding electron replenishment dots (visible only for Metal conductor)
+    const gndDots = [];
+    const gDotGeo = new THREE.SphereGeometry(0.055, 12, 10);
+    const gDotMat = makeCeramic(HEX.teal, 0.9);
+    for (let i = 0; i < 6; i++) {
+      const m = new THREE.Mesh(gDotGeo, gDotMat);
+      scene.add(m);
+      gndDots.push({ mesh: m, seed: i / 6, x: -1.25 + (i % 6) * 0.50 });
+    }
+
+    // --- Incident X-ray Beam (Top-Left to Surface) ---
+    const xrayBeam = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.052, 0.052, 3.2, 16),
+      makeCeramic(HEX.ochre, 0.88)
+    );
+    const xStart = new THREE.Vector3(-2.65, 2.25, 0);
+    const xEnd   = new THREE.Vector3(-0.15, 0.0, 0);
+    const xDiff  = new THREE.Vector3().subVectors(xEnd, xStart);
+    xrayBeam.position.copy(xStart).addScaledVector(xDiff, 0.5);
+    xrayBeam.scale.set(1, xDiff.length() / 3.2, 1);
+    xrayBeam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), xDiff.clone().normalize());
+    scene.add(xrayBeam);
+
+    // --- Hemispherical Analyzer Entrance Cone (Top Center) ---
+    const analyzerGrp = new THREE.Group();
+    analyzerGrp.position.set(0, 2.95, 0);
+    const anaBody = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.42, 0.58, 28), makeCeramic(0x94A3B8));
+    const anaRim  = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 12, 28), makeCeramic(HEX.blue));
+    anaRim.rotation.x = Math.PI / 2;
+    anaRim.position.y = -0.29;
+    analyzerGrp.add(anaBody, anaRim);
+    scene.add(analyzerGrp);
+
+    // --- Flood Gun Nozzle (Top-Right aimed at Surface) ---
+    const gunGrp = new THREE.Group();
+    const gunPos = new THREE.Vector3(2.45, 2.15, 0.15);
+    gunGrp.position.copy(gunPos);
+    const gunBody = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 0.72, 20), makeCeramic(0x64748B));
+    const gunTipMat = makeCeramic(HEX.gray);
+    const gunTip = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.24, 18), gunTipMat);
+    gunTip.position.y = -0.46;
+    gunTip.rotation.x = Math.PI;
+    gunGrp.add(gunBody, gunTip);
+    const gunDir = new THREE.Vector3().subVectors(new THREE.Vector3(0, 0, 0), gunPos).normalize();
+    gunGrp.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), gunDir);
+    scene.add(gunGrp);
+
+    // --- Surface Positive Charges (+q) Coral Spheres & 3D Retarding E-Field Layer ---
+    const posCharges = [];
+    const chargeCoords = [
+      [-1.3, 0.08, -0.7], [-0.45, 0.08, -0.7], [0.45, 0.08, -0.7], [1.3, 0.08, -0.7],
+      [-1.3, 0.08,  0.0], [-0.45, 0.08,  0.0], [0.45, 0.08,  0.0], [1.3, 0.08,  0.0],
+      [-1.3, 0.08,  0.7], [-0.45, 0.08,  0.7], [0.45, 0.08,  0.7], [1.3, 0.08,  0.7]
+    ];
+    const qGeo = new THREE.SphereGeometry(0.095, 16, 12);
+    chargeCoords.forEach((pt, idx) => {
+      const mat = makeCeramic(HEX.coral, 0.9);
+      const mesh = new THREE.Mesh(qGeo, mat);
+      mesh.position.set(...pt);
+      scene.add(mesh);
+      posCharges.push({ mesh, mat, baseX: pt[0], idx });
+    });
+
+    // Translucent 3D Retarding Electric Field Slab hovering above surface
+    const eFieldMat = new THREE.MeshPhysicalMaterial({
+      color: HEX.coral,
+      roughness: 0.25,
+      transparent: true,
+      opacity: 0.22,
+      depthWrite: false
+    });
+    const eFieldSlab = new THREE.Mesh(new THREE.BoxGeometry(3.45, 0.85, 2.15), eFieldMat);
+    eFieldSlab.position.set(0, 0.48, 0);
+    scene.add(eFieldSlab);
+
+    // Downward Pull-Back Force Arrows inside E-Field Layer
+    const pullArrows = [];
+    function createPullArrow() {
+      const grp = new THREE.Group();
+      const mat = makeCeramic(HEX.coral, 0.82);
+      const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.42, 10), mat);
+      const hd = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.14, 14), mat);
+      hd.rotation.x = Math.PI;
+      hd.position.y = -0.26;
+      grp.add(sh, hd);
+      return { grp, mat };
+    }
+    [[-1.05, 0.56, 0.55], [0, 0.56, 0.65], [1.05, 0.56, 0.55], [-0.65, 0.56, -0.55], [0.65, 0.56, -0.55]].forEach(p => {
+      const a = createPullArrow();
+      a.grp.position.set(...p);
+      scene.add(a.grp);
+      pullArrows.push(a);
+    });
+
+    // --- Photoelectron Pool (Flying upward toward Analyzer, slowed down by +V_s!) ---
+    const photoElecs = [];
+    const eGeo = new THREE.SphereGeometry(0.082, 16, 12);
+    for (let i = 0; i < 14; i++) {
+      const mat = makeCeramic(HEX.blue, 0.95);
+      const mesh = new THREE.Mesh(eGeo, mat);
+      scene.add(mesh);
+      photoElecs.push({
+        mesh, mat,
+        seed: i / 14,
+        x0: ((i % 5) - 2) * 0.48,
+        z0: (Math.floor(i / 5) - 1) * 0.42,
+        isLowSec: i % 4 === 0 // Low-energy secondary electrons get pulled right back when Vs is high!
+      });
+    }
+
+    // --- Flood Gun Low-Energy Electron Cloud Pool (Showering from Nozzle onto Surface) ---
+    const floodDrops = [];
+    const fGeo = new THREE.SphereGeometry(0.068, 14, 10);
+    for (let i = 0; i < 18; i++) {
+      const mat = makeCeramic(HEX.teal, 0.88);
+      const mesh = new THREE.Mesh(fGeo, mat);
+      scene.add(mesh);
+      const ang = (i / 18) * Math.PI * 2;
+      const rad = 0.25 + (i % 4) * 0.36;
+      floodDrops.push({
+        mesh, mat,
+        seed: i / 18,
+        target: new THREE.Vector3(Math.cos(ang) * rad, 0.08, Math.sin(ang) * rad * 0.72)
+      });
+    }
+
+    // --- 2D Projected Labels ---
+    const projTags = [];
+    function createTag(text, cls = '') {
+      const el = document.createElement('div');
+      el.className = `p-tag ${cls}`;
+      el.textContent = text;
+      overlayLayer.appendChild(el);
+      const obj = { el, pos: new THREE.Vector3(), visible: true };
+      projTags.push(obj);
+      return obj;
+    }
+
+    const tagXray  = createTag('入射 X 光 (Al Kα)', 'ochre');
+    const tagAna   = createTag('半球能量分析儀 (測 E_K)', 'blue');
+    const tagField = createTag('珊瑚紅減速電場 (+V_s 拉慢電子)', 'coral');
+    const tagGun   = createTag('Flood Gun 中和電子槍 (OFF)', 'teal');
+    const tagSub   = createTag('絕緣樣品（接地斷路）', 'coral');
+
+    tagXray.pos.set(-1.95, 1.55, 0.2);
+    tagAna.pos.set(0.0, 3.38, 0.0);
+    tagGun.pos.set(2.45, 2.65, 0.15);
+    tagSub.pos.set(0.0, -1.05, 0.85);
+
+    function update3DFrame(dt, phys) {
+      // Smoothly interpolate surface potential V_s for gratifying snap-back when toggling Flood Gun!
+      state.vsSmooth += (phys.targetVs - state.vsSmooth) * Math.min(1, dt * 7.0);
+      const vs = state.vsSmooth;
+
+      // Sample material appearance & Pt islands
+      ptIslands.visible = state.sample === 'diff';
+      if (state.sample === 'metal') {
+        sampleMat.color.setHex(0xC69A3B);
+        sampleMat.metalness = 0.45;
+      } else {
+        sampleMat.color.setHex(0xE6ECF3);
+        sampleMat.metalness = 0.04;
+      }
+
+      // Grounding supply dots (Metal only)
+      gndDots.forEach(gd => {
+        gd.mesh.visible = state.sample === 'metal';
+        if (!gd.mesh.visible) return;
+        const u = (state.time * 0.8 + gd.seed) % 1.0;
+        gd.mesh.position.set(gd.x, -0.82 + u * 0.84, 1.12);
+      });
+
+      // Surface charges (+q coral OR negative -q plum when over-compensated)
+      const absVs = Math.abs(vs);
+      const isOver = vs < -0.15;
+      const chargeHex = isOver ? HEX.plum : HEX.coral;
+      const intensity = Math.min(1.0, absVs / 5.5);
+
+      posCharges.forEach((pc, idx) => {
+        const show = absVs > 0.18;
+        pc.mesh.visible = show;
+        if (!show) return;
+        pc.mat.color.setHex(chargeHex);
+        // Differential charging creates non-uniform spatial charge clusters (stronger on right/insulating regions)
+        const diffMod = state.sample === 'diff' ? (0.45 + 0.75 * ((pc.baseX + 1.4) / 2.8)) : 1.0;
+        const sc = Math.max(0.25, intensity * diffMod * (0.92 + 0.12 * Math.sin(state.time * 4 + idx)));
+        pc.mesh.scale.setScalar(sc);
+      });
+
+      // 3D Retarding / Accelerating E-field layer & Force Arrows
+      eFieldSlab.visible = absVs > 0.20;
+      if (eFieldSlab.visible) {
+        eFieldMat.color.setHex(chargeHex);
+        eFieldMat.opacity = Math.min(0.28, 0.05 + intensity * 0.22);
+        eFieldSlab.scale.set(1, 0.55 + intensity * 0.65, 1);
+        eFieldSlab.position.y = (0.55 + intensity * 0.65) * 0.42;
+      }
+
+      pullArrows.forEach(a => {
+        a.grp.visible = absVs > 0.35;
+        if (!a.grp.visible) return;
+        a.mat.color.setHex(chargeHex);
+        // Point downward (pulling electrons back) for +Vs, upward (pushing away) for -Vs over-compensation
+        a.grp.rotation.x = isOver ? Math.PI : 0;
+        const bob = Math.sin(state.time * 3.5) * 0.06;
+        a.grp.position.y = 0.52 + bob;
+        a.grp.scale.setScalar(0.65 + intensity * 0.55);
+      });
+
+      // Photoelectron motion: slowed down & pulled back when passing through positive +Vs retarding field!
+      const speedFactor = Math.max(0.28, 1.0 - (vs / 9.5));
+      photoElecs.forEach(pe => {
+        const u = (state.time * 0.52 * speedFactor + pe.seed) % 1.0;
+        const targetX = pe.x0 * (1 - u * 0.65);
+        const targetZ = pe.z0 * (1 - u * 0.65);
+
+        if (pe.isLowSec && vs > 2.0) {
+          // Secondary low-energy electron arcs up into the coral field and gets pulled RIGHT BACK to surface!
+          const arcY = Math.sin(u * Math.PI) * Math.max(0.45, 1.15 - intensity * 0.5);
+          pe.mesh.position.set(pe.x0 + u * 0.35, 0.06 + arcY, pe.z0);
+          pe.mat.color.setHex(HEX.coral);
+        } else {
+          // Core photoelectron reaches analyzer, slowing down & turning reddish in retarding field
+          const y = 0.08 + u * 2.65;
+          pe.mesh.position.set(targetX, y, targetZ);
+          if (vs > 0.5 && y < 1.25) pe.mat.color.setHex(HEX.coral);
+          else if (isOver) pe.mat.color.setHex(HEX.plum);
+          else pe.mat.color.setHex(HEX.blue);
+        }
+        pe.mesh.scale.setScalar(u > 0.88 ? Math.max(0.05, 1 - (u - 0.88) / 0.12) : 1.0);
+      });
+
+      // Flood Gun low-energy electron cloud shower
+      gunTipMat.color.setHex(state.floodOn ? HEX.teal : HEX.gray);
+      const gunEmitStart = new THREE.Vector3(2.12, 1.85, 0.12);
+      const activeFloodRatio = state.floodOn ? (state.floodLevel / 100.0) : 0;
+
+      floodDrops.forEach((fd, idx) => {
+        const show = state.floodOn && (idx / floodDrops.length) < Math.min(1, activeFloodRatio * 0.85 + 0.15);
+        fd.mesh.visible = show;
+        if (!show) return;
+        const u = (state.time * 0.68 + fd.seed) % 1.0;
+        fd.mesh.position.lerpVectors(gunEmitStart, fd.target, u);
+        // Add soft cloud spreading arc
+        fd.mesh.position.y += Math.sin(u * Math.PI) * 0.18;
+        fd.mesh.scale.setScalar(0.75 + 0.35 * Math.sin(u * Math.PI));
+      });
+
+      // Dynamic Tags
+      tagField.visible = absVs > 0.35;
+      tagField.pos.set(-0.95, 0.78, 0.85);
+      tagField.el.className = `p-tag ${isOver ? 'plum' : 'coral'}`;
+      tagField.el.textContent = isOver
+        ? `過中和負電場 (${vs.toFixed(1)} V · 加速電子)`
+        : `珊瑚紅減速電場 (+${vs.toFixed(1)} V · 拉慢電子)`;
+
+      tagGun.el.textContent = state.floodOn
+        ? `Flood Gun 中和槍 (ON · ${state.floodLevel}%)`
+        : 'Flood Gun 中和槍 (OFF)';
+      tagGun.el.className = `p-tag ${state.floodOn ? 'teal' : 'coral'}`;
+
+      tagSub.el.textContent = state.sample === 'metal'
+        ? '金屬導體（接地電流即時補充 e⁻）'
+        : (state.sample === 'diff' ? 'Pt/Al₂O₃（局部電位不均 → 差動荷電）' : '絕緣體（接地斷路 → 表面累積 +q）');
+      tagSub.el.className = `p-tag ${state.sample === 'metal' ? 'teal' : 'coral'}`;
+    }
+
+    const projV = new THREE.Vector3();
+    function updateProjectedTags() {
+      if (!state.showLabels) return;
+      const w = stageEl.clientWidth, h = stageEl.clientHeight;
+      for (let i = 0; i < projTags.length; i++) {
+        const t = projTags[i];
+        if (!t.visible) { t.el.style.display = 'none'; continue; }
+        projV.copy(t.pos).project(camera);
+        if (projV.z > 1) { t.el.style.display = 'none'; continue; }
+        t.el.style.display = 'block';
+        t.el.style.left = `${((projV.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+        t.el.style.top  = `${((-projV.y * 0.5 + 0.5) * h).toFixed(1)}px`;
+      }
+    }
+
+    // =========================================================================
+    // 3. COLUMN 3: High-DPI 2D Live XPS Spectrum + Lab Flood Gun Tuning Curve
+    // =========================================================================
+    const specCanvas = document.getElementById('specCanvas');
+    const gauss = (x, mu, sig, amp) => amp * Math.exp(-0.5 * Math.pow((x - mu) / sig, 2));
+
+    function drawSpectrum(phys) {
+      const rect = specCanvas.parentElement.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(rect.width - 16), h = Math.floor(rect.height - 10);
+      if (specCanvas.width !== Math.floor(w * dpr) || specCanvas.height !== Math.floor(h * dpr)) {
+        specCanvas.width = Math.floor(w * dpr);
+        specCanvas.height = Math.floor(h * dpr);
+      }
+      const ctx = specCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 38, padR = 34;
+      const plotW = w - padL - padR;
+      const topH = Math.floor(h * 0.60);
+
+      // TOP PANEL (60%): Live XPS C 1s Spectrum with Live FWHM Caliper
+      const padT = 20, padB = 30;
+      const plotH = topH - padT - padB;
+      const minE = 280, maxE = 298;
+      const eToX = (e) => padL + ((maxE - e) / (maxE - minE)) * plotW;
+
+      const vs = state.vsSmooth;
+      const calShift = state.c1sCal ? -vs : 0.0;
+      const peakCenter = TRUE_EB + vs + calShift;
+
+      const isOverStrong = vs < -1.55;
+      const isMicroOver = vs <= -0.25 && vs >= -1.55;
+      const isOptimal = Math.abs(vs) < 0.25;
+      const activeColor = isOptimal ? CSS.teal : (isMicroOver ? CSS.blue : (isOverStrong ? CSS.plum : CSS.coral));
+      const activeFill  = isOptimal ? 'rgba(31,138,112,0.18)' : (isMicroOver ? 'rgba(43,91,132,0.18)' : (isOverStrong ? 'rgba(123,75,148,0.18)' : 'rgba(200,75,49,0.20)'));
+
+      const evalTrue = (e) => gauss(e, TRUE_EB, 0.55, 0.88);
+      const evalMeas = (e) => {
+        if (state.sample === 'diff' && phys.diffSpread > 0.35) {
+          const sp = phys.diffSpread;
+          const sig1 = 0.62 + sp * 0.22;
+          const sig2 = 0.78 + sp * 0.28;
+          return gauss(e, peakCenter - sp * 0.42, sig1, 0.48) + gauss(e, peakCenter + sp * 0.45, sig2, 0.56);
+        }
+        const sig = 0.55 + Math.max(0, vs) * 0.085 + (vs < -1.5 ? (-1.5 - vs) * 0.08 : 0);
+        const amp = 0.88 * (0.55 / sig) * 0.85 + 0.15;
+        return gauss(e, peakCenter, sig, Math.min(0.92, amp));
+      };
+
+      ctx.strokeStyle = '#F1F4F8';
+      ctx.lineWidth = 1;
+      [296, 292, 288, 284].forEach(ev => {
+        const x = eToX(ev);
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+      });
+
+      if (state.showRef) {
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = CSS.gray;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const e = maxE - (i / 180) * (maxE - minE);
+          const y = padT + plotH - Math.min(1.02, 0.02 + evalTrue(e)) * (plotH * 0.86);
+          if (i === 0) ctx.moveTo(eToX(e), y); else ctx.lineTo(eToX(e), y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = '600 8.8px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('284.8', eToX(TRUE_EB), padT + 9);
+      }
+
+      let maxVal = 0;
+      const samples = [];
+      ctx.fillStyle = activeFill;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT + plotH);
+      for (let i = 0; i <= 220; i++) {
+        const e = maxE - (i / 220) * (maxE - minE);
+        const v = evalMeas(e);
+        if (v > maxVal) maxVal = v;
+        samples.push({ e, v });
+        ctx.lineTo(eToX(e), padT + plotH - Math.min(1.02, 0.02 + v) * (plotH * 0.86));
+      }
+      ctx.lineTo(padL + plotW, padT + plotH);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = activeColor;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      samples.forEach((s, i) => {
+        const y = padT + plotH - Math.min(1.02, 0.02 + s.v) * (plotH * 0.86);
+        if (i === 0) ctx.moveTo(eToX(s.e), y); else ctx.lineTo(eToX(s.e), y);
+      });
+      ctx.stroke();
+
+      // Live FWHM Horizontal Caliper at Half-Maximum
+      const halfMax = maxVal * 0.5;
+      let leftE = null, rightE = null;
+      for (let i = 0; i < samples.length; i++) {
+        if (samples[i].v >= halfMax) {
+          if (leftE === null) leftE = samples[i].e;
+          rightE = samples[i].e;
+        }
+      }
+      if (leftE !== null && rightE !== null && leftE > rightE) {
+        const fwhmVal = leftE - rightE;
+        const fxL = eToX(leftE), fxR = eToX(rightE);
+        const fy = padT + plotH - (0.02 + halfMax) * (plotH * 0.86);
+        ctx.strokeStyle = CSS.ink;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(fxL, fy); ctx.lineTo(fxR, fy);
+        ctx.moveTo(fxL, fy - 3); ctx.lineTo(fxL, fy + 3);
+        ctx.moveTo(fxR, fy - 3); ctx.lineTo(fxR, fy + 3);
+        ctx.stroke();
+
+        ctx.fillStyle = CSS.ink;
+        ctx.font = '700 8.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`FWHM ${fwhmVal.toFixed(2)}`, (fxL + fxR) / 2, fy - 5);
+      }
+
+      if (state.c1sCal && state.sample === 'diff' && phys.diffSpread > 0.5) {
+        ctx.fillStyle = CSS.coral;
+        ctx.font = '700 9px "Inter", "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('⚠ 軟體平移救不了差動展寬！', padL + plotW * 0.45, padT + 14);
+      }
+
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(padL + plotW, padT + plotH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '500 9px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      [296, 292, 288, 284, 280].forEach(ev => {
+        ctx.fillText(`${ev}`, eToX(ev), padT + plotH + 11);
+      });
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '600 9.2px "Inter", "Noto Sans TC", sans-serif';
+      ctx.fillText('束縛能 Binding Energy (eV，高能在左)', padL + plotW / 2, padT + plotH + 23);
+
+      // BOTTOM PANEL (40%): Lab Flood Gun Tuning Curve (FWHM & E_B vs. Current %)
+      const bPadT = topH + 14, bPadB = 26;
+      const bPlotH = h - bPadT - bPadB;
+      const pToX = (pct) => padL + (pct / 150) * plotW;
+      const fwhmToY = (fv) => bPadT + bPlotH - (Math.min(5.2, Math.max(1.0, fv)) - 1.0) / 4.2 * bPlotH;
+      const ebToY   = (ev) => bPadT + bPlotH - (Math.min(293, Math.max(281, ev)) - 281) / 12.0 * bPlotH;
+
+      const xOptL = pToX(95), xOptR = pToX(122);
+      ctx.fillStyle = 'rgba(31, 138, 112, 0.12)';
+      ctx.fillRect(xOptL, bPadT, xOptR - xOptL, bPlotH);
+
+      const y283 = ebToY(283.0);
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = 'rgba(123, 75, 148, 0.55)';
+      ctx.beginPath(); ctx.moveTo(padL, y283); ctx.lineTo(padL + plotW, y283); ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = CSS.coral;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i <= 75; i++) {
+        const pct = i * 2;
+        const pt = evalTuningPoint(pct);
+        const x = pToX(pct), y = fwhmToY(pt.fwhm);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = CSS.blue;
+      ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      for (let i = 0; i <= 75; i++) {
+        const pct = i * 2;
+        const pt = evalTuningPoint(pct);
+        const x = pToX(pct), y = ebToY(TRUE_EB + pt.vs);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      const curPct = state.floodOn ? state.floodLevel : 0;
+      const curPt = evalTuningPoint(curPct);
+      const curX = pToX(curPct);
+      ctx.save();
+      ctx.setLineDash([2, 2]);
+      ctx.strokeStyle = CSS.ink;
+      ctx.lineWidth = 1.0;
+      ctx.beginPath(); ctx.moveTo(curX, bPadT); ctx.lineTo(curX, bPadT + bPlotH); ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = CSS.coral;
+      ctx.beginPath(); ctx.arc(curX, fwhmToY(curPt.fwhm), 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = CSS.blue;
+      ctx.beginPath(); ctx.arc(curX, ebToY(TRUE_EB + curPt.vs), 3.8, 0, Math.PI * 2); ctx.fill();
+
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(padL, bPadT); ctx.lineTo(padL, bPadT + bPlotH); ctx.lineTo(padL + plotW, bPadT + bPlotH);
+      ctx.moveTo(padL + plotW, bPadT); ctx.lineTo(padL + plotW, bPadT + bPlotH);
+      ctx.stroke();
+
+      ctx.font = '600 8.5px "Inter", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = CSS.coral; ctx.fillText('— FWHM (最窄即收斂)', padL + 4, bPadT - 3);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = CSS.blue;  ctx.fillText('— E_B 峰位', padL + plotW - 4, bPadT - 3);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = CSS.teal;  ctx.fillText('最佳平台', (xOptL + xOptR) / 2, bPadT + 10);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 8.5px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      [0, 50, 100, 150].forEach(pv => {
+        ctx.fillText(`${pv}%`, pToX(pv), bPadT + bPlotH + 10);
+      });
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '600 9px "Inter", "Noto Sans TC", sans-serif';
+      ctx.fillText('Flood Gun 電流 (%) — 實務調槍診斷曲線', padL + plotW / 2, bPadT + bPlotH + 21);
+
+      ctx.font = '500 8px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = CSS.coral;
+      ctx.fillText('5eV', padL - 3, bPadT + 6);
+      ctx.fillText('1.3', padL - 3, bPadT + bPlotH);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = CSS.blue;
+      ctx.fillText('293', padL + plotW + 3, bPadT + 6);
+      ctx.fillText('283', padL + plotW + 3, y283 + 3);
+    }
+
+    // =========================================================================
+    // 4. Sync UI, Causal Cards & Event Listeners
+    // =========================================================================
+    let curPhys = computeTargetPhysics();
+
+    function syncUI() {
+      curPhys = computeTargetPhysics();
+      const vs = curPhys.targetVs;
+      const isOver = vs < -0.15;
+      const isNeutral = Math.abs(vs) <= 0.25;
+
+      const sampleNames = { metal: '金屬導體 (接地)', insulator: '均勻絕緣體', diff: 'Pt/Al₂O₃ 差動荷電' };
+      document.getElementById('badgeSample').textContent = sampleNames[state.sample];
+      document.getElementById('valFlood').textContent = state.floodOn ? `${state.floodLevel}%` : '關閉';
+      document.getElementById('valFlux').textContent = `${state.xrayFlux}%`;
+
+      // Flood Gun button styling
+      const btnFlood = document.getElementById('btnFlood');
+      btnFlood.classList.toggle('on', state.floodOn);
+      document.getElementById('floodBtnTxt').textContent = state.floodOn ? 'Flood Gun 運作中（點擊關閉）' : '點擊開啟 Flood Gun 中和電荷';
+      document.getElementById('floodPill').textContent = state.floodOn ? 'ON' : 'OFF';
+      document.getElementById('sliderFlood').disabled = !state.floodOn || state.sample === 'metal';
+
+      // Readouts
+      const curPct = state.floodOn ? state.floodLevel : 0;
+      const tunPt = evalTuningPoint(curPct);
+      const measEk = TRUE_EK - vs;
+      const measEb = TRUE_EB + vs;
+      const fwhm = tunPt.fwhm;
+      const isMicroOver = vs <= -0.25 && vs >= -1.55;
+      const isOverStrong = vs < -1.55;
+
+      const outVs = document.getElementById('outVs');
+      outVs.textContent = `${vs > 0 ? '+' : ''}${vs.toFixed(2)} V`;
+      outVs.style.color = isNeutral ? CSS.teal : (isMicroOver ? CSS.blue : (isOverStrong ? CSS.plum : CSS.coral));
+
+      document.getElementById('outEk').textContent = `${measEk.toFixed(1)} eV`;
+      const outEb = document.getElementById('outEb');
+      outEb.textContent = `${measEb.toFixed(1)} eV (${vs >= 0 ? '+' : ''}${vs.toFixed(1)})`;
+      outEb.style.color = isNeutral ? CSS.teal : (isMicroOver ? CSS.blue : (isOverStrong ? CSS.plum : CSS.coral));
+
+      const symTag = fwhm <= 1.38 ? '最窄·對稱 ✓' : (state.sample === 'diff' ? '扭曲雙峰 ✕' : '偏寬拖尾');
+      document.getElementById('outFwhm').textContent = `${fwhm.toFixed(2)} eV（${symTag}）`;
+
+      const outDiag = document.getElementById('outDiag');
+      if (state.sample === 'metal') {
+        outDiag.textContent = '接地基準（無需開槍）';
+        outDiag.style.color = CSS.teal;
+      } else if (isNeutral) {
+        outDiag.textContent = '進入穩定平台 ✓（最窄）';
+        outDiag.style.color = CSS.teal;
+      } else if (isMicroOver) {
+        outDiag.textContent = '均勻微過中和 ✓（最窄·可平移）';
+        outDiag.style.color = CSS.blue;
+      } else if (isOverStrong) {
+        outDiag.textContent = '過強！C 1s < 283 eV 警戒';
+        outDiag.style.color = CSS.plum;
+      } else {
+        outDiag.textContent = '電流微調即大幅跳動（不足）';
+        outDiag.style.color = CSS.coral;
+      }
+      document.getElementById('badgeShift').textContent = `ΔE_B = ${vs >= 0 ? '+' : ''}${vs.toFixed(2)} eV`;
+
+      // Status Pill & Floating Banner
+      const sp = document.getElementById('statusPill');
+      if (state.sample === 'metal') {
+        sp.className = 'status-pill neutral';
+        sp.textContent = '金屬良好接地：電子即時由底座補充 → 零荷電位移！';
+        floatBanner.className = 'float-banner teal';
+        floatBanner.textContent = '金屬導體 (Au) 基準：樣品與底座良好接地，失去的光電子瞬間由地線補足，表面電位恆為 0 V';
+      } else if (isNeutral) {
+        sp.className = 'status-pill neutral';
+        sp.textContent = '★ 剛好中和！FWHM 收斂至最窄對稱 (1.30 eV)、峰位進入平台';
+        floatBanner.className = 'float-banner teal';
+        floatBanner.textContent = '★ Flood Gun 剛好中和：表面電位歸零，右下調校曲線落於 FWHM 最窄的綠色穩定平台！';
+      } else if (isMicroOver) {
+        sp.className = 'status-pill neutral';
+        sp.textContent = `★ 實務最佳區 (${vs.toFixed(1)} V)：FWHM 最窄對稱！勾選「C 1s 平移」即完美校正`;
+        floatBanner.className = 'float-banner teal';
+        floatBanner.textContent = `現代 XPS 實務心法（均勻微過中和 ${vs.toFixed(1)} V）：峰寬已收斂到最窄對稱，勾選右側 C 1s 平移對齊內標即可校回（實務上外源碳受表面功函數影響仍有約 ±0.5 eV 不確定度，建議搭配晶格內標峰交叉核對）`;
+      } else if (isOverStrong) {
+        sp.className = 'status-pill over';
+        sp.textContent = `過強過中和 (V_s = ${vs.toFixed(1)} V)：C 1s 跌破 283 eV 警戒線！`;
+        floatBanner.className = 'float-banner plum';
+        floatBanner.textContent = `Flood Gun 過強 (${state.floodLevel}%)：表面負電位過高使 C 1s 掉到 ${measEb.toFixed(1)} eV (< 283 eV)，請調降電流`;
+      } else {
+        sp.className = 'status-pill charged';
+        sp.textContent = state.sample === 'diff'
+          ? `差動荷電 (V_s ≈ +${vs.toFixed(1)} V)：不對稱展寬與假雙峰！`
+          : `表面正電 (+${vs.toFixed(1)} V) → 珊瑚紅減速場拉慢電子 → 高 E_B 漂移`;
+        floatBanner.className = 'float-banner coral';
+        floatBanner.textContent = state.sample === 'diff'
+          ? '差動荷電 (Pt/Al₂O₃)：導電奈米粒子與絕緣載體電位不同 → 峰形嚴重扭曲成假雙峰，必須開啟 Flood Gun！'
+          : `絕緣體荷電 (+${vs.toFixed(1)} V)：表面累積 +q 形成珊瑚紅減速電場，把逃逸電子往回拉變慢 → 光譜往高 E_B 漂移`;
+      }
+
+      // Causal Card
+      document.getElementById('txtCause').innerHTML = state.sample === 'metal'
+        ? `<strong>金屬導體</strong>具有高導電性並與儀器共同接地，光電子飛出後立即由接地迴路補足。`
+        : (state.sample === 'diff'
+          ? `<strong>Pt/Al₂O₃ 催化劑</strong>同時含導電金屬與絕緣氧化物載體，各區域失去電子後的補充速率極不均勻。`
+          : `<strong>絕緣體 (SiO₂ / Al₂O₃)</strong> 無法透過底座接地補充流失的光電子，表面持續累積正電荷 <strong>+q</strong>。`);
+
+      document.getElementById('txtMech').innerHTML = state.sample === 'metal'
+        ? `表面電位維持 <strong>V_s = 0 V</strong>，真空區無額外減速電場，光電子以真實動能 1197.7 eV 抵達分析儀。`
+        : (state.floodOn
+          ? `開啟 <strong>Flood Gun (${state.floodLevel}%)</strong> 灑出 1–5 eV 低能電子雲覆蓋表面，將表面電位拉回至 <strong>${vs >= 0 ? '+' : ''}${vs.toFixed(2)} V</strong>。`
+          : `表面正電位 <strong>+${vs.toFixed(2)} V</strong> 在 3D 空間形成珊瑚紅減速電場，把後續飛出的光電子往回拉，使其動能減少 <strong>${vs.toFixed(1)} eV</strong>。`);
+
+      document.getElementById('txtEffect').innerHTML = state.sample === 'diff' && !isNeutral
+        ? `不僅整體向高 E_B 漂移，更因電位不均造成<strong>不對稱展寬與假雙峰</strong>（勾選上方「軟體 C 1s 平移校正」可驗證：單純平移救不了峰形！）。`
+        : (isNeutral
+          ? `光譜精準回到真實束縛能 <strong>284.8 eV</strong>，峰寬收斂至尖銳對稱的 <strong>1.30 eV</strong>。`
+          : `因分析儀仍以固定 hν 換算 E_B = hν − E_K − φ，變慢的電子被誤判為<strong>高束縛能 (${measEb.toFixed(1)} eV)</strong>！`);
+    }
+
+    // Event Listeners
+    document.getElementById('sampleTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.sample-tab'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.sample-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.sample = btn.dataset.sample;
+      syncUI();
+    });
+
+    document.getElementById('btnFlood').addEventListener('click', () => {
+      state.floodOn = !state.floodOn;
+      syncUI();
+    });
+
+    const sliderFlood = document.getElementById('sliderFlood');
+    sliderFlood.addEventListener('input', (e) => {
+      state.floodLevel = parseInt(e.target.value, 10);
+      syncUI();
+    });
+
+    document.getElementById('qUnder').addEventListener('click', () => {
+      state.floodOn = true; state.floodLevel = 40; sliderFlood.value = '40'; syncUI();
+    });
+    document.getElementById('qOpt').addEventListener('click', () => {
+      state.floodOn = true; state.floodLevel = 100; sliderFlood.value = '100'; syncUI();
+    });
+    document.getElementById('qMicroOver').addEventListener('click', () => {
+      state.floodOn = true; state.floodLevel = 118; sliderFlood.value = '118'; syncUI();
+    });
+    document.getElementById('qOver').addEventListener('click', () => {
+      state.floodOn = true; state.floodLevel = 145; sliderFlood.value = '145'; syncUI();
+    });
+
+    document.getElementById('sliderFlux').addEventListener('input', (e) => {
+      state.xrayFlux = parseInt(e.target.value, 10);
+      syncUI();
+    });
+
+    document.getElementById('chkRef').addEventListener('change', (e) => { state.showRef = e.target.checked; });
+    document.getElementById('chkC1sCal').addEventListener('change', (e) => { state.c1sCal = e.target.checked; syncUI(); drawSpectrum(curPhys); });
+
+    const btnPlay = document.getElementById('btnPlay');
+    btnPlay.addEventListener('click', () => {
+      state.playing = !state.playing;
+      btnPlay.textContent = state.playing ? '❚❚ 暫停' : '▶ 播放';
+    });
+
+    const btnLabels = document.getElementById('btnLabels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      overlayLayer.classList.toggle('hidden', !state.showLabels);
+      btnLabels.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btnResetCam').addEventListener('click', () => {
+      camera.position.copy(DEF_CAM_POS);
+      controls.target.copy(DEF_CAM_TGT);
+      controls.update();
+    });
+
+    const acc = document.getElementById('accordion');
+    document.getElementById('accTrigger')?.addEventListener('click', () => {
+      const open = acc.classList.toggle('open');
+      document.getElementById('accTrigger').setAttribute('aria-expanded', String(open));
+      document.getElementById('accSym').textContent = open ? '−' : '+';
+      document.getElementById('accTitle').textContent = open
+        ? '－ 收合：XPS 荷電效應物理公式與四種荷電情境對照表'
+        : '＋ 展開：XPS 荷電效應物理公式與四種荷電情境對照表';
+    });
+
+    function handleResize() {
+      const w = Math.max(stageEl.clientWidth, 240);
+      const h = Math.max(stageEl.clientHeight, 300);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      drawSpectrum(curPhys);
+    }
+
+    const ro = new ResizeObserver(handleResize);
+    ro.observe(stageEl);
+    ro.observe(specCanvas.parentElement);
+
+    // 60fps Main Animation Loop
+    let lastNow = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+
+      if (state.playing) {
+        state.time += dt;
+      }
+
+      update3DFrame(dt, curPhys);
+      drawSpectrum(curPhys);
+      controls.update();
+      renderer.render(scene, camera);
+      updateProjectedTags();
+    }
+
+    syncUI();
+    handleResize();
+    requestAnimationFrame(() => {
+      handleResize();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>

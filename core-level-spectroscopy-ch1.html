@@ -444,7 +444,12 @@
       color: var(--text-primary);
     }
 
+    .timeline-row { flex-wrap: wrap; }
+    .scrubber-wrap { min-width: 0; }
     @media (max-width: 740px) {
+      .bottom-dock { width: min(820px, calc(100% - 16px)); padding: 8px 10px; }
+      .scrubber-wrap { flex: 1 1 100%; order: -1; }
+      .tb-btn, .tb-ghost { flex: 1 1 auto; justify-content: center; }
       .title-card .sub { display:none }.legend-bar{border-radius:8px;gap:3px 8px;padding:4px 8px}.legend-bar svg{width:23px}
       .step-tab { font-size: 0.7rem; padding: 5px 4px; }
     }
@@ -600,7 +605,7 @@
 
     // Narrow 30-degree FOV for clean editorial journal alignment
     const CAM_PRESETS = {
-      all: { pos: new THREE.Vector3(0.0, 4.4, 21.5), target: new THREE.Vector3(0.0, 3.3, 0.0) },
+      all: { pos: new THREE.Vector3(-0.75, 4.4, 21.5), target: new THREE.Vector3(-0.75, 3.3, 0.0) },
       XPS: { pos: new THREE.Vector3(-4.8, 3.9, 10.2), target: new THREE.Vector3(-5.4, 3.4, 0.0) },
       AES: { pos: new THREE.Vector3(-1.4, 3.9, 10.2), target: new THREE.Vector3(-1.8, 3.4, 0.0) },
       XAS: { pos: new THREE.Vector3( 2.2, 3.9, 10.2), target: new THREE.Vector3( 1.8, 3.4, 0.0) },
@@ -615,7 +620,7 @@
     const STEP_CAPTIONS = [
       '<strong>步驟 ① 入射激發</strong>：入射 X 光波包 hν 擊中 1s 內層電子並被吸收，於 1s 形成空穴。',
       '<strong>步驟 ② 躍遷 / 游離</strong>：XPS / AES / XES 的初始電子飛出樣品（能量高於 '+vacMath+'）；本圖的 XAS 電子躍遷到導帶中的未佔據態。',
-      '<strong>步驟 ③ 弛豫與訊號</strong>：2p 電子回填 1s 空穴；AES 無輻射射出歐傑電子至無窮遠，XES 則放出放出光：離開樣品。'
+      '<strong>步驟 ③ 弛豫與訊號</strong>：2p 電子回填 1s 空穴；AES 無輻射射出歐傑電子至無窮遠，XES 則放出螢光光子離開樣品。'
     ];
 
     const state = {
@@ -1126,7 +1131,9 @@
           item.el.classList.remove('visible');
           continue;
         }
-        item.el.style.left = `${((projV.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+        const halfW = (item.el.offsetWidth || 110) * 0.5 + 6;
+        const px = Math.min(Math.max((projV.x * 0.5 + 0.5) * w, halfW), Math.max(halfW, w - halfW));
+        item.el.style.left = `${px.toFixed(1)}px`;
         item.el.style.top = `${((-projV.y * 0.5 + 0.5) * h).toFixed(1)}px`;
         item.el.classList.add('visible');
       }
@@ -1212,11 +1219,26 @@
     });
 
 
+    function fitAllCamera() {
+      const aspect = Math.max(0.45, container.clientWidth / Math.max(1, container.clientHeight));
+      const minZ = 8.6 / (Math.tan(THREE.MathUtils.degToRad(15)) * aspect);
+      CAM_PRESETS.all.pos.set(-0.75, 4.4, Math.min(44, Math.max(21.5, minZ)));
+    }
+    fitAllCamera();
+    camera.position.copy(CAM_PRESETS.all.pos);
+    controls.target.copy(CAM_PRESETS.all.target);
+    controls.update();
     window.addEventListener('resize', () => {
       const w = container.clientWidth, h = container.clientHeight;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      fitAllCamera();
+      if (document.querySelector('.cam-btn.active')?.dataset.focus === 'all') {
+        camera.position.copy(CAM_PRESETS.all.pos);
+        controls.target.copy(CAM_PRESETS.all.target);
+        controls.update();
+      }
     });
 
     // =========================================================================

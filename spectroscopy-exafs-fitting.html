@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXAFS R 空間擬合與小波轉換反推結構｜內層電子光譜技術</title>
+
+  <!-- Three.js 0.160.0 ESM Import Map via jsDelivr -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Nature / Nature Reviews Materials Editorial Design System
+       Paper-white (#F6F7F9), Pure White Cards (#FFFFFF), NPG Muted Palette
+       ZERO dark mode, ZERO neon glow / UnrealBloomPass
+       ========================================================================== */
+    :root {
+      --bg-paper: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-hairline: #E2E6EC;
+      --border-strong: #CBD5E1;
+
+      --ink: #1E293B;
+      --slate: #475569;
+      --muted: #64748B;
+
+      /* Unified NPG Academic Palette */
+      --npg-blue: #2B5B84;      /* Central Fe / Fit curve */
+      --npg-teal: #1F8A70;      /* 1st shell N/O (Low-k) / Good fit */
+      --npg-ochre: #D9822B;     /* 2nd shell Heavy Metal Fe-Fe (High-k) */
+      --npg-coral: #C84B31;     /* High R-factor / Mismatch / WT peak */
+      --npg-plum: #7B4B94;      /* 2nd shell Light C (Low-k) / Re[χ(R)] */
+      --npg-gray: #94A3B8;      /* Ghost true structure / Neutral */
+
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-math: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .math { font-family: var(--font-math); font-style: italic; font-size: 1.04em; }
+    .math sub, .math sup { font-style: normal; font-size: 0.72em; }
+
+    .page-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       1. Top Minimalist Header & 3 Unknown Catalyst Sample Tabs
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .brand .sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .sample-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #F1F4F8;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .sample-tab {
+      background: transparent;
+      color: var(--slate);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .sample-tab:hover { color: var(--ink); }
+    .sample-tab.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(30, 41, 59, 0.10);
+    }
+
+    /* ==========================================================================
+       2. Three-Column Editorial Grid (~27% | ~40% | ~33%)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(285px, 27fr) minmax(0, 40fr) minmax(330px, 33fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .col-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.03);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-header h2 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .card-badge {
+      font-size: 0.69rem;
+      font-family: var(--font-mono);
+      color: var(--slate);
+      background: #EFF2F6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* --- Column 1: Fitting Parameter Controls & R-Factor --- */
+    .col1-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 6px;
+    }
+
+    .btn-autofit {
+      background: var(--npg-teal);
+      color: #FFFFFF;
+      border: 1px solid var(--npg-teal);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-autofit:hover { filter: brightness(0.95); }
+
+    .btn-scramble {
+      background: #F8FAFC;
+      color: var(--slate);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 8px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-scramble:hover { color: var(--ink); background: #FFFFFF; }
+
+    .shell-box {
+      padding: 9px 10px;
+      border-radius: var(--radius-md);
+      background: #FAFBFC;
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .shell-box.s1 { border-left: 3px solid var(--npg-teal); }
+    .shell-box.s2 { border-left: 3px solid var(--npg-ochre); }
+
+    .shell-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ctrl-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .ctrl-head .val {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-size: 0.76rem;
+    }
+
+    .dual-sliders {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 8px;
+    }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .type-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 5px 3px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .type-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .type-btn.active {
+      background: var(--npg-blue);
+      border-color: var(--npg-blue);
+      color: #FFFFFF;
+    }
+    .type-btn.active.c-type  { background: var(--npg-plum);  border-color: var(--npg-plum); }
+    .type-btn.active.fe-type { background: var(--npg-ochre); border-color: var(--npg-ochre); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #E2E6EC;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--npg-blue);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.25);
+    }
+    input[type="range"].teal-thumb::-webkit-slider-thumb  { background: var(--npg-teal); }
+    input[type="range"].ochre-thumb::-webkit-slider-thumb { background: var(--npg-ochre); }
+    input[type="range"]:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row input { width: 14px; height: 14px; accent-color: var(--npg-blue); cursor: pointer; }
+
+    /* Live R-Factor & Reverse-Engineering Summary */
+    .summary-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: auto;
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.72rem;
+      color: var(--slate);
+    }
+    .sum-row strong {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    .rfac-pill {
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+      margin-top: 2px;
+    }
+    .rfac-pill.good { color: var(--npg-teal);  border-color: rgba(31, 138, 112, 0.42); background: rgba(31, 138, 112, 0.08); }
+    .rfac-pill.mid  { color: #A6601A;          border-color: rgba(217, 130, 43, 0.42); background: rgba(217, 130, 43, 0.08); }
+    .rfac-pill.bad  { color: var(--npg-coral); border-color: rgba(200, 75, 49, 0.42);  background: rgba(200, 75, 49, 0.08); }
+
+    /* --- Column 2: 3D Reverse-Engineered Structure Stage --- */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: #FFFFFF;
+      color: var(--slate);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.70rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .btn-mini:hover { color: var(--ink); background: #F8FAFC; }
+    .btn-mini.active { color: var(--ink); border-color: var(--ink); background: #EFF2F6; font-weight: 600; }
+
+    .stage-3d {
+      position: relative;
+      flex: 1;
+      min-height: 470px;
+      width: 100%;
+      background: var(--bg-paper);
+      cursor: grab;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .stage-3d:active { cursor: grabbing; }
+
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.16s ease;
+    }
+    .overlay-layer.hidden { opacity: 0; }
+
+    .float-banner {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      font-size: 0.71rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      text-align: center;
+      width: min(94%, 465px);
+      box-shadow: 0 3px 10px rgba(30, 41, 59, 0.08);
+    }
+    .float-banner.teal  { border-color: var(--npg-teal);  color: var(--npg-teal);  background: rgba(242, 252, 250, 0.97); }
+    .float-banner.coral { border-color: var(--npg-coral); color: var(--npg-coral); background: rgba(255, 247, 246, 0.97); }
+    .float-banner.ochre { border-color: var(--npg-ochre); color: #A6601A;          background: rgba(255, 250, 242, 0.97); }
+
+    .p-tag {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid var(--border-strong);
+      font-size: 0.68rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--ink);
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(30, 41, 59, 0.07);
+      will-change: left, top;
+    }
+    .p-tag.blue  { border-color: rgba(43, 91, 132, 0.48); color: var(--npg-blue); }
+    .p-tag.teal  { border-color: rgba(31, 138, 112, 0.48); color: var(--npg-teal); }
+    .p-tag.ochre { border-color: rgba(217, 130, 43, 0.50); color: #A6601A; }
+    .p-tag.plum  { border-color: rgba(123, 75, 148, 0.48); color: var(--npg-plum); }
+    .p-tag.gray  { border-color: rgba(148, 163, 184, 0.55); color: var(--slate); }
+
+    .stage-footer {
+      padding: 9px 14px;
+      border-top: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 4px 11px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      min-width: 68px;
+    }
+    .btn-dark:hover { opacity: 0.9; }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      font-size: 0.70rem;
+      color: var(--slate);
+      align-items: center;
+    }
+
+    .sw {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    /* --- Column 3: R-space Fitting + 2D Morlet Wavelet Transform --- */
+    .charts-wrap {
+      width: 100%;
+      height: 390px;
+      padding: 8px 8px 2px;
+      background: #FFFFFF;
+    }
+    .charts-wrap canvas { display: block; width: 100%; height: 100%; }
+
+    .chart-opts {
+      padding: 6px 14px;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--slate);
+    }
+
+    .chk-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 500;
+    }
+    .chk-item input { accent-color: var(--npg-blue); width: 13px; height: 13px; cursor: pointer; }
+
+    .wt-switch {
+      display: inline-flex;
+      background: #EFF2F6;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .wt-btn {
+      background: transparent;
+      border: none;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .wt-btn.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(30, 41, 59, 0.08);
+    }
+
+    .causal-card {
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+      background: #FFFFFF;
+    }
+
+    .causal-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.73rem;
+      line-height: 1.45;
+      color: var(--slate);
+    }
+    .causal-row strong { color: var(--ink); font-weight: 600; }
+
+    .c-tag { font-size: 0.69rem; font-weight: 700; }
+    .c-tag.fit { color: var(--npg-blue); }
+    .c-tag.wt  { color: var(--npg-coral); }
+
+    /* ==========================================================================
+       3. Bottom Default-Collapsed Accordion ("+" / "−")
+       ========================================================================== */
+    .accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      text-align: left;
+    }
+    .acc-trigger:hover { background: #FAFBFC; }
+
+    .acc-sym {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .accordion.open .acc-body { display: block; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .f-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--npg-teal);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .f-card h3 { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+    .f-math {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    .npg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 740px;
+    }
+    .npg-table th, .npg-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--slate);
+    }
+    .npg-table th {
+      color: var(--ink);
+      font-weight: 600;
+      background: #F8FAFC;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 0.75rem;
+    }
+    .npg-table td strong { color: var(--ink); }
+
+    @media (max-width: 1180px) {
+      .main-grid { grid-template-columns: 290px 1fr; }
+      .col-card:last-child { grid-column: 1 / -1; }
+      .formula-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .stage-3d { min-height: 390px; }
+      .formula-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile fit & expanded accordion for embedded course iframe */
+    .col-card, .f-card { min-width: 0; }
+    .card-header, .header-actions, .btn-group { flex-wrap: wrap; }
+    .accordion > h2 { padding: 14px 18px; font-size: 1rem; color: var(--ink); }
+    .acc-body { display: block !important; padding: 12px 18px 18px; border-top: 1px solid var(--border-hairline); }
+    .f-math { max-width: 100%; overflow-x: auto; }
+    @media (max-width: 820px) {
+      .main-grid, .formula-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+    @media (max-width: 640px) {
+      .page-shell { padding: 10px 10px 20px; }
+      .preset-tabs, .sample-tabs, .metal-tabs { border-radius: 10px; width: 100%; }
+      .preset-tab, .sample-tab, .metal-tab { white-space: normal; text-align: center; flex: 1 1 auto; padding: 6px 10px; font-size: 0.74rem; }
+      .btn-mini { white-space: nowrap; flex-shrink: 0; }
+      .float-banner { font-size: 0.66rem; padding: 4px 8px; top: 6px; }
+    }
+  </style>
+  <script defer src="thermo-katex.min.js"></script>
+  <script defer src="assets/spectroscopy-notation.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. Top Minimalist Header & 3 Unknown Catalyst Sample Tabs -->
+    <header class="top-header">
+      <div class="brand">
+        <h1>EXAFS R 空間擬合 (Fitting) 與小波轉換 (Wavelet Transform) 反推 3D 結構</h1>
+        <div class="sub">從實驗數據出發 → R 空間分路徑擬合 (R-factor) → Morlet 小波轉換分辨輕/重原子 (低 k vs. 高 k) → 還原 3D 配位模型</div>
+      </div>
+
+      <nav class="sample-tabs" id="sampleTabs" aria-label="未知催化樣品切換">
+        <button type="button" class="sample-tab active" data-sample="sac">樣品 A：單原子催化劑 (Fe–N₄ SAC)</button>
+        <button type="button" class="sample-tab" data-sample="cluster">樣品 B：單原子 + Fe–Fe 團簇混雜</button>
+        <button type="button" class="sample-tab" data-sample="oxide">樣品 C：氧化物奈米顆粒 (FeOₓ)</button>
+      </nav>
+    </header>
+
+    <!-- 2. Main 3-Column Editorial Grid -->
+    <main class="main-grid">
+      <!-- COLUMN 1: Fitting Model Parameters & R-Factor Dashboard -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>① 擬合模型參數建構 (Fitting)</h2>
+          <span id="badgeRfac" class="card-badge">R-factor = 0.004</span>
+        </div>
+
+        <div class="col1-body">
+          <!-- Auto-Fit & Scramble Buttons -->
+          <div class="action-row">
+            <button type="button" id="btnAutoFit" class="btn-autofit">⚡ 一鍵最佳擬合 (Auto-Fit)</button>
+            <button type="button" id="btnScramble" class="btn-scramble">↺ 打亂猜測</button>
+          </div>
+
+          <!-- Shell 1: Fe-N/O -->
+          <div class="shell-box s1">
+            <div class="shell-title">
+              <span style="color:var(--npg-teal);">路徑 1：第一殼層 Fe–N/O (輕原子)</span>
+              <span id="lblS1" class="num" style="font-size:0.69rem; color:var(--slate);">1.98 Å, N=4.0</span>
+            </div>
+            <div class="dual-sliders">
+              <div class="ctrl-block">
+                <div class="ctrl-head"><span>鍵長 <span class="math">R₁</span></span><span id="valR1" class="val">1.98 Å</span></div>
+                <input id="slR1" class="teal-thumb" type="range" min="1.75" max="2.30" step="0.01" value="1.98" />
+              </div>
+              <div class="ctrl-block">
+                <div class="ctrl-head"><span>配位數 <span class="math">N₁</span></span><span id="valN1" class="val">4.0</span></div>
+                <input id="slN1" class="teal-thumb" type="range" min="1.0" max="8.0" step="0.2" value="4.0" />
+              </div>
+            </div>
+            <div class="ctrl-block">
+              <div class="ctrl-head"><span>無序度 <span class="math">σ₁²</span>（與 <span class="math">N₁</span> 高度相關）</span><span id="valSig1" class="val">0.005 Å²</span></div>
+              <input id="slSig1" class="teal-thumb" type="range" min="0.002" max="0.014" step="0.001" value="0.005" />
+            </div>
+          </div>
+
+          <!-- Shell 2: Path Atom Type Selector (None / Light C / Heavy Fe) -->
+          <div class="shell-box s2">
+            <div class="shell-title">
+              <span style="color:#A6601A;">路徑 2：第二殼層原子種類選擇</span>
+              <span id="lblS2" class="num" style="font-size:0.69rem; color:var(--slate);">Fe–C</span>
+            </div>
+            <div class="type-grid" id="s2TypeGrid">
+              <button type="button" class="type-btn" data-type="none">無第二殼層</button>
+              <button type="button" class="type-btn c-type active" data-type="C">輕原子 Fe–C</button>
+              <button type="button" class="type-btn fe-type" data-type="Fe">重金屬 Fe–Fe</button>
+            </div>
+            <div class="dual-sliders">
+              <div class="ctrl-block">
+                <div class="ctrl-head"><span>鍵長 <span class="math">R₂</span></span><span id="valR2" class="val">2.95 Å</span></div>
+                <input id="slR2" class="ochre-thumb" type="range" min="2.35" max="3.35" step="0.01" value="2.95" />
+              </div>
+              <div class="ctrl-block">
+                <div class="ctrl-head"><span>配位數 <span class="math">N₂</span></span><span id="valN2" class="val">4.0</span></div>
+                <input id="slN2" class="ochre-thumb" type="range" min="0.5" max="8.0" step="0.2" value="4.0" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Show Ghost True Structure Toggle -->
+          <label class="toggle-row" for="chkGhost">
+            <span>3D 顯示「真實未知結構」半透明虛影</span>
+            <input id="chkGhost" type="checkbox" checked />
+          </label>
+
+          <!-- Live Fitting Quality & WT Diagnostic Box -->
+          <div class="summary-box">
+            <div class="sum-row">
+              <span>擬合殘差 <span class="math">R</span>-factor（&lt; 0.02 優良）</span>
+              <strong id="outRfac" style="color:var(--npg-teal);">0.0028</strong>
+            </div>
+            <div class="sum-row">
+              <span>實驗 WT 最大峰座標 (<span class="math">k</span><sub>max</sub>, <span class="math">R</span>)</span>
+              <strong id="outWtPeak">4.6 Å⁻¹, 1.62 Å</strong>
+            </div>
+            <div class="sum-row">
+              <span>高 <span class="math">k</span> (&gt;7 Å⁻¹) 金屬鍵訊號判定</span>
+              <strong id="outMetalFlag" style="color:var(--npg-teal);">無 Fe–Fe 團簇 ✓</strong>
+            </div>
+            <div id="rfacPill" class="rfac-pill good">
+              ★ 擬合成功！模型精準還原 3D 單原子 Fe–N₄ 結構
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: 3D Reverse-Engineered Atomic Structure Model -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>② 反推 3D 原子結構模型（實心擬合 vs. 虛影真實）</h2>
+          <div class="header-actions">
+            <button type="button" id="btnLabels" class="btn-mini active">標註開關</button>
+            <button type="button" id="btnResetCam" class="btn-mini">↺ 重設視角</button>
+          </div>
+        </div>
+
+        <div class="stage-3d" id="stage3d">
+          <div class="overlay-layer" id="overlayLayer">
+            <div id="floatBanner" class="float-banner teal">
+              3D 模型隨左側擬合參數即時變形：當 R-factor &lt; 0.02 且小波等高線對齊時，實心原子將完美鎖入真實虛影中！
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <button type="button" id="btnPlay" class="btn-dark">❚❚ 暫停</button>
+          <div class="legend-inline">
+            <span><i class="sw" style="background:var(--npg-blue);"></i>中心 Fe</span>
+            <span><i class="sw" style="background:var(--npg-teal);"></i>第一殼層 N/O (低 k)</span>
+            <span><i class="sw" style="background:var(--npg-plum);"></i>第二殼層 C (低 k)</span>
+            <span><i class="sw" style="background:var(--npg-ochre);"></i>金屬 Fe–Fe (高 k)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: R-Space Fitting + 2D Morlet Wavelet Transform Contour -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>③ R 空間擬合圖與 2D 小波轉換 (WT-EXAFS)</h2>
+          <span id="badgeWT" class="card-badge">Morlet WT (k vs. R−Δ)</span>
+        </div>
+
+        <div class="charts-wrap">
+          <canvas id="chartsCanvas"></canvas>
+        </div>
+
+        <div class="chart-opts">
+          <label class="chk-item">
+            <input type="checkbox" id="chkRealPart" checked />
+            <span>疊加實部 Re[χ(R)]（檢驗相位）</span>
+          </label>
+          <div class="wt-switch" id="wtSwitch">
+            <button type="button" class="wt-btn active" data-wt="exp">實驗 WT</button>
+            <button type="button" class="wt-btn" data-wt="fit">模型 WT</button>
+          </div>
+        </div>
+
+        <div class="causal-card">
+          <div class="causal-row">
+            <span class="c-tag fit">【R 空間擬合解讀 · |χ(R)| 與實部 Re[χ(R)]】</span>
+            <span id="txtFit">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag wt">【小波轉換反推 · 為何 2D 等高線能一眼抓出金屬團簇？】</span>
+            <span id="txtWT">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Bottom Default-Collapsed Accordion ("+" / "−") -->
+    <section class="accordion" id="accordion">
+      <h2>EXAFS R 空間擬合判準（R-factor / N_idp）與小波轉換（WT）反推攻略</h2>
+
+      <div class="acc-body">
+        <div class="formula-grid">
+          <article class="f-card" style="border-left-color: var(--npg-teal);">
+            <h3>1. 擬合品質指標 R-factor</h3>
+            <div class="f-math"><span class="math">R = Σ|χ̃<sub>data</sub> − χ̃<sub>fit</sub>|² / Σ|χ̃<sub>data</sub>|²</span> &nbsp;(&lt; 0.02 佳)</div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-blue);">
+            <h3>2. 獨立數據點數 (Nyquist)</h3>
+            <div class="f-math"><span class="math">N<sub>idp</sub> ≈ (2 Δk ΔR) / π</span> &nbsp;(擬合參數不可超過)</div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-coral);">
+            <h3>3. Morlet 小波轉換 (WT)</h3>
+            <div class="f-math"><span class="math">W(k, R) = ∫ k²χ(k') ψ*<sub>k,R</sub>(k') dk'</span></div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-ochre);">
+            <h3>4. 輕/重原子小波 k<sub>max</sub> 指紋</h3>
+            <div class="f-math">C/N/O: <strong>3.5–5.5 Å⁻¹</strong> ｜ Fe/Co/Ni: <strong>7.0–9.5 Å⁻¹</strong></div>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="npg-table">
+            <thead>
+              <tr>
+                <th>反推步驟</th>
+                <th>在數據圖看什麼？</th>
+                <th>常見錯誤陷阱</th>
+                <th>如何反推回正確的 3D 模型？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--npg-coral);">Step 1：先看 2D 小波轉換 (WT)</strong></td>
+                <td>觀察高強度亮斑落在<strong>低 k (4–5 Å⁻¹)</strong> 還是<strong>高 k (7–9 Å⁻¹)</strong></td>
+                <td>只看 1D R 空間，把 2.5 Å 的輕原子 Fe–C 誤當成金屬 Fe–Fe 鍵（或相反）</td>
+                <td>先由 k 軸鎖定鄰近原子「是輕是重」，再決定 3D 模型要放 C/N/O 還是金屬原子</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-blue);">Step 2：同時擬合 |χ(R)| 與實部 Re[χ(R)]</strong></td>
+                <td>不僅外包絡 |χ(R)| 要吻合，內部震盪的<strong>實部 Re[χ(R)] 波峰/波谷</strong>也必須對齊</td>
+                <td>鍵長 R 或原子種類選錯時，外包絡看似接近但實部相位完全反相</td>
+                <td>實部對齊代表理論相移 <span class="math">φ(k)</span> 與鍵長 <span class="math">R</span> 正確，精準鎖定 3D 鍵長 (±0.01–0.02 Å)</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-teal);">Step 3：檢查 N 與 σ² 的相關性</strong></td>
+                <td>調高配位數 N 與調大無序度 σ² 在 R 空間峰高上會互相抵銷</td>
+                <td>過度擬合出不合理的負 σ²（&lt; 0）或過大 σ²（&gt; 0.015 Å²）</td>
+                <td>實務上須先由標準金屬箔固定振幅折減因子 S₀²（約 0.7–1.0），並同步擬合能量零點位移 ΔE₀ 與多 k 權重（k¹, k², k³），確保 N 與 σ² 落於合理範圍（0.003–0.010 Å²）。註：本模型採解析背散射參數化與固定寬度 Gabor–Morlet 小波示意。</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-ochre);">Step 4：回頭比對 3D 結構合理性</strong></td>
+                <td>確認 R-factor &lt; 0.02 且參數數量 &lt; N<sub>idp</sub></td>
+                <td>放太多自由路徑硬湊出低 R-factor，但 3D 空間原子彼此重疊撞在一起</td>
+                <td>將擬合出的 R₁, N₁, R₂, N₂ 建回 3D 配位多面體（如平面四方 Fe–N₄ 或八面體 FeO₆），驗證空間合理性</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. NPG Editorial Palette, Unknown Catalyst Samples & EXAFS + WT Engine
+    // =========================================================================
+    const HEX = {
+      paper: 0xF6F7F9,
+      blue:  0x2B5B84,
+      teal:  0x1F8A70,
+      ochre: 0xD9822B,
+      coral: 0xC84B31,
+      plum:  0x7B4B94,
+      gray:  0x94A3B8,
+      ink:   0x1E293B
+    };
+
+    const CSS = {
+      blue:  '#2B5B84',
+      teal:  '#1F8A70',
+      ochre: '#D9822B',
+      coral: '#C84B31',
+      plum:  '#7B4B94',
+      gray:  '#94A3B8',
+      ink:   '#1E293B'
+    };
+
+    // 3 Realistic Unknown Catalyst Ground-Truth Samples
+    const SAMPLES = {
+      sac: {
+        name: '單原子催化劑 (Fe–N₄ SAC)',
+        s1Name: 'Fe–N',
+        r1: 1.98, n1: 4.0, sig1: 0.005,
+        s2Type: 'C', r2: 2.95, n2: 4.0, sig2: 0.006,
+        wtNote: '小波圖僅在低 k (4.2–5.0 Å⁻¹) 出現 Fe–N 與 Fe–C 亮斑，高 k (>7 Å⁻¹) 完全空白 → 鐵證為原子級分散的單原子催化劑！'
+      },
+      cluster: {
+        name: '單原子 + Fe–Fe 金屬團簇混雜',
+        s1Name: 'Fe–N',
+        r1: 2.00, n1: 4.0, sig1: 0.005,
+        s2Type: 'Fe', r2: 2.52, n2: 3.0, sig2: 0.006,
+        wtNote: '1D R 空間中 2.2 Å 處與第一殼層緊鄰難以區分，但 2D 小波圖在高 k (~7.6 Å⁻¹) 跳出強烈金屬亮斑 → 一眼抓出已形成 Fe–Fe 團簇！'
+      },
+      oxide: {
+        name: '氧化物奈米顆粒 (FeOₓ)',
+        s1Name: 'Fe–O',
+        r1: 2.02, n1: 6.0, sig1: 0.006,
+        s2Type: 'Fe', r2: 3.04, n2: 6.0, sig2: 0.007,
+        wtNote: '小波圖同時呈現低 k (4.5 Å⁻¹, R=1.66 Å) 的 Fe–O 八面體殼層與高 k (7.8 Å⁻¹, R=2.72 Å) 的次近鄰 Fe–Fe 橋聯殼層。'
+      }
+    };
+
+    const state = {
+      sampleKey: 'sac',
+      // User's editable fitting model parameters (starts slightly off on load? Let's start near-optimal or slightly offset so user sees fitting immediately!)
+      r1: 1.98,
+      n1: 4.0,
+      sig1: 0.005,
+      s2Type: 'C', // 'none' | 'C' | 'Fe'
+      r2: 2.95,
+      n2: 4.0,
+      showGhost: true,
+      showRealPart: true,
+      wtSource: 'exp', // 'exp' | 'fit'
+      playing: true,
+      showLabels: true,
+      time: 0
+    };
+
+    // Realistic Backscattering Amplitudes f(k) & Phase Shifts φ(k)
+    // Light atoms (N/O/C): peak at LOW k (~3.8–4.8 Å^-1)
+    function fLight(k) { return 0.78 * Math.exp(-0.048 * Math.pow(k - 4.0, 2)) + 0.10 * Math.exp(-0.025 * k * k); }
+    function phiNO(k)  { return -2 * 0.36 * k + 0.40; }
+    function phiC(k)   { return -2 * 0.38 * k + 0.15; }
+
+    // Heavy metal (Fe-Fe): peak at HIGH k (~7.4–8.2 Å^-1)
+    function fHeavy(k) { return 0.95 * Math.exp(-0.038 * Math.pow(k - 8.5, 2)) + 0.16 * Math.exp(-0.020 * Math.pow(k - 4.2, 2)); }
+    function phiFe(k)  { return -2 * 0.32 * k - 1.15; }
+
+    // Evaluate k²χ(k) for a given parameter set
+    function evalModelK(k, p) {
+      const s1 = (p.n1 / 6.0) * (4.0 / (p.r1 * p.r1)) * k * fLight(k) * Math.exp(-2 * k * k * p.sig1) * Math.sin(2 * k * p.r1 + phiNO(k));
+      let s2 = 0;
+      if (p.s2Type === 'C') {
+        s2 = (p.n2 / 6.0) * (6.2 / (p.r2 * p.r2)) * k * fLight(k) * Math.exp(-2 * k * k * (p.sig2 || 0.006)) * Math.sin(2 * k * p.r2 + phiC(k));
+      } else if (p.s2Type === 'Fe') {
+        s2 = (p.n2 / 6.0) * (7.8 / (p.r2 * p.r2)) * k * fHeavy(k) * Math.exp(-2 * k * k * (p.sig2 || 0.006)) * Math.sin(2 * k * p.r2 + phiFe(k));
+      }
+      return { s1, s2, tot: s1 + s2 };
+    }
+
+    // Fast Numerical DFT (k = 2..12 Å^-1 -> R = 0..4.0 Å) + R-factor + Morlet Wavelet Transform
+    const K_MIN = 2.0, K_MAX = 12.0, NK = 128;
+    const DK = (K_MAX - K_MIN) / (NK - 1);
+    const R_MIN = 0.0, R_MAX = 4.0, NR = 110;
+    const kGrid = Array.from({ length: NK }, (_, i) => K_MIN + i * DK);
+    const hanWin = kGrid.map((_, i) => 0.5 * (1 - Math.cos(2 * Math.PI * i / (NK - 1))));
+    const rGrid = Array.from({ length: NR }, (_, j) => R_MIN + (j / (NR - 1)) * (R_MAX - R_MIN));
+
+    function computeFT(chiArr) {
+      const mag = new Float32Array(NR);
+      const reA = new Float32Array(NR);
+      const imA = new Float32Array(NR);
+      for (let j = 0; j < NR; j++) {
+        const R = rGrid[j];
+        let re = 0, im = 0;
+        for (let i = 0; i < NK; i++) {
+          const w = chiArr[i] * hanWin[i] * DK;
+          const ang = -2 * kGrid[i] * R;
+          re += w * Math.cos(ang);
+          im += w * Math.sin(ang);
+        }
+        reA[j] = re;
+        imA[j] = im;
+        mag[j] = Math.hypot(re, im);
+      }
+      return { mag, re: reA, im: imA };
+    }
+
+    // 2D Morlet Wavelet Transform on a crisp 44 (k) x 36 (R) grid
+    const WT_NK = 44, WT_NR = 36;
+    const WT_KMIN = 2.5, WT_KMAX = 11.5;
+    const WT_RMIN = 0.6, WT_RMAX = 3.6;
+
+    function computeWavelet2D(chiArr) {
+      const grid = new Float32Array(WT_NK * WT_NR);
+      let maxV = 1e-6;
+      let peakK = 4.5, peakR = 1.6;
+      let highKMax = 0;
+
+      // Morlet Gaussian width in k-space (sigma_k ≈ 1.45 Å^-1 gives crisp k-R balance)
+      const inv2Sig2 = 1 / (2 * 1.45 * 1.45);
+
+      for (let ir = 0; ir < WT_NR; ir++) {
+        const R = WT_RMIN + (ir / (WT_NR - 1)) * (WT_RMAX - WT_RMIN);
+        for (let ik = 0; ik < WT_NK; ik++) {
+          const kc = WT_KMIN + (ik / (WT_NK - 1)) * (WT_KMAX - WT_KMIN);
+          let re = 0, im = 0;
+          for (let i = 0; i < NK; i++) {
+            const dkVal = kGrid[i] - kc;
+            const g = Math.exp(-dkVal * dkVal * inv2Sig2);
+            if (g < 0.01) continue;
+            const v = chiArr[i] * g * DK;
+            const ang = -2 * kGrid[i] * R;
+            re += v * Math.cos(ang);
+            im += v * Math.sin(ang);
+          }
+          const m = Math.hypot(re, im);
+          grid[ir * WT_NK + ik] = m;
+          if (m > maxV) { maxV = m; peakK = kc; peakR = R; }
+          if (kc >= 7.0 && R >= 1.8 && R <= 3.2 && m > highKMax) highKMax = m;
+        }
+      }
+      return { grid, maxV, peakK, peakR, hasHighK: (highKMax / maxV) > 0.32 };
+    }
+
+    // Offscreen heatmap canvas for smooth WT rendering
+    const wtOffscreen = document.createElement('canvas');
+    wtOffscreen.width = WT_NK;
+    wtOffscreen.height = WT_NR;
+    const wtOffCtx = wtOffscreen.getContext('2d');
+
+    // Nature-grade paper-white perceptual colormap (White -> Soft Teal -> Steel Blue -> Ochre -> Coral)
+    function sampleNpgColormap(t) {
+      const c = Math.max(0, Math.min(1, t));
+      const stops = [
+        [0.00, 255, 255, 255],
+        [0.22, 224, 240, 238],
+        [0.48,  98, 166, 178],
+        [0.72,  43,  91, 132],
+        [0.88, 217, 130,  43],
+        [1.00, 200,  75,  49]
+      ];
+      for (let i = 0; i < stops.length - 1; i++) {
+        const s0 = stops[i], s1 = stops[i + 1];
+        if (c <= s1[0]) {
+          const f = (c - s0[0]) / (s1[0] - s0[0]);
+          return [
+            Math.round(s0[1] + f * (s1[1] - s0[1])),
+            Math.round(s0[2] + f * (s1[2] - s0[2])),
+            Math.round(s0[3] + f * (s1[3] - s0[3]))
+          ];
+        }
+      }
+      return [200, 75, 49];
+    }
+
+    function renderWTToOffscreen(wtObj) {
+      const img = wtOffCtx.createImageData(WT_NK, WT_NR);
+      for (let ir = 0; ir < WT_NR; ir++) {
+        // Flip Y so low R is at bottom, high R is at top
+        const py = WT_NR - 1 - ir;
+        for (let ik = 0; ik < WT_NK; ik++) {
+          const norm = wtObj.grid[ir * WT_NK + ik] / wtObj.maxV;
+          const [r, g, b] = sampleNpgColormap(Math.pow(norm, 0.85));
+          const idx = (py * WT_NK + ik) * 4;
+          img.data[idx] = r;
+          img.data[idx + 1] = g;
+          img.data[idx + 2] = b;
+          img.data[idx + 3] = 255;
+        }
+      }
+      wtOffCtx.putImageData(img, 0, 0);
+    }
+
+    let cachedExpSampleKey = null;
+    let expDataCache = null;
+
+    function computeAllAnalysis() {
+      const trueP = SAMPLES[state.sampleKey];
+
+      // Compute Experimental Data + Exp WT only when sample changes
+      if (cachedExpSampleKey !== state.sampleKey) {
+        const expChi = kGrid.map((k, idx) => evalModelK(k, trueP).tot + Math.sin(idx * 1.7) * 0.018);
+        const expFT = computeFT(expChi);
+        const expWT = computeWavelet2D(expChi);
+        expDataCache = { expChi, expFT, expWT, trueP };
+        cachedExpSampleKey = state.sampleKey;
+      }
+
+      // Compute Current Model Fit
+      const fitP = {
+        r1: state.r1, n1: state.n1, sig1: state.sig1,
+        s2Type: state.s2Type, r2: state.r2, n2: state.n2, sig2: 0.006
+      };
+      const fitTot = [], fitS1 = [], fitS2 = [];
+      for (let i = 0; i < NK; i++) {
+        const res = evalModelK(kGrid[i], fitP);
+        fitTot.push(res.tot);
+        fitS1.push(res.s1);
+        fitS2.push(res.s2);
+      }
+      const fitFT = computeFT(fitTot);
+      const s1FT  = computeFT(fitS1);
+      const s2FT  = computeFT(fitS2);
+
+      // R-factor inside Fitting Window [1.0 .. 3.3 Å] using complex Re & Im parts!
+      let num = 0, den = 1e-9;
+      for (let j = 0; j < NR; j++) {
+        const R = rGrid[j];
+        if (R >= 1.0 && R <= 3.3) {
+          const dr = expDataCache.expFT.re[j] - fitFT.re[j];
+          const di = expDataCache.expFT.im[j] - fitFT.im[j];
+          num += dr * dr + di * di;
+          den += expDataCache.expFT.re[j] * expDataCache.expFT.re[j] + expDataCache.expFT.im[j] * expDataCache.expFT.im[j];
+        }
+      }
+      const rFactor = num / den;
+
+      const activeWT = state.wtSource === 'exp' ? expDataCache.expWT : computeWavelet2D(fitTot);
+      renderWTToOffscreen(activeWT);
+
+      return { ...expDataCache, fitP, fitFT, s1FT, s2FT, rFactor, activeWT };
+    }
+
+    function applyStudioEnv(renderer, scene) {
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.28;
+        pmrem.dispose();
+      } catch (e) {}
+    }
+
+    function makeCeramic(hex, opacity = 1.0) {
+      return new THREE.MeshPhysicalMaterial({
+        color: hex,
+        roughness: 0.36,
+        metalness: 0.04,
+        clearcoat: 0.14,
+        clearcoatRoughness: 0.35,
+        transparent: opacity < 1,
+        opacity
+      });
+    }
+
+    // =========================================================================
+    // 2. COLUMN 2: 3D Reverse-Engineered Atomic Structure vs. Ghost Truth
+    // =========================================================================
+    const stageEl = document.getElementById('stage3d');
+    const overlayLayer = document.getElementById('overlayLayer');
+    const floatBanner = document.getElementById('floatBanner');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(HEX.paper);
+
+    const DEF_CAM_POS = new THREE.Vector3(3.4, 3.8, 6.8);
+    const DEF_CAM_TGT = new THREE.Vector3(0.0, 0.0, 0.0);
+
+    const initW = Math.max(stageEl.clientWidth, 240);
+    const initH = Math.max(stageEl.clientHeight, 300);
+
+    const camera = new THREE.PerspectiveCamera(32, initW / initH, 0.1, 80);
+    camera.position.copy(DEF_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(initW, initH);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    stageEl.insertBefore(renderer.domElement, overlayLayer);
+
+    applyStudioEnv(renderer, scene);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.copy(DEF_CAM_TGT);
+    controls.minDistance = 4.2;
+    controls.maxDistance = 15.0;
+
+    scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xDDE4EE, 1.2));
+    const keyL = new THREE.DirectionalLight(0xFFFDF8, 1.25);
+    keyL.position.set(5, 10, 7);
+    scene.add(keyL);
+    const fillL = new THREE.DirectionalLight(0xE8F0FA, 0.55);
+    fillL.position.set(-6, 5, -5);
+    scene.add(fillL);
+
+    const molRoot = new THREE.Group();
+    scene.add(molRoot);
+
+    // Subtle studio floor ring
+    const floorDisk = new THREE.Mesh(
+      new THREE.RingGeometry(0.15, 3.8, 48),
+      new THREE.MeshBasicMaterial({ color: 0xEAEFF5, side: THREE.DoubleSide })
+    );
+    floorDisk.rotation.x = -Math.PI / 2;
+    floorDisk.position.y = -1.75;
+    scene.add(floorDisk);
+
+    // Central Absorber Fe
+    const feCenter = new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 24), makeCeramic(HEX.blue));
+    molRoot.add(feCenter);
+
+    // Coordination directions (up to 8 positions for shell 1 & shell 2)
+    const DIRS_S1 = [
+      new THREE.Vector3( 1, 0, 0), new THREE.Vector3(-1, 0, 0),
+      new THREE.Vector3( 0, 0, 1), new THREE.Vector3( 0, 0,-1),
+      new THREE.Vector3( 0, 1, 0), new THREE.Vector3( 0,-1, 0),
+      new THREE.Vector3( 0.707, 0.707, 0), new THREE.Vector3(-0.707, -0.707, 0)
+    ];
+
+    const DIRS_S2 = [
+      new THREE.Vector3( 0.707, 0,  0.707), new THREE.Vector3(-0.707, 0,  0.707),
+      new THREE.Vector3( 0.707, 0, -0.707), new THREE.Vector3(-0.707, 0, -0.707),
+      new THREE.Vector3( 0.707,  0.707, 0), new THREE.Vector3(-0.707,  0.707, 0),
+      new THREE.Vector3( 0, -0.707,  0.707), new THREE.Vector3( 0, -0.707, -0.707)
+    ];
+
+    const SCALE_3D = 0.92;
+    const s1Geo = new THREE.SphereGeometry(0.24, 24, 18);
+    const s2Geo = new THREE.SphereGeometry(0.28, 24, 18);
+    const bondGeo = new THREE.CylinderGeometry(0.030, 0.030, 1.0, 10);
+
+    function createShellPool(dirs, geo, hex, isGhost) {
+      const mat = isGhost
+        ? new THREE.MeshPhysicalMaterial({ color: hex, roughness: 0.3, transparent: true, opacity: 0.22, depthWrite: false })
+        : makeCeramic(hex, 1.0);
+      const bMat = new THREE.MeshStandardMaterial({
+        color: isGhost ? 0xCBD5E1 : 0x94A3B8, roughness: 0.55,
+        transparent: isGhost, opacity: isGhost ? 0.28 : 0.78
+      });
+      const atoms = [], bonds = [];
+      dirs.forEach(dir => {
+        const m = new THREE.Mesh(geo, mat);
+        const b = new THREE.Mesh(bondGeo, bMat);
+        b.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+        molRoot.add(m, b);
+        atoms.push({ mesh: m, dir });
+        bonds.push(b);
+      });
+      return { atoms, bonds, mat };
+    }
+
+    const fitS1Pool   = createShellPool(DIRS_S1, s1Geo, HEX.teal, false);
+    const fitS2Pool   = createShellPool(DIRS_S2, s2Geo, HEX.plum, false);
+    const ghostS1Pool = createShellPool(DIRS_S1, new THREE.SphereGeometry(0.29, 20, 16), HEX.gray, true);
+    const ghostS2Pool = createShellPool(DIRS_S2, new THREE.SphereGeometry(0.33, 20, 16), HEX.gray, true);
+
+    // Projected 2D Labels
+    const projTags = [];
+    function createTag(text, cls = '') {
+      const el = document.createElement('div');
+      el.className = `p-tag ${cls}`;
+      el.textContent = text;
+      overlayLayer.appendChild(el);
+      const obj = { el, pos: new THREE.Vector3(), visible: true };
+      projTags.push(obj);
+      return obj;
+    }
+
+    const tagFe    = createTag('中心 Fe', 'blue');
+    const tagS1    = createTag('第一殼層 Fe–N (1.98 Å)', 'teal');
+    const tagS2    = createTag('第二殼層 Fe–C (2.95 Å)', 'plum');
+    const tagGhost = createTag('淡灰虛影 = 真實未知結構', 'gray');
+
+    function updateShellPool(pool, count, radiusA, visible) {
+      const rVis = radiusA * SCALE_3D;
+      const nInt = Math.max(0, Math.min(pool.atoms.length, Math.round(count)));
+      for (let i = 0; i < pool.atoms.length; i++) {
+        const show = visible && (i < nInt);
+        pool.atoms[i].mesh.visible = show;
+        pool.bonds[i].visible = show;
+        if (show) {
+          pool.atoms[i].mesh.position.copy(pool.atoms[i].dir).multiplyScalar(rVis);
+          pool.bonds[i].position.copy(pool.atoms[i].dir).multiplyScalar(rVis * 0.5);
+          pool.bonds[i].scale.set(1, rVis, 1);
+        }
+      }
+    }
+
+    function update3DModel(ana) {
+      const tp = ana.trueP;
+
+      // Update Fitted Solid Model
+      updateShellPool(fitS1Pool, state.n1, state.r1, true);
+      const hasFitS2 = state.s2Type !== 'none';
+      fitS2Pool.mat.color.setHex(state.s2Type === 'Fe' ? HEX.ochre : HEX.plum);
+      const s2Scale = state.s2Type === 'Fe' ? 1.15 : 0.85;
+      fitS2Pool.atoms.forEach(a => a.mesh.scale.setScalar(s2Scale));
+      updateShellPool(fitS2Pool, state.n2, state.r2, hasFitS2);
+
+      // Update Translucent Ghost Truth
+      updateShellPool(ghostS1Pool, tp.n1, tp.r1, state.showGhost);
+      updateShellPool(ghostS2Pool, tp.n2, tp.r2, state.showGhost && tp.s2Type !== 'none');
+
+      // Labels
+      tagFe.pos.set(0, -0.56, 0);
+      tagS1.pos.copy(DIRS_S1[0]).multiplyScalar(state.r1 * SCALE_3D).add(new THREE.Vector3(0, 0.42, 0));
+      tagS1.el.textContent = `路徑 1: ${tp.s1Name} (${state.r1.toFixed(2)} Å, N=${state.n1.toFixed(1)})`;
+
+      tagS2.visible = hasFitS2;
+      if (hasFitS2) {
+        tagS2.pos.copy(DIRS_S2[0]).multiplyScalar(state.r2 * SCALE_3D).add(new THREE.Vector3(0, 0.46, 0));
+        tagS2.el.textContent = `路徑 2: Fe–${state.s2Type} (${state.r2.toFixed(2)} Å, N=${state.n2.toFixed(1)})`;
+        tagS2.el.className = `p-tag ${state.s2Type === 'Fe' ? 'ochre' : 'plum'}`;
+      }
+
+      tagGhost.visible = state.showGhost;
+      tagGhost.pos.set(0, -1.62, 0.9);
+    }
+
+    const projV = new THREE.Vector3();
+    function updateProjectedTags() {
+      if (!state.showLabels) return;
+      const w = stageEl.clientWidth, h = stageEl.clientHeight;
+      for (let i = 0; i < projTags.length; i++) {
+        const t = projTags[i];
+        if (!t.visible) { t.el.style.display = 'none'; continue; }
+        projV.copy(t.pos).applyMatrix4(molRoot.matrixWorld).project(camera);
+        if (projV.z > 1) { t.el.style.display = 'none'; continue; }
+        t.el.style.display = 'block';
+        t.el.style.left = `${((projV.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+        t.el.style.top  = `${((-projV.y * 0.5 + 0.5) * h).toFixed(1)}px`;
+      }
+    }
+
+    // =========================================================================
+    // 3. COLUMN 3: Top R-Space Fitting Plot + Bottom 2D Wavelet Contour Map
+    // =========================================================================
+    const chartsCanvas = document.getElementById('chartsCanvas');
+
+    function drawCharts(ana) {
+      const rect = chartsCanvas.parentElement.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(rect.width - 16), h = Math.floor(rect.height - 10);
+      if (chartsCanvas.width !== Math.floor(w * dpr) || chartsCanvas.height !== Math.floor(h * dpr)) {
+        chartsCanvas.width = Math.floor(w * dpr);
+        chartsCanvas.height = Math.floor(h * dpr);
+      }
+      const ctx = chartsCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 38, padR = 14;
+      const plotW = w - padL - padR;
+      const topH = Math.floor(h * 0.49);
+
+      // =======================================================================
+      // TOP PANEL: R-Space Fitting (|χ(R)| Magnitude + Optional Re[χ(R)])
+      // =======================================================================
+      const tPadT = 16, tPadB = 28;
+      const tPlotH = topH - tPadT - tPadB;
+      const rToX = (r) => padL + (r / R_MAX) * plotW;
+
+      let maxMag = 0.1;
+      for (let j = 0; j < NR; j++) {
+        if (ana.expFT.mag[j] > maxMag) maxMag = ana.expFT.mag[j];
+        if (ana.fitFT.mag[j] > maxMag) maxMag = ana.fitFT.mag[j];
+      }
+      const baseY = state.showRealPart ? (tPadT + tPlotH * 0.62) : (tPadT + tPlotH);
+      const yScale = (state.showRealPart ? tPlotH * 0.56 : tPlotH * 0.88) / maxMag;
+
+      // Fitting Window [1.0 .. 3.3 Å] soft highlight
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.72)';
+      ctx.fillRect(rToX(1.0), tPadT, rToX(3.3) - rToX(1.0), tPlotH);
+
+      // Zero baseline for Real part
+      if (state.showRealPart) {
+        ctx.strokeStyle = '#E2E6EC';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, baseY); ctx.lineTo(padL + plotW, baseY); ctx.stroke();
+      }
+
+      // Shaded individual Path 1 & Path 2 envelopes
+      ctx.fillStyle = 'rgba(31, 138, 112, 0.13)';
+      ctx.beginPath();
+      ctx.moveTo(padL, baseY);
+      for (let j = 0; j < NR; j++) ctx.lineTo(rToX(rGrid[j]), baseY - ana.s1FT.mag[j] * yScale);
+      ctx.lineTo(padL + plotW, baseY);
+      ctx.closePath();
+      ctx.fill();
+
+      if (state.s2Type !== 'none') {
+        ctx.fillStyle = state.s2Type === 'Fe' ? 'rgba(217, 130, 43, 0.17)' : 'rgba(123, 75, 148, 0.15)';
+        ctx.beginPath();
+        ctx.moveTo(padL, baseY);
+        for (let j = 0; j < NR; j++) ctx.lineTo(rToX(rGrid[j]), baseY - ana.s2FT.mag[j] * yScale);
+        ctx.lineTo(padL + plotW, baseY);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Optional Real Part Re[χ(R)] (Exp thin dashed vs. Fit plum solid)
+      if (state.showRealPart) {
+        ctx.save();
+        ctx.setLineDash([2, 2]);
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        for (let j = 0; j < NR; j++) {
+          const x = rToX(rGrid[j]), y = baseY - ana.expFT.re[j] * (yScale * 0.58);
+          if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(123, 75, 148, 0.72)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (let j = 0; j < NR; j++) {
+          const x = rToX(rGrid[j]), y = baseY - ana.fitFT.re[j] * (yScale * 0.58);
+          if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // Experimental Data (open circles every 2nd point for authentic EXAFS paper look!)
+      ctx.strokeStyle = CSS.ink;
+      ctx.lineWidth = 1.25;
+      for (let j = 0; j < NR; j += 2) {
+        const x = rToX(rGrid[j]), y = baseY - ana.expFT.mag[j] * yScale;
+        ctx.beginPath(); ctx.arc(x, y, 2.3, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      // Fitted Total |χ(R)| Curve (solid coral if bad fit, teal/blue if good fit)
+      const fitCol = ana.rFactor < 0.02 ? CSS.teal : (ana.rFactor < 0.06 ? CSS.ochre : CSS.coral);
+      ctx.strokeStyle = fitCol;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      for (let j = 0; j < NR; j++) {
+        const x = rToX(rGrid[j]), y = baseY - ana.fitFT.mag[j] * yScale;
+        if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Top Axes & Legend
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(padL, tPadT); ctx.lineTo(padL, tPadT + tPlotH); ctx.lineTo(padL + plotW, tPadT + tPlotH);
+      ctx.stroke();
+
+      ctx.font = '600 8.5px "Inter", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = CSS.ink; ctx.fillText('○ 實驗數據', padL + plotW - 62, tPadT + 8);
+      ctx.fillStyle = fitCol;  ctx.fillText('— 模型擬合', padL + plotW - 2, tPadT + 8);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 8.3px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      [0, 1, 2, 3, 4].forEach(rv => ctx.fillText(`${rv}`, rToX(rv), tPadT + tPlotH + 10));
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '600 8.8px "Inter", "Noto Sans TC", sans-serif';
+      ctx.fillText('徑向距離 R − Δ (Å，未相移校正) — R 空間擬合', padL + plotW / 2, tPadT + tPlotH + 21);
+
+      // =======================================================================
+      // BOTTOM PANEL: 2D Morlet Wavelet Transform (WT-EXAFS) Contour Map
+      // =======================================================================
+      const bPadT = topH + 12, bPadB = 26;
+      const bPlotH = Math.max(40, h - bPadT - bPadB);
+
+      // Draw smooth bilinearly-scaled WT heatmap
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(wtOffscreen, padL, bPadT, plotW, bPlotH);
+      ctx.restore();
+
+      const kToX = (k) => padL + ((k - WT_KMIN) / (WT_KMAX - WT_KMIN)) * plotW;
+      const rToY = (r) => bPadT + bPlotH - ((r - WT_RMIN) / (WT_RMAX - WT_RMIN)) * bPlotH;
+
+      // Vertical separator at k = 6.2 Å^-1 (Low-k Light Atoms vs. High-k Heavy Metal)
+      const xSplit = kToX(6.2);
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.45)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(xSplit, bPadT); ctx.lineTo(xSplit, bPadT + bPlotH); ctx.stroke();
+      ctx.restore();
+
+      // Zone captions inside WT plot
+      ctx.font = '700 8.4px "Inter", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = CSS.teal;
+      ctx.fillText('← 低 k (C/N/O)', padL + 5, bPadT + 11);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#A6601A';
+      ctx.fillText('高 k (Fe–Fe) →', padL + plotW - 5, bPadT + 11);
+
+      // Peak Crosshair on WT Map
+      const px = kToX(ana.activeWT.peakK);
+      const py = rToY(ana.activeWT.peakR);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(px - 6, py); ctx.lineTo(px + 6, py);
+      ctx.moveTo(px, py - 6); ctx.lineTo(px, py + 6);
+      ctx.stroke();
+
+      // WT Border Frame
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.0;
+      ctx.strokeRect(padL, bPadT, plotW, bPlotH);
+
+      // WT Axis Ticks
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 8.3px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      [3, 5, 7, 9, 11].forEach(kv => ctx.fillText(`${kv}`, kToX(kv), bPadT + bPlotH + 10));
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '600 8.8px "Inter", "Noto Sans TC", sans-serif';
+      const srcTag = state.wtSource === 'exp' ? '實驗數據 WT' : '模型擬合 WT';
+      ctx.fillText(`波向量 k (Å⁻¹) — 2D 小波轉換 (${srcTag})`, padL + plotW / 2, bPadT + bPlotH + 21);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 8.3px ui-monospace, monospace';
+      [1.0, 2.0, 3.0].forEach(rv => ctx.fillText(`${rv.toFixed(1)}`, padL - 4, rToY(rv) + 3));
+    }
+
+    // =========================================================================
+    // 4. Sync All UI, Readouts & Event Listeners
+    // =========================================================================
+    let curAna = computeAllAnalysis();
+
+    function syncAll() {
+      const ana = computeAllAnalysis();
+      curAna = ana;
+
+      // Update slider readouts
+      document.getElementById('valR1').textContent = `${state.r1.toFixed(2)} Å`;
+      document.getElementById('valN1').textContent = `${state.n1.toFixed(1)}`;
+      document.getElementById('valSig1').textContent = `${state.sig1.toFixed(3)} Å²`;
+      document.getElementById('lblS1').textContent = `${state.r1.toFixed(2)} Å, N=${state.n1.toFixed(1)}`;
+
+      document.getElementById('valR2').textContent = `${state.r2.toFixed(2)} Å`;
+      document.getElementById('valN2').textContent = `${state.n2.toFixed(1)}`;
+      const s2Txt = state.s2Type === 'none' ? '已關閉' : `Fe–${state.s2Type} (${state.r2.toFixed(2)} Å)`;
+      document.getElementById('lblS2').textContent = s2Txt;
+
+      const s2Disabled = state.s2Type === 'none';
+      document.getElementById('slR2').disabled = s2Disabled;
+      document.getElementById('slN2').disabled = s2Disabled;
+
+      // R-factor & WT Diagnostics
+      const rf = ana.rFactor;
+      const isGood = rf < 0.020;
+      const isMid  = rf >= 0.020 && rf < 0.065;
+      const rfStr  = rf < 0.001 ? rf.toFixed(4) : rf.toFixed(3);
+
+      document.getElementById('badgeRfac').textContent = `R-factor = ${rfStr}`;
+      const outRf = document.getElementById('outRfac');
+      outRf.textContent = isGood ? `${rfStr} (優良 ✓)` : (isMid ? `${rfStr} (需微調)` : `${rfStr} (失配 ✕)`);
+      outRf.style.color = isGood ? CSS.teal : (isMid ? '#A6601A' : CSS.coral);
+
+      document.getElementById('outWtPeak').textContent = `${ana.expWT.peakK.toFixed(1)} Å⁻¹, ${ana.expWT.peakR.toFixed(2)} Å`;
+      const mf = document.getElementById('outMetalFlag');
+      mf.textContent = ana.expWT.hasHighK ? '偵測到高 k 金屬 Fe–Fe！' : '無高 k 金屬團簇 ✓';
+      mf.style.color = ana.expWT.hasHighK ? '#A6601A' : CSS.teal;
+
+      const pill = document.getElementById('rfacPill');
+      if (isGood) {
+        pill.className = 'rfac-pill good';
+        pill.textContent = `★ 擬合成功！已精準反推出「${ana.trueP.name}」3D 結構`;
+        floatBanner.className = 'float-banner teal';
+        floatBanner.textContent = `擬合達成 (R-factor = ${rfStr} < 0.02)：3D 實心擬合原子與真實結構虛影完全重疊，可確認配位鍵長與原子種類！`;
+      } else if (state.s2Type !== ana.trueP.s2Type) {
+        pill.className = 'rfac-pill bad';
+        pill.textContent = `✕ 第二殼層原子種類不符！（請查看右下 WT 高/低 k 亮斑）`;
+        floatBanner.className = 'float-banner coral';
+        floatBanner.textContent = `路徑 2 原子種類選錯（目前為 ${state.s2Type === 'none' ? '無' : 'Fe–' + state.s2Type}）：觀察右下小波圖亮斑落在低 k 還是高 k 來修正！`;
+      } else {
+        pill.className = 'rfac-pill mid';
+        pill.textContent = `擬合尚未收斂 (R-factor = ${rfStr})：微調 R₁/N₁/R₂/N₂ 或點「一鍵擬合」`;
+        floatBanner.className = 'float-banner ochre';
+        floatBanner.textContent = `正在微調 3D 結構參數：觀察 R 空間實部 Re[χ(R)] 相位與 3D 虛影位置，將 R-factor 壓低至 0.02 以下！`;
+      }
+
+      document.getElementById('txtFit').innerHTML = isGood
+        ? `|χ(R)| 外包絡與內部震盪實部 <strong>Re[χ(R)]</strong> 雙雙吻合（<strong>R-factor = ${rfStr}</strong>），確認第一殼層為 <strong>${ana.trueP.s1Name} (${state.r1.toFixed(2)} Å, N=${state.n1.toFixed(1)})</strong>${state.s2Type !== 'none' ? `，第二殼層為 <strong>Fe–${state.s2Type} (${state.r2.toFixed(2)} Å, N=${state.n2.toFixed(1)})</strong>` : ''}。`
+        : `目前模型曲線與實驗圓圈存在偏差（<strong>R-factor = ${rfStr}</strong>）。提示：若外包絡接近但紫色實部 Re[χ(R)] 反相，通常代表<strong>鍵長 R 偏差或選錯輕/重原子種類</strong>！`;
+
+      document.getElementById('txtWT').innerHTML = `${ana.trueP.wtNote}（切換上方「<strong>實驗 WT / 模型 WT</strong>」可直接比對兩張 2D 等高線是否一致！）`;
+
+      update3DModel(ana);
+      drawCharts(ana);
+    }
+
+    // Event Listeners
+    const slR1 = document.getElementById('slR1');
+    const slN1 = document.getElementById('slN1');
+    const slSig1 = document.getElementById('slSig1');
+    const slR2 = document.getElementById('slR2');
+    const slN2 = document.getElementById('slN2');
+
+    function applyParamsToUI() {
+      slR1.value = state.r1.toFixed(2);
+      slN1.value = state.n1.toFixed(1);
+      slSig1.value = state.sig1.toFixed(3);
+      slR2.value = state.r2.toFixed(2);
+      slN2.value = state.n2.toFixed(1);
+      document.querySelectorAll('#s2TypeGrid .type-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.type === state.s2Type);
+      });
+    }
+
+    function autoFitCurrentSample() {
+      const tp = SAMPLES[state.sampleKey];
+      state.r1 = tp.r1;
+      state.n1 = tp.n1;
+      state.sig1 = tp.sig1;
+      state.s2Type = tp.s2Type;
+      state.r2 = tp.r2;
+      state.n2 = tp.n2;
+      applyParamsToUI();
+      syncAll();
+    }
+
+    function scrambleGuess() {
+      const tp = SAMPLES[state.sampleKey];
+      state.r1 = Math.max(1.78, Math.min(2.26, tp.r1 + (tp.r1 > 2.0 ? -0.14 : 0.14)));
+      state.n1 = Math.max(1.6, Math.min(7.4, tp.n1 + (tp.n1 > 4.5 ? -2.0 : 1.8)));
+      state.sig1 = 0.009;
+      state.s2Type = tp.s2Type === 'Fe' ? 'C' : 'Fe'; // Deliberately swap light vs heavy to teach WT!
+      state.r2 = Math.max(2.40, Math.min(3.30, tp.r2 + (tp.r2 > 2.8 ? -0.22 : 0.24)));
+      state.n2 = Math.max(1.0, Math.min(7.0, tp.n2 * 0.6));
+      applyParamsToUI();
+      syncAll();
+    }
+
+    document.getElementById('sampleTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.sample-tab'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.sample-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.sampleKey = btn.dataset.sample;
+      autoFitCurrentSample();
+    });
+
+    document.getElementById('btnAutoFit').addEventListener('click', autoFitCurrentSample);
+    document.getElementById('btnScramble').addEventListener('click', scrambleGuess);
+
+    slR1.addEventListener('input', (e) => { state.r1 = parseFloat(e.target.value); syncAll(); });
+    slN1.addEventListener('input', (e) => { state.n1 = parseFloat(e.target.value); syncAll(); });
+    slSig1.addEventListener('input', (e) => { state.sig1 = parseFloat(e.target.value); syncAll(); });
+    slR2.addEventListener('input', (e) => { state.r2 = parseFloat(e.target.value); syncAll(); });
+    slN2.addEventListener('input', (e) => { state.n2 = parseFloat(e.target.value); syncAll(); });
+
+    document.getElementById('s2TypeGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.type-btn'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.s2Type = btn.dataset.type;
+      syncAll();
+    });
+
+    document.getElementById('chkGhost').addEventListener('change', (e) => { state.showGhost = e.target.checked; syncAll(); });
+    document.getElementById('chkRealPart').addEventListener('change', (e) => { state.showRealPart = e.target.checked; drawCharts(curAna); });
+
+    document.getElementById('wtSwitch').addEventListener('click', (e) => {
+      const btn = e.target.closest('.wt-btn'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.wt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.wtSource = btn.dataset.wt;
+      syncAll();
+    });
+
+    const btnPlay = document.getElementById('btnPlay');
+    btnPlay.addEventListener('click', () => {
+      state.playing = !state.playing;
+      btnPlay.textContent = state.playing ? '❚❚ 暫停' : '▶ 播放';
+    });
+
+    const btnLabels = document.getElementById('btnLabels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      overlayLayer.classList.toggle('hidden', !state.showLabels);
+      btnLabels.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btnResetCam').addEventListener('click', () => {
+      camera.position.copy(DEF_CAM_POS);
+      controls.target.copy(DEF_CAM_TGT);
+      molRoot.rotation.set(0, 0, 0);
+      controls.update();
+    });
+
+    const acc = document.getElementById('accordion');
+    document.getElementById('accTrigger')?.addEventListener('click', () => {
+      const open = acc.classList.toggle('open');
+      document.getElementById('accTrigger').setAttribute('aria-expanded', String(open));
+      document.getElementById('accSym').textContent = open ? '−' : '+';
+      document.getElementById('accTitle').textContent = open
+        ? '－ 收合：EXAFS R 空間擬合判準（R-factor / N_idp）與小波轉換（WT）反推攻略'
+        : '＋ 展開：EXAFS R 空間擬合判準（R-factor / N_idp）與小波轉換（WT）反推攻略';
+    });
+
+    function handleResize() {
+      const w = Math.max(stageEl.clientWidth, 240);
+      const h = Math.max(stageEl.clientHeight, 300);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      drawCharts(curAna);
+    }
+
+    const ro = new ResizeObserver(handleResize);
+    ro.observe(stageEl);
+    ro.observe(chartsCanvas.parentElement);
+
+    // 60fps Main Animation Loop
+    let lastNow = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+
+      if (state.playing) {
+        state.time += dt;
+        molRoot.rotation.y += dt * 0.22;
+      }
+
+      molRoot.updateMatrixWorld();
+      controls.update();
+      renderer.render(scene, camera);
+      updateProjectedTags();
+    }
+
+    // Start with Sample A nicely fitted, ready to scramble or switch samples
+    applyParamsToUI();
+    syncAll();
+    handleResize();
+    requestAnimationFrame(() => {
+      handleResize();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>

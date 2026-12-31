@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>四科先備觀念：從孤立原子到週期晶體｜內層電子光譜技術</title>
+  <script defer src="thermo-katex.min.js"></script>
+  <script defer src="assets/spectroscopy-notation.js"></script>
+  <style>
+    :root {
+      --bg-paper: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-hairline: #E2E6EC;
+      --border-strong: #CBD5E1;
+
+      --ink: #1E293B;
+      --slate: #475569;
+      --muted: #64748B;
+
+      --npg-blue: #2B5B84;
+      --npg-teal: #1F8A70;
+      --npg-ochre: #D9822B;
+      --npg-coral: #C84B31;
+      --npg-plum: #7B4B94;
+      --npg-gray: #94A3B8;
+
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-math: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .math { font-family: var(--font-math); font-style: italic; }
+    .math sub, .math sup { font-style: normal; font-size: 0.75em; }
+    .math .rm { font-style: normal; }
+
+    .page-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .top-header h1 {
+      font-size: clamp(1.08rem, 1.6vw, 1.28rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .top-header .lead {
+      font-size: 0.92rem;
+      color: var(--slate);
+      max-width: 960px;
+    }
+
+    .scale-progression {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .subj-tab {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .subj-tab:hover {
+      background: #F1F5F9;
+      border-color: var(--npg-blue);
+    }
+
+    .subj-tab:focus-visible {
+      outline: 2px solid var(--npg-blue);
+      outline-offset: 2px;
+    }
+
+    .subj-tab .step-tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .subj-tab .subj-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .subj-tab .subj-scope {
+      font-size: 0.78rem;
+      color: var(--slate);
+    }
+
+    .subj-tab[aria-selected="true"] {
+      background: var(--npg-blue);
+      border-color: var(--npg-blue);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(43, 91, 132, 0.18);
+    }
+
+    .subj-tab[aria-selected="true"] .step-tag,
+    .subj-tab[aria-selected="true"] .subj-name,
+    .subj-tab[aria-selected="true"] .subj-scope {
+      color: #FFFFFF;
+    }
+
+    .subj-panel[hidden] { display: none !important; }
+
+    .subj-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .subj-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-left: 5px solid var(--npg-blue);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+
+    .subj-banner.teal { border-left-color: var(--npg-teal); }
+    .subj-banner.ochre { border-left-color: var(--npg-ochre); }
+    .subj-banner.plum { border-left-color: var(--npg-plum); }
+
+    .subj-banner h2 {
+      font-size: 1.12rem;
+      color: var(--ink);
+    }
+
+    .subj-banner p {
+      font-size: 0.9rem;
+      color: var(--slate);
+    }
+
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .concept-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 1px 3px rgba(30, 41, 59, 0.03);
+    }
+
+    .concept-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .concept-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: #EAF2F8;
+      color: var(--npg-blue);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .concept-card h3 {
+      font-size: 0.98rem;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .concept-body {
+      font-size: 0.89rem;
+      color: var(--slate);
+    }
+
+    .formula-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+
+    .look-box {
+      background: #F3F8FB;
+      border-left: 3px solid var(--npg-blue);
+      border-radius: 0 6px 6px 0;
+      padding: 8px 11px;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .look-box strong {
+      color: var(--npg-blue);
+    }
+
+    .example-box {
+      background: #FCF9F4;
+      border-left: 3px solid var(--npg-ochre);
+      border-radius: 0 6px 6px 0;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+
+    .example-box strong {
+      color: #9A5816;
+    }
+
+    .model-links {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .model-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #C6D6E4;
+      background: #F5F9FC;
+      color: var(--npg-blue);
+      font-size: 0.79rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .model-link:hover {
+      background: #E4EFF7;
+      border-color: var(--npg-blue);
+    }
+
+    /* Interactive Calculator Card */
+    .tool-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tool-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 10px;
+    }
+
+    .tool-head h3 {
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .tool-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #EBF5F2;
+      color: var(--npg-teal);
+    }
+
+    .tool-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .tool-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ctrl-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ctrl-val {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--npg-blue);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--npg-blue);
+      cursor: pointer;
+    }
+
+    select.tool-select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.84rem;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: var(--slate);
+      padding: 4px 8px;
+      font: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--npg-blue);
+      color: var(--npg-blue);
+    }
+
+    .tool-output {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+    }
+
+    .metric-box .m-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .metric-box .m-val {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .metric-box.alert .m-val { color: var(--npg-coral); }
+    .metric-box.good .m-val { color: var(--npg-teal); }
+
+    .svg-frame {
+      width: 100%;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .tool-note {
+      font-size: 0.84rem;
+      color: var(--slate);
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+
+    /* Misconception & Self-Check Grid */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .qa-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .qa-card.misconception { border-top: 3px solid var(--npg-coral); }
+    .qa-card.check { border-top: 3px solid var(--npg-teal); }
+
+    .qa-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .qa-card.misconception .qa-tag {
+      background: #FDF0ED;
+      color: var(--npg-coral);
+    }
+
+    .qa-card.check .qa-tag {
+      background: #EBF5F2;
+      color: var(--npg-teal);
+    }
+
+    .qa-question {
+      font-size: 0.92rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    details.qa-answer {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      padding: 8px 12px;
+    }
+
+    details.qa-answer summary {
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--npg-blue);
+      user-select: none;
+    }
+
+    details.qa-answer[open] summary {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    details.qa-answer p {
+      font-size: 0.87rem;
+      color: var(--slate);
+    }
+
+    .ref-footer {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .ref-footer strong { color: var(--slate); }
+
+    @media (max-width: 1080px) {
+      .concepts-grid { grid-template-columns: 1fr; }
+      .tool-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .scale-progression { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .qa-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .page-shell { padding: 10px 10px 22px; }
+      .top-header, .concept-card, .tool-card, .qa-card { padding: 13px 12px; }
+      .scale-progression { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-header">
+      <div class="header-top">
+        <h1>四科先備觀念：從孤立原子到週期晶體</h1>
+        <span style="font-size:0.8rem;color:var(--muted)">先備基礎 · 算例 · 互動計算器 · 自我檢查</span>
+      </div>
+      <p class="lead">判讀內層電子光譜（XPS、AES、XAS、XES）需要把四門基礎課串成同一條尺度鏈：先看<strong>一顆孤立原子</strong>的量子能階與光電子物質波（近代物理），再放進<strong>配位多面體</strong>看價態、晶格場與共價電荷轉移（無機化學），接著延伸到<strong>短程配位殼層與厚樣品體相效應</strong>（固態化學），最後進入<strong>週期晶體的連續能帶、費米能階與催化 <span class="math">d</span>-band 中心</strong>（固態物理）。</p>
+      <nav class="scale-progression" role="tablist" aria-label="四科先備觀念分頁">
+        <button type="button" role="tab" class="subj-tab" id="stab-modphys" aria-controls="spanel-modphys" aria-selected="true" tabindex="0">
+          <span class="step-tag">尺度 1 · 單一原子</span>
+          <span class="subj-name">近代物理</span>
+          <span class="subj-scope">能量守恆、自旋軌道耦合、物質波與自由徑</span>
+        </button>
+        <button type="button" role="tab" class="subj-tab" id="stab-inorg" aria-controls="spanel-inorg" aria-selected="false" tabindex="-1">
+          <span class="step-tag">尺度 2 · 配位錯合物</span>
+          <span class="subj-name">無機化學</span>
+          <span class="subj-scope">氧化態位移、晶格場分裂、配體電荷轉移</span>
+        </button>
+        <button type="button" role="tab" class="subj-tab" id="stab-sschem" aria-controls="spanel-sschem" aria-selected="false" tabindex="-1">
+          <span class="step-tag">尺度 3 · 局部殼層與體相</span>
+          <span class="subj-name">固態化學</span>
+          <span class="subj-scope">配位殼層 <span class="math">N/R/σ²</span>、背散射辨識、自吸收</span>
+        </button>
+        <button type="button" role="tab" class="subj-tab" id="stab-ssphys" aria-controls="spanel-ssphys" aria-selected="false" tabindex="-1">
+          <span class="step-tag">尺度 4 · 週期晶格能帶</span>
+          <span class="subj-name">固態物理</span>
+          <span class="subj-scope">費米能階、<span class="math">d</span>-band 應變調控、金屬多體屏蔽</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== 1. 近代物理 ==================== -->
+    <section class="subj-panel" id="spanel-modphys" role="tabpanel" aria-labelledby="stab-modphys">
+      <div class="subj-banner">
+        <h2>近代物理：單一原子的量子能階、光電效應與物質波</h2>
+        <p>決定光譜橫軸能量換算、雙峰分裂比例，以及光電子能走多遠才失去能量。</p>
+      </div>
+
+      <div class="concepts-grid">
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-num">1</span>
+            <h3>光電效應能量守恆與費米基準</h3>
+          </div>
+          <p class="concept-body">單色 X 光（能量 <span class="math">hν</span>）打進樣品，把束縛能為 <span class="math">E<sub>B</sub></span>（以費米能階 <span class="math">E<sub>F</sub></span> 為零點）的內層電子擊出。導電樣品與能譜儀良好接地時，兩者費米能階對齊，分析器實測的光電子動能 <span class="math">E<sub>K</sub></span> 只扣除<strong>能譜儀功函數</strong> <span class="math">φ<sub>spec</sub></span>；絕緣體若累積正電位 <span class="math">+V<sub>s</sub></span>，動能會再減去 <span class="math">eV<sub>s</sub></span>。</p>
+          <div class="formula-box" data-tex="E_{\mathrm{B}} = h\nu - E_{\mathrm{K}} - \phi_{\mathrm{spec}} \quad (\text{絕緣荷電時 } E_{\mathrm{B}}^{\mathrm{app}} = E_{\mathrm{B}} + eV_s)">E_B = hν − E_K − φ_spec</div>
+          <div class="look-box"><strong>光譜上要看哪裡：</strong>XPS 主峰的橫軸束縛能位置、絕緣樣品整張譜往高束縛能方向的荷電平移，以及歐傑電子固定於特定動能（更換 X 光陽極時，歐傑峰在束縛能軸上會大幅搬家）。</div>
+          <div class="example-box"><strong>算例：</strong>以 Al Kα（<span class="num">1486.6 eV</span>）、<span class="math">φ<sub>spec</sub></span> = <span class="num">4.5 eV</span> 量測金屬銅 Cu 2p<sub>3/2</sub>（<span class="math">E<sub>B</sub></span> = <span class="num">932.6 eV</span>），測得 <span class="math">E<sub>K</sub></span> = <span class="num">1486.6 − 932.6 − 4.5 = 549.5 eV</span>；改用 Mg Kα（<span class="num">1253.6 eV</span>）時 <span class="math">E<sub>K</sub></span> 變為 <span class="num">316.5 eV</span>，但換算出的 <span class="math">E<sub>B</sub></span> 維持 <span class="num">932.6 eV</span>。</div>
+          <div class="model-links">
+            <a class="model-link" href="course.html#model-overview" data-model="model-overview">開啟模型：四種光譜機制總覽 →</a>
+            <a class="model-link" href="course.html#model-charging" data-model="model-charging">開啟模型：XPS 荷電效應與中和槍 →</a>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-num">2</span>
+            <h3>自旋軌道耦合與電偶極選擇律</h3>
+          </div>
+          <p class="concept-body">當角動量量子數 <span class="math">l &gt; 0</span>（<span class="math">p, d, f</span> 軌域）留下一個內層空穴時，未成對電子的自旋（<span class="math">s = 1/2</span>）與軌道角動量耦合為總角動量 <span class="math">j = l + 1/2</span> 與 <span class="math">j = l − 1/2</span> 兩組能階，簡併度比為 <span class="math">(2j<sub>+</sub>+1) : (2j<sub>−</sub>+1)</span>。XAS 吸收主要由電偶極躍遷主導，須滿足 <span class="math">Δl = ±1</span>（<span class="math">K</span>-edge 由 <span class="math">1s → np</span>；<span class="math">L<sub>2,3</sub></span>-edge 主要由 <span class="math">2p → nd</span>）。</p>
+          <div class="formula-box" data-tex="j = l \pm \tfrac{1}{2}, \quad \frac{I_{l+1/2}}{I_{l-1/2}} = \frac{2(l+1/2)+1}{2(l-1/2)+1}, \quad \Delta l = \pm 1">j = l ± 1/2；面積比 p 為 2:1、d 為 3:2、f 為 4:3</div>
+          <div class="look-box"><strong>光譜上要看哪裡：</strong>XPS 裡 <span class="math">p, d, f</span> 軌域成對出現的雙峰間距 <span class="math">ΔE<sub>SO</sub></span>（隨原子序 <span class="math">Z⁴</span> 急遽拉開）與固定面積比；XAS 裡過渡金屬 <span class="math">L<sub>3</sub>/L<sub>2</sub></span> 吸收邊分裂，以及 <span class="math">K</span>-edge 前緣微弱的 <span class="math">1s → 3d</span> 四極躍遷峰。</div>
+          <div class="example-box"><strong>算例：</strong>銀 Ag 2p（<span class="math">Z = 47, l = 1</span>）分裂為 2p<sub>3/2</sub>（<span class="num">3351 eV</span>）與 2p<sub>1/2</sub>（<span class="num">3524 eV</span>），雙峰間距達 <span class="num">173 eV</span>，理想峰面積比為 <span class="num">4 : 2 = 2 : 1</span>（<span class="math">s</span> 軌域 <span class="math">l = 0</span> 則不分裂）。</div>
+          <div class="model-links">
+            <a class="model-link" href="course.html#model-splitting" data-model="model-splitting">開啟模型：自旋與軌道能階分裂 →</a>
+            <a class="model-link" href="course.html#model-doublets" data-model="model-doublets">開啟模型：XPS 雙峰面積比與衛星峰 →</a>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-num">3</span>
+            <h3>光電子物質波與非彈性平均自由徑</h3>
+          </div>
+          <p class="concept-body">高於吸收邊 <span class="math">E<sub>0</sub></span> 的光電子在晶格中以物質波傳播，波向量 <span class="math">k</span> 決定鄰近原子散射干涉相位；同時電子在固體內會激發電漿子或電子–電洞對而損失動能。電子的非彈性平均自由徑 <span class="math">λ(E<sub>K</sub>)</span> 並非單調變化，其最短處落在 <span class="num">30–100 eV</span>（約 <span class="num">0.4–0.7 nm</span>），超過 <span class="num">100 eV</span> 後隨動能升高又逐漸變長。</p>
+          <div class="formula-box" data-tex="k = \frac{\sqrt{2m_e(E - E_0)}}{\hbar} \approx 0.5123\sqrt{E - E_0}\ \text{\AA}^{-1}, \quad d_{95\%} \approx 3\lambda(E_{\mathrm{K}})\cos\theta">k ≈ 0.5123 √(E − E₀) Å⁻¹；95% 逃逸深度 ≈ 3λ cos θ</div>
+          <div class="look-box"><strong>光譜上要看哪裡：</strong>XPS 極高的表面敏感度（無損主峰約 <span class="num">95%</span> 訊號來自表層 <span class="math">3λ cos θ</span> 內）與高束縛能側的非彈性散射背景階梯；EXAFS 在吸收邊以上延綿數百 eV 的吸收係數振盪。</div>
+          <div class="example-box"><strong>算例：</strong>Fe <span class="math">K</span>-edge（<span class="math">E<sub>0</sub></span> = <span class="num">7112 eV</span>）在 <span class="math">E</span> = <span class="num">7212 eV</span> 時，光電子動能為 <span class="num">100 eV</span>，<span class="math">k</span> ≈ <span class="num">0.5123 × 10 = 5.12 Å⁻¹</span>，德布羅意波長 <span class="math">2π/k</span> ≈ <span class="num">1.23 Å</span>，恰與化學鍵長同數量級。</div>
+          <div class="model-links">
+            <a class="model-link" href="course.html#model-depth" data-model="model-depth">開啟模型：X 光穿透與探測深度 →</a>
+            <a class="model-link" href="course.html#model-scattering" data-model="model-scattering">開啟模型：單一與多重散射 →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tool 1 -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <h3>互動計算工具 1：光電子動能、波向量 <span class="math">k</span> 與表面逃逸深度換算器</h3>
+          <span class="tool-badge">近代物理 · 單一原子激發與逃逸</span>
+        </div>
+        <div class="tool-layout">
+          <div class="tool-controls">
+            <div class="preset-row" aria-label="常用光源快選">
+              <button type="button" class="preset-btn" data-mp-hv="1253.6" data-mp-eb="284.8">Mg Kα + C 1s</button>
+              <button type="button" class="preset-btn" data-mp-hv="1486.6" data-mp-eb="932.6">Al Kα + Cu 2p₃/₂</button>
+              <button type="button" class="preset-btn" data-mp-hv="5414.7" data-mp-eb="932.6">Cr Kα (HAXPES)</button>
+              <button type="button" class="preset-btn" data-mp-hv="7212" data-mp-eb="7112">Fe K-edge +100 eV</button>
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="mpHv"><span>入射光子能量 <span class="math">hν</span></span><span class="ctrl-val" id="mpHvVal">1486.6 eV</span></label>
+              <input type="range" id="mpHv" min="200" max="10000" step="0.5" value="1486.6" />
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="mpEb"><span>束縛能 <span class="math">E<sub>B</sub></span>（或吸收邊 <span class="math">E<sub>0</sub></span>）</span><span class="ctrl-val" id="mpEbVal">932.6 eV</span></label>
+              <input type="range" id="mpEb" min="50" max="9000" step="0.5" value="932.6" />
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="mpPhi"><span>能譜儀功函數 <span class="math">φ<sub>spec</sub></span></span><span class="ctrl-val" id="mpPhiVal">4.5 eV</span></label>
+              <input type="range" id="mpPhi" min="3.0" max="6.0" step="0.1" value="4.5" />
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="mpTheta"><span>偵測器相對於表面法線角 <span class="math">θ</span></span><span class="ctrl-val" id="mpThetaVal">0°</span></label>
+              <input type="range" id="mpTheta" min="0" max="80" step="1" value="0" />
+            </div>
+          </div>
+
+          <div class="tool-output">
+            <div class="metrics-row">
+              <div class="metric-box" id="mpEkBox">
+                <span class="m-lbl">光電子動能 E_K</span>
+                <span class="m-val" id="mpOutEk">549.5 eV</span>
+              </div>
+              <div class="metric-box">
+                <span class="m-lbl">入射 X 光波長 λ_X</span>
+                <span class="m-val" id="mpOutLx">0.834 nm</span>
+              </div>
+              <div class="metric-box">
+                <span class="m-lbl">物質波向量 k / 波長</span>
+                <span class="m-val" id="mpOutK">12.01 Å⁻¹ (0.52 Å)</span>
+              </div>
+              <div class="metric-box good">
+                <span class="m-lbl">通用曲線 λ / 95% 深度</span>
+                <span class="m-val" id="mpOutImfp">1.22 nm / 3.67 nm</span>
+              </div>
+            </div>
+            <div class="svg-frame">
+              <svg id="mpSvg" viewBox="0 0 620 195" role="img" aria-label="电子非彈性平均自由徑通用曲線與目前動能位置"></svg>
+            </div>
+            <p class="tool-note" id="mpNote">非彈性平均自由徑採無機固體通用經驗曲線估算（僅供數量級判讀）：30–100 eV 處最短，切換至 Cr Kα 硬 X 光（HAXPES）或調小法線角 θ 可觀察探測深度顯著增加。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-grid">
+        <article class="qa-card misconception">
+          <span class="qa-tag">常見誤解</span>
+          <p class="qa-question">「XPS 量到的光電子動能取決於樣品表面的功函數 φ_sample，所以只要樣品表面吸附分子改變了 φ_sample，體相內層峰的束縛能就會跟著偏移。」</p>
+          <details class="qa-answer">
+            <summary>點開看解析（學生亦可見）</summary>
+            <p>對<strong>與能譜儀良好接地的導電樣品</strong>而言，這是不對的。樣品與能譜儀達成熱平衡後兩者的費米能階 <span class="math">E<sub>F</sub></span> 對齊，真空中兩者的接觸電位差 <span class="math">(φ<sub>sample</sub> − φ<sub>spec</sub>)</span> 會使脫離樣品的光電子在進入分析器前被加速或減速，剛好把 <span class="math">φ<sub>sample</sub></span> 抵消掉，因此 <span class="math">E<sub>K</sub> = hν − E<sub>B</sub> − φ<sub>spec</sub></span> 只含<strong>能譜儀功函數</strong>。只有當樣品絕緣（費米能階無法對齊而產生表面電位 <span class="math">V<sub>s</sub></span>）或測量二次電子截止邊（UPS 求功函數）時，<span class="math">φ<sub>sample</sub></span> 與表面偶極才會直接移動譜線位置。</p>
+          </details>
+        </article>
+
+        <article class="qa-card check">
+          <span class="qa-tag">自我檢查</span>
+          <p class="qa-question">某氧化物先用 Mg Kα（1253.6 eV）測 XPS，在表觀束縛能軸 530.0 eV 與 743.6 eV 各看到一支峰；改用 Al Kα（1486.6 eV）重測後，第一支峰仍在 530.0 eV，第二支峰卻移到 976.6 eV。第二支峰是什麼訊號？其動能約為多少？</p>
+          <details class="qa-answer">
+            <summary>點開看解答</summary>
+            <p>更換陽極後，入射光子能量增加了 <span class="num">1486.6 − 1253.6 = 233.0 eV</span>。第二支峰的表觀束縛能也剛好增加了 <span class="num">976.6 − 743.6 = 233.0 eV</span>，代表這群電子的<strong>動能固定不隨入射光子能量改變</strong>，屬於<strong>歐傑電子峰</strong>（此處為氧的 O <span class="math">KLL</span> 歐傑躍遷，第一支 <span class="num">530.0 eV</span> 則是真正的 O 1s 光電子峰）。以能譜儀束縛能刻度 <span class="math">E<sub>B,app</sub> ≈ hν − E<sub>K</sub></span>（已內建 <span class="math">φ<sub>spec</sub></span> 校正）回推，其動能固定為 <span class="num">1253.6 − 743.6 = 1486.6 − 976.6 = 510.0 eV</span>。</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 無機化學 ==================== -->
+    <section class="subj-panel" id="spanel-inorg" role="tabpanel" aria-labelledby="stab-inorg" hidden>
+      <div class="subj-banner teal">
+        <h2>無機化學：氧化態、配位場分裂與配體–金屬電荷轉移</h2>
+        <p>原子放進配體環境後，化學位移、多重態分峰與衛星峰如何反映局部電子組態。</p>
+      </div>
+
+      <div class="concepts-grid">
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-num">1</span>
+            <h3>有效核電荷、化學位移與終態弛豫</h3>
+          </div>
+          <p class="concept-body">同一元素氧化態升高（失去價電子）時，價層對內層電子的靜電排斥減弱，初態內層能階下移，多數元素的 XPS 束縛能與 XANES 吸收邊會隨價態升高而往高能量移動。不過實測能量差同時包含<strong>終態空穴弛豫（屏蔽）能</strong>；當高價或特定組態具有更強的極化屏蔽時，XPS 位移可能縮小甚至與初態預期相反。</p>
+          <div class="formula-box" data-tex="\Delta E_{\mathrm{B}} = \Delta E_{\mathrm{initial}}(Z_{\mathrm{eff}}) - \Delta E_{\mathrm{relaxation}}, \quad \alpha' = E_{\mathrm{B}} + E_{\mathrm{K,Auger}}">ΔE_B = ΔE_初態 − ΔE_終態弛豫；修正歐傑參數 α' = E_B + E_K(Auger)</div>
+          <div class="look-box"><strong>光譜上要看哪裡：</strong>XANES 吸收邊半高處（或一階導數極大值）每升高一價通常正移約 <span class="num">1.5–4.5 eV</span>；XPS 主峰遇到位移極小的元素（如 Cu⁰ 與 Cu⁺、Ag⁰ 與 Ag⁺）時，必須搭配 <span class="math">LMM</span> 歐傑峰與歐傑參數 <span class="math">α'</span> 判別。</div>
+          <div class="example-box"><strong>算例：</strong>FeO（Fe²⁺）到 Fe₂O₃（Fe³⁺），Fe <span class="math">K</span>-edge 吸收邊由約 <span class="num">7120 eV</span> 移至 <span class="num">7124 eV</span>，Fe 2p<sub>3/2</sub> 由約 <span class="num">709.5 eV</span> 移至 <span class="num">711.0 eV</span>；反觀金屬銅 Cu⁰（<span class="num">932.6 eV</span>）與 Cu₂O（Cu⁺，<span class="num">932.5 eV</span>）的 Cu 2p<sub>3/2</sub> 幾乎重疊，但在 Cu <span class="math">L<sub>3</sub>M<sub>4,5</sub>M<sub>4,5</sub></span> 歐傑動能上相差超過 <span class="num">1.8 eV</span>。</div>
+          <div class="model-links">
+            <a class="model-link" href="course.html#model-copper" data-model="model-copper">開啟模型：銅離子空穴屏蔽與電荷轉移 →</a>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-num">2</span>
+            <h3>配位幾何、晶格場分裂 <span class="math">10Dq</span> 與自旋態</h3>
+          </div>
+          <p class="concept-body">八面體（<span class="math">O<sub>h</sub></span>）配體場把五個簡併 <span class="math">3d</span> 軌域劈裂為較低的 <span class="math">t<sub>2g</sub></span>（3 軌域）與較高的 <span class="math">e<sub>g</sub></span>（2 軌域），間距為 <span class="math">10Dq</span>（即 <span class="math">Δ<sub>o</sub></span>）；<span class="math">10Dq</span> 與電子成對能 <span class="math">P</span> 的競爭（或四角拉長畸變）決定高自旋、中自旋與低自旋組態。四面體（<span class="math">T<sub>d</sub></span>）分裂較小（<span class="math">Δ<sub>t</sub> ≈ 4/9 Δ<sub>o</sub></span>）且欠缺反演對稱中心，允許金屬 <span class="math">3d</span> 與 <span class="math">4p</span> 軌域混成。</p>
+          <div class="formula-box" data-tex="\text{CFSE}(O_h) = (-4 n_{t_{2g}} + 6 n_{e_g})Dq, \quad S = \tfrac{1}{2}n_{\mathrm{unpaired}}">CFSE(O_h) = (−0.4 n_t2g + 0.6 n_eg) × 10Dq；總自旋 S = 未成對電子數 / 2</div>
+          <div class="look-box"><strong>光譜上要看哪裡：</strong>過渡金屬 <span class="math">L<sub>2,3</sub></span>-edge 的多重態子峰裂分與分支比、<span class="math">K</span>-edge pre-edge 強度（四面體無反演中心，因 <span class="math">3d–4p</span> 偶極混成而大幅增強），以及 <span class="math">Kβ<sub>1,3</sub> / Kβ'</span> 發射光譜（<span class="math">Kβ'</span> 低能肩峰強度直接反映未成對 <span class="math">3d</span> 電子數與局部自旋 <span class="math">S</span>）。</div>
+          <div class="example-box"><strong>算例：</strong>Fe²⁺（<span class="math">3d⁶</span>）在弱場八面體為高自旋 <span class="math">t<sub>2g</sub>⁴e<sub>g</sub>²</span>（4 顆未成對電子，<span class="math">S = 2</span>）；四角畸變或平面四方配位可呈中自旋（2 顆未成對電子，<span class="math">S = 1</span>）；強場氰根錯合物 <span class="math">[Fe(CN)<sub>6</sub>]⁴⁻</span> 為低自旋 <span class="math">t<sub>2g</sub>⁶e<sub>g</sub>⁰</span>（0 顆未成對電子，<span class="math">S = 0</span>，<span class="math">Kβ'</span> 肩峰消失）。</div>
+          <div class="model-links">
+            <a class="model-link" href="course.html#model-field" data-model="model-field">開啟模型：晶格場與光譜分峰 →</a>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-num">3</span>
+            <h3>共價混成、電荷轉移衛星峰與價帶發射</h3>
+          </div>
+          <p class="concept-body">晚期過渡金屬高價態（如 Cu²⁺，<span class="math">3d⁹</span>）產生 <span class="math">2p</span> 內層空穴時，空穴對 <span class="math">3d</span> 電子的強庫侖吸引（<span class="math">U<sub>cd</sub> ≈ 8–9 eV</span>）會拉低 <span class="math">3d</span> 能階，促使配體 <span class="math">L</span> 電子轉移過來屏蔽空穴。終態分裂為能量較低的「良好屏蔽主峰」（<span class="math"><u>2p</u>3d¹⁰<u>L</u></span>）與高出 <span class="num">8–10 eV</span> 的「未屏蔽 shake-up 衛星峰」（<span class="math"><u>2p</u>3d⁹</span>）。此外，價帶到內層發射譜（VtC-XES，<span class="math">Kβ<sub>2,5</sub> / Kβ''</span>）直接量測配體混成分子軌域補入 <span class="math">1s</span> 空穴的發射光子。</p>
+          <div class="formula-box" data-tex="|\Psi_g\rangle = \alpha|3d^9\rangle + \beta|3d^{10}\underline{L}\rangle, \quad E_{\mathrm{VtC}}(\mathrm{Cu})\approx 8975.9\text{–}8977.2\ \mathrm{eV}">基態共價混成 3d⁹ + 3d¹⁰L̲；銅錯合物 Kβ₂,₅ 實測約 8975.9 (Cu⁺) 至 8977.2 eV (Cu²⁺)</div>
+          <div class="look-box"><strong>光譜上要看哪裡：</strong>Cu 2p XPS 在 <span class="num">940–945 eV</span> 的強 shake-up 衛星峰（<span class="math">3d¹⁰</span> 全滿的 Cu⁺ 無空位收受電荷轉移，因此沒有這組衛星峰）；VtC-XES 在 <span class="num">8970–8980 eV</span> 的峰位與 <span class="math">Kβ''</span> 配體 <span class="math">2s</span> 指紋峰可分辨 C、N、O 或鹵素配體。</div>
+          <div class="example-box"><strong>算例：</strong>CuF₂（離子性強，電荷轉移能 <span class="math">Δ</span> 大）與 CuBr₂（共價性強，<span class="math">Δ</span> 小）皆為真 Cu²⁺，兩者的衛星峰與主峰面積比明顯不同；而化學式寫成 CuS 的銅藍礦，因含雙硫鍵 <span class="math">S<sub>2</sub>²⁻</span>，光譜顯示銅實質接近 Cu⁺，不能當作強共價 Cu²⁺ 標準品。</div>
+          <div class="model-links">
+            <a class="model-link" href="course.html#model-copper" data-model="model-copper">開啟模型：銅離子空穴屏蔽與電荷轉移 →</a>
+            <a class="model-link" href="course.html#model-doublets" data-model="model-doublets">開啟模型：XPS 雙峰與衛星峰 →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tool 2 -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <h3>互動計算工具 2：過渡金屬 <span class="math">3dⁿ</span> 配位場組態、總自旋 <span class="math">S</span> 與光譜特徵判讀器</h3>
+          <span class="tool-badge">無機化學 · 晶格場分裂與自旋態</span>
+        </div>
+        <div class="tool-layout">
+          <div class="tool-controls">
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="icDn"><span>金屬 <span class="math">3d</span> 電子數 <span class="math">dⁿ</span></span><span class="ctrl-val" id="icDnVal">d⁶ (如 Fe²⁺ / Co³⁺)</span></label>
+              <input type="range" id="icDn" min="1" max="10" step="1" value="6" />
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="icGeom"><span>配位幾何</span></label>
+              <select id="icGeom" class="tool-select">
+                <option value="Oh" selected>八面體 O_h（由 10Dq 與 P 自動判定高／低自旋）</option>
+                <option value="D4h_IS">強四角畸變／平面四方（中自旋組態示範，d⁵–d⁷）</option>
+                <option value="Td">四面體 T_d（無反演中心，恆為高自旋）</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="icDq"><span>分裂能 <span class="math">10Dq</span>（四面體自動取 <span class="math">Δ<sub>t</sub> = 4/9 Δ<sub>o</sub></span>）</span><span class="ctrl-val" id="icDqVal">1.60 eV</span></label>
+              <input type="range" id="icDq" min="0.6" max="3.8" step="0.05" value="1.60" />
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="icPair"><span>平均成對能 <span class="math">P</span></span><span class="ctrl-val" id="icPairVal">2.10 eV</span></label>
+              <input type="range" id="icPair" min="1.3" max="3.0" step="0.05" value="2.10" />
+            </div>
+          </div>
+
+          <div class="tool-output">
+            <div class="metrics-row">
+              <div class="metric-box">
+                <span class="m-lbl">穩定自旋態與軌域填法</span>
+                <span class="m-val" id="icOutConf">高自旋 t₂g⁴ e_g²</span>
+              </div>
+              <div class="metric-box good">
+                <span class="m-lbl">未成對電子數 / 總自旋 S</span>
+                <span class="m-val" id="icOutSpin">4 顆 / S = 2</span>
+              </div>
+              <div class="metric-box">
+                <span class="m-lbl">自旋多重度 (2S + 1)</span>
+                <span class="m-val" id="icOutMult">5（五重態）</span>
+              </div>
+              <div class="metric-box">
+                <span class="m-lbl">晶格場穩定化能 CFSE</span>
+                <span class="m-val" id="icOutCfse">−4 Dq (−0.64 eV)</span>
+              </div>
+            </div>
+            <div class="svg-frame">
+              <svg id="icSvg" viewBox="0 0 620 195" role="img" aria-label="3d 軌域分裂能階與自旋電子填充圖"></svg>
+            </div>
+            <p class="tool-note" id="icNote">光譜判讀提示：目前有 4 顆未成對 3d 電子（S = 2），3p–3d 交換分裂強，XES Kβ₁,₃ 低能側會出現明顯 Kβ' 肩峰；O_h 具反演對稱，XANES K-edge pre-edge 僅有微弱四極躍遷。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-grid">
+        <article class="qa-card misconception">
+          <span class="qa-tag">常見誤解</span>
+          <p class="qa-question">「只要化合物的化學計量寫作二價銅（例如硫化銅 CuS），XPS 的 Cu 2p 譜就一定會出現 Cu²⁺ 的強烈 shake-up 電荷轉移衛星峰。」</p>
+          <details class="qa-answer">
+            <summary>點開看解析（學生亦可見）</summary>
+            <p>形式氧化態不等於真實的局部 <span class="math">3d</span> 電子數。銅藍（covellite，化學式 CuS）晶格中含有共價雙硫鍵 <span class="math">S<sub>2</sub>²⁻</span> 與硫價帶電洞，X 光吸收與光電子能譜證實其中的銅離子實質上接近全滿軌域的 <strong>Cu⁺（<span class="math">3d¹⁰</span>）</strong>。因為 <span class="math">3d</span> 殼層已無空位可接收配體轉移電子，CuS 不會出現 CuO、CuCl₂ 或 CuBr₂ 那種典型的強 Cu²⁺ shake-up 衛星峰。</p>
+          </details>
+        </article>
+
+        <article class="qa-card check">
+          <span class="qa-tag">自我檢查</span>
+          <p class="qa-question">八面體配位的 Co³⁺（3d⁶）觸媒在反應前處於強場（10Dq = 2.6 eV, P = 2.1 eV）；原位電化學反應產生氧空位並拉長鍵長後，局部配位場減弱為 10Dq = 1.5 eV。請問未成對電子數與總自旋 S 如何改變？Co Kβ XES 光譜會有什麼變化？</p>
+          <details class="qa-answer">
+            <summary>點開看解答</summary>
+            <p>反應前 <span class="math">10Dq &gt; P</span>，Co³⁺ 為低自旋 <span class="math">t<sub>2g</sub>⁶e<sub>g</sub>⁰</span>，<strong>未成對電子數 = 0，<span class="math">S = 0</span></strong>；反應中鍵長拉長使 <span class="math">10Dq &lt; P</span>，轉為高自旋 <span class="math">t<sub>2g</sub>⁴e<sub>g</sub>²</span>，<strong>未成對電子數增為 4 顆，<span class="math">S = 2</span></strong>（若為四角畸變五配位中自旋態則為 2 顆未成對電子，<span class="math">S = 1</span>）。在 Co <span class="math">Kβ</span> XES 光譜上，隨 <span class="math">S</span> 由 0 增加到 2，<span class="math">3p–3d</span> 交換作用打開，原本單一對稱的 <span class="math">Kβ<sub>1,3</sub></span> 主峰會往高能微移，並在低能側（約低 <span class="num">12–15 eV</span> 處）長出明顯的 <strong><span class="math">Kβ'</span> 肩峰</strong>。</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 固態化學 ==================== -->
+    <section class="subj-panel" id="spanel-sschem" role="tabpanel" aria-labelledby="stab-sschem" hidden>
+      <div class="subj-banner ochre">
+        <h2>固態化學：短程配位殼層、多面體連接與厚樣品自吸收</h2>
+        <p>不必仰賴長程晶格週期性，從吸收原子出發解讀第一／第二近鄰結構與固體量測假象。</p>
+      </div>
+
+      <div class="concepts-grid">
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-num">1</span>
+            <h3>配位殼層 <span class="math">N、R、σ²</span> 與散射相位移</h3>
+          </div>
+          <p class="concept-body">非晶氧化物或 <span class="num">1–2 nm</span> 單分散觸媒在 XRD 下沒有尖銳布拉格繞射峰，但吸收原子周圍仍有明確的短程配位殼層。EXAFS 每個殼層 <span class="math">j</span> 的振盪振幅正比於配位數 <span class="math">N<sub>j</sub></span>、隨熱振動與靜態無序度（Debye–Waller 因子 <span class="math">σ<sub>j</sub>²</span>）以 <span class="math">e<sup>−2k²σ²</sup></span> 衰減；相位項 <span class="math">sin(2kR<sub>j</sub> + δ<sub>j</sub>(k))</span> 含散射相位移 <span class="math">δ<sub>j</sub>(k)</span>（隨 <span class="math">k</span> 近似負斜率變化）。</p>
+          <div class="formula-box" data-tex="\chi(k) = \sum_j \frac{N_j S_0^2 F_j(k)}{k R_j^2} e^{-2k^2\sigma_j^2} e^{-2R_j/\lambda(k)} \sin\!\big(2kR_j + \delta_j(k)\big)">χ(k) = Σ [N_j S₀² F_j(k) / (k R_j²)] exp(−2k²σ_j²) exp(−2R_j/λ) sin(2kR_j + δ_j(k))</div>
+          <div class="look-box"><strong>光譜上要看哪裡：</strong>未相移校正的傅立葉轉換徑向圖 <span class="math">|χ(R)|</span> 上，表觀峰位 <span class="math">R − Δ</span> 總比真實鍵長<strong>短約 <span class="num">0.3–0.5 Å</span></strong>；奈米團簇尺寸縮小時，表面低配位原子比例大增，第一殼層擬合出的平均 <span class="math">N</span> 會明顯小於體相晶體。</div>
+          <div class="example-box"><strong>算例：</strong>面心立方（FCC）金屬鉑晶格常數 <span class="math">a</span> = <span class="num">3.924 Å</span>，體相第一近鄰 Pt–Pt 真實鍵長 <span class="math">R<sub>1</sub> = a/√2 = 2.775 Å</span>、<span class="math">N<sub>1</sub> = 12</span>；在未校正 <span class="math">|χ(R)|</span> 圖上主峰落在約 <span class="num">2.35 Å</span>，且 <span class="num">1.5 nm</span> Pt 團簇的平均 <span class="math">N<sub>1</sub></span> 會降至約 <span class="num">8–9</span>。</div>
+          <div class="model-links">
+            <a class="model-link" href="course.html#model-exafs-wave" data-model="model-exafs-wave">開啟模型：EXAFS 波疊加與 R 空間 →</a>
+            <a class="model-link" href="course.html#model-exafs-wt" data-model="model-exafs-wt">開啟模型：EXAFS 擬合與小波轉換 →</a>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-num">2</span>
+            <h3>輕重鄰近原子分辨與共線多重散射聚焦</h3>
+          </div>
+          <p class="concept-body">背散射振幅包絡線 <span class="math">F(k)</span> 的峰值位置取決於鄰近原子的原子序 <span class="math">Z</span>：輕元素（C、N、O）在低波向量 <span class="math">k ≈ 3–5 Å⁻¹</span> 最強，高 <span class="math">k</span> 迅速衰減；重過渡金屬（Fe、Co、Pt）則把峰值推向高波向量 <span class="math">k ≈ 7–11 Å⁻¹</span>。另外當三個原子接近 <span class="num">180°</span> 共線排列（如共角八面體 <span class="math">M–O–M</span>），中間氧原子會像透鏡般把出射電子波向前聚焦，大幅放大多重散射訊號。</p>
+          <div class="formula-box" data-tex="W(k, R) = \int \chi(k')\,k'^w\,\psi^*\!\big(k' - k, R\big)\,dk'">二維小波轉換 W(k, R) 同時展開徑向距離 R−Δ 與背散射波向量 k</div>
+          <div class="look-box"><strong>光譜上要看哪裡：</strong>當一維 <span class="math">|χ(R)|</span> 在 <span class="num">2.2–2.8 Å</span> 出現第二殼層峰時，做二維小波轉換（Wavelet Transform）看亮點落在低 <span class="math">k</span>（碳／氧鄰居）還是高 <span class="math">k</span>（金屬團簇或共邊 <span class="math">M–M</span>）；鈣鈦礦或氧化物八面體傾斜變形（鍵角偏離 <span class="num">180°</span>）則看共線多重散射峰強驟降。</div>
+          <div class="example-box"><strong>算例：</strong>檢驗單原子觸媒 Fe–N₄–C 是否混入微量奈米鐵團簇：兩者在 <span class="math">R − Δ ≈ 2.2 Å</span> 附近都有訊號，但 Fe–C 第二殼層亮點在 <span class="math">k ≈ 4 Å⁻¹</span>，Fe–Fe 金屬鍵亮點則出現在 <span class="math">k ≈ 7.8 Å⁻¹</span>。</div>
+          <div class="model-links">
+            <a class="model-link" href="course.html#model-exafs-wt" data-model="model-exafs-wt">開啟模型：EXAFS 擬合與小波轉換 →</a>
+            <a class="model-link" href="course.html#model-scattering" data-model="model-scattering">開啟模型：單一與多重散射 →</a>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-num">3</span>
+            <h3>厚樣品與高濃度螢光自吸收效應</h3>
+          </div>
+          <p class="concept-body">以總螢光產率（TFY-XAS）量測高濃度且厚度遠大於穿透深度的固體樣品時，吸收邊上方目標元素的吸收係數 <span class="math">μ<sub>X</sub>(E)</span> 暴增，使入射 X 光穿透深度瞬間縮短。當總吸收 <span class="math">μ<sub>tot</sub>(E)</span> 由目標元素主導時，螢光訊號分子與分母同步變大而趨於飽和，不再與真實 <span class="math">μ<sub>X</sub>(E)</span> 成線性正比。</p>
+          <div class="formula-box" data-tex="I_{\mathrm{TFY}}(E) \propto \frac{\mu_X(E)}{\mu_{\mathrm{tot}}(E) + \mu_{\mathrm{tot}}(E_f)\dfrac{\sin\alpha}{\sin\beta}} \quad (\text{厚樣品極限})">I_TFY(E) ∝ μ_X(E) / [ μ_tot(E) + μ_tot(E_f) (sin α / sin β) ]</div>
+          <div class="look-box"><strong>光譜上要看哪裡：</strong>XANES 白線峰頂被壓扁、邊前與邊上小峰看似相對變高，且 EXAFS 振盪振幅整體萎縮——若未校正就直接擬合，會<strong>嚴重低估配位數 <span class="math">N</span></strong>（或固定 <span class="math">N</span> 時<strong>虛假高估無序度 <span class="math">σ²</span></strong>）。可藉稀釋樣品、改收表面 TEY，或改用「近法線入射（大 <span class="math">α</span>）＋掠出射（小 <span class="math">β</span>）」抑制。</div>
+          <div class="example-box"><strong>算例：</strong>純鐵氧化物厚錠片在 <span class="math">α = β = 45°</span>（幾何因子 <span class="math">g = 1</span>）量 Fe <span class="math">K</span>-edge TFY 時，白線峰會被壓扁逾 <span class="num">30%–50%</span>；將樣品以氮化硼（BN）稀釋至約 <span class="num">1 wt%</span> Fe 後，分母改由不隨能量跳變的背景吸收與逃逸項主導，譜形即恢復線性。</div>
+          <div class="model-links">
+            <a class="model-link" href="course.html#model-self-absorption" data-model="model-self-absorption">開啟模型：TFY-XAS 自吸收效應 →</a>
+            <a class="model-link" href="course.html#model-depth" data-model="model-depth">開啟模型：X 光穿透與探測深度 →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tool 3 -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <h3>互動計算工具 3：晶體配位殼層鍵長、奈米尺寸配位數折減與 EXAFS 表觀峰位計算器</h3>
+          <span class="tool-badge">固態化學 · 晶格幾何與短程配位</span>
+        </div>
+        <div class="tool-layout">
+          <div class="tool-controls">
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="scStruct"><span>晶體結構類型</span></label>
+              <select id="scStruct" class="tool-select">
+                <option value="fcc" selected>FCC 面心立方金屬（如 Pt, Cu, Ni, Au）</option>
+                <option value="bcc">BCC 體心立方金屬（如 α-Fe, Cr, Mo, W）</option>
+                <option value="rocksalt">岩鹽型氧化物 MO（如 NiO, CoO, FeO, MgO）</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="scLat"><span>晶格常數 <span class="math">a</span></span><span class="ctrl-val" id="scLatVal">3.92 Å</span></label>
+              <input type="range" id="scLat" min="2.80" max="5.40" step="0.01" value="3.92" />
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="scDiam"><span>球形奈米顆粒直徑 <span class="math">D</span>（拉到最右為體相晶體）</span><span class="ctrl-val" id="scDiamVal">2.0 nm</span></label>
+              <input type="range" id="scDiam" min="0.8" max="10.5" step="0.1" value="2.0" />
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="scShift"><span>散射相位移折減量 <span class="math">Δ</span>（表觀峰位 <span class="math">R − Δ</span>）</span><span class="ctrl-val" id="scShiftVal">0.38 Å</span></label>
+              <input type="range" id="scShift" min="0.25" max="0.55" step="0.01" value="0.38" />
+            </div>
+          </div>
+
+          <div class="tool-output">
+            <div class="metrics-row">
+              <div class="metric-box">
+                <span class="m-lbl">第一殼層真實鍵長 R₁</span>
+                <span class="m-val" id="scOutR1">2.77 Å</span>
+              </div>
+              <div class="metric-box alert">
+                <span class="m-lbl">FT 表觀峰位 R₁ − Δ</span>
+                <span class="m-val" id="scOutRapp">2.39 Å</span>
+              </div>
+              <div class="metric-box good">
+                <span class="m-lbl">第一殼層平均配位數 ⟨N₁⟩</span>
+                <span class="m-val" id="scOutN1">9.5（體相 12）</span>
+              </div>
+              <div class="metric-box">
+                <span class="m-lbl">第二殼層真實距離 R₂</span>
+                <span class="m-val" id="scOutR2">3.92 Å（體相 N₂=6）</span>
+              </div>
+            </div>
+            <div class="svg-frame">
+              <svg id="scSvg" viewBox="0 0 620 195" role="img" aria-label="真實徑向鍵長與未相移校正 EXAFS 表觀峰位對照示意圖"></svg>
+            </div>
+            <p class="tool-note" id="scNote">球形團簇平均配位數以連續球幾何截斷近似 ⟨N₁(D)⟩ ≈ N_bulk [1 − (3/2)(R₁/D) + (1/2)(R₁/D)³] 估算（示意趨勢，實際數值隨晶面暴露形貌而異）。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-grid">
+        <article class="qa-card misconception">
+          <span class="qa-tag">常見誤解</span>
+          <p class="qa-question">「EXAFS 傅立葉轉換圖 |χ(R)| 的第一支主峰位在 1.60 Å，所以可以直接在論文裡寫金屬與氧的真實鍵長為 1.60 Å。」</p>
+          <details class="qa-answer">
+            <summary>點開看解析（學生亦可見）</summary>
+            <p>絕對不行。未經相位移校正的 <span class="math">|χ(R)|</span> 橫軸是表觀距離 <span class="math">R − Δ</span>，因為出射電子離開吸收原子位能井與在鄰近原子背散射時都會經歷隨 <span class="math">k</span> 遞減的相位移 <span class="math">δ(k)</span>，傅立葉轉換後的峰位一定比真實原子核間距<strong>短約 <span class="num">0.3–0.5 Å</span></strong>。表觀 <span class="num">1.60 Å</span> 通常對應真實 <span class="math">M–O</span> 或 <span class="math">M–N</span> 鍵長約 <span class="num">1.96–2.05 Å</span>，真實鍵長必須經由理論散射振幅與相位函數（如 FEFF）擬合後才能報告。</p>
+          </details>
+        </article>
+
+        <article class="qa-card check">
+          <span class="qa-tag">自我檢查</span>
+          <p class="qa-question">拿同一塊高濃度純 NiO 厚錠片做 Ni K-edge TFY-XAS，比較兩種擺法：擺法 A 為「掠入射 α = 10°、近垂直收螢光 β = 80°」；擺法 B 為「近垂直入射 α = 80°、掠角收螢光 β = 10°」（角度皆與樣品表面夾角）。哪一種擺法的自吸收失真最嚴重？</p>
+          <details class="qa-answer">
+            <summary>點開看解答</summary>
+            <p><strong>擺法 A（掠入射、大角度收螢光）的自吸收失真最嚴重！</strong>在厚樣品螢光公式 <span class="math">I<sub>TFY</sub> ∝ μ<sub>X</sub>(E) / [μ<sub>tot</sub>(E) + μ<sub>tot</sub>(E<sub>f</sub>)(sin α / sin β)]</span> 中，擺法 A 的幾何比值 <span class="math">g = sin 10° / sin 80° ≈ 0.18 ≪ 1</span>，所有入射光子都在極淺層被完全吸收，逃逸路徑又沒有限制，分母由隨能量跳變的 <span class="math">μ<sub>tot</sub>(E)</span> 主導，白線會嚴重飽和壓扁。反觀擺法 B 的 <span class="math">g = sin 80° / sin 10° ≈ 5.67 ≫ 1</span>，只有極薄表層的螢光光子能以掠角逃進偵測器，在這層薄區內入射光幾乎尚未衰減，分母由不隨入射能量變化的第二項主導，因此能大幅抑制自吸收。</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 固態物理 ==================== -->
+    <section class="subj-panel" id="spanel-ssphys" role="tabpanel" aria-labelledby="stab-ssphys" hidden>
+      <div class="subj-banner plum">
+        <h2>固態物理：連續能帶、費米能階、<span class="math">d</span>-band 應變調控與多體屏蔽</h2>
+        <p>當百萬顆原子排成週期晶格，離散分子軌域展寬為能態密度 <span class="math">N(E)</span>，連結光譜與表面催化活性。</p>
+      </div>
+
+      <div class="concepts-grid">
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-num">1</span>
+            <h3>能帶展寬、能態密度 <span class="math">N(E)</span> 與費米能階</h3>
+          </div>
+          <p class="concept-body">週期晶格中相鄰原子的價軌域重疊形成連續能帶，頻寬 <span class="math">W</span> 與軌域跳躍積分（重疊程度）成正比。電子由低往高填至費米能階 <span class="math">E<sub>F</sub></span>：金屬的 <span class="math">E<sub>F</sub></span> 穿過導帶（<span class="math">N(E<sub>F</sub>) &gt; 0</span>），半導體與絕緣體在價帶頂與導帶底之間打開能隙 <span class="math">E<sub>g</sub></span>。光譜恰好把 <span class="math">E<sub>F</sub></span> 兩側拆開來量。</p>
+          <div class="formula-box" data-tex="\text{VB-XPS / XES} \longrightarrow N_{\mathrm{occ}}(E < E_{\mathrm{F}}), \qquad \text{XANES} \longrightarrow N_{\mathrm{unocc}}(E > E_{\mathrm{F}})">VB-XPS 與 XES 探測 E_F 以下已佔據態；XANES 探測 E_F 以上未佔據態</div>
+          <div class="look-box"><strong>光譜上要看哪裡：</strong>價帶 XPS 在 <span class="math">E<sub>B</sub> = 0 eV</span> 處有無銳利的費米邊階梯（分辨金屬態與氧化出能隙的半導體態）；過渡金屬 <span class="math">L<sub>2,3</sub></span>-edge XANES 白線積分面積直接反映費米能階以上的空 <span class="math">d</span> 態電洞數 <span class="math">h<sub>d</sub></span>。</div>
+          <div class="example-box"><strong>算例：</strong>金屬鉑 Pt（<span class="math">5d⁹6s¹</span>）在 <span class="math">E<sub>F</sub></span> 處有極高的 <span class="math">5d</span> 態密度，VB-XPS 在 <span class="num">0 eV</span> 呈現陡峭截斷；而金屬金 Au（<span class="math">5d¹⁰6s¹</span>）主 <span class="math">5d</span> 帶完全沉在 <span class="math">E<sub>F</sub></span> 以下 <span class="num">2–7 eV</span>，<span class="math">E<sub>F</sub></span> 附近僅有低密度的 <span class="math">6sp</span> 平台，因此 Au <span class="math">L<sub>3</sub></span>-edge XANES 幾乎沒有尖銳白線峰。</div>
+          <div class="model-links">
+            <a class="model-link" href="course.html#model-overview" data-model="model-overview">開啟模型：四種光譜機制總覽 →</a>
+            <a class="model-link" href="course.html#model-dband" data-model="model-dband">開啟模型：d-band 中心與晶格應變 →</a>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-num">2</span>
+            <h3>晶格應變、頻寬守恆與催化劑 <span class="math">d</span>-band 中心</h3>
+          </div>
+          <p class="concept-body">根據 Hammer–Nørskov 模型，當晶格受拉伸應變（<span class="math">+ε</span>，原子間距變大）或表面配位數降低時，<span class="math">d–d</span> 軌域重疊減弱，<span class="math">d</span> 帶頻寬 <span class="math">W</span> 變窄且態密度峰值變高（維持總軌域數守恆）。對<strong>超過半填滿（填充度 <span class="math">f<sub>d</sub> &gt; 1/2</span>）的後過渡金屬</strong>，為了維持 <span class="math">d</span> 電子數不變，<span class="math">d</span> 帶中心 <span class="math">ε<sub>d</sub></span> 必須往 <span class="math">E<sub>F</sub></span> <strong>上移</strong>，把金屬–吸附物反鍵態 <span class="math">(d − σ)*</span> 推高至 <span class="math">E<sub>F</sub></span> 以上排空電子，因而增強化學吸附。</p>
+          <div class="formula-box" data-tex="\varepsilon_d = \frac{\int E\,\rho_d(E)\,dE}{\int \rho_d(E)\,dE}, \qquad W(\varepsilon) \approx W_0(1+\varepsilon)^{-5}">矩形帶近似（E_F = 0）：ε_d = (1/2 − f_d) W；當 f_d &gt; 1/2 時 W 縮小會使 ε_d 上移</div>
+          <div class="look-box"><strong>光譜上要看哪裡：</strong>以 EXAFS 量測表層合金真實鍵長壓縮／拉伸量，配合 VB-XPS 積分已佔據 <span class="math">d</span> 帶重心，以及 <span class="math">L<sub>2,3</sub></span>-edge XAS 白線位移與面積變化，驗證應變與配體效應對吸附強度的調控（注意 Sabatier 火山原理：吸附並非越強越好，過強會毒化表面）。</div>
+          <div class="example-box"><strong>算例：</strong>Pt 薄殼成長於晶格較小的 Cu 或 Ni 核上時承受約 <span class="num">−2.5%</span> 壓縮應變，<span class="math">5d</span> 頻寬展寬使 <span class="math">ε<sub>d</sub></span> 下移約 <span class="num">0.2–0.3 eV</span>，適度削弱過強的含氧中間體 <span class="math">*OH/*O</span> 吸附，反而提升氧還原反應（ORR）活性。</div>
+          <div class="model-links">
+            <a class="model-link" href="course.html#model-dband" data-model="model-dband">開啟模型：催化劑 d-band 中心與晶格應變 →</a>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-num">3</span>
+            <h3>金屬導帶多體屏蔽、不對稱峰尾與電漿子損失</h3>
+          </div>
+          <p class="concept-body">在金屬中突然打出內層空穴時，費米面附近的導帶電子會湧向空穴屏蔽正電，同時激發無數極低能量的跨費米面電子–電洞對，消耗掉光電子一小部分動能。這會使純金屬的 XPS 主峰在<strong>高束縛能側</strong>拖出本質性的不對稱長尾（Doniach–Šunjić 線型，不對稱度隨 <span class="math">N(E<sub>F</sub>)</span> 增大而變明顯）。此外，光電子穿出金屬時也可能激發導帶電子集體振盪（電漿子 <span class="math">ℏω<sub>p</sub></span>），產生等間距能量損失峰。</p>
+          <div class="formula-box" data-tex="\hbar\omega_p = \hbar\sqrt{\frac{n_e e^2}{\varepsilon_0 m_e}}, \qquad \hbar\omega_s = \frac{\hbar\omega_p}{\sqrt{2}}">體電漿子損失 ℏω_p；表面電漿子損失 ℏω_s = ℏω_p / √2</div>
+          <div class="look-box"><strong>光譜上要看哪裡：</strong>擬合 Pt⁰、Pd⁰、Ni⁰、Fe⁰ 等純金屬 XPS 內層峰時，高束縛能側的不對稱尾巴是金屬導帶多體效應，<strong>不可誤拆成額外的氧化物分峰</strong>；而在主峰高束縛能側相隔 <span class="num">10–20 eV</span> 規律重複的寬鼓包則是電漿子損失峰。</div>
+          <div class="example-box"><strong>算例：</strong>金屬鋁 Al 2p 主峰位於 <span class="num">72.9 eV</span>，其高束縛能側每隔 <span class="math">ℏω<sub>p</sub> ≈ 15.3 eV</span>（即約 <span class="num">88.2 eV</span>、<span class="num">103.5 eV</span>）出現體電漿子損失峰，並在 <span class="num">+10.8 eV</span>（約 <span class="num">83.7 eV</span>）出現表面電漿子峰。</div>
+          <div class="model-links">
+            <a class="model-link" href="course.html#model-doublets" data-model="model-doublets">開啟模型：XPS 雙峰面積比與衛星峰 →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tool 4 -->
+      <div class="tool-card">
+        <div class="tool-head">
+          <h3>互動計算工具 4：矩形能帶態數守恆、晶格應變與 <span class="math">d</span>-band 中心 <span class="math">ε<sub>d</sub></span> 模擬器</h3>
+          <span class="tool-badge">固態物理 · 能態密度面積守恆</span>
+        </div>
+        <div class="tool-layout">
+          <div class="tool-controls">
+            <div class="preset-row" aria-label="代表過渡金屬快選">
+              <button type="button" class="preset-btn" data-sp-fd="0.88" data-sp-w0="5.6">Pt (f_d≈0.88)</button>
+              <button type="button" class="preset-btn" data-sp-fd="0.90" data-sp-w0="4.6">Pd (f_d≈0.90)</button>
+              <button type="button" class="preset-btn" data-sp-fd="0.96" data-sp-w0="3.4">Cu (f_d≈0.96)</button>
+              <button type="button" class="preset-btn" data-sp-fd="0.30" data-sp-w0="5.2">早期金屬 Ti 對照 (f_d≈0.30)</button>
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="spFd"><span><span class="math">d</span> 帶填充比例 <span class="math">f<sub>d</sub></span>（<span class="num">&gt; 0.50</span> 為後過渡金屬）</span><span class="ctrl-val" id="spFdVal">0.88 (8.8 e⁻/10)</span></label>
+              <input type="range" id="spFd" min="0.20" max="0.96" step="0.01" value="0.88" />
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="spW0"><span>未應變 <span class="math">d</span> 帶頻寬 <span class="math">W<sub>0</sub></span></span><span class="ctrl-val" id="spW0Val">5.60 eV</span></label>
+              <input type="range" id="spW0" min="3.0" max="7.5" step="0.1" value="5.6" />
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="spStrain"><span>晶格雙軸應變 <span class="math">ε</span>（負為壓縮，正為拉伸）</span><span class="ctrl-val" id="spStrainVal">+3.0% (拉伸)</span></label>
+              <input type="range" id="spStrain" min="-5.0" max="5.0" step="0.2" value="3.0" />
+            </div>
+          </div>
+
+          <div class="tool-output">
+            <div class="metrics-row">
+              <div class="metric-box">
+                <span class="m-lbl">應變後頻寬 W(ε)</span>
+                <span class="m-val" id="spOutW">4.83 eV（變窄）</span>
+              </div>
+              <div class="metric-box">
+                <span class="m-lbl">未應變帶中心 ε_d(0)</span>
+                <span class="m-val" id="spOutEd0">−2.13 eV</span>
+              </div>
+              <div class="metric-box good" id="spEdBox">
+                <span class="m-lbl">應變後帶中心 ε_d(ε)</span>
+                <span class="m-val" id="spOutEd">−1.84 eV (+0.29 eV)</span>
+              </div>
+              <div class="metric-box">
+                <span class="m-lbl">反鍵態填充與吸附趨勢</span>
+                <span class="m-val" id="spOutAds">反鍵排空 → 吸附增強</span>
+              </div>
+            </div>
+            <div class="svg-frame">
+              <svg id="spSvg" viewBox="0 0 620 205" role="img" aria-label="應變前後矩形 d 能帶寬度、高度與帶中心相對於費米能階位移圖"></svg>
+            </div>
+            <p class="tool-note" id="spNote">灰框虛線為未應變能帶，實心色塊為應變後能帶（E ≤ E_F = 0 為已佔據電子，總面積 10 態與已填電子面積 10·f_d 皆嚴格守恆）。試著點選「早期金屬 Ti 對照 (f_d≈0.30)」觀察拉伸時 ε_d 反而下移。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-grid">
+        <article class="qa-card misconception">
+          <span class="qa-tag">常見誤解</span>
+          <p class="qa-question">「把任何過渡金屬的晶格拉開（施加拉伸應變），都會讓它的 d-band center ε_d 往費米能階上移。」</p>
+          <details class="qa-answer">
+            <summary>點開看解析（學生亦可見）</summary>
+            <p>「拉伸使 <span class="math">ε<sub>d</sub></span> 上移」只對 <strong><span class="math">d</span> 帶超過半填滿（<span class="math">f<sub>d</sub> &gt; 0.5</span>）的後過渡金屬</strong>（如 Fe、Co、Ni、Ru、Rh、Pd、Pt、Cu、Au）成立！在緊束縛矩形帶模型中，以 <span class="math">E<sub>F</sub> = 0</span> 為基準，維持填充比例 <span class="math">f<sub>d</sub></span> 不變時 <span class="math">ε<sub>d</sub> = (0.5 − f<sub>d</sub>)W</span>。當 <span class="math">f<sub>d</sub> &gt; 0.5</span> 時 <span class="math">ε<sub>d</sub></span> 為負值，拉伸使頻寬 <span class="math">W</span> 縮小，負值絕對值變小，<span class="math">ε<sub>d</sub></span> 才上移靠近 <span class="math">E<sub>F</sub></span>；若是<strong>少於半填滿（<span class="math">f<sub>d</sub> &lt; 0.5</span>）的早期過渡金屬</strong>（如 Sc、Ti、Zr），<span class="math">E<sub>F</sub></span> 位於帶中心下方，頻寬 <span class="math">W</span> 縮小時整個能帶向 <span class="math">E<sub>F</sub></span> 收縮，反而會讓位於 <span class="math">E<sub>F</sub></span> 上方的帶中心 <span class="math">ε<sub>d</sub></span> <strong>往下移</strong>。</p>
+          </details>
+        </article>
+
+        <article class="qa-card check">
+          <span class="qa-tag">自我檢查</span>
+          <p class="qa-question">某同學量測完全還原的碳載鉑（Pt/C）觸媒，用完全對稱的高斯–勞侖茲曲線去擬合 Pt 4f₇/₂ 主峰（71.2 eV），結果在 72.3 eV 總留下一塊殘差，於是多拆出一組佔 22% 的「Pt²⁺ 表面氧化物峰」；但同步輻射 Pt L₃-edge XANES 白線強度卻與純鉑箔完全相同。請問哪裡出錯了？</p>
+          <details class="qa-answer">
+            <summary>點開看解答</summary>
+            <p>問題出在<strong>誤用對稱峰型去擬合純金屬鉑</strong>。金屬鉑在費米能階 <span class="math">E<sub>F</sub></span> 處有極高的 <span class="math">5d</span> 能態密度，XPS 打出 <span class="math">4f</span> 內層空穴的瞬間會激發大量跨費米面的低能電子–電洞對，使純金屬 Pt⁰ 的光電子峰天生帶有明顯的<strong>高束縛能側不對稱尾巴（Doniach–Šunjić 線型）</strong>。用對稱函數硬拆，就會把金屬多體屏蔽尾巴誤判成假的 Pt²⁺ 氧化物；正確做法應先以清潔純鉑箔標準品固定金屬態的不對稱線型參數，再擬合觸媒樣品。</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <footer class="ref-footer">
+      <strong>延伸閱讀教材與資料表（書目供延伸閱讀，版次與細節待人工查證）：</strong>
+      Thompson et al., <em>X-ray Data Booklet</em> (Lawrence Berkeley National Laboratory)；Hüfner, <em>Photoelectron Spectroscopy: Principles and Applications</em> (Springer)；de Groot &amp; Kotani, <em>Core Level Spectroscopy of Solids</em> (CRC Press)；Calvin, <em>XAFS for Everyone</em> (CRC Press)；Hammer &amp; Nørskov, <em>Theoretical Surface Science and Catalysis—Calculations and Concepts</em>, Adv. Catal. 45 (2000)。
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      // Render LaTeX blocks via local thermo-katex.min.js when ready
+      function typesetFormulas() {
+        if (!window.katex) return;
+        for (const box of document.querySelectorAll('[data-tex]')) {
+          try {
+            box.innerHTML = window.katex.renderToString(box.getAttribute('data-tex'), {
+              displayMode: false,
+              throwOnError: false,
+              output: 'mathml'
+            });
+          } catch (_) {}
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', typesetFormulas);
+      } else {
+        typesetFormulas();
+      }
+      window.addEventListener('load', typesetFormulas, { once: true });
+
+      // Cross-frame model links: switch tab directly if embedded in course.html
+      for (const link of document.querySelectorAll('a[data-model]')) {
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('data-model');
+          try {
+            if (window.parent && window.parent !== window && window.parent.location.origin === window.location.origin) {
+              const parentTab = window.parent.document.querySelector('[aria-controls="' + targetId + '"]');
+              if (parentTab) {
+                e.preventDefault();
+                parentTab.click();
+                parentTab.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                return;
+              }
+            }
+          } catch (_) {}
+        });
+      }
+
+      // Subject tabs switching + keyboard navigation
+      const tabs = [...document.querySelectorAll('.subj-tab')];
+      const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+      function selectSubject(idx, focus = false) {
+        tabs.forEach((t, i) => {
+          const on = i === idx;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          panels[i].hidden = !on;
+          if (on && focus) t.focus();
+        });
+      }
+      tabs.forEach((t, idx) => {
+        t.addEventListener('click', () => selectSubject(idx));
+        t.addEventListener('keydown', (e) => {
+          const n = tabs.length;
+          const next = e.key === 'ArrowRight' ? (idx + 1) % n
+            : e.key === 'ArrowLeft' ? (idx + n - 1) % n
+            : e.key === 'Home' ? 0
+            : e.key === 'End' ? n - 1 : null;
+          if (next !== null) {
+            e.preventDefault();
+            selectSubject(next, true);
+          }
+        });
+      });
+
+      // =========================================================================
+      // Tool 1: Modern Physics (Photoelectron KE, k, Universal IMFP curve)
+      // =========================================================================
+      const mpHv = document.getElementById('mpHv');
+      const mpEb = document.getElementById('mpEb');
+      const mpPhi = document.getElementById('mpPhi');
+      const mpTheta = document.getElementById('mpTheta');
+      const mpSvg = document.getElementById('mpSvg');
+
+      // Empirical universal IMFP curve (Seah & Dench inorganic solids trend, nm)
+      function imfpUniversalNm(ekEv) {
+        const e = Math.max(5, ekEv);
+        return 143 / (e * e) + 0.054 * Math.sqrt(e);
+      }
+
+      function updateModPhys() {
+        const hv = Number(mpHv.value);
+        const eb = Number(mpEb.value);
+        const phi = Number(mpPhi.value);
+        const theta = Number(mpTheta.value);
+
+        document.getElementById('mpHvVal').textContent = hv.toFixed(1) + ' eV';
+        document.getElementById('mpEbVal').textContent = eb.toFixed(1) + ' eV';
+        document.getElementById('mpPhiVal').textContent = phi.toFixed(1) + ' eV';
+        document.getElementById('mpThetaVal').textContent = theta + '°';
+
+        const lxNm = 1239.842 / hv;
+        document.getElementById('mpOutLx').textContent = lxNm >= 0.1 ? lxNm.toFixed(3) + ' nm' : (lxNm * 10).toFixed(3) + ' Å';
+
+        const ek = hv - eb - phi;
+        const ekBox = document.getElementById('mpEkBox');
+        if (ek <= 0) {
+          ekBox.classList.add('alert');
+          document.getElementById('mpOutEk').textContent = '無法激發 (hν 不足)';
+          document.getElementById('mpOutK').textContent = '無出射光電子';
+          document.getElementById('mpOutImfp').textContent = '無訊號';
+        } else {
+          ekBox.classList.remove('alert');
+          const kVal = 0.51232 * Math.sqrt(ek);
+          const ldb = (2 * Math.PI) / kVal;
+          const lam = imfpUniversalNm(ek);
+          const d95 = 3 * lam * Math.cos((theta * Math.PI) / 180);
+          document.getElementById('mpOutEk').textContent = ek.toFixed(1) + ' eV';
+          document.getElementById('mpOutK').textContent = kVal.toFixed(2) + ' Å⁻¹ (' + ldb.toFixed(2) + ' Å)';
+          document.getElementById('mpOutImfp').textContent = lam.toFixed(2) + ' nm / ' + d95.toFixed(2) + ' nm';
+        }
+
+        // Draw log-log Universal Curve SVG (E_K from 10 to 10000 eV, lambda from 0.2 to 10 nm)
+        const x0 = 58, x1 = 595, y0 = 22, y1 = 156;
+        const mapX = (e) => x0 + ((Math.log10(e) - 1) / 3) * (x1 - x0); // 10..10000 eV
+        const mapY = (l) => y1 - ((Math.log10(l) - Math.log10(0.25)) / (Math.log10(12) - Math.log10(0.25))) * (y1 - y0);
+
+        let pathD = '';
+        for (let i = 0; i <= 120; i++) {
+          const e = Math.pow(10, 1 + (3 * i) / 120);
+          const l = Math.min(11.5, Math.max(0.26, imfpUniversalNm(e)));
+          pathD += (i === 0 ? 'M' : 'L') + mapX(e).toFixed(1) + ',' + mapY(l).toFixed(1);
+        }
+
+        const minX1 = mapX(30).toFixed(1), minX2 = mapX(100).toFixed(1);
+        let markerSvg = '';
+        if (ek >= 10 && ek <= 10000) {
+          const cx = mapX(ek), cy = mapY(Math.min(11.5, Math.max(0.26, imfpUniversalNm(ek))));
+          markerSvg = `
+            <line x1="${cx.toFixed(1)}" y1="${y0}" x2="${cx.toFixed(1)}" y2="${y1}" stroke="#C84B31" stroke-dasharray="4 3" stroke-width="1.3"/>
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="#C84B31" stroke="#FFFFFF" stroke-width="1.8"/>
+            <text x="${Math.min(510, Math.max(66, cx + 8)).toFixed(1)}" y="${Math.max(36, cy - 8).toFixed(1)}" font-size="11.5" font-weight="700" fill="#C84B31">目前 E_K = ${ek.toFixed(0)} eV (λ ≈ ${imfpUniversalNm(ek).toFixed(2)} nm)</text>
+          `;
+        } else if (ek > 0 && ek < 10) {
+          markerSvg = `<text x="320" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#2B5B84">目前 E_K = ${ek.toFixed(1)} eV（低能區 λ 隨能量降低而急遽拉長）</text>`;
+        } else {
+          markerSvg = `<text x="325" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#C84B31">hν ≤ E_B + φ_spec：光子能量低於束縛能門檻，無法激發光電子</text>`;
+        }
+
+        mpSvg.innerHTML = `
+          <rect x="${minX1}" y="${y0}" width="${(minX2 - minX1).toFixed(1)}" height="${y1 - y0}" fill="#EAF4F1" />
+          <text x="${((Number(minX1) + Number(minX2)) / 2).toFixed(1)}" y="${y0 + 14}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F8A70">表面最敏感區 (30–100 eV)</text>
+          <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="#94A3B8" stroke-width="1.2"/>
+          ${[10, 30, 100, 300, 1000, 3000, 10000].map(v => `
+            <line x1="${mapX(v).toFixed(1)}" y1="${y1}" x2="${mapX(v).toFixed(1)}" y2="${y1 + 4}" stroke="#64748B"/>
+            <text x="${mapX(v).toFixed(1)}" y="${y1 + 16}" text-anchor="middle" font-size="10.5" fill="#475569">${v}</text>
+          `).join('')}
+          ${[0.5, 1, 2, 5, 10].map(v => `
+            <line x1="${x0 - 4}" y1="${mapY(v).toFixed(1)}" x2="${x1}" y2="${mapY(v).toFixed(1)}" stroke="#E2E6EC" stroke-width="0.9"/>
+            <text x="${x0 - 7}" y="${(mapY(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#475569">${v}</text>
+          `).join('')}
+          <path d="${pathD}" fill="none" stroke="#2B5B84" stroke-width="2.5"/>
+          ${markerSvg}
+          <text x="${(x0 + x1) / 2}" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">光電子動能 E_K (eV，對數座標)</text>
+          <text x="15" y="${(y0 + y1) / 2}" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B" transform="rotate(-90 15 ${(y0 + y1) / 2})">平均自由徑 λ (nm)</text>
+        `;
+      }
+
+      [mpHv, mpEb, mpPhi, mpTheta].forEach(el => el.addEventListener('input', updateModPhys));
+      for (const btn of document.querySelectorAll('[data-mp-hv]')) {
+        btn.addEventListener('click', () => {
+          mpHv.value = btn.getAttribute('data-mp-hv');
+          mpEb.value = btn.getAttribute('data-mp-eb');
+          updateModPhys();
+        });
+      }
+      updateModPhys();
+
+      // =========================================================================
+      // Tool 2: Inorganic Chemistry (3d^n Crystal Field Configuration & Spin S)
+      // =========================================================================
+      const icDn = document.getElementById('icDn');
+      const icGeom = document.getElementById('icGeom');
+      const icDq = document.getElementById('icDq');
+      const icPair = document.getElementById('icPair');
+      const icSvg = document.getElementById('icSvg');
+      const dnExamples = {
+        1: 'Ti³⁺ / V⁴⁺', 2: 'V³⁺', 3: 'Cr³⁺ / Mn⁴⁺', 4: 'Mn³⁺ / Cr²⁺', 5: 'Fe³⁺ / Mn²⁺',
+        6: 'Fe²⁺ / Co³⁺', 7: 'Co²⁺ / Ni³⁺', 8: 'Ni²⁺', 9: 'Cu²⁺', 10: 'Cu⁺ / Zn²⁺'
+      };
+      const multNames = { 1: '單重態', 2: '雙重態', 3: '三重態', 4: '四重態', 5: '五重態', 6: '六重態' };
+
+      function fillBoxes(count, nElectrons) {
+        const boxes = Array.from({ length: count }, () => [0, 0]); // [up, down]
+        let rem = nElectrons;
+        for (let i = 0; i < count && rem > 0; i++, rem--) boxes[i][0] = 1;
+        for (let i = 0; i < count && rem > 0; i++, rem--) boxes[i][1] = 1;
+        return boxes;
+      }
+
+      function updateInorg() {
+        const n = Number(icDn.value);
+        const geom = icGeom.value;
+        const dq10 = Number(icDq.value);
+        const P = Number(icPair.value);
+
+        document.getElementById('icDnVal').textContent = `d${['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹','¹⁰'][n]} (如 ${dnExamples[n]})`;
+        document.getElementById('icDqVal').textContent = dq10.toFixed(2) + ' eV';
+        document.getElementById('icPairVal').textContent = P.toFixed(2) + ' eV';
+
+        let lowerCount = 3, upperCount = 2;
+        let lowerName = 't₂g', upperName = 'e_g';
+        let nLow = 0, nUp = 0, spinLabel = '', splitEv = dq10, cfseDq = 0;
+
+        if (geom === 'Td') {
+          lowerCount = 2; upperCount = 3;
+          lowerName = 'e'; upperName = 't₂';
+          splitEv = (4 / 9) * dq10;
+          // Td is essentially always high-spin (Δ_t < P)
+          if (n <= 2) { nLow = n; nUp = 0; }
+          else if (n <= 5) { nLow = 2; nUp = n - 2; }
+          else if (n <= 7) { nLow = n - 3; nUp = 3; }
+          else { nLow = 4; nUp = n - 4; }
+          spinLabel = (n >= 3 && n <= 6) ? '高自旋 (T_d)' : '單一組態 (T_d)';
+          cfseDq = (-6 * nLow + 4 * nUp) * (4 / 9);
+        } else if (geom === 'D4h_IS' && (n === 5 || n === 6 || n === 7)) {
+          // Intermediate spin demonstration in strong tetragonal/square-planar field:
+          // Lower 4 orbitals (d_xz, d_yz, d_xy, d_z2) filled before high d_x2-y2!
+          lowerCount = 4; upperCount = 1;
+          lowerName = 'xz, yz, xy, z²'; upperName = 'x²−y²';
+          nLow = n; nUp = 0;
+          spinLabel = '中自旋 (強四角畸變)';
+          cfseDq = null;
+        } else {
+          // Octahedral O_h (also fallback for D4h_IS when n is outside d5-d7)
+          const highSpin = dq10 < P;
+          if (n <= 3) { nLow = n; nUp = 0; spinLabel = '單一組態 (O_h)'; }
+          else if (n >= 8) { nLow = 6; nUp = n - 6; spinLabel = '單一組態 (O_h)'; }
+          else if (highSpin) {
+            spinLabel = '高自旋 (10Dq < P)';
+            if (n <= 5) { nLow = 3; nUp = n - 3; }
+            else { nLow = n - 2; nUp = 2; }
+          } else {
+            spinLabel = '低自旋 (10Dq > P)';
+            if (n <= 6) { nLow = n; nUp = 0; }
+            else { nLow = 6; nUp = n - 6; }
+          }
+          cfseDq = -4 * nLow + 6 * nUp;
+        }
+
+        const lowBoxes = fillBoxes(lowerCount, nLow);
+        const upBoxes = fillBoxes(upperCount, nUp);
+        const unpaired = [...lowBoxes, ...upBoxes].reduce((acc, b) => acc + (b[0] !== b[1] ? 1 : 0), 0);
+        const S = unpaired / 2;
+        const mult = Math.round(2 * S + 1);
+
+        const supDigits = ['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸'];
+        const confText = (geom === 'D4h_IS' && cfseDq === null)
+          ? `${spinLabel} (低四軌域) ${supDigits[nLow]} (x²−y²)⁰`
+          : `${spinLabel} ${lowerName}${supDigits[nLow]} ${upperName}${supDigits[nUp]}`;
+
+        document.getElementById('icOutConf').textContent = confText;
+        document.getElementById('icOutSpin').textContent = `${unpaired} 顆 / S = ${Number.isInteger(S) ? S : (unpaired + '/2')}`;
+        document.getElementById('icOutMult').textContent = `${mult}（${multNames[mult] || (mult + '重態')}）`;
+        if (cfseDq === null) {
+          document.getElementById('icOutCfse').textContent = '依四角分裂 δ₁, δ₂ 而定';
+        } else {
+          const cfseEv = (cfseDq / 10) * dq10;
+          document.getElementById('icOutCfse').textContent = `${cfseDq.toFixed(1).replace('.0', '')} Dq (${cfseEv.toFixed(2)} eV)`;
+        }
+
+        const preEdgeTxt = geom === 'Td'
+          ? 'T_d 無反演對稱中心，允許 3d–4p 混成，XANES K-edge pre-edge 峰顯著增強'
+          : (n === 10 ? '3d 全滿無空軌域，無 K-edge pre-edge 與 L₂,₃ 白線躍遷' : '具反演對稱中心（或近似中心對稱），K-edge pre-edge 以微弱四極躍遷為主');
+        const kbetaTxt = unpaired === 0
+          ? '未成對電子數 = 0（S = 0），3p–3d 交換分裂消失，XES Kβ₁,₃ 單峰無 Kβ\' 低能肩峰'
+          : `目前有 ${unpaired} 顆未成對電子（S = ${Number.isInteger(S) ? S : (unpaired + '/2')}），XES Kβ₁,₃ 低能側可見 Kβ' 交換分裂肩峰（隨 S 增大而增強）`;
+        document.getElementById('icNote').textContent = `光譜判讀提示：${kbetaTxt}；此外，${preEdgeTxt}。`;
+
+        // Draw orbital boxes SVG
+        function drawLevelRow(boxes, y, xCenter, label) {
+          const boxW = 46, gap = 12;
+          const totalW = boxes.length * boxW + (boxes.length - 1) * gap;
+          const xStart = xCenter - totalW / 2;
+          let out = `<text x="${xStart - 14}" y="${y + 5}" text-anchor="end" font-size="12" font-weight="700" fill="#1E293B">${label}</text>`;
+          boxes.forEach((b, idx) => {
+            const bx = xStart + idx * (boxW + gap);
+            out += `<line x1="${bx}" y1="${y}" x2="${bx + boxW}" y2="${y}" stroke="#2B5B84" stroke-width="3" stroke-linecap="round"/>`;
+            if (b[0]) {
+              const ax = bx + (b[1] ? 15 : 23);
+              out += `<line x1="${ax}" y1="${y + 13}" x2="${ax}" y2="${y - 16}" stroke="#C84B31" stroke-width="2.3"/>
+                      <polyline points="${ax - 4.5},${y - 10} ${ax},${y - 17} ${ax + 4.5},${y - 10}" fill="none" stroke="#C84B31" stroke-width="2.2"/>`;
+            }
+            if (b[1]) {
+              const ax = bx + 31;
+              out += `<line x1="${ax}" y1="${y - 15}" x2="${ax}" y2="${y + 14}" stroke="#1F8A70" stroke-width="2.3"/>
+                      <polyline points="${ax - 4.5},${y + 8} ${ax},${y + 15} ${ax + 4.5},${y + 8}" fill="none" stroke="#1F8A70" stroke-width="2.2"/>`;
+            }
+          });
+          return out;
+        }
+
+        const yUp = 54, yLow = 144;
+        icSvg.innerHTML = `
+          <line x1="78" y1="99" x2="185" y2="99" stroke="#94A3B8" stroke-width="2.5"/>
+          <text x="131" y="84" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">自由離子 3d⁵ 簡併</text>
+          <line x1="185" y1="99" x2="265" y2="${yUp}" stroke="#CBD5E1" stroke-dasharray="4 3" stroke-width="1.3"/>
+          <line x1="185" y1="99" x2="265" y2="${yLow}" stroke="#CBD5E1" stroke-dasharray="4 3" stroke-width="1.3"/>
+          ${drawLevelRow(upBoxes, yUp, 390, upperName)}
+          ${drawLevelRow(lowBoxes, yLow, 390, lowerName)}
+          <line x1="548" y1="${yUp}" x2="548" y2="${yLow}" stroke="#D9822B" stroke-width="1.8"/>
+          <line x1="542" y1="${yUp}" x2="554" y2="${yUp}" stroke="#D9822B" stroke-width="1.8"/>
+          <line x1="542" y1="${yLow}" x2="554" y2="${yLow}" stroke="#D9822B" stroke-width="1.8"/>
+          <text x="558" y="96" font-size="11.5" font-weight="700" fill="#D9822B">${geom === 'Td' ? 'Δ_t' : 'Δ' } = ${splitEv.toFixed(2)} eV</text>
+          <text x="558" y="113" font-size="10.5" fill="#64748B">(P = ${P.toFixed(2)} eV)</text>
+        `;
+      }
+      [icDn, icGeom, icDq, icPair].forEach(el => el.addEventListener('input', updateInorg));
+      updateInorg();
+
+      // =========================================================================
+      // Tool 3: Solid-State Chemistry (Shell Distances, Nano CN & Apparent FT R)
+      // =========================================================================
+      const scStruct = document.getElementById('scStruct');
+      const scLat = document.getElementById('scLat');
+      const scDiam = document.getElementById('scDiam');
+      const scShift = document.getElementById('scShift');
+      const scSvg = document.getElementById('scSvg');
+
+      const structDefaults = { fcc: 3.92, bcc: 2.87, rocksalt: 4.18 };
+      scStruct.addEventListener('change', () => {
+        scLat.value = structDefaults[scStruct.value];
+        updateSSChem();
+      });
+
+      function updateSSChem() {
+        const st = scStruct.value;
+        const a = Number(scLat.value);
+        const dNm = Number(scDiam.value);
+        const dShift = Number(scShift.value);
+        const isBulk = dNm > 10.0;
+
+        document.getElementById('scLatVal').textContent = a.toFixed(2) + ' Å';
+        document.getElementById('scDiamVal').textContent = isBulk ? '體相晶體 (∞)' : dNm.toFixed(1) + ' nm';
+        document.getElementById('scShiftVal').textContent = dShift.toFixed(2) + ' Å';
+
+        let r1 = 0, r2 = 0, n1Bulk = 12, n2Bulk = 6, s1Name = 'M–M (1st)', s2Name = 'M–M (2nd)';
+        if (st === 'fcc') {
+          r1 = a / Math.SQRT2; r2 = a;
+          n1Bulk = 12; n2Bulk = 6;
+          s1Name = '1st M–M'; s2Name = '2nd M–M';
+        } else if (st === 'bcc') {
+          r1 = (Math.sqrt(3) / 2) * a; r2 = a;
+          n1Bulk = 8; n2Bulk = 6;
+          s1Name = '1st M–M'; s2Name = '2nd M–M';
+        } else {
+          r1 = a / 2; r2 = a / Math.SQRT2;
+          n1Bulk = 6; n2Bulk = 12;
+          s1Name = '1st M–O'; s2Name = '2nd M–M';
+        }
+
+        const dAng = dNm * 10;
+        const frac = (r) => {
+          if (isBulk) return 1;
+          const u = Math.min(1, r / dAng);
+          return Math.max(0.18, 1 - 1.5 * u + 0.5 * u * u * u);
+        };
+        const n1Eff = n1Bulk * frac(r1);
+        const n2Eff = n2Bulk * frac(r2);
+        const r1App = Math.max(0.4, r1 - dShift);
+        const r2App = Math.max(0.6, r2 - dShift * 0.92);
+
+        document.getElementById('scOutR1').textContent = `${r1.toFixed(2)} Å (Δk≈${(Math.PI / r1).toFixed(2)} Å⁻¹)`;
+        document.getElementById('scOutRapp').textContent = `${r1App.toFixed(2)} Å`;
+        document.getElementById('scOutN1').textContent = isBulk ? `${n1Bulk}.0（體相）` : `${n1Eff.toFixed(1)}（體相 ${n1Bulk}）`;
+        document.getElementById('scOutR2').textContent = `${r2.toFixed(2)} Å（⟨N₂⟩≈${n2Eff.toFixed(1)}）`;
+
+        // Plot True R impulses vs Phase-uncorrected |χ(R)| envelope (R from 0 to 5.5 Å)
+        const x0 = 54, x1 = 595, y0 = 24, y1 = 156, rMax = 5.5;
+        const mapX = (r) => x0 + (r / rMax) * (x1 - x0);
+        const peak1H = (n1Eff / n1Bulk) * 0.92;
+        const peak2H = (n2Eff / Math.max(n1Bulk, n2Bulk)) * (st === 'rocksalt' ? 0.65 : 0.42);
+
+        let ftPath = '';
+        let bulkPath = '';
+        for (let i = 0; i <= 160; i++) {
+          const r = (rMax * i) / 160;
+          const yApp = peak1H * Math.exp(-Math.pow((r - r1App) / 0.24, 2)) + peak2H * Math.exp(-Math.pow((r - r2App) / 0.28, 2));
+          const yBlk = 0.92 * Math.exp(-Math.pow((r - r1App) / 0.24, 2)) + (n2Bulk / Math.max(n1Bulk, n2Bulk)) * (st === 'rocksalt' ? 0.65 : 0.42) * Math.exp(-Math.pow((r - r2App) / 0.28, 2));
+          const px = mapX(r).toFixed(1);
+          ftPath += (i === 0 ? 'M' : 'L') + px + ',' + (y1 - yApp * (y1 - y0 - 12)).toFixed(1);
+          bulkPath += (i === 0 ? 'M' : 'L') + px + ',' + (y1 - yBlk * (y1 - y0 - 12)).toFixed(1);
+        }
+
+        scSvg.innerHTML = `
+          <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="#94A3B8" stroke-width="1.2"/>
+          ${[0, 1, 2, 3, 4, 5].map(v => `
+            <line x1="${mapX(v).toFixed(1)}" y1="${y1}" x2="${mapX(v).toFixed(1)}" y2="${y1 + 4}" stroke="#64748B"/>
+            <text x="${mapX(v).toFixed(1)}" y="${y1 + 16}" text-anchor="middle" font-size="10.5" fill="#475569">${v}.0</text>
+          `).join('')}
+          ${!isBulk ? `<path d="${bulkPath}" fill="none" stroke="#94A3B8" stroke-dasharray="4 3" stroke-width="1.6"/>` : ''}
+          <path d="${ftPath}" fill="none" stroke="#2B5B84" stroke-width="2.6"/>
+          <line x1="${mapX(r1).toFixed(1)}" y1="${y0 + 10}" x2="${mapX(r1).toFixed(1)}" y2="${y1}" stroke="#D9822B" stroke-width="2.2" stroke-dasharray="3 2"/>
+          <circle cx="${mapX(r1).toFixed(1)}" cy="${y0 + 10}" r="4" fill="#D9822B"/>
+          <text x="${mapX(r1).toFixed(1)}" y="${y0 + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#D9822B">真實 R₁=${r1.toFixed(2)}</text>
+          <text x="${mapX(r1App).toFixed(1)}" y="${(y1 - peak1H * (y1 - y0 - 12) - 7).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B5B84">${s1Name} 表觀 ${r1App.toFixed(2)} Å</text>
+          ${r2 <= rMax ? `
+            <line x1="${mapX(r2).toFixed(1)}" y1="${y0 + 28}" x2="${mapX(r2).toFixed(1)}" y2="${y1}" stroke="#7B4B94" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <circle cx="${mapX(r2).toFixed(1)}" cy="${y0 + 28}" r="3.5" fill="#7B4B94"/>
+            <text x="${Math.min(570, mapX(r2)).toFixed(1)}" y="${y0 + 22}" text-anchor="middle" font-size="10" font-weight="700" fill="#7B4B94">真實 R₂=${r2.toFixed(2)}</text>
+          ` : ''}
+          <text x="${(x0 + x1) / 2}" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">徑向距離 (Å)：藍線為未相移校正 |χ(R)| 示意包絡，橘／紫虛線為真實核間距（灰虛線為體相振幅）</text>
+        `;
+      }
+      [scLat, scDiam, scShift].forEach(el => el.addEventListener('input', updateSSChem));
+      updateSSChem();
+
+      // =========================================================================
+      // Tool 4: Solid-State Physics (Rectangular d-Band Conservation & Strain)
+      // =========================================================================
+      const spFd = document.getElementById('spFd');
+      const spW0 = document.getElementById('spW0');
+      const spStrain = document.getElementById('spStrain');
+      const spSvg = document.getElementById('spSvg');
+
+      function updateSSPhys() {
+        const fd = Number(spFd.value);
+        const w0 = Number(spW0.value);
+        const epsPct = Number(spStrain.value);
+        const eps = epsPct / 100;
+
+        document.getElementById('spFdVal').textContent = `${fd.toFixed(2)} (${(fd * 10).toFixed(1)} e⁻/10)`;
+        document.getElementById('spW0Val').textContent = w0.toFixed(2) + ' eV';
+        document.getElementById('spStrainVal').textContent = (epsPct > 0 ? '+' : '') + epsPct.toFixed(1) + '% ' + (epsPct > 0 ? '(拉伸)' : epsPct < 0 ? '(壓縮)' : '(未應變)');
+
+        const w = w0 * Math.pow(1 + eps, -5);
+        const ed0 = (0.5 - fd) * w0;
+        const ed = (0.5 - fd) * w;
+        const dEd = ed - ed0;
+
+        document.getElementById('spOutW').textContent = `${w.toFixed(2)} eV` + (epsPct > 0 ? '（變窄增高）' : epsPct < 0 ? '（展寬降低）' : '（基準）');
+        document.getElementById('spOutEd0').textContent = (ed0 >= 0 ? '+' : '') + ed0.toFixed(2) + ' eV';
+        document.getElementById('spOutEd').textContent = `${ed >= 0 ? '+' : ''}${ed.toFixed(2)} eV (${dEd >= 0 ? '+' : ''}${dEd.toFixed(2)} eV)`;
+
+        const edBox = document.getElementById('spEdBox');
+        if (Math.abs(dEd) < 0.01) {
+          edBox.classList.remove('good', 'alert');
+          document.getElementById('spOutAds').textContent = '基準吸附強度（無應變）';
+        } else if (dEd > 0) {
+          edBox.classList.add('good'); edBox.classList.remove('alert');
+          document.getElementById('spOutAds').textContent = 'ε_d 上移 → 反鍵排空、吸附增強';
+        } else {
+          edBox.classList.add('alert'); edBox.classList.remove('good');
+          document.getElementById('spOutAds').textContent = 'ε_d 下移 → 反鍵填滿、吸附減弱';
+        }
+
+        // Draw conserved rectangular DOS: Energy horizontal (-8.5 to +4.5 eV, E_F = 0), DOS height = 10 / W
+        const x0 = 52, x1 = 595, y0 = 26, y1 = 160;
+        const eMin = -8.5, eMax = 4.5;
+        const mapE = (e) => x0 + ((Math.min(eMax, Math.max(eMin, e)) - eMin) / (eMax - eMin)) * (x1 - x0);
+        const maxDos = 10 / 2.2; // scale reference
+        const mapDos = (rho) => y1 - Math.min(1, rho / maxDos) * (y1 - y0);
+
+        const bot0 = -fd * w0, top0 = (1 - fd) * w0, rho0 = 10 / w0;
+        const bot1 = -fd * w,  top1 = (1 - fd) * w,  rho1 = 10 / w;
+        const xEf = mapE(0);
+
+        spSvg.innerHTML = `
+          <!-- Unstrained reference rectangle -->
+          <rect x="${mapE(bot0).toFixed(1)}" y="${mapDos(rho0).toFixed(1)}" width="${(mapE(top0) - mapE(bot0)).toFixed(1)}" height="${(y1 - mapDos(rho0)).toFixed(1)}" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <!-- Strained filled portion (E <= 0) -->
+          <rect x="${mapE(bot1).toFixed(1)}" y="${mapDos(rho1).toFixed(1)}" width="${Math.max(0, xEf - mapE(bot1)).toFixed(1)}" height="${(y1 - mapDos(rho1)).toFixed(1)}" fill="rgba(43, 91, 132, 0.28)" stroke="#2B5B84" stroke-width="2"/>
+          <!-- Strained empty portion (0 < E <= top1) -->
+          <rect x="${xEf.toFixed(1)}" y="${mapDos(rho1).toFixed(1)}" width="${Math.max(0, mapE(top1) - xEf).toFixed(1)}" height="${(y1 - mapDos(rho1)).toFixed(1)}" fill="rgba(217, 130, 43, 0.14)" stroke="#2B5B84" stroke-width="2"/>
+          <!-- Axes & Fermi level -->
+          <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#64748B" stroke-width="1.3"/>
+          <line x1="${xEf.toFixed(1)}" y1="${y0 - 6}" x2="${xEf.toFixed(1)}" y2="${y1 + 4}" stroke="#1E293B" stroke-width="2" stroke-dasharray="4 2"/>
+          <text x="${(xEf + 5).toFixed(1)}" y="${y0 + 6}" font-size="11" font-weight="700" fill="#1E293B">E_F = 0 eV</text>
+          <!-- Unstrained & Strained d-band centers -->
+          <line x1="${mapE(ed0).toFixed(1)}" y1="${y0 + 18}" x2="${mapE(ed0).toFixed(1)}" y2="${y1}" stroke="#64748B" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <line x1="${mapE(ed).toFixed(1)}" y1="${y0 + 14}" x2="${mapE(ed).toFixed(1)}" y2="${y1}" stroke="#C84B31" stroke-width="2.6"/>
+          <circle cx="${mapE(ed).toFixed(1)}" cy="${y0 + 14}" r="4.5" fill="#C84B31"/>
+          <text x="${mapE(ed).toFixed(1)}" y="${y0 + 7}" text-anchor="middle" font-size="11" font-weight="700" fill="#C84B31">ε_d = ${ed.toFixed(2)} eV</text>
+          ${[-8, -6, -4, -2, 0, 2, 4].map(v => `
+            <line x1="${mapE(v).toFixed(1)}" y1="${y1}" x2="${mapE(v).toFixed(1)}" y2="${y1 + 4}" stroke="#64748B"/>
+            <text x="${mapE(v).toFixed(1)}" y="${y1 + 16}" text-anchor="middle" font-size="10.5" fill="#475569">${v}</text>
+          `).join('')}
+          <text x="${(x0 + x1) / 2}" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">能量 E − E_F (eV)：藍色色塊為已佔據 d 電子（面積 = 10·f_d 恆定），淡橘色為 E_F 以上未佔據空 d 態</text>
+          <text x="16" y="${(y0 + y1) / 2}" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B" transform="rotate(-90 16 ${(y0 + y1) / 2})">態密度 ρ_d(E)</text>
+        `;
+      }
+
+      [spFd, spW0, spStrain].forEach(el => el.addEventListener('input', updateSSPhys));
+      for (const btn of document.querySelectorAll('[data-sp-fd]')) {
+        btn.addEventListener('click', () => {
+          spFd.value = btn.getAttribute('data-sp-fd');
+          spW0.value = btn.getAttribute('data-sp-w0');
+          updateSSPhys();
+        });
+      }
+      updateSSPhys();
+    })();
+  </script>
+</body>
+</html>

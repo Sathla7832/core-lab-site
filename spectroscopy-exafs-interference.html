@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXAFS 單一散射干涉：波疊加、k 空間與 R 空間｜內層電子光譜技術</title>
+
+  <!-- Three.js 0.160.0 ESM Import Map via jsDelivr -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Nature / Nature Reviews Materials Editorial Design System
+       Paper-white (#F6F7F9), Pure White Cards (#FFFFFF), NPG Muted Palette
+       ZERO dark mode, ZERO neon glow / UnrealBloomPass
+       ========================================================================== */
+    :root {
+      --bg-paper: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-hairline: #E2E6EC;
+      --border-strong: #CBD5E1;
+
+      --ink: #1E293B;
+      --slate: #475569;
+      --muted: #64748B;
+
+      /* Unified NPG Academic Palette */
+      --npg-blue: #2B5B84;      /* Central absorber Fe / Outgoing wave */
+      --npg-teal: #1F8A70;      /* 1st shell O / Constructive interference (+) */
+      --npg-ochre: #D9822B;     /* 2nd shell Fe' / Monochromatic X-ray */
+      --npg-coral: #C84B31;     /* Backscattered wave / Destructive interference (−) */
+      --npg-plum: #7B4B94;      /* Fourier Transform |χ(R)| */
+      --npg-gray: #94A3B8;      /* Neutral axes / baseline */
+
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-math: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .math { font-family: var(--font-math); font-style: italic; font-size: 1.04em; }
+    .math sub, .math sup { font-style: normal; font-size: 0.72em; }
+
+    .page-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       1. Top Minimalist Header & 3 Preset Mode Tabs
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .brand .sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .preset-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #F1F4F8;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .preset-tab {
+      background: transparent;
+      color: var(--slate);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .preset-tab:hover { color: var(--ink); }
+    .preset-tab.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(30, 41, 59, 0.10);
+    }
+
+    /* ==========================================================================
+       2. Three-Column Editorial Grid (~27% | ~41% | ~32%)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 27fr) minmax(0, 41fr) minmax(320px, 32fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .col-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.03);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-header h2 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .card-badge {
+      font-size: 0.69rem;
+      font-family: var(--font-mono);
+      color: var(--slate);
+      background: #EFF2F6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* --- Column 1: Wavevector k & Shell Parameters --- */
+    .col1-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .ctrl-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .ctrl-head .val {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-size: 0.79rem;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .quick-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 5px 4px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .quick-btn:hover { border-color: var(--border-strong); color: var(--ink); background: #FFFFFF; }
+    .quick-btn.teal  { color: var(--npg-teal);  border-color: rgba(31, 138, 112, 0.36); background: rgba(31, 138, 112, 0.06); }
+    .quick-btn.coral { color: var(--npg-coral); border-color: rgba(200, 75, 49, 0.36); background: rgba(200, 75, 49, 0.06); }
+    .quick-btn.blue.active { background: var(--npg-blue); border-color: var(--npg-blue); color: #FFFFFF; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #E2E6EC;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--npg-blue);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.25);
+    }
+    input[type="range"].teal-thumb::-webkit-slider-thumb  { background: var(--npg-teal); }
+    input[type="range"].ochre-thumb::-webkit-slider-thumb { background: var(--npg-ochre); }
+    input[type="range"].plum-thumb::-webkit-slider-thumb  { background: var(--npg-plum); }
+
+    .shell-box {
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: #FAFBFC;
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .shell-box.s1 { border-left: 3px solid var(--npg-teal); }
+    .shell-box.s2 { border-left: 3px solid var(--npg-ochre); }
+
+    .shell-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .chk-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chk-inline input { accent-color: var(--npg-ochre); width: 14px; height: 14px; cursor: pointer; }
+
+    .dual-sliders {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 8px;
+    }
+
+    /* Live Interference Summary Box */
+    .summary-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: auto;
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.72rem;
+      color: var(--slate);
+    }
+    .sum-row strong {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      color: var(--ink);
+    }
+
+    .interf-pill {
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+      margin-top: 2px;
+    }
+    .interf-pill.const { color: var(--npg-teal);  border-color: rgba(31, 138, 112, 0.42); background: rgba(31, 138, 112, 0.08); }
+    .interf-pill.dest  { color: var(--npg-coral); border-color: rgba(200, 75, 49, 0.42);  background: rgba(200, 75, 49, 0.08); }
+    .interf-pill.mid   { color: var(--npg-blue);  border-color: rgba(43, 91, 132, 0.32);  background: rgba(43, 91, 132, 0.06); }
+
+    /* --- Column 2: 3D Wave Superposition Stage --- */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: #FFFFFF;
+      color: var(--slate);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.70rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .btn-mini:hover { color: var(--ink); background: #F8FAFC; }
+    .btn-mini.active { color: var(--ink); border-color: var(--ink); background: #EFF2F6; font-weight: 600; }
+
+    .stage-3d {
+      position: relative;
+      flex: 1;
+      min-height: 470px;
+      width: 100%;
+      background: var(--bg-paper);
+      cursor: grab;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .stage-3d:active { cursor: grabbing; }
+
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.16s ease;
+    }
+    .overlay-layer.hidden { opacity: 0; }
+
+    .float-banner {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      font-size: 0.71rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      text-align: center;
+      width: min(94%, 470px);
+      box-shadow: 0 3px 10px rgba(30, 41, 59, 0.08);
+    }
+    .float-banner.teal  { border-color: var(--npg-teal);  color: var(--npg-teal);  background: rgba(242, 252, 250, 0.97); }
+    .float-banner.coral { border-color: var(--npg-coral); color: var(--npg-coral); background: rgba(255, 247, 246, 0.97); }
+    .float-banner.blue  { border-color: var(--npg-blue);  color: var(--npg-blue);  background: rgba(244, 248, 252, 0.97); }
+
+    .p-tag {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid var(--border-strong);
+      font-size: 0.68rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--ink);
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(30, 41, 59, 0.07);
+      will-change: left, top;
+    }
+    .p-tag.blue  { border-color: rgba(43, 91, 132, 0.48); color: var(--npg-blue); }
+    .p-tag.teal  { border-color: rgba(31, 138, 112, 0.48); color: var(--npg-teal); }
+    .p-tag.ochre { border-color: rgba(217, 130, 43, 0.50); color: #A6601A; }
+    .p-tag.coral { border-color: rgba(200, 75, 49, 0.48); color: var(--npg-coral); }
+
+    .stage-footer {
+      padding: 9px 14px;
+      border-top: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 4px 11px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      min-width: 68px;
+    }
+    .btn-dark:hover { opacity: 0.9; }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      font-size: 0.70rem;
+      color: var(--slate);
+      align-items: center;
+    }
+
+    .sw {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    /* --- Column 3: μ(E), k-Space & Live DFT R-Space Charts --- */
+    .charts-wrap {
+      width: 100%;
+      height: 410px;
+      padding: 8px 8px 2px;
+      background: #FFFFFF;
+    }
+    .charts-wrap canvas { display: block; width: 100%; height: 100%; }
+
+    .causal-card {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+      background: #FFFFFF;
+    }
+
+    .causal-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.73rem;
+      line-height: 1.46;
+      color: var(--slate);
+    }
+    .causal-row strong { color: var(--ink); font-weight: 600; }
+
+    .c-tag { font-size: 0.69rem; font-weight: 700; }
+    .c-tag.cause  { color: var(--npg-blue); }
+    .c-tag.mech   { color: var(--npg-teal); }
+    .c-tag.effect { color: var(--npg-plum); }
+
+    /* ==========================================================================
+       3. Bottom Default-Collapsed Accordion ("+" / "−")
+       ========================================================================== */
+    .accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      text-align: left;
+    }
+    .acc-trigger:hover { background: #FAFBFC; }
+
+    .acc-sym {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .accordion.open .acc-body { display: block; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .f-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--npg-blue);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .f-card h3 { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+    .f-math {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    .npg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 740px;
+    }
+    .npg-table th, .npg-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--slate);
+    }
+    .npg-table th {
+      color: var(--ink);
+      font-weight: 600;
+      background: #F8FAFC;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 0.75rem;
+    }
+    .npg-table td strong { color: var(--ink); }
+
+    @media (max-width: 1180px) {
+      .main-grid { grid-template-columns: 290px 1fr; }
+      .col-card:last-child { grid-column: 1 / -1; }
+      .formula-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .stage-3d { min-height: 390px; }
+      .formula-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile fit & expanded accordion for embedded course iframe */
+    .col-card, .f-card { min-width: 0; }
+    .card-header, .header-actions, .btn-group { flex-wrap: wrap; }
+    .accordion > h2 { padding: 14px 18px; font-size: 1rem; color: var(--ink); }
+    .acc-body { display: block !important; padding: 12px 18px 18px; border-top: 1px solid var(--border-hairline); }
+    .f-math { max-width: 100%; overflow-x: auto; }
+    @media (max-width: 820px) {
+      .main-grid, .formula-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+    @media (max-width: 640px) {
+      .page-shell { padding: 10px 10px 20px; }
+      .preset-tabs, .sample-tabs, .metal-tabs { border-radius: 10px; width: 100%; }
+      .preset-tab, .sample-tab, .metal-tab { white-space: normal; text-align: center; flex: 1 1 auto; padding: 6px 10px; font-size: 0.74rem; }
+      .btn-mini { white-space: nowrap; flex-shrink: 0; }
+      .float-banner { font-size: 0.66rem; padding: 4px 8px; top: 6px; }
+    }
+  </style>
+  <script defer src="thermo-katex.min.js"></script>
+  <script defer src="assets/spectroscopy-notation.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. Top Minimalist Header & 3 Preset Mode Tabs -->
+    <header class="top-header">
+      <div class="brand">
+        <h1>EXAFS 單一散射干涉：波疊加 → k 空間震盪 → 傅立葉轉換 R 空間 3D 模擬</h1>
+        <div class="sub">彈性背向散射（藍紅等速同波長）· 單色光掃描波長壓縮 · 建設 (+) / 破壞 (−) 干涉與即時數值 DFT</div>
+      </div>
+
+      <nav class="preset-tabs" id="presetTabs" aria-label="教學情境預設">
+        <button type="button" class="preset-tab active" data-preset="single">單一殼層 (Fe–O 單頻干涉)</button>
+        <button type="button" class="preset-tab" data-preset="dual">雙殼層疊加 (Fe–O + Fe–Fe 拍頻)</button>
+        <button type="button" class="preset-tab" data-preset="disorder">高無序度對照 (Debye-Waller σ²)</button>
+      </nav>
+    </header>
+
+    <!-- 2. Main 3-Column Editorial Grid -->
+    <main class="main-grid">
+      <!-- COLUMN 1: Wavevector k & Shell Parameters -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>① 波向量 k 與殼層參數調控</h2>
+          <span id="badgeMode" class="card-badge">單一殼層干涉</span>
+        </div>
+
+        <div class="col1-body">
+          <!-- Wavevector k & Monochromator Energy E Synced Controls -->
+          <div class="shell-box" style="border-left: 3px solid var(--npg-blue);">
+            <div class="ctrl-block">
+              <div class="ctrl-head">
+                <span>單色光能量 <span class="math">E</span>（Fe K-edge = 7112 eV）</span>
+                <span id="valMonoE" class="val" style="color:var(--npg-ochre);">7215 eV</span>
+              </div>
+              <input id="sliderE" class="ochre-thumb" type="range" min="7127" max="7660" step="1" value="7215" />
+            </div>
+            <div class="ctrl-block">
+              <div class="ctrl-head">
+                <span>同步波向量 <span class="math">k = √[0.2625(E − E₀)]</span></span>
+                <span id="valK" class="val" style="color:var(--npg-blue);">5.20 Å⁻¹</span>
+              </div>
+              <input id="sliderK" type="range" min="2.00" max="12.00" step="0.05" value="5.20" />
+            </div>
+            <div class="quick-grid">
+              <button type="button" id="qConst" class="quick-btn teal">跳至建設性 (+)</button>
+              <button type="button" id="qDest" class="quick-btn coral">跳至破壞性 (−)</button>
+              <button type="button" id="qSweep" class="quick-btn blue active">自動掃描：開</button>
+            </div>
+          </div>
+
+          <!-- Shell 1: Fe-O -->
+          <div class="shell-box s1">
+            <div class="shell-title-row">
+              <span style="color:var(--npg-teal);">第一殼層 Fe–O（輕原子背向散射）</span>
+              <span id="valS1Meta" class="num" style="font-size:0.70rem; color:var(--slate);">R₁=2.00 Å, N₁=6</span>
+            </div>
+            <div class="dual-sliders">
+              <div class="ctrl-block">
+                <div class="ctrl-head"><span>鍵長 <span class="math">R₁</span></span><span id="valR1" class="val">2.00 Å</span></div>
+                <input id="sliderR1" class="teal-thumb" type="range" min="1.75" max="2.45" step="0.02" value="2.00" />
+              </div>
+              <div class="ctrl-block">
+                <div class="ctrl-head"><span>配位數 <span class="math">N₁</span></span><span id="valN1" class="val">6</span></div>
+                <input id="sliderN1" class="teal-thumb" type="range" min="1" max="6" step="1" value="6" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Shell 2: Fe-Fe -->
+          <div class="shell-box s2">
+            <div class="shell-title-row">
+              <span style="color:#A6601A;">第二殼層 Fe–Fe（重原子高 k 散射）</span>
+              <label class="chk-inline">
+                <input type="checkbox" id="chkS2" />
+                <span>啟用疊加</span>
+              </label>
+            </div>
+            <div class="dual-sliders">
+              <div class="ctrl-block">
+                <div class="ctrl-head"><span>鍵長 <span class="math">R₂</span></span><span id="valR2" class="val">3.05 Å</span></div>
+                <input id="sliderR2" class="ochre-thumb" type="range" min="2.60" max="3.50" step="0.02" value="3.05" disabled />
+              </div>
+              <div class="ctrl-block">
+                <div class="ctrl-head"><span>配位數 <span class="math">N₂</span></span><span id="valN2" class="val">4</span></div>
+                <input id="sliderN2" class="ochre-thumb" type="range" min="1" max="6" step="1" value="4" disabled />
+              </div>
+            </div>
+          </div>
+
+          <!-- Debye-Waller Disorder σ² -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>熱／結構無序度 <span class="math">σ²</span>（高 <span class="math">k</span> 振幅衰減）</span>
+              <span id="valSig" class="val">0.004 Å²</span>
+            </div>
+            <input id="sliderSig" class="plum-thumb" type="range" min="0.002" max="0.016" step="0.001" value="0.004" />
+          </div>
+
+          <!-- Live Interference Summary Box -->
+          <div class="summary-box">
+            <div class="sum-row">
+              <span>動能 <span class="math">E − E₀</span> / 波長 <span class="math">λ<sub>e</sub></span></span>
+              <strong id="outEkLam">103 eV / 1.21 Å</strong>
+            </div>
+            <div class="sum-row">
+              <span>固定光程 <span class="math">2R₁</span> 塞入波長數</span>
+              <strong id="outWaves">3.31 個 λ<sub>e</sub></strong>
+            </div>
+            <div class="sum-row">
+              <span>相位 <span class="math">2kR₁+φ₁</span> / 表觀週期 <span class="math">Δk = π/(R₁−Δ)</span></span>
+              <strong id="outPhase">20.1 rad / 1.57 Å⁻¹</strong>
+            </div>
+            <div id="interfPill" class="interf-pill const">
+              ★ 建設性干涉 (+0.96)：波峰重疊 → μ(E) 升高！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: 3D Wave Superposition & Interference Stage -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>② 3D 物理機制：出射波與背向散射波干涉疊加</h2>
+          <div class="header-actions">
+            <button type="button" id="btnLabels" class="btn-mini active">標註開關</button>
+            <button type="button" id="btnResetCam" class="btn-mini">↺ 重設視角</button>
+          </div>
+        </div>
+
+        <div class="stage-3d" id="stage3d">
+          <div class="overlay-layer" id="overlayLayer">
+            <div id="floatBanner" class="float-banner teal">
+              出射波 (藍) 與背向散射波 (紅) 皆為彈性散射同速傳播 → 在中心 Fe 處波峰對齊 → 建設性干涉 (+)！
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" id="btnPlay" class="btn-dark">❚❚ 暫停</button>
+            <button type="button" id="btnReplay" class="btn-mini">↺ 重播碰撞</button>
+          </div>
+          <div class="legend-inline">
+            <span><i class="sw" style="background:var(--npg-ochre);"></i>單色光 hν</span>
+            <span><i class="sw" style="background:var(--npg-blue);"></i>出射波 ψ<sub>out</sub></span>
+            <span><i class="sw" style="background:var(--npg-coral);"></i>背向散射波 ψ<sub>back</sub></span>
+            <span><i class="sw" style="background:var(--npg-teal);"></i>建設性 (+)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: Synced μ(E), k-Space χ(k) & Live DFT R-Space |χ(R)| -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>③ 單色光掃描 μ(E) → k²χ(k) → 傅立葉轉換 |χ(R)|</h2>
+          <span id="badgeFT" class="card-badge">R₁ − Δ = 1.64 Å</span>
+        </div>
+
+        <div class="charts-wrap">
+          <canvas id="chartsCanvas"></canvas>
+        </div>
+
+        <div class="causal-card">
+          <div class="causal-row">
+            <span class="c-tag cause">【因 · 光電子波長 λ_e 與來回路徑 2R】</span>
+            <span id="txtCause">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag mech">【機制 · 彈性背向散射與建設 / 破壞性干涉】</span>
+            <span id="txtMech">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag effect">【果 · 傅立葉轉換將 k 空間頻率解讀為 R 空間鍵長】</span>
+            <span id="txtEffect">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Bottom Default-Collapsed Accordion ("+" / "−") -->
+    <section class="accordion" id="accordion">
+      <h2>EXAFS 單一散射公式、建設／破壞性干涉條件與傅立葉轉換對照表</h2>
+
+      <div class="acc-body">
+        <div class="formula-grid">
+          <article class="f-card" style="border-left-color: var(--npg-blue);">
+            <h3>1. 光電子波向量 k 與波長 λ<sub>e</sub></h3>
+            <div class="f-math"><span class="math">k = √[2m<sub>e</sub>(E − E₀)] / ℏ ≈ 0.5123√(E − E₀)</span>，&nbsp;<span class="math">λ<sub>e</sub> = 2π / k</span></div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-teal);">
+            <h3>2. EXAFS 單一散射疊加方程式</h3>
+            <div class="f-math"><span class="math">χ(k) = Σ [N<sub>j</sub> S₀² f<sub>j</sub>(k) / (kR<sub>j</sub>²)] e<sup>−2k²σ<sub>j</sub>²</sup> e<sup>−2R<sub>j</sub>/λ(k)</sup> sin(2kR<sub>j</sub> + φ<sub>j</sub>)</span></div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-coral);">
+            <h3>3. 建設性 (+) vs. 破壞性 (−) 條件</h3>
+            <div class="f-math">總相位 <span class="math">2kR + φ = (2n+½)π</span> (+) / <span class="math">(2n−½)π</span> (−)</div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-plum);">
+            <h3>4. k 空間 → R 空間傅立葉轉換</h3>
+            <div class="f-math"><span class="math">χ̃(R) = (1/√2π) ∫ k² χ(k) W(k) e<sup>−2ikR</sup> dk</span></div>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="npg-table">
+            <thead>
+              <tr>
+                <th>結構參數</th>
+                <th>在 k 空間 k²χ(k) 的表現</th>
+                <th>在 R 空間 FT |χ(R)| 的表現</th>
+                <th>物理直覺</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--npg-teal);">鍵長 R<sub>j</sub> 變長</strong></td>
+                <td>震盪<strong>頻率變快</strong>（週期變密，因相位為 <span class="math">2kR</span>）</td>
+                <td>徑向峰<strong>向右移動</strong>（注意：因相移 <span class="math">φ(k)</span>，峰位在 <span class="math">R − Δ</span>）</td>
+                <td>距離越遠，稍微改變 <span class="math">k</span> 就能塞進額外一個波長，故頻率越高</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-blue);">配位數 N<sub>j</sub> 增加</strong></td>
+                <td>整體<strong>震盪振幅線性放大</strong></td>
+                <td>對應殼層的 <strong>|χ(R)| 峰高成正比變高</strong></td>
+                <td>周圍同距離鄰居越多，同時反射回中心原子的波疊加越強</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-plum);">無序度 σ² 變大</strong></td>
+                <td><strong>高 k 端振幅急速衰減</strong>（<span class="math">e<sup>−2k²σ²</sup></span>）</td>
+                <td>主峰<strong>變矮且變寬</strong>（與低配位數 N 高度相關！）</td>
+                <td>鍵長微幅熱震動對短波長（高 <span class="math">k</span>）相位破壞最嚴重</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#A6601A;">輕原子 O vs. 重原子 Fe'</strong></td>
+                <td>O 散射包絡偏<strong>低 k (4–6 Å⁻¹)</strong>；Fe' 偏<strong>高 k (7–10 Å⁻¹)</strong></td>
+                <td>兩者出現在不同 <span class="math">R</span> 位；若距離接近則需靠<strong>小波轉換 (WT)</strong> 區分</td>
+                <td>重原子背向散射振幅 <span class="math">f(k)</span> 在高 <span class="math">k</span> 仍強，可做元素指紋</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. NPG Editorial Palette & EXAFS Single-Scattering + Live DFT Engine
+    // =========================================================================
+    const HEX = {
+      paper: 0xF6F7F9,
+      blue:  0x2B5B84,
+      teal:  0x1F8A70,
+      ochre: 0xD9822B,
+      coral: 0xC84B31,
+      plum:  0x7B4B94,
+      gray:  0x94A3B8,
+      ink:   0x1E293B
+    };
+
+    const CSS = {
+      blue:  '#2B5B84',
+      teal:  '#1F8A70',
+      ochre: '#D9822B',
+      coral: '#C84B31',
+      plum:  '#7B4B94',
+      gray:  '#94A3B8',
+      ink:   '#1E293B'
+    };
+
+    const state = {
+      k: 5.20,          // 2.0 .. 12.0 Å^-1
+      r1: 2.00,         // 1st shell Fe-O bond length (Å)
+      n1: 6,            // 1st shell coordination number
+      useS2: false,     // Enable 2nd shell Fe-Fe
+      r2: 3.05,         // 2nd shell Fe-Fe bond length (Å)
+      n2: 4,            // 2nd shell coordination number
+      sigma2: 0.004,    // Debye-Waller factor σ² (Å²)
+      autoSweep: true,
+      playing: true,
+      showLabels: true,
+      time: 0,
+      wavePhase: 0,     // Calm angular-frequency phase accumulator (prevents high-k visual acceleration)
+      causalDist: 0     // Startup causal wavefront distance (advances at exact same phase speed as waves!)
+    };
+
+    // Realistic backscattering amplitude f(k) & linear phase shift φ(k) = -2*Δ*k + φ0
+    function fBackO(k)  { return 0.72 * Math.exp(-0.042 * Math.pow(k - 3.6, 2)) + 0.14 * Math.exp(-0.02 * k * k); }
+    function phiO(k)    { return -2 * 0.36 * k + 0.45; }
+
+    function fBackFe(k) { return 0.85 * Math.exp(-0.032 * Math.pow(k - 7.4, 2)) + 0.18 * Math.exp(-0.015 * Math.pow(k - 4.0, 2)); }
+    function phiFe(k)   { return -2 * 0.32 * k - 0.80; }
+
+    function imfpA(k) { return 5.0 + 0.35 * k; }
+    function evalShell1(k) {
+      const env = (state.n1 / 6.0) * 0.85 * (5.2 / (state.r1 * state.r1)) * k * fBackO(k) * Math.exp(-2 * k * k * state.sigma2) * Math.exp(-2 * state.r1 / imfpA(k));
+      const phase = 2 * k * state.r1 + phiO(k);
+      return { val: env * Math.sin(phase), phase, sinVal: Math.sin(phase) };
+    }
+
+    function evalShell2(k) {
+      if (!state.useS2) return { val: 0, phase: 0, sinVal: 0 };
+      const env = (state.n2 / 6.0) * 0.85 * (5.2 / (state.r2 * state.r2)) * k * fBackFe(k) * Math.exp(-2 * k * k * (state.sigma2 * 1.15)) * Math.exp(-2 * state.r2 / imfpA(k));
+      const phase = 2 * k * state.r2 + phiFe(k);
+      return { val: env * Math.sin(phase), phase, sinVal: Math.sin(phase) };
+    }
+
+    // Real Numerical Discrete Fourier Transform (DFT) with Hanning window from k = 2..12 Å^-1
+    function computeSpectrumData() {
+      const kMin = 2.0, kMax = 12.0, NK = 160;
+      const dk = (kMax - kMin) / (NK - 1);
+      const kArr = [];
+      const s1Arr = [];
+      const s2Arr = [];
+      const totArr = [];
+
+      for (let i = 0; i < NK; i++) {
+        const k = kMin + i * dk;
+        const c1 = evalShell1(k).val;
+        const c2 = evalShell2(k).val;
+        kArr.push(k);
+        s1Arr.push(c1);
+        s2Arr.push(c2);
+        totArr.push(c1 + c2);
+      }
+
+      const rMin = 0.0, rMax = 4.2, NR = 140;
+      const rArr = [];
+      const ftTot = [];
+      const ftS1  = [];
+      const ftS2  = [];
+      let maxFT = 0.001;
+
+      for (let j = 0; j < NR; j++) {
+        const R = rMin + (j / (NR - 1)) * (rMax - rMin);
+        let reT = 0, imT = 0, re1 = 0, im1 = 0, re2 = 0, im2 = 0;
+        for (let i = 0; i < NK; i++) {
+          const u = i / (NK - 1);
+          const win = 0.5 * (1 - Math.cos(2 * Math.PI * u));
+          const ang = -2 * kArr[i] * R;
+          const ca = Math.cos(ang), sa = Math.sin(ang);
+          const w1 = s1Arr[i] * win * dk;
+          const w2 = s2Arr[i] * win * dk;
+          re1 += w1 * ca; im1 += w1 * sa;
+          re2 += w2 * ca; im2 += w2 * sa;
+          reT += (w1 + w2) * ca; imT += (w1 + w2) * sa;
+        }
+        const mT = Math.hypot(reT, imT);
+        const m1 = Math.hypot(re1, im1);
+        const m2 = Math.hypot(re2, im2);
+        if (mT > maxFT) maxFT = mT;
+        rArr.push(R);
+        ftTot.push(mT);
+        ftS1.push(m1);
+        ftS2.push(m2);
+      }
+
+      return { kArr, s1Arr, s2Arr, totArr, rArr, ftTot, ftS1, ftS2, maxFT };
+    }
+
+    function applyStudioEnv(renderer, scene) {
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.28;
+        pmrem.dispose();
+      } catch (e) {}
+    }
+
+    function makeCeramic(hex, opacity = 1.0) {
+      return new THREE.MeshPhysicalMaterial({
+        color: hex,
+        roughness: 0.36,
+        metalness: 0.04,
+        clearcoat: 0.14,
+        clearcoatRoughness: 0.35,
+        transparent: opacity < 1,
+        opacity
+      });
+    }
+
+    // =========================================================================
+    // 2. COLUMN 2: 3D Wave Superposition & Interference Studio
+    // =========================================================================
+    const stageEl = document.getElementById('stage3d');
+    const overlayLayer = document.getElementById('overlayLayer');
+    const floatBanner = document.getElementById('floatBanner');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(HEX.paper);
+
+    const DEF_CAM_POS = new THREE.Vector3(2.4, 3.6, 7.6);
+    const DEF_CAM_TGT = new THREE.Vector3(0.45, 0.0, 0.0);
+
+    const initW = Math.max(stageEl.clientWidth, 240);
+    const initH = Math.max(stageEl.clientHeight, 300);
+
+    const camera = new THREE.PerspectiveCamera(32, initW / initH, 0.1, 80);
+    camera.position.copy(DEF_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(initW, initH);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    stageEl.insertBefore(renderer.domElement, overlayLayer);
+
+    applyStudioEnv(renderer, scene);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.copy(DEF_CAM_TGT);
+    controls.minDistance = 4.2;
+    controls.maxDistance = 15.0;
+
+    scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xDDE4EE, 1.2));
+    const keyL = new THREE.DirectionalLight(0xFFFDF8, 1.25);
+    keyL.position.set(5, 10, 7);
+    scene.add(keyL);
+    const fillL = new THREE.DirectionalLight(0xE8F0FA, 0.55);
+    fillL.position.set(-6, 5, -5);
+    scene.add(fillL);
+
+    const floorRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.1, 4.2, 48),
+      new THREE.MeshBasicMaterial({ color: 0xEAEFF5, side: THREE.DoubleSide })
+    );
+    floorRing.rotation.x = -Math.PI / 2;
+    floorRing.position.y = -1.65;
+    scene.add(floorRing);
+
+    const feCore = new THREE.Mesh(new THREE.SphereGeometry(0.36, 32, 24), makeCeramic(HEX.blue));
+    scene.add(feCore);
+
+    const haloMat = new THREE.MeshPhysicalMaterial({
+      color: HEX.teal,
+      roughness: 0.25,
+      transparent: true,
+      opacity: 0.32,
+      depthWrite: false
+    });
+    const coreHalo = new THREE.Mesh(new THREE.SphereGeometry(0.62, 28, 22), haloMat);
+    scene.add(coreHalo);
+
+    const s1Dirs = [
+      new THREE.Vector3( 1, 0, 0),
+      new THREE.Vector3(-1, 0, 0),
+      new THREE.Vector3( 0, 0, 1),
+      new THREE.Vector3( 0, 0,-1),
+      new THREE.Vector3( 0, 1, 0),
+      new THREE.Vector3( 0,-1, 0)
+    ];
+    const s1Atoms = [];
+    const s1Bonds = [];
+    const bondGeo = new THREE.CylinderGeometry(0.028, 0.028, 1.0, 10);
+    const bondMat = new THREE.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.55 });
+
+    s1Dirs.forEach((dir, idx) => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 18), makeCeramic(HEX.teal, idx === 0 ? 1.0 : 0.72));
+      const b = new THREE.Mesh(bondGeo, bondMat);
+      b.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+      scene.add(m, b);
+      s1Atoms.push(m);
+      s1Bonds.push(b);
+    });
+
+    const s2Dirs = [
+      new THREE.Vector3( 0.85,  0.0,  0.52).normalize(),
+      new THREE.Vector3( 0.85,  0.0, -0.52).normalize(),
+      new THREE.Vector3(-0.85,  0.0,  0.52).normalize(),
+      new THREE.Vector3(-0.85,  0.0, -0.52).normalize(),
+      new THREE.Vector3( 0.52,  0.85,  0.0).normalize(),
+      new THREE.Vector3( 0.52, -0.85,  0.0).normalize()
+    ];
+    const s2Atoms = [];
+    const s2Bonds = [];
+    const bondMat2 = new THREE.MeshStandardMaterial({ color: 0xE2C8A0, roughness: 0.55 });
+    s2Dirs.forEach((dir) => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.30, 26, 20), makeCeramic(HEX.ochre, 0.86));
+      const b = new THREE.Mesh(bondGeo, bondMat2);
+      b.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+      m.visible = false;
+      b.visible = false;
+      scene.add(m, b);
+      s2Atoms.push(m);
+      s2Bonds.push(b);
+    });
+
+    // Outgoing Blue Wave Crests & Reflected Red Wave Arcs (strictly identical phase velocity!)
+    const outRings = [];
+    for (let i = 0; i < 14; i++) {
+      const mat = new THREE.MeshBasicMaterial({ color: HEX.blue, transparent: true, opacity: 0.35, side: THREE.DoubleSide });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.96, 1.02, 56), mat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.visible = false;
+      scene.add(ring);
+      outRings.push({ mesh: ring, mat });
+    }
+
+    const backArcs = [];
+    for (let i = 0; i < 12; i++) {
+      const mat = new THREE.MeshBasicMaterial({ color: HEX.coral, transparent: true, opacity: 0.45, side: THREE.DoubleSide });
+      const arc = new THREE.Mesh(new THREE.RingGeometry(0.95, 1.02, 36, 1, Math.PI * 0.68, Math.PI * 0.64), mat);
+      arc.rotation.x = -Math.PI / 2;
+      arc.visible = false;
+      scene.add(arc);
+      backArcs.push({ mesh: arc, mat });
+    }
+
+    const hitRings = [];
+    const hitRingGeo = new THREE.TorusGeometry(0.29, 0.024, 10, 28);
+    for (let i = 0; i < 6; i++) {
+      const mat = new THREE.MeshBasicMaterial({ color: HEX.coral, transparent: true, opacity: 0.0 });
+      const mesh = new THREE.Mesh(hitRingGeo, mat);
+      mesh.visible = false;
+      scene.add(mesh);
+      hitRings.push({ mesh, mat });
+    }
+
+    // Dynamic 3D Wave Superposition Ribbons along +X (Fe -> O₁)
+    const WAVE_SEGS = 72;
+    const outLineGeo  = new THREE.BufferGeometry();
+    const backLineGeo = new THREE.BufferGeometry();
+    const sumLineGeo  = new THREE.BufferGeometry();
+    outLineGeo.setAttribute('position',  new THREE.BufferAttribute(new Float32Array((WAVE_SEGS + 1) * 3), 3));
+    backLineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((WAVE_SEGS + 1) * 3), 3));
+    sumLineGeo.setAttribute('position',  new THREE.BufferAttribute(new Float32Array((WAVE_SEGS + 1) * 3), 3));
+
+    const outWaveLine  = new THREE.Line(outLineGeo,  new THREE.LineBasicMaterial({ color: HEX.blue,  linewidth: 2 }));
+    const backWaveLine = new THREE.Line(backLineGeo, new THREE.LineBasicMaterial({ color: HEX.coral, linewidth: 2 }));
+    const sumWaveLine  = new THREE.Line(sumLineGeo,  new THREE.LineBasicMaterial({ color: HEX.teal,  linewidth: 2 }));
+    scene.add(outWaveLine, backWaveLine, sumWaveLine);
+
+    const MONO_SEGS = 48;
+    const monoLineGeo = new THREE.BufferGeometry();
+    monoLineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((MONO_SEGS + 1) * 3), 3));
+    const monoWaveLine = new THREE.Line(monoLineGeo, new THREE.LineBasicMaterial({ color: HEX.ochre, linewidth: 2 }));
+    scene.add(monoWaveLine);
+
+    const projTags = [];
+    function createTag(text, cls = '') {
+      const el = document.createElement('div');
+      el.className = `p-tag ${cls}`;
+      el.textContent = text;
+      overlayLayer.appendChild(el);
+      const obj = { el, pos: new THREE.Vector3(), visible: true };
+      projTags.push(obj);
+      return obj;
+    }
+
+    const tagMono = createTag('單色光 hν (掃描中)', 'ochre');
+    const tagFe   = createTag('Fe 吸收原子 (干涉中心)', 'blue');
+    const tagO1   = createTag('O 第一殼層 (R₁)', 'teal');
+    const tagFe2  = createTag('Fe\' 第二殼層 (R₂)', 'ochre');
+    const tagOut  = createTag('出射波 ψ_out (藍)', 'blue');
+    const tagBack = createTag('背向散射波 ψ_back (紅 · 彈性等速)', 'coral');
+
+    const SCALE_A = 1.12;
+
+    function update3DScene(t) {
+      const r1Vis = state.r1 * SCALE_A;
+      const r2Vis = state.r2 * SCALE_A;
+
+      for (let i = 0; i < 6; i++) {
+        const active = i < state.n1;
+        s1Atoms[i].visible = active;
+        s1Bonds[i].visible = active;
+        if (active) {
+          s1Atoms[i].position.copy(s1Dirs[i]).multiplyScalar(r1Vis);
+          s1Bonds[i].position.copy(s1Dirs[i]).multiplyScalar(r1Vis * 0.5);
+          s1Bonds[i].scale.set(1, r1Vis, 1);
+        }
+      }
+
+      for (let i = 0; i < 6; i++) {
+        const active = state.useS2 && (i < state.n2);
+        s2Atoms[i].visible = active;
+        s2Bonds[i].visible = active;
+        if (active) {
+          s2Atoms[i].position.copy(s2Dirs[i]).multiplyScalar(r2Vis);
+          s2Bonds[i].position.copy(s2Dirs[i]).multiplyScalar(r2Vis * 0.5);
+          s2Bonds[i].scale.set(1, r2Vis, 1);
+        }
+      }
+
+      const s1 = evalShell1(state.k);
+      const hasReturned = state.causalDist >= 2 * r1Vis;
+
+      if (hasReturned) {
+        const haloScale = 0.78 + 0.42 * s1.sinVal + 0.04 * Math.sin(t * 4);
+        coreHalo.scale.setScalar(Math.max(0.45, haloScale));
+        haloMat.color.setHex(s1.sinVal > 0.2 ? HEX.teal : (s1.sinVal < -0.2 ? HEX.coral : HEX.blue));
+        haloMat.opacity = 0.16 + Math.abs(s1.sinVal) * 0.24;
+      } else {
+        coreHalo.scale.setScalar(0.76);
+        haloMat.color.setHex(HEX.blue);
+        haloMat.opacity = 0.14;
+      }
+
+      // =======================================================================
+      // Calm, Strictly Equal-Speed Elastic Scattering Wavefronts
+      // Both blue outgoing & red reflected waves share the exact same ω and kVis
+      // =======================================================================
+      const kVis = state.k / SCALE_A;
+      const twoPi = 2 * Math.PI;
+      const basePhase = ((state.wavePhase % twoPi) + twoPi) % twoPi;
+      const maxRingR = Math.max(r1Vis + 0.85, state.useS2 ? r2Vis + 0.65 : r1Vis + 1.15);
+      const maxRedTotal = 2 * r1Vis + 0.35;
+      const maxScanPath = Math.max(maxRingR, maxRedTotal);
+
+      const blueCrests = [];
+      const redRadii = [];
+      let hitFlash = 0;
+
+      const phi1Ring = phiO(state.k);
+      const redBasePhase = (((state.wavePhase - phi1Ring + Math.PI * 0.5) % twoPi) + twoPi) % twoPi;
+      for (let n = 0; n < 30; n++) {
+        const s = (basePhase + n * twoPi) / kVis;
+        if (s > state.causalDist || s > maxScanPath) break;
+        if (s >= 0.12 && s <= maxRingR) blueCrests.push(s);
+        if (s >= r1Vis && s < r1Vis + 0.22) {
+          hitFlash = Math.max(hitFlash, 1 - (s - r1Vis) / 0.22);
+        }
+      }
+      for (let m = 0; m < 30; m++) {
+        const sRed = (redBasePhase + m * twoPi) / kVis;
+        if (sRed > state.causalDist || sRed > maxRedTotal) break;
+        const rBack = sRed - r1Vis;
+        if (rBack >= 0.04 && rBack <= r1Vis + 0.35) redRadii.push(rBack);
+      }
+
+      outRings.forEach((rg, idx) => {
+        if (idx < blueCrests.length) {
+          const rad = blueCrests[idx];
+          rg.mesh.visible = true;
+          rg.mesh.scale.setScalar(rad);
+          rg.mat.opacity = Math.max(0.03, 0.36 * (1 - rad / maxRingR));
+        } else {
+          rg.mesh.visible = false;
+        }
+      });
+
+      backArcs.forEach((ba, idx) => {
+        if (idx < redRadii.length) {
+          const rad = redRadii[idx];
+          ba.mesh.visible = true;
+          ba.mesh.position.set(r1Vis, 0.015, 0);
+          ba.mesh.scale.setScalar(rad);
+          ba.mat.opacity = Math.max(0.04, 0.48 * (1 - rad / (r1Vis + 0.38)));
+        } else {
+          ba.mesh.visible = false;
+        }
+      });
+
+      for (let i = 0; i < 6; i++) {
+        const showHit = i < state.n1 && hitFlash > 0.05;
+        hitRings[i].mesh.visible = showHit;
+        if (showHit) {
+          hitRings[i].mesh.position.copy(s1Atoms[i].position);
+          hitRings[i].mesh.lookAt(camera.position);
+          hitRings[i].mesh.scale.setScalar(0.82 + (1 - hitFlash) * 1.05);
+          hitRings[i].mat.opacity = hitFlash * 0.85;
+        }
+      }
+
+      // 3D Wave Superposition Ribbons: strictly identical ω & kVis for ψ_out and ψ_back
+      const outPos  = outLineGeo.attributes.position;
+      const backPos = backLineGeo.attributes.position;
+      const sumPos  = sumLineGeo.attributes.position;
+      const phi1 = phiO(state.k);
+
+      for (let i = 0; i <= WAVE_SEGS; i++) {
+        const x = (i / WAVE_SEGS) * r1Vis;
+        const yOut = 0.24 * Math.cos(state.wavePhase - kVis * x);
+        outPos.setXYZ(i, x, 0.72 + yOut, 0.0);
+      }
+      outPos.needsUpdate = true;
+      const outCount = Math.min(WAVE_SEGS + 1, Math.floor((state.causalDist / r1Vis) * WAVE_SEGS) + 1);
+      outWaveLine.visible = outCount >= 2;
+      outLineGeo.setDrawRange(0, Math.max(0, outCount));
+
+      const backTravel = state.causalDist - r1Vis;
+      if (backTravel > 0.02) {
+        for (let i = 0; i <= WAVE_SEGS; i++) {
+          const x = r1Vis * (1 - i / WAVE_SEGS);
+          const yOut  = 0.24 * Math.cos(state.wavePhase - kVis * x);
+          const yBack = 0.24 * Math.cos(state.wavePhase - kVis * (2 * r1Vis - x) - phi1 + Math.PI * 0.5);
+          const ySum  = (yOut + yBack) * 0.72;
+          backPos.setXYZ(i, x, -0.72 + yBack, 0.0);
+          sumPos.setXYZ(i, x, ySum, 0.42);
+        }
+        backPos.needsUpdate = true;
+        sumPos.needsUpdate = true;
+        const backCount = Math.min(WAVE_SEGS + 1, Math.floor((backTravel / r1Vis) * WAVE_SEGS) + 1);
+        backWaveLine.visible = backCount >= 2;
+        sumWaveLine.visible  = backCount >= 2;
+        backLineGeo.setDrawRange(0, Math.max(0, backCount));
+        sumLineGeo.setDrawRange(0, Math.max(0, backCount));
+      } else {
+        backWaveLine.visible = false;
+        sumWaveLine.visible  = false;
+      }
+      sumWaveLine.material.color.setHex(s1.sinVal > 0.2 ? HEX.teal : (s1.sinVal < -0.2 ? HEX.coral : HEX.blue));
+
+      // Incident Monochromatic X-ray Wavy Beam (strictly phase-locked to outgoing wave at Fe center)
+      const monoPos = monoLineGeo.attributes.position;
+      const mStart = new THREE.Vector3(-2.35, 1.35, 0.0);
+      const mEnd   = new THREE.Vector3(-0.34, 0.18, 0.0);
+      const mFreq  = 4.5 + (state.k - 2.0) * 0.50;
+      for (let i = 0; i <= MONO_SEGS; i++) {
+        const u = i / MONO_SEGS;
+        const bx = mStart.x + (mEnd.x - mStart.x) * u;
+        const by = mStart.y + (mEnd.y - mStart.y) * u;
+        const env = Math.sin(u * Math.PI);
+        const wOff = 0.10 * Math.cos(state.wavePhase - (1 - u) * Math.PI * 2 * mFreq) * (0.3 + 0.7 * env);
+        monoPos.setXYZ(i, bx + wOff * 0.5, by + wOff * 0.86, 0.0);
+      }
+      monoPos.needsUpdate = true;
+
+      const ekVal = (state.k * state.k) / 0.2625;
+      const monoE = 7112 + ekVal;
+      const lamE  = (2 * Math.PI) / state.k;
+      const nW    = (2 * state.r1) / lamE;
+
+      tagMono.pos.set(-1.55, 1.28, 0.0);
+      tagMono.el.textContent = `單色光 ${Math.round(monoE)} eV ↔ k=${state.k.toFixed(2)} Å⁻¹`;
+
+      tagFe.pos.set(0, -0.62, 0.45);
+      tagO1.pos.set(r1Vis, 0.44, 0);
+      tagO1.el.textContent = `O 第一殼層 (R₁=${state.r1.toFixed(2)} Å)`;
+
+      tagFe2.visible = state.useS2;
+      if (state.useS2) {
+        tagFe2.pos.copy(s2Dirs[0]).multiplyScalar(r2Vis).add(new THREE.Vector3(0, 0.44, 0));
+        tagFe2.el.textContent = `Fe' 第二殼層 (R₂=${state.r2.toFixed(2)} Å)`;
+      }
+
+      tagOut.pos.set(r1Vis * 0.5, 1.18, 0);
+      tagOut.el.textContent = `固定 2R₁=${(2 * state.r1).toFixed(2)} Å 塞入 ${nW.toFixed(2)} λ_e`;
+      tagBack.visible = state.causalDist > r1Vis + 0.1;
+      tagBack.pos.set(r1Vis * 0.5, -1.15, 0);
+    }
+
+    const projV = new THREE.Vector3();
+    function updateProjectedTags() {
+      if (!state.showLabels) return;
+      const w = stageEl.clientWidth, h = stageEl.clientHeight;
+      for (let i = 0; i < projTags.length; i++) {
+        const t = projTags[i];
+        if (!t.visible) { t.el.style.display = 'none'; continue; }
+        projV.copy(t.pos).project(camera);
+        if (projV.z > 1) { t.el.style.display = 'none'; continue; }
+        t.el.style.display = 'block';
+        t.el.style.left = `${((projV.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+        t.el.style.top  = `${((-projV.y * 0.5 + 0.5) * h).toFixed(1)}px`;
+      }
+    }
+
+    // =========================================================================
+    // 3. COLUMN 3: High-DPI 2D μ(E) Scan, k-Space k²χ(k) & Live DFT R-Space |χ(R)|
+    // =========================================================================
+    const chartsCanvas = document.getElementById('chartsCanvas');
+
+    function drawCharts(spec) {
+      const rect = chartsCanvas.parentElement.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(rect.width - 16), h = Math.floor(rect.height - 10);
+      if (chartsCanvas.width !== Math.floor(w * dpr) || chartsCanvas.height !== Math.floor(h * dpr)) {
+        chartsCanvas.width = Math.floor(w * dpr);
+        chartsCanvas.height = Math.floor(h * dpr);
+      }
+      const ctx = chartsCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 38, padR = 14;
+      const plotW = w - padL - padR;
+
+      const curK = state.k;
+      const curEk = (curK * curK) / 0.2625;
+      const curE  = 7112 + curEk;
+      const curTot = evalShell1(curK).val + evalShell2(curK).val;
+
+      // PANEL 1 (TOP 28%): Monochromator Energy Scan XAS μ(E)
+      const p1Top = 14, p1H = Math.floor(h * 0.28) - 24;
+      const eMin = 7112, eMax = 7662;
+      const eToX = (e) => padL + ((e - eMin) / (eMax - eMin)) * plotW;
+
+      const evalMu0 = (e) => 0.72 - 0.16 * ((e - eMin) / (eMax - eMin));
+      const evalChiE = (e) => {
+        const ek = Math.max(15.2, e - 7112);
+        const k = Math.sqrt(0.2625 * ek);
+        const k2chi = evalShell1(k).val + evalShell2(k).val;
+        return (k2chi / Math.max(4.0, k * k)) * 1.15;
+      };
+
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let i = 0; i <= 140; i++) {
+        const e = eMin + 15 + (i / 140) * (eMax - eMin - 15);
+        const x = eToX(e), y = p1Top + p1H - evalMu0(e) * p1H;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = CSS.ochre;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i <= 180; i++) {
+        const e = eMin + 15 + (i / 180) * (eMax - eMin - 15);
+        const mu = evalMu0(e) * (1 + evalChiE(e));
+        const x = eToX(e), y = p1Top + p1H - Math.max(0.05, Math.min(0.98, mu)) * p1H;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      const ex = eToX(Math.min(eMax, Math.max(eMin + 15, curE)));
+      const curMu = evalMu0(curE) * (1 + evalChiE(curE));
+      const ey = p1Top + p1H - Math.max(0.05, Math.min(0.98, curMu)) * p1H;
+      ctx.save();
+      ctx.setLineDash([2, 2]);
+      ctx.strokeStyle = curTot >= 0 ? CSS.teal : CSS.coral;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(ex, p1Top); ctx.lineTo(ex, p1Top + p1H); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = curTot >= 0 ? CSS.teal : CSS.coral;
+      ctx.beginPath(); ctx.arc(ex, ey, 4.0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(padL, p1Top); ctx.lineTo(padL, p1Top + p1H); ctx.lineTo(padL + plotW, p1Top + p1H);
+      ctx.stroke();
+
+      ctx.font = '600 8.5px "Inter", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#A6601A';
+      ctx.fillText(`— 單色光掃描 μ(E)  (${Math.round(curE)} eV)`, padL + plotW - 2, p1Top + 7);
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 8.2px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      [7150, 7300, 7450, 7600].forEach(ev => ctx.fillText(`${ev}`, eToX(ev), p1Top + p1H + 9));
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '600 8.6px "Inter", "Noto Sans TC", sans-serif';
+      ctx.fillText('單色光能量 E (eV) — 吸收係數 μ(E) 震盪', padL + plotW / 2, p1Top + p1H + 19);
+
+      // PANEL 2 (MIDDLE 36%): k-space k²χ(k)
+      const p2Top = p1Top + p1H + 30;
+      const p2H = Math.floor(h * 0.35) - 26;
+      const midY = p2Top + p2H / 2;
+      const kToX = (k) => padL + ((k - 2.0) / 10.0) * plotW;
+
+      let maxKVal = 2.6;
+      spec.totArr.forEach(v => { if (Math.abs(v) > maxKVal) maxKVal = Math.abs(v); });
+      const yScaleK = (p2H * 0.43) / maxKVal;
+
+      ctx.strokeStyle = '#E2E6EC';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, midY); ctx.lineTo(padL + plotW, midY); ctx.stroke();
+
+      if (state.useS2) {
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = 'rgba(31, 138, 112, 0.65)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        spec.kArr.forEach((k, i) => {
+          const x = kToX(k), y = midY - spec.s1Arr[i] * yScaleK;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(217, 130, 43, 0.72)';
+        ctx.beginPath();
+        spec.kArr.forEach((k, i) => {
+          const x = kToX(k), y = midY - spec.s2Arr[i] * yScaleK;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.strokeStyle = state.useS2 ? CSS.ink : CSS.blue;
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      spec.kArr.forEach((k, i) => {
+        const x = kToX(k), y = midY - spec.totArr[i] * yScaleK;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      const cx = kToX(curK), cy = midY - curTot * yScaleK;
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = curTot >= 0 ? CSS.teal : CSS.coral;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(cx, p2Top); ctx.lineTo(cx, p2Top + p2H); ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = curTot >= 0 ? CSS.teal : CSS.coral;
+      ctx.beginPath(); ctx.arc(cx, cy, 4.2, 0, Math.PI * 2); ctx.fill();
+
+      // Dynamic E ↔ k sync connector line linking top μ(E) cursor to middle k²χ(k) cursor
+      ctx.save();
+      ctx.setLineDash([2, 2]);
+      ctx.strokeStyle = 'rgba(217, 130, 43, 0.72)';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(ex, p1Top + p1H);
+      ctx.lineTo(cx, p2Top);
+      ctx.stroke();
+      ctx.restore();
+
+      // Panel 2 Axes & Labels
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(padL, p2Top); ctx.lineTo(padL, p2Top + p2H); ctx.lineTo(padL + plotW, p2Top + p2H);
+      ctx.stroke();
+
+      ctx.font = '600 8.5px "Inter", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = CSS.blue;
+      ctx.fillText(`— k²χ(k) (表觀週期 Δk = ${(Math.PI / Math.max(0.5, state.r1 - 0.36)).toFixed(2)} Å⁻¹)`, padL + plotW - 2, p2Top + 8);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 8.2px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      [2, 4, 6, 8, 10, 12].forEach(kv => ctx.fillText(`${kv}`, kToX(kv), p2Top + p2H + 9));
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '600 8.6px "Inter", "Noto Sans TC", sans-serif';
+      ctx.fillText('光電子波向量 k (Å⁻¹) — k 空間單一散射震盪', padL + plotW / 2, p2Top + p2H + 19);
+
+      // PANEL 3 (BOTTOM 34%): Real-Time Numerical DFT R-Space |χ(R)|
+      const bPadT = p2Top + p2H + 28;
+      const bPadB = 22;
+      const bPlotH = Math.max(40, h - bPadT - bPadB);
+      const rToX = (r) => padL + (r / 4.2) * plotW;
+      const yScaleR = (bPlotH * 0.86) / Math.max(0.01, spec.maxFT);
+
+      if (state.useS2) {
+        ctx.fillStyle = 'rgba(31, 138, 112, 0.14)';
+        ctx.beginPath();
+        ctx.moveTo(padL, bPadT + bPlotH);
+        spec.rArr.forEach((r, i) => ctx.lineTo(rToX(r), bPadT + bPlotH - spec.ftS1[i] * yScaleR));
+        ctx.lineTo(padL + plotW, bPadT + bPlotH);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(217, 130, 43, 0.16)';
+        ctx.beginPath();
+        ctx.moveTo(padL, bPadT + bPlotH);
+        spec.rArr.forEach((r, i) => ctx.lineTo(rToX(r), bPadT + bPlotH - spec.ftS2[i] * yScaleR));
+        ctx.lineTo(padL + plotW, bPadT + bPlotH);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.fillStyle = 'rgba(123, 75, 148, 0.16)';
+        ctx.beginPath();
+        ctx.moveTo(padL, bPadT + bPlotH);
+        spec.rArr.forEach((r, i) => ctx.lineTo(rToX(r), bPadT + bPlotH - spec.ftTot[i] * yScaleR));
+        ctx.lineTo(padL + plotW, bPadT + bPlotH);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = CSS.plum;
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      spec.rArr.forEach((r, i) => {
+        const x = rToX(r), y = bPadT + bPlotH - spec.ftTot[i] * yScaleR;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Peak position markers (R - Δ)
+      const r1Pk = state.r1 - 0.36;
+      ctx.fillStyle = CSS.teal;
+      ctx.font = '700 8.5px "Inter", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Fe–O (${r1Pk.toFixed(2)} Å)`, rToX(r1Pk), bPadT + 8);
+      if (state.useS2) {
+        const r2Pk = state.r2 - 0.32;
+        ctx.fillStyle = '#A6601A';
+        ctx.fillText(`Fe–Fe (${r2Pk.toFixed(2)} Å)`, rToX(r2Pk), bPadT + (Math.abs(r2Pk - r1Pk) < 0.75 ? 18 : 8));
+      }
+
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(padL, bPadT); ctx.lineTo(padL, bPadT + bPlotH); ctx.lineTo(padL + plotW, bPadT + bPlotH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 8.2px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      [0, 1, 2, 3, 4].forEach(rv => ctx.fillText(`${rv}`, rToX(rv), bPadT + bPlotH + 9));
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '600 8.6px "Inter", "Noto Sans TC", sans-serif';
+      ctx.fillText('徑向距離 R − Δ (Å) — 即時傅立葉轉換 FT |χ(R)|', padL + plotW / 2, bPadT + bPlotH + 19);
+    }
+
+    // =========================================================================
+    // 4. Sync All UI, Readouts & Event Listeners
+    // =========================================================================
+    let curSpec = computeSpectrumData();
+
+    function syncAll(recomputeFT = true) {
+      if (recomputeFT) curSpec = computeSpectrumData();
+
+      const s1 = evalShell1(state.k);
+      const ek = (state.k * state.k) / 0.2625;
+      const monoE = 7112 + ek;
+      const lamE = (2 * Math.PI) / state.k;
+      const nWaves = (2 * state.r1) / lamE;
+      const dkPeriod = Math.PI / Math.max(0.5, state.r1 - 0.36);
+
+      document.getElementById('valMonoE').textContent = `${Math.round(monoE)} eV`;
+      document.getElementById('valK').textContent = `${state.k.toFixed(2)} Å⁻¹`;
+      sliderE.value = String(Math.max(7127, Math.min(7660, Math.round(monoE))));
+      sliderK.value = state.k.toFixed(2);
+      document.getElementById('valR1').textContent = `${state.r1.toFixed(2)} Å`;
+      document.getElementById('valN1').textContent = `${state.n1}`;
+      document.getElementById('valS1Meta').textContent = `R₁=${state.r1.toFixed(2)} Å, N₁=${state.n1}`;
+      document.getElementById('valR2').textContent = `${state.r2.toFixed(2)} Å`;
+      document.getElementById('valN2').textContent = `${state.n2}`;
+      document.getElementById('valSig').textContent = `${state.sigma2.toFixed(3)} Å²`;
+
+      document.getElementById('chkS2').checked = state.useS2;
+      document.getElementById('sliderR2').disabled = !state.useS2;
+      document.getElementById('sliderN2').disabled = !state.useS2;
+
+      document.getElementById('badgeMode').textContent = state.useS2 ? '雙殼層拍頻疊加' : '單一殼層干涉';
+      document.getElementById('badgeFT').textContent = state.useS2
+        ? `R₁−Δ=${(state.r1 - 0.36).toFixed(2)} & R₂−Δ=${(state.r2 - 0.32).toFixed(2)} Å`
+        : `主峰 R₁−Δ = ${(state.r1 - 0.36).toFixed(2)} Å`;
+
+      document.getElementById('outEkLam').textContent = `${Math.round(ek)} eV / ${lamE.toFixed(2)} Å`;
+      document.getElementById('outWaves').textContent = `${nWaves.toFixed(2)} 個 λ_e`;
+      document.getElementById('outPhase').textContent = `${s1.phase.toFixed(1)} rad / ${dkPeriod.toFixed(2)} Å⁻¹`;
+
+      const pill = document.getElementById('interfPill');
+      if (s1.sinVal > 0.35) {
+        pill.className = 'interf-pill const';
+        pill.textContent = `★ 建設性干涉 (+${s1.sinVal.toFixed(2)})：同相疊加 → μ(E) 升高！`;
+        floatBanner.className = 'float-banner teal';
+        floatBanner.textContent = `單色光 ${Math.round(monoE)} eV（固定 2R₁ 塞入 ${nWaves.toFixed(2)} 個 λ_e）：藍紅波峰對齊 → 建設性干涉 (+) → μ(E) 波峰！`;
+      } else if (s1.sinVal < -0.35) {
+        pill.className = 'interf-pill dest';
+        pill.textContent = `✕ 破壞性干涉 (${s1.sinVal.toFixed(2)})：反相抵銷 → μ(E) 降低！`;
+        floatBanner.className = 'float-banner coral';
+        floatBanner.textContent = `單色光 ${Math.round(monoE)} eV（固定 2R₁ 塞入 ${nWaves.toFixed(2)} 個 λ_e）：藍紅波峰遇波谷 → 破壞性干涉 (−) → μ(E) 波谷！`;
+      } else {
+        pill.className = 'interf-pill mid';
+        pill.textContent = `過渡相位 (${s1.sinVal >= 0 ? '+' : ''}${s1.sinVal.toFixed(2)})：建設與破壞性轉換中`;
+        floatBanner.className = 'float-banner blue';
+        floatBanner.textContent = `單色光掃描至 ${Math.round(monoE)} eV（k = ${state.k.toFixed(2)} Å⁻¹）：波長壓縮為 λ_e = ${lamE.toFixed(2)} Å，正跨越干涉節點`;
+      }
+
+      document.getElementById('txtCause').innerHTML = `單色光掃描至 <strong>${Math.round(monoE)} eV</strong>（E − E₀ = ${Math.round(ek)} eV），光電子波長壓縮為 <strong>λ_e = ${lamE.toFixed(2)} Å</strong>，固定來回距離 2R₁ = ${(2 * state.r1).toFixed(2)} Å 內正好塞入 <strong>${nWaves.toFixed(2)} 個波長</strong>。`;
+
+      document.getElementById('txtMech').innerHTML = state.useS2
+        ? `第一殼層 Fe–O (R₁=${state.r1.toFixed(2)} Å) 與第二殼層 Fe–Fe (R₂=${state.r2.toFixed(2)} Å) 皆為<strong>彈性背向散射（波速與波長不變）</strong>，兩組散射波疊加形成拍頻震盪。`
+        : `藍色出射波撞擊第一殼層 O 後發生<strong>彈性背向散射</strong>（紅色反彈波與藍波<strong>同速同波長</strong>）；當單色光掃描升高，中心 Fe 以等間距 <strong>Δk = π/(R₁−Δ) = ${dkPeriod.toFixed(2)} Å⁻¹</strong> 交替呈現建設 (+) 與破壞 (−) 干涉。`;
+
+      document.getElementById('txtEffect').innerHTML = state.useS2
+        ? `即時數值傅立葉轉換 (DFT) 將複雜拍頻精準拆解回 R 空間的兩個獨立峰：<strong>Fe–O (${(state.r1 - 0.36).toFixed(2)} Å)</strong> 與 <strong>Fe–Fe (${(state.r2 - 0.32).toFixed(2)} Å)</strong>！`
+        : `經傅立葉轉換後，單一頻率 k²χ(k) 對應 R 空間的單一主峰 <strong>R₁ − Δ = ${(state.r1 - 0.36).toFixed(2)} Å</strong>（峰高隨 N₁ 增加、隨 σ² 衰減）。`;
+
+      drawCharts(curSpec);
+    }
+
+    // Event Listeners
+    const sliderE   = document.getElementById('sliderE');
+    const sliderK   = document.getElementById('sliderK');
+    const sliderR1  = document.getElementById('sliderR1');
+    const sliderN1  = document.getElementById('sliderN1');
+    const sliderR2  = document.getElementById('sliderR2');
+    const sliderN2  = document.getElementById('sliderN2');
+    const sliderSig = document.getElementById('sliderSig');
+    const qSweep    = document.getElementById('qSweep');
+
+    function setSweep(flag) {
+      state.autoSweep = flag;
+      qSweep.classList.toggle('active', flag);
+      qSweep.textContent = flag ? '自動掃描：開' : '自動掃描：關';
+    }
+
+    document.getElementById('presetTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.preset-tab'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.preset-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const pr = btn.dataset.preset;
+      if (pr === 'single') {
+        state.useS2 = false; state.r1 = 2.00; state.n1 = 6; state.sigma2 = 0.004;
+      } else if (pr === 'dual') {
+        state.useS2 = true; state.r1 = 2.00; state.n1 = 6; state.r2 = 3.05; state.n2 = 4; state.sigma2 = 0.004;
+      } else {
+        state.useS2 = false; state.r1 = 2.00; state.n1 = 6; state.sigma2 = 0.014;
+      }
+      sliderR1.value = state.r1.toFixed(2);
+      sliderN1.value = String(state.n1);
+      sliderR2.value = state.r2.toFixed(2);
+      sliderN2.value = String(state.n2);
+      sliderSig.value = state.sigma2.toFixed(3);
+      syncAll(true);
+    });
+
+    sliderE.addEventListener('input', (e) => {
+      setSweep(false);
+      const energyVal = parseFloat(e.target.value);
+      state.k = Math.max(2.0, Math.min(12.0, Math.sqrt(0.2625 * Math.max(15.2, energyVal - 7112))));
+      syncAll(false);
+    });
+
+    sliderK.addEventListener('input', (e) => {
+      setSweep(false);
+      state.k = parseFloat(e.target.value);
+      syncAll(false);
+    });
+
+    function jumpToPhase(targetSin) {
+      setSweep(false);
+      const effR = state.r1 - 0.36;
+      const curPh = 2 * state.k * effR + 0.45;
+      const baseAngle = targetSin > 0 ? Math.PI * 0.5 : Math.PI * 1.5;
+      const n = Math.round((curPh - baseAngle) / (2 * Math.PI));
+      let kNew = (baseAngle + n * 2 * Math.PI - 0.45) / (2 * effR);
+      if (kNew < 2.5) kNew += Math.PI / effR;
+      if (kNew > 11.5) kNew -= Math.PI / effR;
+      state.k = Math.max(2.0, Math.min(12.0, kNew));
+      sliderK.value = state.k.toFixed(2);
+      syncAll(false);
+    }
+
+    document.getElementById('qConst').addEventListener('click', () => jumpToPhase(+1));
+    document.getElementById('qDest').addEventListener('click', () => jumpToPhase(-1));
+    qSweep.addEventListener('click', () => setSweep(!state.autoSweep));
+
+    sliderR1.addEventListener('input', (e) => { state.r1 = parseFloat(e.target.value); syncAll(true); });
+    sliderN1.addEventListener('input', (e) => { state.n1 = parseInt(e.target.value, 10); syncAll(true); });
+    document.getElementById('chkS2').addEventListener('change', (e) => { state.useS2 = e.target.checked; syncAll(true); });
+    sliderR2.addEventListener('input', (e) => { state.r2 = parseFloat(e.target.value); syncAll(true); });
+    sliderN2.addEventListener('input', (e) => { state.n2 = parseInt(e.target.value, 10); syncAll(true); });
+    sliderSig.addEventListener('input', (e) => { state.sigma2 = parseFloat(e.target.value); syncAll(true); });
+
+    const btnPlay = document.getElementById('btnPlay');
+    btnPlay.addEventListener('click', () => {
+      state.playing = !state.playing;
+      btnPlay.textContent = state.playing ? '❚❚ 暫停' : '▶ 播放';
+    });
+
+    document.getElementById('btnReplay').addEventListener('click', () => {
+      state.causalDist = 0;
+      state.wavePhase = 0;
+      if (!state.playing) {
+        state.playing = true;
+        btnPlay.textContent = '❚❚ 暫停';
+      }
+    });
+
+    const btnLabels = document.getElementById('btnLabels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      overlayLayer.classList.toggle('hidden', !state.showLabels);
+      btnLabels.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btnResetCam').addEventListener('click', () => {
+      camera.position.copy(DEF_CAM_POS);
+      controls.target.copy(DEF_CAM_TGT);
+      controls.update();
+    });
+
+    const acc = document.getElementById('accordion');
+    document.getElementById('accTrigger')?.addEventListener('click', () => {
+      const open = acc.classList.toggle('open');
+      document.getElementById('accTrigger').setAttribute('aria-expanded', String(open));
+      document.getElementById('accSym').textContent = open ? '−' : '+';
+      document.getElementById('accTitle').textContent = open
+        ? '－ 收合：EXAFS 單一散射公式、建設/破壞性干涉條件與傅立葉轉換對照表'
+        : '＋ 展開：EXAFS 單一散射公式、建設/破壞性干涉條件與傅立葉轉換對照表';
+    });
+
+    function handleResize() {
+      const w = Math.max(stageEl.clientWidth, 240);
+      const h = Math.max(stageEl.clientHeight, 300);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      drawCharts(curSpec);
+    }
+
+    const ro = new ResizeObserver(handleResize);
+    ro.observe(stageEl);
+    ro.observe(chartsCanvas.parentElement);
+
+    // 60fps Main Animation Loop (Calm Constant Rhythm, Strictly Equal Speed for Blue & Red)
+    let lastNow = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+
+      if (state.playing) {
+        state.time += dt;
+        const kVis = state.k / SCALE_A;
+        // Calm bounded angular frequency: stays steady (~2.7–4.2 rad/s) so high-k never accelerates or strobes!
+        const omega = 2.4 + 0.16 * state.k;
+        const vPhase = omega / kVis;
+        const maxCausal = Math.max(2 * state.r1 * SCALE_A + 1.5, state.r2 * SCALE_A + 1.5);
+
+        state.causalDist = Math.min(maxCausal, state.causalDist + dt * vPhase);
+        state.wavePhase += dt * omega;
+        if (state.causalDist >= maxCausal && state.wavePhase > 100 * Math.PI) {
+          state.wavePhase -= 100 * Math.PI;
+        }
+
+        if (state.autoSweep) {
+          state.k += dt * 0.14;
+          if (state.k > 11.8) state.k = 2.2;
+          sliderK.value = state.k.toFixed(2);
+          syncAll(false);
+        }
+      }
+
+      update3DScene(state.time);
+      controls.update();
+      renderer.render(scene, camera);
+      updateProjectedTags();
+    }
+
+    syncAll(true);
+    handleResize();
+    requestAnimationFrame(() => {
+      handleResize();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>

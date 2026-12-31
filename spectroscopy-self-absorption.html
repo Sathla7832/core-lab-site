@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TFY-XAS 自吸收效應模擬｜內層電子光譜技術</title>
+
+  <!-- Three.js 0.160.0 ESM Import Map via jsDelivr -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Nature / Nature Reviews Materials Editorial Design System
+       Paper-white (#F6F7F9), Pure White Cards (#FFFFFF), NPG Muted Palette
+       ZERO dark mode, ZERO neon glow / UnrealBloomPass
+       ========================================================================== */
+    :root {
+      --bg-paper: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-hairline: #E2E6EC;
+      --border-strong: #CBD5E1;
+
+      --ink: #1E293B;
+      --slate: #475569;
+      --muted: #64748B;
+
+      /* Unified NPG Academic Palette */
+      --npg-blue: #2B5B84;      /* Dilute reference / True spectrum */
+      --npg-teal: #1F8A70;      /* Distortion-free / Thin-film / Grazing-exit */
+      --npg-ochre: #D9822B;     /* Incident X-ray beam & Reaction Column */
+      --npg-coral: #C84B31;     /* Self-absorption distortion / Re-absorbed photons */
+      --npg-plum: #7B4B94;      /* Escaping TFY fluorescence photons */
+      --npg-gray: #94A3B8;      /* True dashed reference curve */
+
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-math: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .math { font-family: var(--font-math); font-style: italic; font-size: 1.04em; }
+    .math sub, .math sup { font-style: normal; font-size: 0.72em; }
+
+    .page-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       1. Top Minimalist Header & 3 Sample Regime Tabs
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .brand .sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .preset-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #F1F4F8;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .preset-tab {
+      background: transparent;
+      color: var(--slate);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .preset-tab:hover { color: var(--ink); }
+    .preset-tab.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(30, 41, 59, 0.10);
+    }
+
+    /* ==========================================================================
+       2. Three-Column Editorial Grid (~27% | ~41% | ~32%)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 27fr) minmax(0, 41fr) minmax(320px, 32fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .col-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.03);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-header h2 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .card-badge {
+      font-size: 0.69rem;
+      font-family: var(--font-mono);
+      color: var(--slate);
+      background: #EFF2F6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* --- Column 1: Sample & Geometry Controls --- */
+    .col1-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .ctrl-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .ctrl-head .val {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-size: 0.79rem;
+    }
+
+    .geom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .geom-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 6px 4px;
+      font-size: 0.70rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .geom-btn span {
+      display: block;
+      font-size: 0.61rem;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+    .geom-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .geom-btn.active {
+      background: var(--npg-blue);
+      border-color: var(--npg-blue);
+      color: #FFFFFF;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .quick-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 5px 4px;
+      font-size: 0.70rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .quick-btn:hover { border-color: var(--border-strong); color: var(--ink); background: #FFFFFF; }
+    .quick-btn.coral { color: var(--npg-coral); border-color: rgba(200, 75, 49, 0.32); background: rgba(200, 75, 49, 0.05); }
+    .quick-btn.teal.active {
+      background: var(--npg-teal);
+      border-color: var(--npg-teal);
+      color: #FFFFFF;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #E2E6EC;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--npg-blue);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.25);
+    }
+    input[type="range"].coral-thumb::-webkit-slider-thumb { background: var(--npg-coral); }
+    input[type="range"].ochre-thumb::-webkit-slider-thumb { background: var(--npg-ochre); }
+
+    .ctrl-hint {
+      font-size: 0.68rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* Live Comparison Summary Box */
+    .summary-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.73rem;
+      color: var(--slate);
+    }
+    .sum-row strong {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    .warn-pill {
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+    }
+    .warn-pill.severe { color: var(--npg-coral); border-color: rgba(200, 75, 49, 0.42); background: rgba(200, 75, 49, 0.08); }
+    .warn-pill.mild   { color: #A6601A;          border-color: rgba(217, 130, 43, 0.40); background: rgba(217, 130, 43, 0.08); }
+    .warn-pill.clean  { color: var(--npg-teal);  border-color: rgba(31, 138, 112, 0.40); background: rgba(31, 138, 112, 0.08); }
+
+    /* --- Column 2: 3D Side-by-Side Dilute vs. Concentrated Stage --- */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: #FFFFFF;
+      color: var(--slate);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.70rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .btn-mini:hover { color: var(--ink); background: #F8FAFC; }
+    .btn-mini.active { color: var(--ink); border-color: var(--ink); background: #EFF2F6; font-weight: 600; }
+
+    .stage-3d {
+      position: relative;
+      flex: 1;
+      min-height: 465px;
+      width: 100%;
+      background: var(--bg-paper);
+      cursor: grab;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .stage-3d:active { cursor: grabbing; }
+
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.16s ease;
+    }
+    .overlay-layer.hidden { opacity: 0; }
+
+    .float-banner {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      font-size: 0.71rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      text-align: center;
+      width: min(94%, 470px);
+      box-shadow: 0 3px 10px rgba(30, 41, 59, 0.08);
+    }
+    .float-banner.coral { border-color: var(--npg-coral); color: var(--npg-coral); background: rgba(255, 247, 246, 0.97); }
+    .float-banner.teal  { border-color: var(--npg-teal);  color: var(--npg-teal);  background: rgba(242, 252, 250, 0.97); }
+
+    .p-tag {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid var(--border-strong);
+      font-size: 0.68rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--ink);
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(30, 41, 59, 0.07);
+      will-change: left, top;
+    }
+    .p-tag.blue  { border-color: rgba(43, 91, 132, 0.48); color: var(--npg-blue); }
+    .p-tag.teal  { border-color: rgba(31, 138, 112, 0.48); color: var(--npg-teal); }
+    .p-tag.coral { border-color: rgba(200, 75, 49, 0.48); color: var(--npg-coral); }
+    .p-tag.plum  { border-color: rgba(123, 75, 148, 0.48); color: var(--npg-plum); }
+    .p-tag.ochre { border-color: rgba(217, 130, 43, 0.50); color: #A6601A; }
+
+    .stage-footer {
+      padding: 9px 14px;
+      border-top: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 4px 11px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      min-width: 68px;
+    }
+    .btn-dark:hover { opacity: 0.9; }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      font-size: 0.70rem;
+      color: var(--slate);
+      align-items: center;
+    }
+
+    .sw {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    /* --- Column 3: Synced XANES & EXAFS Distortion Charts --- */
+    .charts-wrap {
+      width: 100%;
+      height: 360px;
+      padding: 8px 8px 2px;
+      background: #FFFFFF;
+    }
+    .charts-wrap canvas { display: block; width: 100%; height: 100%; }
+
+    .causal-card {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+      background: #FFFFFF;
+    }
+
+    .causal-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.73rem;
+      line-height: 1.46;
+      color: var(--slate);
+    }
+    .causal-row strong { color: var(--ink); font-weight: 600; }
+
+    .c-tag { font-size: 0.69rem; font-weight: 700; }
+    .c-tag.cause  { color: #A6601A; }
+    .c-tag.mech   { color: var(--npg-plum); }
+    .c-tag.effect { color: var(--npg-coral); }
+
+    /* ==========================================================================
+       3. Bottom Default-Collapsed Accordion ("+" / "−")
+       ========================================================================== */
+    .accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      text-align: left;
+    }
+    .acc-trigger:hover { background: #FAFBFC; }
+
+    .acc-sym {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .accordion.open .acc-body { display: block; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .f-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--npg-coral);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .f-card h3 { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+    .f-math {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    .npg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 740px;
+    }
+    .npg-table th, .npg-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--slate);
+    }
+    .npg-table th {
+      color: var(--ink);
+      font-weight: 600;
+      background: #F8FAFC;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 0.75rem;
+    }
+    .npg-table td strong { color: var(--ink); }
+
+    @media (max-width: 1180px) {
+      .main-grid { grid-template-columns: 290px 1fr; }
+      .col-card:last-child { grid-column: 1 / -1; }
+      .formula-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .stage-3d { min-height: 390px; }
+      .formula-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile fit & expanded accordion for embedded course iframe */
+    .col-card, .f-card { min-width: 0; }
+    .card-header, .header-actions, .btn-group { flex-wrap: wrap; }
+    .accordion > h2 { padding: 14px 18px; font-size: 1rem; color: var(--ink); }
+    .acc-body { display: block !important; padding: 12px 18px 18px; border-top: 1px solid var(--border-hairline); }
+    .f-math { max-width: 100%; overflow-x: auto; }
+    @media (max-width: 820px) {
+      .main-grid, .formula-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+    @media (max-width: 640px) {
+      .page-shell { padding: 10px 10px 20px; }
+      .preset-tabs, .sample-tabs, .metal-tabs { border-radius: 10px; width: 100%; }
+      .preset-tab, .sample-tab, .metal-tab { white-space: normal; text-align: center; flex: 1 1 auto; padding: 6px 10px; font-size: 0.74rem; }
+      .btn-mini { white-space: nowrap; flex-shrink: 0; }
+      .float-banner { font-size: 0.66rem; padding: 4px 8px; top: 6px; }
+    }
+  </style>
+  <script defer src="thermo-katex.min.js"></script>
+  <script defer src="assets/spectroscopy-notation.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. Top Minimalist Header & 3 Sample Regime Tabs -->
+    <header class="top-header">
+      <div class="brand">
+        <h1>TFY-XAS 自吸收效應（Self-Absorption）3D 模擬（Fe K-edge）</h1>
+        <div class="sub">稀釋樣品 (1 wt%) vs. 高濃度厚樣品 · 穿透深度 d_X 驟降導致螢光飽和 · XANES 白線壓扁與 EXAFS 配位數低估</div>
+      </div>
+
+      <nav class="preset-tabs" id="presetTabs" aria-label="樣品情境預設">
+        <button type="button" class="preset-tab" data-preset="dilute">稀釋樣品 (1 wt% · 無失真)</button>
+        <button type="button" class="preset-tab active" data-preset="thick">高濃度厚片 (100% · 嚴重自吸收)</button>
+        <button type="button" class="preset-tab" data-preset="thin">超薄薄膜 (100% · 80 nm 免自吸收)</button>
+      </nav>
+    </header>
+
+    <!-- 2. Main 3-Column Editorial Grid -->
+    <main class="main-grid">
+      <!-- COLUMN 1: Sample Concentration, Thickness, Geometry & Energy Controls -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>① 樣品濃度、厚度與量測幾何</h2>
+          <span id="badgeRegime" class="card-badge">嚴重自吸收</span>
+        </div>
+
+        <div class="col1-body">
+          <!-- Absorber Concentration Slider -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>吸收元素濃度 <span class="math">c</span>（Fe / BN 基質）</span>
+              <span id="valConc" class="val">100 wt%</span>
+            </div>
+            <input id="sliderConc" class="coral-thumb" type="range" min="1" max="100" step="1" value="100" />
+            <div class="ctrl-hint">濃度越高，<span class="math">μ<sub>a</sub>(E)</span> 佔總吸收比例越大，跨越吸收邊時反應體積縮減越劇烈。</div>
+          </div>
+
+          <!-- Sample Thickness Slider (Log mapped 0.05..50 μm) -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>樣品厚度 <span class="math">t</span>（薄膜 ↔ 厚片）</span>
+              <span id="valThick" class="val">50.0 μm</span>
+            </div>
+            <input id="sliderThick" type="range" min="0" max="100" step="1" value="100" />
+          </div>
+
+          <!-- Scanning Photon Energy E Slider -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>掃描入射能量 <span class="math">E</span>（Fe K-edge = 7112 eV）</span>
+              <span id="valE" class="val">7126.0 eV</span>
+            </div>
+            <input id="sliderE" class="ochre-thumb" type="range" min="7105" max="7155" step="0.5" value="7126" />
+            <div class="quick-grid">
+              <button type="button" id="qPre" class="quick-btn">邊前 7108</button>
+              <button type="button" id="qWL" class="quick-btn coral">白線 7126</button>
+              <button type="button" id="qScan" class="quick-btn teal active">自動掃描：開</button>
+            </div>
+          </div>
+
+          <!-- Incidence / Exit Geometry Selector -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>入射／偵測掠射角（與表面夾角 α, β；<span class="math">g = sin α / sin β</span>）</span>
+            </div>
+            <div class="geom-grid" id="geomGrid">
+              <button type="button" class="geom-btn active" data-geom="45">標準 45°/45°<span>g = 1.0</span></button>
+              <button type="button" class="geom-btn" data-geom="grazIn">掠射入 15°/75°<span>g = 0.27（最差）</span></button>
+              <button type="button" class="geom-btn" data-geom="grazOut">掠射出 75°/15°<span>g = 3.73（抑制）</span></button>
+            </div>
+          </div>
+
+          <!-- Live Physics Readout Box -->
+          <div class="summary-box">
+            <div class="sum-row">
+              <span>穿透深度 <span class="math">d<sub>X</sub></span>（稀釋 vs. 樣品）</span>
+              <strong id="outDx">18.4 μm vs. 2.1 μm</strong>
+            </div>
+            <div class="sum-row">
+              <span>XANES 白線高度壓扁率</span>
+              <strong id="outWL" style="color:var(--npg-coral);">−47%（嚴重壓扁）</strong>
+            </div>
+            <div class="sum-row">
+              <span>EXAFS 視配位數 <span class="math">N<sub>app</sub></span>（真實 6.0）</span>
+              <strong id="outNapp" style="color:var(--npg-coral);">3.2（低估 −47%!）</strong>
+            </div>
+            <div id="warnPill" class="warn-pill severe">
+              ⚠ 警告：易將壓扁白線誤判為「氧化態變低」或「配位數下降」！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: 3D Side-by-Side Dilute vs. Concentrated Reaction Columns -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>② 3D 對照：稀釋樣品 (左) vs. 量測樣品 (右)</h2>
+          <div class="header-actions">
+            <button type="button" id="btnLabels" class="btn-mini active">標註開關</button>
+            <button type="button" id="btnResetCam" class="btn-mini">↺ 重設視角</button>
+          </div>
+        </div>
+
+        <div class="stage-3d" id="stage3d">
+          <div class="overlay-layer" id="overlayLayer">
+            <div id="floatBanner" class="float-banner coral">
+              跨越白線 (7126 eV) 時，右側高濃度樣品穿透深度 d_X 瞬間驟降 → 反應體積縮水且深層螢光遭再吸收 → TFY 訊號飽和！
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <button type="button" id="btnPlay" class="btn-dark">❚❚ 暫停</button>
+          <div class="legend-inline">
+            <span><i class="sw" style="background:var(--npg-ochre);"></i>X 光反應柱 (e<sup>−μs</sup>)</span>
+            <span><i class="sw" style="background:var(--npg-plum);"></i>成功逸出螢光 (TFY)</span>
+            <span><i class="sw" style="background:var(--npg-coral);"></i>遭自吸收截斷螢光</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: Synced XANES & EXAFS Self-Absorption Charts + Causal Card -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>③ 即時光譜失真：XANES 白線壓扁與 EXAFS 振幅衰減</h2>
+          <span id="badgeDistort" class="card-badge">振幅保留 53%</span>
+        </div>
+
+        <div class="charts-wrap">
+          <canvas id="chartsCanvas"></canvas>
+        </div>
+
+        <div class="causal-card">
+          <div class="causal-row">
+            <span class="c-tag cause">【因 · 跨越吸收邊的穿透深度驟降】</span>
+            <span id="txtCause">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag mech">【機制 · 反應體積縮水導致螢光總量飽和】</span>
+            <span id="txtMech">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag effect">【果 · 同步輻射數據最常見的誤判陷阱】</span>
+            <span id="txtEffect">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Bottom Default-Collapsed Accordion ("+" / "−") -->
+    <section class="accordion" id="accordion">
+      <h2>TFY-XAS 自吸收嚴格方程式與同步輻射實驗室避坑指南</h2>
+
+      <div class="acc-body">
+        <div class="formula-grid">
+          <article class="f-card" style="border-left-color: var(--npg-coral);">
+            <h3>1. 螢光產率自吸收總公式</h3>
+            <div class="f-math"><span class="math">I<sub>f</sub>(E) ∝ μ<sub>a</sub>(E) / [μ<sub>tot</sub>(E) + μ<sub>tot</sub>(E<sub>f</sub>)·g]</span></div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-blue);">
+            <h3>2. 稀釋極限（無失真條件）</h3>
+            <div class="f-math"><span class="math">μ<sub>a</sub> ≪ μ<sub>b</sub> ⇒ I<sub>f</sub>(E) ∝ μ<sub>a</sub>(E)</span></div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-teal);">
+            <h3>3. 幾何因子抑制自吸收</h3>
+            <div class="f-math"><span class="math">g = sin α / sin β ≫ 1</span>（正入射·掠射出）</div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-plum);">
+            <h3>4. EXAFS 視配位數衰減與 σ² 膨脹</h3>
+            <div class="f-math"><span class="math">χ<sub>meas</sub>(k) = χ<sub>true</sub>(k) · (1 − S<sub>A</sub>)</span></div>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="npg-table">
+            <thead>
+              <tr>
+                <th>實驗避坑策略</th>
+                <th>物理原理</th>
+                <th>適用樣品類型</th>
+                <th>效果與實務建議</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--npg-teal);">1. 稀釋壓片（Dilution）</strong></td>
+                <td>以輕元素（BN、纖維素）稀釋至 &lt; 2–5 wt%，使基質吸收 <span class="math">μ<sub>b</sub></span> 主導總吸收</td>
+                <td>粉末催化劑、電池正極材料</td>
+                <td>最根本解決方案；或若樣品夠均勻且穿透度足，優先改測<strong>穿透模式 (Transmission)</strong></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-blue);">2. 超薄樣品（Thin Film）</strong></td>
+                <td>當厚度 <span class="math">t ≪ 1/μ</span>（如 &lt; 100 nm），指數展開 <span class="math">1 − e<sup>−μt</sup> ≈ μt</span> 消去分母</td>
+                <td>磊晶薄膜、單層催化塗層、低負載電極</td>
+                <td>即使 100% 純金屬也不會產生自吸收，可安心使用 TFY</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-plum);">3. 掠射出射角（Grazing Exit）</strong></td>
+                <td>採用近正入射（<span class="math">α ≈ 75°</span>）＋掠射偵測（<span class="math">β ≈ 15°</span>），使 <span class="math">g = sinα/sinβ ≫ 1</span></td>
+                <td>無法稀釋的塊材、單晶、原位電池片</td>
+                <td>分母由常數項 <span class="math">μ<sub>f</sub>·g</span> 主導，大幅降低白線壓扁（代價是總計數率下降）</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-coral);">4. 軟體事後修正（Athena Fluo）</strong></td>
+                <td>輸入化學式與幾何角，依 Booth / Tröger 模型反算真實 <span class="math">μ<sub>a</sub>(E)</span></td>
+                <td>已量測完畢的輕中度自吸收數據</td>
+                <td>僅適合中度失真；若樣品有針孔（Pinholes）或嚴重飽和，事後修正誤差極大</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. NPG Editorial Palette & Exact TFY Self-Absorption Physics Engine
+    // =========================================================================
+    const HEX = {
+      paper: 0xF6F7F9,
+      blue:  0x2B5B84,
+      teal:  0x1F8A70,
+      ochre: 0xD9822B,
+      coral: 0xC84B31,
+      plum:  0x7B4B94,
+      gray:  0x94A3B8,
+      ink:   0x1E293B
+    };
+
+    const CSS = {
+      blue:  '#2B5B84',
+      teal:  '#1F8A70',
+      ochre: '#D9822B',
+      coral: '#C84B31',
+      plum:  '#7B4B94',
+      gray:  '#94A3B8',
+      ink:   '#1E293B'
+    };
+
+    const GEOMS = {
+      '45':      { alpha: 45, beta: 45, label: '標準 45°/45°' },
+      'grazIn':  { alpha: 15, beta: 75, label: '掠射入 15°/75°' },
+      'grazOut': { alpha: 75, beta: 15, label: '掠射出 75°/15°' }
+    };
+
+    const state = {
+      conc: 100,        // wt% Fe absorber in BN matrix (1 .. 100)
+      thickUm: 50.0,    // thickness in μm (0.05 .. 50.0)
+      energy: 7126.0,   // scanning energy in eV (7105 .. 7155)
+      geomKey: '45',    // '45' | 'grazIn' | 'grazOut'
+      autoScan: true,
+      playing: true,
+      showLabels: true,
+      time: 0
+    };
+
+    // Log slider mapping for thickness: 0..100 -> 0.05..50 μm
+    function sliderToThick(v) { return 0.05 * Math.pow(50.0 / 0.05, v / 100); }
+    function thickToSlider(t) { return 100 * Math.log(Math.max(0.05, t) / 0.05) / Math.log(50.0 / 0.05); }
+
+    const gauss = (x, mu, sig, amp) => amp * Math.exp(-0.5 * Math.pow((x - mu) / sig, 2));
+
+    // True normalized resonant Fe K-edge absorption shape μ_a_norm(E) (0 pre-edge -> ~1.0 post-edge, ~1.85 white line)
+    function trueMuNorm(E) {
+      const pre = gauss(E, 7113.2, 1.0, 0.10);
+      const step = 1.0 / (1 + Math.exp(-(E - 7120.5) / 1.45));
+      const wl = gauss(E, 7126.0, 2.35, 0.88);
+      const osc = E > 7129 ? (Math.sin((E - 7129) * 0.44) * Math.exp(-(E - 7129) / 28) * 0.14) : 0;
+      return Math.max(0, pre + step + wl + osc);
+    }
+
+    // Physical linear absorption coefficients in μm^-1 (calibrated to Fe oxide / BN matrix near 7.11 keV)
+    // Convert Fe weight fraction in BN matrix (ρ_Fe=7.87, ρ_BN=2.10 g/cm³) to volume fraction
+    function wtToVolFrac(concPct) {
+      const w = concPct / 100.0;
+      return (w / 7.87) / ((w / 7.87) + ((1 - w) / 2.10));
+    }
+    function evalTFYPoint(E, concPct, thickUm, geom) {
+      const c = wtToVolFrac(concPct);
+      const sinA = Math.sin((geom.alpha * Math.PI) / 180);
+      const sinB = Math.sin((geom.beta  * Math.PI) / 180);
+
+      // Resonant Fe K-edge jump: pre-edge μ_Fe ≈ 0.040 μm^-1, edge jump Δμ_Fe ≈ 0.25 μm^-1, white-line peak ≈ 0.50 μm^-1
+      // Fluorescence Kα (6.40 keV) linear attenuation in Fe ≈ 0.055 μm^-1; BN matrix ≈ 0.0025 μm^-1
+      const muRes  = c * 0.24 * trueMuNorm(E);
+      const muBase = c * 0.040 + (1 - c) * 0.0045;
+      const muTotE = muBase + muRes;
+      const muTotF = c * 0.055 + (1 - c) * 0.0060;
+
+      const effMu = muTotE / sinA + muTotF / sinB;
+      const factorThick = 1.0 - Math.exp(-effMu * thickUm);
+
+      // Raw fluorescence intensity proportional to resonant absorption divided by total attenuation
+      const rawIf = ((muRes / sinA) / Math.max(1e-6, effMu)) * factorThick;
+      // Penetration depth d_X = sin(alpha) / mu_tot(E) in μm
+      const dX = sinA / Math.max(1e-5, muTotE);
+
+      return { rawIf, dX, muTotE, muTotF, effMu };
+    }
+
+    // Compute normalized TFY spectrum edge-step (normalized to E = 7150 eV post-edge = 1.0)
+    function computeSystem() {
+      const geom = GEOMS[state.geomKey];
+
+      const ptCur  = evalTFYPoint(state.energy, state.conc, state.thickUm, geom);
+      const ptPost = evalTFYPoint(7150.0, state.conc, state.thickUm, geom);
+      const ptWL   = evalTFYPoint(7126.0, state.conc, state.thickUm, geom);
+
+      const refCur  = evalTFYPoint(state.energy, 1.0, 50.0, geom);
+      const refPost = evalTFYPoint(7150.0, 1.0, 50.0, geom);
+
+      const trueWL = trueMuNorm(7126.0) / trueMuNorm(7150.0); // ~1.88
+      const measWL = ptPost.rawIf > 1e-9 ? (ptWL.rawIf / ptPost.rawIf) : trueWL;
+
+      // White-line excess above edge step (1.0): measure how much the white-line peak is squashed!
+      const wlRetain = Math.max(0.08, Math.min(1.0, (measWL - 1.0) / Math.max(0.01, trueWL - 1.0)));
+      const wlDropPct = Math.round((1 - wlRetain) * 100);
+
+      // EXAFS amplitude attenuation factor (1 - S_A) via derivative d(ln If)/d(ln mu_res) at post-edge!
+      const eps = 0.02;
+      const c = wtToVolFrac(state.conc);
+      const sinA = Math.sin((geom.alpha * Math.PI) / 180);
+      const sinB = Math.sin((geom.beta  * Math.PI) / 180);
+      const muRes0 = c * 0.24;
+      const muBase = c * 0.040 + (1 - c) * 0.0045;
+      const muF = c * 0.055 + (1 - c) * 0.0060;
+      const eff0 = (muBase + muRes0) / sinA + muF / sinB;
+      const eff1 = (muBase + muRes0 * (1 + eps)) / sinA + muF / sinB;
+      const f0 = ((muRes0 / sinA) / eff0) * (1 - Math.exp(-eff0 * state.thickUm));
+      const f1 = ((muRes0 * (1 + eps) / sinA) / eff1) * (1 - Math.exp(-eff1 * state.thickUm));
+      const ampRetain = Math.max(0.15, Math.min(1.0, ((f1 - f0) / Math.max(1e-9, f0)) / eps));
+      const nApp = 6.0 * ampRetain;
+
+      return {
+        geom, ptCur, ptPost, refCur, refPost,
+        trueWL, measWL, wlRetain, wlDropPct, ampRetain, nApp
+      };
+    }
+
+    function fmtUm(um) {
+      if (um < 1.0) return `${Math.round(um * 1000)} nm`;
+      if (um < 10.0) return `${um.toFixed(2)} μm`;
+      return `${um.toFixed(1)} μm`;
+    }
+
+    function applyStudioEnv(renderer, scene) {
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.28;
+        pmrem.dispose();
+      } catch (e) {}
+    }
+
+    function makeCeramic(hex, opacity = 1.0) {
+      return new THREE.MeshPhysicalMaterial({
+        color: hex,
+        roughness: 0.36,
+        metalness: 0.04,
+        clearcoat: 0.14,
+        clearcoatRoughness: 0.35,
+        transparent: opacity < 1,
+        opacity
+      });
+    }
+
+    // Procedural Beer-Lambert Exponential Fade Alpha Map
+    function createExpAlphaTex() {
+      const c = document.createElement('canvas');
+      c.width = 16; c.height = 128;
+      const ctx = c.getContext('2d');
+      for (let y = 0; y < 128; y++) {
+        const a = Math.round(255 * Math.exp(-2.4 * (y / 127)));
+        ctx.fillStyle = `rgb(${a},${a},${a})`;
+        ctx.fillRect(0, y, 16, 1);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+    const expAlphaTex = createExpAlphaTex();
+
+    // =========================================================================
+    // 2. COLUMN 2: 3D Side-by-Side Dilute vs. Concentrated Sample Studio
+    // =========================================================================
+    const stageEl = document.getElementById('stage3d');
+    const overlayLayer = document.getElementById('overlayLayer');
+    const floatBanner = document.getElementById('floatBanner');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(HEX.paper);
+
+    const DEF_CAM_POS = new THREE.Vector3(0.0, 2.75, 9.6);
+    const DEF_CAM_TGT = new THREE.Vector3(0.0, -0.35, 0.0);
+
+    const initW = Math.max(stageEl.clientWidth, 240);
+    const initH = Math.max(stageEl.clientHeight, 300);
+
+    const camera = new THREE.PerspectiveCamera(32, initW / initH, 0.1, 80);
+    camera.position.copy(DEF_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(initW, initH);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    stageEl.insertBefore(renderer.domElement, overlayLayer);
+
+    applyStudioEnv(renderer, scene);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.copy(DEF_CAM_TGT);
+    controls.minDistance = 4.8;
+    controls.maxDistance = 16.5;
+
+    scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xDDE4EE, 1.2));
+    const keyL = new THREE.DirectionalLight(0xFFFDF8, 1.25);
+    keyL.position.set(5, 10, 8);
+    scene.add(keyL);
+    const fillL = new THREE.DirectionalLight(0xE8F0FA, 0.55);
+    fillL.position.set(-6, 5, -5);
+    scene.add(fillL);
+
+    // Center divider between Left (Dilute 1%) and Right (Current Sample)
+    const divLine = new THREE.Mesh(
+      new THREE.BoxGeometry(0.018, 3.6, 0.018),
+      new THREE.MeshBasicMaterial({ color: 0xCBD5E1 })
+    );
+    divLine.position.set(0, -0.5, 0);
+    scene.add(divLine);
+
+    const SLAB_W = 2.85, MAX_SLAB_H = 2.55, SLAB_D = 1.85;
+
+    // Visual depth mapping (log scale: 0.05 μm -> 0.10 units, 60 μm -> 2.40 units)
+    function umToVis(um) {
+      const lv = Math.log10(Math.max(0.05, um) / 0.05) / Math.log10(60.0 / 0.05);
+      return Math.min(MAX_SLAB_H - 0.12, Math.max(0.10, lv * (MAX_SLAB_H - 0.18)));
+    }
+
+    function placeCyl(mesh, p1, p2) {
+      const diff = new THREE.Vector3().subVectors(p2, p1);
+      const len = diff.length();
+      mesh.visible = len > 0.02;
+      if (!mesh.visible) return;
+      mesh.position.copy(p1).addScaledVector(diff, 0.5);
+      mesh.scale.set(1, len, 1);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), diff.normalize());
+    }
+
+    // Build reusable Sample Unit (Slab + Incident Beam + Reaction Column + Detector + Fluorescence Photons)
+    function createSampleUnit(cx, isDilute) {
+      const root = new THREE.Group();
+      root.position.set(cx, 0, 0);
+      scene.add(root);
+
+      const slabMat = new THREE.MeshPhysicalMaterial({
+        color: isDilute ? 0xD8E4EE : 0xD7C7C0,
+        roughness: 0.35,
+        transparent: true,
+        opacity: isDilute ? 0.22 : 0.34,
+        depthWrite: false
+      });
+      const slabGeo = new THREE.BoxGeometry(SLAB_W, 1.0, SLAB_D);
+      const slabMesh = new THREE.Mesh(slabGeo, slabMat);
+      root.add(slabMesh);
+
+      const edgeMesh = new THREE.LineSegments(
+        new THREE.EdgesGeometry(slabGeo),
+        new THREE.LineBasicMaterial({ color: isDilute ? HEX.blue : HEX.coral, transparent: true, opacity: 0.55 })
+      );
+      root.add(edgeMesh);
+
+      // Incident X-ray Beam (Ochre)
+      const beamIn = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.044, 0.044, 1.0, 14),
+        makeCeramic(HEX.ochre, 0.90)
+      );
+      root.add(beamIn);
+
+      // Straight X-ray Reaction Column with Beer-Lambert e^-μs fade
+      const reactCol = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.24, 0.24, 1.0, 24, 1, true),
+        new THREE.MeshPhysicalMaterial({
+          color: HEX.ochre,
+          roughness: 0.28,
+          transparent: true,
+          opacity: 0.54,
+          alphaMap: expAlphaTex,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        })
+      );
+      root.add(reactCol);
+
+      // Detector Cup (positioned dynamically along exit angle β)
+      const detGrp = new THREE.Group();
+      const detCup = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.18, 0.36, 20), makeCeramic(HEX.plum));
+      detGrp.add(detCup);
+      root.add(detGrp);
+
+      // Fluorescence Photon Pool (Escaping plum octahedra vs. Re-absorbed coral rings)
+      const photons = [];
+      const pGeo = new THREE.OctahedronGeometry(0.072, 0);
+      const ringGeo = new THREE.TorusGeometry(0.095, 0.016, 10, 20);
+      for (let i = 0; i < 12; i++) {
+        const pMat = makeCeramic(HEX.plum, 0.94);
+        const mesh = new THREE.Mesh(pGeo, pMat);
+        const rMat = new THREE.MeshBasicMaterial({ color: HEX.coral, transparent: true, opacity: 0.75 });
+        const ring = new THREE.Mesh(ringGeo, rMat);
+        ring.visible = false;
+        root.add(mesh, ring);
+        photons.push({
+          mesh, pMat, ring, rMat,
+          seed: i / 12,
+          depthFrac: (i + 0.35) / 12,
+          zOff: (((i * 5) % 5) - 2) * 0.08
+        });
+      }
+
+      return {
+        root, isDilute, slabMesh, slabMat, edgeMesh, beamIn, reactCol, detGrp, photons,
+        hitPt: new THREE.Vector3(-0.35, 0, 0),
+        endPt: new THREE.Vector3(0.2, -1.5, 0),
+        detPt: new THREE.Vector3(1.1, 1.3, 0),
+        visDx: 1.5,
+        visThick: 2.3
+      };
+    }
+
+    const leftUnit  = createSampleUnit(-1.95, true);
+    const rightUnit = createSampleUnit( 1.95, false);
+
+    // Projected 2D Labels
+    const projTags = [];
+    function createTag(text, cls = '', unit = leftUnit) {
+      const el = document.createElement('div');
+      el.className = `p-tag ${cls}`;
+      el.textContent = text;
+      overlayLayer.appendChild(el);
+      const obj = { el, pos: new THREE.Vector3(), unit, visible: true };
+      projTags.push(obj);
+      return obj;
+    }
+
+    const tagLHead = createTag('稀釋樣品 (1 wt% · 無失真)', 'blue', leftUnit);
+    const tagLDx   = createTag('d_X', 'ochre', leftUnit);
+    const tagRHead = createTag('量測樣品 (100 wt%)', 'coral', rightUnit);
+    const tagRDx   = createTag('d_X 驟降!', 'coral', rightUnit);
+    const tagDet   = createTag('TFY 螢光偵測器', 'plum', rightUnit);
+
+    function updateUnitGeometry(unit, dXUm, thickUm, geom, concPct) {
+      const visThick = umToVis(thickUm);
+      const visDx = Math.min(visThick, umToVis(dXUm));
+      unit.visThick = visThick;
+      unit.visDx = visDx;
+
+      unit.slabMesh.scale.set(1, visThick, 1);
+      unit.slabMesh.position.set(0, -visThick / 2, 0);
+      unit.edgeMesh.scale.set(1, visThick, 1);
+      unit.edgeMesh.position.set(0, -visThick / 2, 0);
+
+      if (!unit.isDilute) {
+        const cFrac = concPct / 100.0;
+        unit.slabMat.opacity = 0.22 + cFrac * 0.22;
+      }
+
+      const radA = (geom.alpha * Math.PI) / 180;
+      const radB = (geom.beta  * Math.PI) / 180;
+      const dirIn = new THREE.Vector3(Math.cos(radA), -Math.sin(radA), 0);
+
+      const hitPt = new THREE.Vector3(-0.35, 0, 0);
+      unit.hitPt.copy(hitPt);
+      const inStart = hitPt.clone().addScaledVector(dirIn, -2.0);
+      placeCyl(unit.beamIn, inStart, hitPt);
+
+      // Straight collinear reaction column clipped cleanly to slab width & thickness
+      const sDepth = visDx / Math.max(0.15, Math.sin(radA));
+      const sWall  = (SLAB_W * 0.45 - hitPt.x) / Math.max(0.05, Math.cos(radA));
+      const sPen   = Math.max(0.08, Math.min(sDepth, sWall));
+      const endPt  = hitPt.clone().addScaledVector(dirIn, sPen);
+      unit.endPt.copy(endPt);
+
+      const diff = new THREE.Vector3().subVectors(endPt, hitPt);
+      const colLen = diff.length();
+      unit.reactCol.visible = colLen > 0.04;
+      unit.reactCol.position.copy(hitPt).addScaledVector(diff, 0.5);
+      unit.reactCol.scale.set(1, colLen, 1);
+      unit.reactCol.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), diff.clone().normalize());
+
+      // Detector position along exit angle β
+      const dirOut = new THREE.Vector3(Math.cos(radB), Math.sin(radB), 0);
+      const detPt = hitPt.clone().addScaledVector(dirOut, 1.95);
+      unit.detPt.copy(detPt);
+      unit.detGrp.position.copy(detPt);
+      unit.detGrp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dirOut);
+    }
+
+    function animateUnitPhotons(unit, t, reabsorbProb) {
+      const dirOut = new THREE.Vector3().subVectors(unit.detPt, unit.hitPt).normalize();
+      unit.photons.forEach((pt, idx) => {
+        const u = (t * 0.52 + pt.seed) % 1.0;
+        const startPt = unit.hitPt.clone().lerp(unit.endPt, pt.depthFrac);
+        startPt.z += pt.zOff;
+
+        // Deeper photons have higher probability of being re-absorbed in concentrated thick sample
+        const willReabsorb = (!unit.isDilute) && (pt.depthFrac > (1.0 - reabsorbProb * 0.85));
+
+        if (!willReabsorb) {
+          pt.ring.visible = false;
+          pt.pMat.color.setHex(HEX.plum);
+          pt.pMat.opacity = 0.94;
+          const endTravel = startPt.clone().addScaledVector(dirOut, 2.05);
+          pt.mesh.position.lerpVectors(startPt, endTravel, u);
+          pt.mesh.scale.setScalar(u > 0.85 ? Math.max(0.05, 1 - (u - 0.85) / 0.15) : 1.0);
+        } else {
+          // Re-absorbed inside the sample! Show coral flash ring and fade out
+          const cutU = 0.42;
+          const midPt = startPt.clone().addScaledVector(dirOut, Math.min(0.45, unit.visDx * 0.45));
+          if (u < cutU) {
+            pt.mesh.visible = true;
+            pt.pMat.color.setHex(HEX.plum);
+            pt.pMat.opacity = 0.9;
+            pt.mesh.position.lerpVectors(startPt, midPt, u / cutU);
+            pt.mesh.scale.setScalar(0.95);
+            pt.ring.visible = false;
+          } else {
+            const f = (u - cutU) / (1 - cutU);
+            pt.mesh.position.copy(midPt);
+            pt.pMat.color.setHex(HEX.coral);
+            pt.pMat.opacity = Math.max(0, 0.9 * (1 - f * 1.4));
+            pt.mesh.scale.setScalar(Math.max(0.05, 1 - f));
+            pt.ring.visible = f < 0.55;
+            pt.ring.position.copy(midPt);
+            pt.ring.lookAt(camera.position);
+            pt.ring.scale.setScalar(0.6 + f * 3.0);
+            pt.rMat.opacity = 0.8 * (1 - f / 0.55);
+          }
+        }
+      });
+    }
+
+    const projV = new THREE.Vector3();
+    function updateProjectedTags() {
+      if (!state.showLabels) return;
+      const w = stageEl.clientWidth, h = stageEl.clientHeight;
+      for (let i = 0; i < projTags.length; i++) {
+        const t = projTags[i];
+        if (!t.visible) { t.el.style.display = 'none'; continue; }
+        projV.copy(t.pos).add(t.unit.root.position).project(camera);
+        if (projV.z > 1) { t.el.style.display = 'none'; continue; }
+        t.el.style.display = 'block';
+        t.el.style.left = `${((projV.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+        t.el.style.top  = `${((-projV.y * 0.5 + 0.5) * h).toFixed(1)}px`;
+      }
+    }
+
+    // =========================================================================
+    // 3. COLUMN 3: Dual 2D Charts (Top: XANES White Line | Bottom: EXAFS k²χ(k))
+    // =========================================================================
+    const chartsCanvas = document.getElementById('chartsCanvas');
+
+    function drawCharts(sys) {
+      const rect = chartsCanvas.parentElement.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(rect.width - 16), h = Math.floor(rect.height - 10);
+      if (chartsCanvas.width !== Math.floor(w * dpr) || chartsCanvas.height !== Math.floor(h * dpr)) {
+        chartsCanvas.width = Math.floor(w * dpr);
+        chartsCanvas.height = Math.floor(h * dpr);
+      }
+      const ctx = chartsCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 38, padR = 14;
+      const plotW = w - padL - padR;
+      const halfH = Math.floor(h * 0.54);
+
+      // --- TOP PANEL: XANES Normalized μ(E) (True Dashed vs. TFY Solid) ---
+      const tPadT = 18, tPadB = 28;
+      const tPlotH = halfH - tPadT - tPadB;
+      const minE = 7105, maxE = 7155;
+      const maxY = 2.05;
+      const eToX = (e) => padL + ((e - minE) / (maxE - minE)) * plotW;
+      const yToP = (v) => tPadT + tPlotH - (Math.min(maxY, Math.max(0, v)) / maxY) * tPlotH;
+
+      const normTruePost = trueMuNorm(7150.0);
+      const normMeasPost = Math.max(1e-9, sys.ptPost.rawIf);
+
+      // Shaded white-line suppression area between True and Measured
+      const truePts = [];
+      const measPts = [];
+      for (let i = 0; i <= 160; i++) {
+        const e = minE + (i / 160) * (maxE - minE);
+        const vt = trueMuNorm(e) / normTruePost;
+        const vm = evalTFYPoint(e, state.conc, state.thickUm, sys.geom).rawIf / normMeasPost;
+        truePts.push({ x: eToX(e), y: yToP(vt), v: vt });
+        measPts.push({ x: eToX(e), y: yToP(vm), v: vm });
+      }
+
+      ctx.fillStyle = 'rgba(200, 75, 49, 0.16)';
+      ctx.beginPath();
+      truePts.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+      for (let i = measPts.length - 1; i >= 0; i--) ctx.lineTo(measPts[i].x, measPts[i].y);
+      ctx.closePath();
+      ctx.fill();
+
+      // True XANES (dashed gray)
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = CSS.gray;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      truePts.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+      ctx.stroke();
+      ctx.restore();
+
+      // Measured TFY-XANES (solid coral/teal)
+      const isClean = sys.wlDropPct <= 8;
+      ctx.strokeStyle = isClean ? CSS.teal : CSS.coral;
+      ctx.lineWidth = 2.1;
+      ctx.beginPath();
+      measPts.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+      ctx.stroke();
+
+      // Live Energy Cursor
+      const curX = eToX(state.energy);
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = CSS.ochre;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(curX, tPadT); ctx.lineTo(curX, tPadT + tPlotH); ctx.stroke();
+      ctx.restore();
+
+      // White-line drop annotation
+      if (sys.wlDropPct > 10) {
+        const wx = eToX(7126.0);
+        const wyT = yToP(sys.trueWL);
+        const wyM = yToP(sys.measWL);
+        ctx.strokeStyle = CSS.coral;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(wx, wyT + 2); ctx.lineTo(wx, wyM - 2); ctx.stroke();
+        ctx.fillStyle = CSS.coral;
+        ctx.font = '700 9px "Inter", "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`白線壓扁 −${sys.wlDropPct}%`, wx + 6, (wyT + wyM) / 2 + 3);
+      }
+
+      // Top Axes & Legend
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(padL, tPadT); ctx.lineTo(padL, tPadT + tPlotH); ctx.lineTo(padL + plotW, tPadT + tPlotH);
+      ctx.stroke();
+
+      ctx.font = '600 8.8px "Inter", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = CSS.gray; ctx.fillText('-- 真實無失真', padL + plotW - 74, tPadT + 8);
+      ctx.fillStyle = isClean ? CSS.teal : CSS.coral; ctx.fillText('— TFY 實測', padL + plotW - 2, tPadT + 8);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 8.8px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      [7110, 7125, 7140, 7155].forEach(ev => ctx.fillText(`${ev}`, eToX(ev), tPadT + tPlotH + 11));
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '600 9.2px "Inter", "Noto Sans TC", sans-serif';
+      ctx.fillText('入射光子能量 E (eV) — XANES 白線壓扁對照', padL + plotW / 2, tPadT + tPlotH + 22);
+
+      // --- BOTTOM PANEL: EXAFS k²χ(k) Amplitude Attenuation ---
+      const bPadT = halfH + 12, bPadB = 26;
+      const bPlotH = h - bPadT - bPadB;
+      const midY = bPadT + bPlotH / 2;
+
+      ctx.strokeStyle = '#E2E6EC';
+      ctx.beginPath(); ctx.moveTo(padL, midY); ctx.lineTo(padL + plotW, midY); ctx.stroke();
+
+      const evalChi = (k) => 0.84 * Math.exp(-0.012 * k * k) * Math.sin(2 * k * 2.02 - 0.55);
+
+      // True EXAFS (dashed gray)
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = CSS.gray;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 160; i++) {
+        const k = 2 + (i / 160) * 10;
+        const x = padL + (i / 160) * plotW;
+        const y = midY - evalChi(k) * (bPlotH * 0.44);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Attenuated Measured TFY-EXAFS (solid coral/teal)
+      ctx.strokeStyle = isClean ? CSS.teal : CSS.coral;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      for (let i = 0; i <= 160; i++) {
+        const k = 2 + (i / 160) * 10;
+        const x = padL + (i / 160) * plotW;
+        const y = midY - evalChi(k) * sys.ampRetain * (bPlotH * 0.44);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(padL, bPadT); ctx.lineTo(padL, bPadT + bPlotH); ctx.lineTo(padL + plotW, bPadT + bPlotH);
+      ctx.stroke();
+
+      ctx.font = '600 8.8px "Inter", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = isClean ? CSS.teal : CSS.coral;
+      ctx.fillText(`視配位數 N_app = ${sys.nApp.toFixed(1)} (真實 6.0)`, padL + plotW - 2, bPadT + 10);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 8.8px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      [2, 7, 12].forEach((kv, i) => ctx.fillText(`${kv}`, padL + (i * 0.5) * plotW, bPadT + bPlotH + 10));
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '600 9.2px "Inter", "Noto Sans TC", sans-serif';
+      ctx.fillText('波向量 k (Å⁻¹) — EXAFS k²χ(k) 振幅衰減', padL + plotW / 2, bPadT + bPlotH + 22);
+    }
+
+    // =========================================================================
+    // 4. Sync All UI, Readouts & Event Listeners
+    // =========================================================================
+    let curSys = computeSystem();
+
+    function syncAll() {
+      const s = computeSystem();
+      curSys = s;
+
+      document.getElementById('valConc').textContent = `${state.conc} wt%`;
+      document.getElementById('valThick').textContent = fmtUm(state.thickUm);
+      document.getElementById('valE').textContent = `${state.energy.toFixed(1)} eV`;
+
+      document.getElementById('outDx').textContent = `${fmtUm(s.refCur.dX)} vs. ${fmtUm(s.ptCur.dX)}`;
+      const isClean = s.wlDropPct <= 8;
+      const isSevere = s.wlDropPct >= 25;
+
+      const outWL = document.getElementById('outWL');
+      outWL.textContent = isClean ? `−${s.wlDropPct}%（幾乎無失真 ✓）` : `−${s.wlDropPct}%（白線壓扁）`;
+      outWL.style.color = isClean ? CSS.teal : (isSevere ? CSS.coral : '#A6601A');
+
+      const outN = document.getElementById('outNapp');
+      const nDrop = Math.round((1 - s.ampRetain) * 100);
+      outN.textContent = isClean ? `${s.nApp.toFixed(1)}（準確 ✓）` : `${s.nApp.toFixed(1)}（低估 −${nDrop}%!）`;
+      outN.style.color = isClean ? CSS.teal : (isSevere ? CSS.coral : '#A6601A');
+
+      document.getElementById('badgeRegime').textContent = isClean ? '無明顯自吸收' : (isSevere ? '嚴重自吸收' : '中度自吸收');
+      document.getElementById('badgeDistort').textContent = `振幅保留 ${Math.round(s.ampRetain * 100)}%`;
+
+      const pill = document.getElementById('warnPill');
+      if (isClean) {
+        pill.className = 'warn-pill clean';
+        pill.textContent = '★ 狀態良好：TFY 忠實反映真實吸收係數 μ_a(E) 與配位數！';
+        floatBanner.className = 'float-banner teal';
+        floatBanner.textContent = state.thickUm < 0.3
+          ? `超薄樣品 (${fmtUm(state.thickUm)})：全層厚度皆遠小於穿透深度，即使 ${state.conc}% 高濃度也無自吸收！`
+          : `稀釋樣品 (${state.conc}%) 或掠射出射幾何：穿透深度穩定，右側 TFY 與真實光譜幾乎完全重合！`;
+      } else if (isSevere) {
+        pill.className = 'warn-pill severe';
+        pill.textContent = `⚠ 嚴重失真：極易把壓扁白線誤判為「氧化態變低」或「配位數 ${s.nApp.toFixed(1)}」！`;
+        floatBanner.className = 'float-banner coral';
+        floatBanner.textContent = `高濃度厚片 (${state.conc}%, ${fmtUm(state.thickUm)})：跨越白線時穿透深度 d_X 驟降至 ${fmtUm(s.ptCur.dX)}，深層螢光遭再吸收導致白線壓扁 −${s.wlDropPct}%！`;
+      } else {
+        pill.className = 'warn-pill mild';
+        pill.textContent = `注意：存在中度自吸收（白線壓扁 −${s.wlDropPct}%），建議稀釋或改掠射出射角！`;
+        floatBanner.className = 'float-banner coral';
+        floatBanner.textContent = `中度自吸收：可嘗試點選左側「掠射出 75°/15°」或降低濃度/厚度，觀察自吸收如何被抑制！`;
+      }
+
+      document.getElementById('txtCause').innerHTML = `在 <strong>${state.conc} wt%</strong> 濃度與 <strong>${fmtUm(state.thickUm)}</strong> 厚度下，掃描至 <strong>${state.energy.toFixed(1)} eV</strong> 時，右側穿透深度為 <strong>${fmtUm(s.ptCur.dX)}</strong>（左側稀釋參考為 ${fmtUm(s.refCur.dX)}）。`;
+      document.getElementById('txtMech').innerHTML = isClean
+        ? `因分母總吸收幾乎不隨能量劇烈變化（或樣品極薄 <span class="math">t ≪ 1/μ</span>），逸出螢光總量與真實吸收係數 <span class="math">μ<sub>a</sub>(E)</span> 保持線性正比。`
+        : `當能量掃過白線，<span class="math">μ<sub>a</sub>(E)</span> 暴增使反應體積瞬間壓縮、且深層螢光在逃出途中遭自身原子再吸收，分子分母同時變大導致 <strong>TFY 強度趨近飽和</strong>。`;
+      document.getElementById('txtEffect').innerHTML = isClean
+        ? `XANES 白線高度與 EXAFS 振幅完整保留，擬合配位數 <strong>N<sub>app</sub> = ${s.nApp.toFixed(1)}</strong>（真實 6.0）。`
+        : `<strong>XANES 白線被壓扁 −${s.wlDropPct}%</strong>（常被誤判成金屬氧化態變低）、<strong>EXAFS 振幅大幅衰減</strong>（配位數由 6.0 被嚴重低估為 <strong>${s.nApp.toFixed(1)}</strong>；若固定真實配位數擬合，則會造成無序度 <strong>σ² 虛假膨脹</strong>）。`;
+
+      // Update 3D geometry & tags
+      updateUnitGeometry(leftUnit, s.refCur.dX, 50.0, s.geom, 1.0);
+      updateUnitGeometry(rightUnit, s.ptCur.dX, state.thickUm, s.geom, state.conc);
+
+      tagLHead.pos.set(0, 1.48, 0);
+      tagLDx.el.textContent = `d_X = ${fmtUm(s.refCur.dX)}`;
+      tagLDx.pos.set(0.35, -Math.max(0.25, leftUnit.visDx), 0.35);
+
+      tagRHead.el.textContent = `量測樣品 (${state.conc}% · ${fmtUm(state.thickUm)})`;
+      tagRHead.el.className = `p-tag ${isClean ? 'teal' : 'coral'}`;
+      tagRHead.pos.set(0, 1.48, 0);
+
+      tagRDx.el.textContent = `d_X = ${fmtUm(s.ptCur.dX)}`;
+      tagRDx.el.className = `p-tag ${isClean ? 'teal' : 'coral'}`;
+      tagRDx.pos.set(0.35, -Math.max(0.25, rightUnit.visDx), 0.35);
+
+      tagDet.pos.copy(rightUnit.detPt).add(new THREE.Vector3(0, 0.35, 0));
+
+      drawCharts(s);
+    }
+
+    // Event Listeners
+    const sliderConc  = document.getElementById('sliderConc');
+    const sliderThick = document.getElementById('sliderThick');
+    const sliderE     = document.getElementById('sliderE');
+
+    document.getElementById('presetTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.preset-tab'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.preset-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const pr = btn.dataset.preset;
+      if (pr === 'dilute') {
+        state.conc = 1; state.thickUm = 50.0;
+      } else if (pr === 'thick') {
+        state.conc = 100; state.thickUm = 50.0;
+      } else {
+        state.conc = 100; state.thickUm = 0.08;
+      }
+      sliderConc.value = String(state.conc);
+      sliderThick.value = thickToSlider(state.thickUm).toFixed(0);
+      syncAll();
+    });
+
+    sliderConc.addEventListener('input', (e) => {
+      state.conc = parseInt(e.target.value, 10);
+      syncAll();
+    });
+
+    sliderThick.addEventListener('input', (e) => {
+      state.thickUm = sliderToThick(parseFloat(e.target.value));
+      syncAll();
+    });
+
+    sliderE.addEventListener('input', (e) => {
+      state.autoScan = false;
+      document.getElementById('qScan').classList.remove('active');
+      document.getElementById('qScan').textContent = '自動掃描：關';
+      state.energy = parseFloat(e.target.value);
+      syncAll();
+    });
+
+    document.getElementById('qPre').addEventListener('click', () => {
+      state.autoScan = false;
+      document.getElementById('qScan').classList.remove('active');
+      document.getElementById('qScan').textContent = '自動掃描：關';
+      state.energy = 7108.0; sliderE.value = '7108'; syncAll();
+    });
+
+    document.getElementById('qWL').addEventListener('click', () => {
+      state.autoScan = false;
+      document.getElementById('qScan').classList.remove('active');
+      document.getElementById('qScan').textContent = '自動掃描：關';
+      state.energy = 7126.0; sliderE.value = '7126'; syncAll();
+    });
+
+    document.getElementById('qScan').addEventListener('click', (e) => {
+      state.autoScan = !state.autoScan;
+      e.target.classList.toggle('active', state.autoScan);
+      e.target.textContent = state.autoScan ? '自動掃描：開' : '自動掃描：關';
+    });
+
+    document.getElementById('geomGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.geom-btn'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.geom-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.geomKey = btn.dataset.geom;
+      syncAll();
+    });
+
+    const btnPlay = document.getElementById('btnPlay');
+    btnPlay.addEventListener('click', () => {
+      state.playing = !state.playing;
+      btnPlay.textContent = state.playing ? '❚❚ 暫停' : '▶ 播放';
+    });
+
+    const btnLabels = document.getElementById('btnLabels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      overlayLayer.classList.toggle('hidden', !state.showLabels);
+      btnLabels.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btnResetCam').addEventListener('click', () => {
+      camera.position.copy(DEF_CAM_POS);
+      controls.target.copy(DEF_CAM_TGT);
+      controls.update();
+    });
+
+    const acc = document.getElementById('accordion');
+    document.getElementById('accTrigger')?.addEventListener('click', () => {
+      const open = acc.classList.toggle('open');
+      document.getElementById('accTrigger').setAttribute('aria-expanded', String(open));
+      document.getElementById('accSym').textContent = open ? '−' : '+';
+      document.getElementById('accTitle').textContent = open
+        ? '－ 收合：TFY-XAS 自吸收嚴格方程式與同步輻射實驗室避坑指南'
+        : '＋ 展開：TFY-XAS 自吸收嚴格方程式與同步輻射實驗室避坑指南';
+    });
+
+    function handleResize() {
+      const w = Math.max(stageEl.clientWidth, 240);
+      const h = Math.max(stageEl.clientHeight, 300);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      drawCharts(curSys);
+    }
+
+    const ro = new ResizeObserver(handleResize);
+    ro.observe(stageEl);
+    ro.observe(chartsCanvas.parentElement);
+
+    // 60fps Main Animation Loop
+    let lastNow = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+
+      if (state.playing) {
+        state.time += dt;
+        if (state.autoScan) {
+          // Smooth continuous energy sweep across pre-edge -> white line -> EXAFS
+          const sweepFrac = (state.time * 0.12) % 1.0;
+          state.energy = 7106.0 + sweepFrac * 48.0;
+          sliderE.value = state.energy.toFixed(1);
+          syncAll();
+        }
+      }
+
+      const reabsorbProb = Math.max(0, 1.0 - curSys.ampRetain);
+      animateUnitPhotons(leftUnit, state.time, 0.0);
+      animateUnitPhotons(rightUnit, state.time, reabsorbProb);
+
+      controls.update();
+      renderer.render(scene, camera);
+      updateProjectedTags();
+    }
+
+    syncAll();
+    handleResize();
+    requestAnimationFrame(() => {
+      handleResize();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>

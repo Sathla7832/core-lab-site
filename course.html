@@ -159,12 +159,19 @@
   <h2>內層電子光譜技術</h2>
   <nav class="model-tabs" role="tablist" aria-label="內層電子光譜模型">
     <button type="button" role="tab" id="model-tab-overview" aria-controls="model-overview" aria-selected="true" tabindex="0">XPS、AES、XAS、XES 機制總覽</button>
+    <button type="button" role="tab" id="model-tab-prerequisites" aria-controls="model-prerequisites" aria-selected="false" tabindex="-1">四科先備觀念（近物・無機・固化・固物）</button>
     <button type="button" role="tab" id="model-tab-depth" aria-controls="model-depth" aria-selected="false" tabindex="-1">X 光穿透與訊號探測深度</button>
     <button type="button" role="tab" id="model-tab-splitting" aria-controls="model-splitting" aria-selected="false" tabindex="-1">自旋與軌道：能階為什麼分裂？</button>
     <button type="button" role="tab" id="model-tab-doublets" aria-controls="model-doublets" aria-selected="false" tabindex="-1">XPS 雙峰面積比與衛星峰</button>
+    <button type="button" role="tab" id="model-tab-charging" aria-controls="model-charging" aria-selected="false" tabindex="-1">XPS 絕緣體荷電效應與中和電子槍</button>
     <button type="button" role="tab" id="model-tab-field" aria-controls="model-field" aria-selected="false" tabindex="-1">晶格場與光譜分峰</button>
-    <button type="button" role="tab" id="model-tab-scattering" aria-controls="model-scattering" aria-selected="false" tabindex="-1">XAS 光電子：單一與多重散射</button>
     <button type="button" role="tab" id="model-tab-copper" aria-controls="model-copper" aria-selected="false" tabindex="-1">銅離子的空穴屏蔽與電荷轉移</button>
+    <button type="button" role="tab" id="model-tab-neighbor" aria-controls="model-neighbor" aria-selected="false" tabindex="-1">換一個鄰居，光譜怎麼變？</button>
+    <button type="button" role="tab" id="model-tab-self-absorption" aria-controls="model-self-absorption" aria-selected="false" tabindex="-1">TFY-XAS 自吸收效應</button>
+    <button type="button" role="tab" id="model-tab-scattering" aria-controls="model-scattering" aria-selected="false" tabindex="-1">XAS 光電子：單一與多重散射</button>
+    <button type="button" role="tab" id="model-tab-exafs-wave" aria-controls="model-exafs-wave" aria-selected="false" tabindex="-1">EXAFS 單一散射干涉：k 與 R 空間</button>
+    <button type="button" role="tab" id="model-tab-exafs-wt" aria-controls="model-exafs-wt" aria-selected="false" tabindex="-1">EXAFS R 空間擬合與小波轉換</button>
+    <button type="button" role="tab" id="model-tab-dband" aria-controls="model-dband" aria-selected="false" tabindex="-1">催化劑 d-band 中心與晶格應變</button>
   </nav>
   <section id="model-overview" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-overview">
     <div class="thermo-chapter-heading"><h3 id="spectroscopy-intro-title">XPS、AES、XAS、XES 機制總覽</h3><a href="core-level-spectroscopy-ch1.html" target="_blank" rel="noopener">在新分頁開啟 3D 教材</a></div>
@@ -201,6 +208,10 @@
       </figure>
     </div>
   </section>
+  <section id="model-prerequisites" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-prerequisites" hidden>
+    <div class="thermo-chapter-heading"><h3>四科先備觀念：近代物理、無機化學、固態化學、固態物理</h3><a href="spectroscopy-prerequisites.html" target="_blank" rel="noopener">在新分頁開啟先備教材</a></div>
+    <iframe data-src="spectroscopy-prerequisites.html" title="四科先備觀念：從孤立原子到週期晶體" style="height:clamp(760px,88vh,1200px)"></iframe>
+  </section>
   <section id="model-depth" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-depth" hidden>
     <div class="thermo-chapter-heading"><h3>X 光穿透與訊號探測深度</h3><a href="spectroscopy-depth.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
     <iframe data-src="spectroscopy-depth.html" title="X 光穿透與訊號探測深度" style="height:clamp(700px,88vh,1100px)"></iframe>
@@ -213,6 +224,10 @@
     <div class="thermo-chapter-heading"><h3>XPS 雙峰面積比與衛星峰</h3><a href="spectroscopy-doublets.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
     <iframe data-src="spectroscopy-doublets.html" title="XPS 雙峰面積比與衛星峰" style="height:clamp(700px,88vh,1100px)"></iframe>
   </section>
+  <section id="model-charging" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-charging" hidden>
+    <div class="thermo-chapter-heading"><h3>XPS 絕緣體荷電效應與中和電子槍</h3><a href="spectroscopy-charging.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
+    <iframe data-src="spectroscopy-charging.html" title="XPS 絕緣體荷電效應與中和電子槍" style="height:clamp(700px,88vh,1100px)"></iframe>
+  </section>
   <section id="model-field" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-field" hidden>
     <div class="thermo-chapter-heading"><h3>晶格場與光譜分峰</h3><a href="spectroscopy-field.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
     <iframe data-src="spectroscopy-field.html" title="晶格場與光譜分峰" style="height:clamp(700px,88vh,1100px)"></iframe>
@@ -224,6 +239,26 @@
   <section id="model-copper" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-copper" hidden>
     <div class="thermo-chapter-heading"><h3>銅離子的空穴屏蔽與電荷轉移</h3><a href="spectroscopy-copper.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
     <iframe data-src="spectroscopy-copper.html" title="銅離子的空穴屏蔽與電荷轉移" style="height:clamp(700px,88vh,1100px)"></iframe>
+  </section>
+  <section id="model-neighbor" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-neighbor" hidden>
+    <div class="thermo-chapter-heading"><h3>換一個鄰居，光譜怎麼變？</h3><a href="spectroscopy-neighbor.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
+    <iframe data-src="spectroscopy-neighbor.html" title="換一個鄰居，光譜怎麼變？" style="height:clamp(760px,88vh,1200px)"></iframe>
+  </section>
+  <section id="model-self-absorption" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-self-absorption" hidden>
+    <div class="thermo-chapter-heading"><h3>TFY-XAS 自吸收效應</h3><a href="spectroscopy-self-absorption.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
+    <iframe data-src="spectroscopy-self-absorption.html" title="TFY-XAS 自吸收效應" style="height:clamp(700px,88vh,1100px)"></iframe>
+  </section>
+  <section id="model-exafs-wave" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-exafs-wave" hidden>
+    <div class="thermo-chapter-heading"><h3>EXAFS 單一散射干涉：波疊加、k 空間與 R 空間</h3><a href="spectroscopy-exafs-interference.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
+    <iframe data-src="spectroscopy-exafs-interference.html" title="EXAFS 單一散射干涉：k 與 R 空間" style="height:clamp(700px,88vh,1100px)"></iframe>
+  </section>
+  <section id="model-exafs-wt" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-exafs-wt" hidden>
+    <div class="thermo-chapter-heading"><h3>EXAFS R 空間擬合與小波轉換反推結構</h3><a href="spectroscopy-exafs-fitting.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
+    <iframe data-src="spectroscopy-exafs-fitting.html" title="EXAFS R 空間擬合與小波轉換反推結構" style="height:clamp(700px,88vh,1100px)"></iframe>
+  </section>
+  <section id="model-dband" class="thermo-chapter" role="tabpanel" aria-labelledby="model-tab-dband" hidden>
+    <div class="thermo-chapter-heading"><h3>催化劑 d-band 中心理論與晶格應變（Hammer-Nørskov 模型）</h3><a href="spectroscopy-dband.html" target="_blank" rel="noopener">在新分頁開啟模型</a></div>
+    <iframe data-src="spectroscopy-dband.html" title="催化劑 d-band 中心與晶格應變" style="height:clamp(700px,88vh,1100px)"></iframe>
   </section>
 </section>
 <section id="language" class="course-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-language" hidden style="margin:0 0 36px">

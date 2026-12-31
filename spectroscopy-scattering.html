@@ -593,6 +593,19 @@
       .stage-wrap { min-height: 360px; }
       .spec-wrap { height: 320px; }
     }
+  /* Mobile fit for embedded course iframe (360-390px) */
+    .col-card, .f-card { min-width: 0; }
+    .card-header, .header-actions, .btn-group, .step-pills { flex-wrap: wrap; }
+    @media (max-width: 820px) {
+      .main-grid, .formula-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+    @media (max-width: 600px) {
+      .page-shell { padding: 10px 10px 20px; }
+      .mode-tabs, .orb-tabs, .preset-tabs, .sample-tabs, .metal-tabs { border-radius: 10px; width: 100%; }
+      .mode-tab, .orb-tab, .preset-tab, .sample-tab, .metal-tab, .step-pill { white-space: normal; text-align: center; flex: 1 1 auto; }
+      .btn-mini { white-space: nowrap; flex-shrink: 0; }
+      .float-banner { font-size: 0.66rem; padding: 4px 8px; top: 6px; }
+    }
   </style>
 <script defer src="assets/spectroscopy-notation.js"></script>
 </head>
@@ -650,8 +663,8 @@
           <!-- SS vs MS Contribution Ratio Bar -->
           <div class="ratio-block">
             <div class="ratio-head">
-              <span style="color:var(--npg-blue);">SS 單一散射 <span id="pctSS" class="num">28%</span></span>
-              <span style="color:var(--npg-coral);">MS 多重散射 <span id="pctMS" class="num">72%</span></span>
+              <span style="color:var(--npg-blue);">SS 單一散射（示意） <span id="pctSS" class="num">28%</span></span>
+              <span style="color:var(--npg-coral);">MS 多重散射（示意） <span id="pctMS" class="num">72%</span></span>
             </div>
             <div class="ratio-bar">
               <div id="barSS" class="ratio-ss" style="width:28%;"></div>
@@ -801,7 +814,7 @@
               </tr>
               <tr>
                 <td><strong>主導能量區間</strong></td>
-                <td><strong>EXAFS 高動能區</strong>（$E_K \approx 50\text{–}500\text{ eV}$），波長短、IMFP 短</td>
+                <td><strong>EXAFS 高動能區</strong>（$E_K \approx 50\text{–}500\text{ eV}$）：波長短；IMFP 在 30–100 eV 最短（約 4–6 Å），超過 100 eV 後隨動能增加又逐漸變長，高 k 的大角度散射振幅小，多重散射因此減弱</td>
                 <td><strong>XANES 低動能區</strong>（$E_K \approx 5\text{–}45\text{ eV}$），長波長且平均自由徑長；或高動能下的<strong>共線結構</strong></td>
               </tr>
               <tr>
@@ -904,12 +917,12 @@
     const DEF_CAM_POS = new THREE.Vector3(4.6, 3.6, 6.2);
     const DEF_CAM_TGT = new THREE.Vector3(0.0, 0.0, 0.0);
 
-    const camera = new THREE.PerspectiveCamera(32, stageEl.clientWidth / stageEl.clientHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(32, Math.max(stageEl.clientWidth, 240) / Math.max(stageEl.clientHeight, 300), 0.1, 100);
     camera.position.copy(DEF_CAM_POS);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(stageEl.clientWidth, stageEl.clientHeight);
+    renderer.setSize(Math.max(stageEl.clientWidth, 240), Math.max(stageEl.clientHeight, 300));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.0;
     renderer.shadowMap.enabled = true;
@@ -1534,7 +1547,7 @@
         m.innerHTML = `光電子波在 <strong>${state.sym}</strong> 配位殼層間多次反彈干涉（MS 主導），並遵循 Natoli 規則 E_r ∝ 1/R²。`;
         e.innerHTML = `XANES 呈現強烈多重散射共振峰，對<strong>三維配位對稱性與鍵長</strong>高度敏感。`;
       } else if (state.mode === 'exafs') {
-        c.innerHTML = `高動能 <strong>E_K = ${state.ek} eV</strong>，波長縮短至 <strong>${curPhys.lamE.toFixed(2)} Å</strong>，平均自由徑降至 ${curPhys.imfp.toFixed(1)} Å。`;
+        c.innerHTML = `高動能 <strong>E_K = ${state.ek} eV</strong>，波長縮短至 <strong>${curPhys.lamE.toFixed(2)} Å</strong>，非彈性平均自由徑 ${state.ek <= 100 ? '接近通用曲線最低點' : '已越過最低點、隨動能回升'}（λ = ${curPhys.imfp.toFixed(1)} Å）。`;
         m.innerHTML = `長路徑多重散射因指數衰減 <strong>e^(-2R_eff/λ)</strong> 與高 k 背向散射減弱而迅速消失。`;
         e.innerHTML = `k²χ(k) 與 |χ(R)| 由第一殼層 <strong>2-leg 單一散射 (SS)</strong> 主導，可直接精確擬合鍵長 R₁ 與配位數。`;
       } else {
@@ -1634,11 +1647,13 @@
     // 6. 60fps Animation Loop
     // =========================================================================
     const projV = new THREE.Vector3();
-    let lastNow = performance.now();
+    let lastNow = null;
+    // Keep curve parameters in [0, 1): a negative u makes getPointAt() throw and stops rendering.
+    const wrap01 = (v) => { if (!Number.isFinite(v)) return 0; return Math.min(0.999999, ((v % 1) + 1) % 1); };
 
     function animate(now) {
       requestAnimationFrame(animate);
-      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      const dt = lastNow === null ? 0 : Math.max(0, Math.min((now - lastNow) / 1000, 0.05));
       lastNow = now;
 
       if (state.playing) {
@@ -1649,14 +1664,14 @@
       const maxWaveR = Math.min(4.6, 1.5 + curPhys.imfp * 0.25);
       const waveSpeed = 0.28 + Math.min(0.65, curPhys.k * 0.05);
       waveShells.forEach((sh, idx) => {
-        const p = (state.time * waveSpeed + idx * 0.25) % 1.0;
+        const p = wrap01(state.time * waveSpeed + idx * 0.25);
         const r = 0.35 + p * maxWaveR;
         sh.scale.setScalar(r);
         sh.material.opacity = Math.max(0, 0.16 * (1 - p));
       });
 
       // Animate ceramic wavepacket beads along active 3D scattering paths
-      const tBead = (state.time * 0.42) % 1.0;
+      const tBead = wrap01(state.time * 0.42);
       if (activePaths.ss) {
         beadSS.visible = true;
         beadSS.position.copy(activePaths.ss.getPointAt(tBead));
@@ -1664,12 +1679,12 @@
 
       if (activePaths.msTri) {
         beadMSTri.visible = true;
-        beadMSTri.position.copy(activePaths.msTri.getPointAt((tBead + 0.33) % 1.0));
+        beadMSTri.position.copy(activePaths.msTri.getPointAt(wrap01(tBead + 0.33)));
       } else { beadMSTri.visible = false; }
 
       if (activePaths.msCol) {
         beadMSCol.visible = true;
-        beadMSCol.position.copy(activePaths.msCol.getPointAt((tBead + 0.66) % 1.0));
+        beadMSCol.position.copy(activePaths.msCol.getPointAt(wrap01(tBead + 0.66)));
       } else { beadMSCol.visible = false; }
 
       controls.update();

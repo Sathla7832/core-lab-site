@@ -646,6 +646,19 @@
       .stage-3d { min-height: 380px; }
       .formula-grid { grid-template-columns: 1fr; }
     }
+  /* Mobile fit for embedded course iframe (360-390px) */
+    .col-card, .f-card { min-width: 0; }
+    .card-header, .header-actions, .btn-group, .step-pills { flex-wrap: wrap; }
+    @media (max-width: 820px) {
+      .main-grid, .formula-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+    @media (max-width: 600px) {
+      .page-shell { padding: 10px 10px 20px; }
+      .mode-tabs, .orb-tabs, .preset-tabs, .sample-tabs, .metal-tabs { border-radius: 10px; width: 100%; }
+      .mode-tab, .orb-tab, .preset-tab, .sample-tab, .metal-tab, .step-pill { white-space: normal; text-align: center; flex: 1 1 auto; }
+      .btn-mini { white-space: nowrap; flex-shrink: 0; }
+      .float-banner { font-size: 0.66rem; padding: 4px 8px; top: 6px; }
+    }
   </style>
 <script defer src="thermo-katex.min.js"></script>
 <script defer src="assets/spectroscopy-notation.js"></script>
@@ -954,7 +967,7 @@
               </tr>
               <tr>
                 <td><strong style="color:var(--npg-ochre);">X 光源衛星峰 (Kα₃,₄)</strong></td>
-                <td>主峰<strong>低 E<sub>B</sub> 側</strong> (−8.4 ~ −11.8 eV)</td>
+                <td>主峰<strong>低 E<sub>B</sub> 側</strong>：Mg Kα 為 −8.4／−10.1 eV；Al Kα 為 −9.8／−11.8 eV</td>
                 <td>非單色 Al/Mg 陽極含微量高能 Kα₃,₄ 譜線，打出動能較高的電子</td>
                 <td>使用<strong>單色化 X 光源（Monochromated Al Kα）</strong>即可 100% 完全消除</td>
               </tr>
@@ -1014,28 +1027,36 @@
       time: 0
     };
 
-    // Realistic Z^4 spin-orbit splitting calculator (calibrated to Si 2p, Ti 2p, Cu 2p, Ag 3d, Pt/Au 4f)
+    // Spin-orbit splitting & BE from X-ray Data Booklet (LBNL): [Z, ΔE_SO (eV), E_B(j+) (eV)]
+    const SOC_TABLES = {
+      p: [[10,0.10,21.6],[14,0.61,99.4],[18,2.15,248.4],[22,6.10,453.8],[26,13.10,706.8],[29,19.80,932.6],[36,52.5,1678],[42,104.9,2520],[47,172.6,3351],[54,321.0,4786],[74,1337,10207],[78,1709,11564],[79,1815,11919],[82,2165,13035]],
+      d: [[21,0.05,3.2],[26,0.13,4.5],[29,0.25,3.5],[30,0.36,10.1],[32,0.58,29.2],[36,1.24,93.8],[42,3.15,227.9],[47,6.00,368.2],[54,12.6,676.4],[74,62.4,1809],[78,80.0,2122],[79,85.0,2206],[82,102.0,2484]],
+      f: [[58,0.20,1.5],[74,2.18,31.4],[78,3.33,71.2],[79,3.67,84.0],[82,4.86,136.9]]
+    };
+    const SOC_MIN_Z = { s: 10, p: 10, d: 21, f: 58 };
+    function evalSOCTable(orb, Z) {
+      const pts = SOC_TABLES[orb];
+      if (!pts) return { split: 0, mainBE: null };
+      const z = Math.max(pts[0][0], Math.min(pts[pts.length - 1][0], Z));
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [z0, s0, b0] = pts[i], [z1, s1, b1] = pts[i + 1];
+        if (z >= z0 && z <= z1) {
+          const t = Math.log(z / z0) / Math.log(z1 / z0);
+          return { split: s0 * Math.pow(s1 / s0, t), mainBE: b0 * Math.pow(b1 / b0, t) };
+        }
+      }
+      const last = pts[pts.length - 1];
+      return { split: last[1], mainBE: last[2] };
+    }
+
+    // Tabulated spin-orbit splitting (calibrated to Si 2p, Ti 2p, Cu 2p, Ag 3d, Pt/Au 4f)
     function computeSOC() {
       const info = ORB_INFO[state.orb];
       const Z = state.Z;
-      let split = 0;
-      if (state.orb === 'p') {
-        const zeff = Math.max(2, Z - 4.2);
-        split = 5.23e-5 * Math.pow(zeff, 4);
-      } else if (state.orb === 'd') {
-        const zeff = Math.max(3, Z - 14.0);
-        split = 5.06e-6 * Math.pow(zeff, 4);
-      } else if (state.orb === 'f') {
-        const zeff = Math.max(4, Z - 34.0);
-        split = 8.95e-7 * Math.pow(zeff, 4);
-      }
-      split = Math.min(42.0, Math.max(0, split));
-
-      // Representative BE for clean display
-      let mainBE = info.baseBE;
-      if (state.orb === 'p') mainBE = Z === 14 ? 99.4 : (Z === 22 ? 458.8 : (Z === 29 ? 932.6 : 50 + Z * 28));
-      else if (state.orb === 'd') mainBE = Z === 47 ? 368.2 : 120 + Z * 5.2;
-      else if (state.orb === 'f') mainBE = Z === 78 ? 71.2 : (Z === 79 ? 84.0 : 40 + (Z - 50) * 1.5);
+      const tab = state.orb === 's' ? { split: 0, mainBE: null } : evalSOCTable(state.orb, Z);
+      const split = tab.split;
+      let mainBE = tab.mainBE ?? info.baseBE;
+      if (state.orb === 'p' && Z === 22) mainBE = 458.8; // TiO2 Ti 2p3/2 (chemical state shown in model)
 
       return { ...info, Z, split, mainBE };
     }
@@ -1598,9 +1619,9 @@
         } else {
           minX = 266; maxX = 294; mainE = 284.8;
           fnMain = (e) => lorentz(e, mainE, 0.9, 0.88);
-          fnSat  = (e) => str * (lorentz(e, 276.4, 0.9, 0.24) + lorentz(e, 275.0, 0.9, 0.14));
+          fnSat  = (e) => str * (lorentz(e, 276.4, 0.9, 0.24) + lorentz(e, 274.7, 0.9, 0.12));
           satColor = CSS.ochre; satFill = 'rgba(217, 130, 43, 0.28)';
-          satLabel = 'Kα₃,₄ 鬼峰 (−8.4, −9.8 eV)'; satLx = 275.5;
+          satLabel = 'Mg Kα₃,₄ 鬼峰 (−8.4, −10.1 eV)'; satLx = 275.5;
           ticks = [{ v: 290, t: '290' }, { v: 280, t: '280' }, { v: 270, t: '270' }];
         }
 
@@ -1722,15 +1743,15 @@
         } else {
           document.getElementById('col1Badge').textContent = 'X-ray Kα₃,₄';
           document.getElementById('col3Badge').textContent = '低 E_B 側鬼峰 (−ΔE)';
-          document.getElementById('satDir').textContent = '−8.4 / −9.8 eV（低 E_B!）';
+          document.getElementById('satDir').textContent = '−8.4 / −10.1 eV（Mg Kα，低 E_B 側）';
           document.getElementById('satDir').style.color = CSS.ochre;
-          document.getElementById('satEk').textContent = '+9.8 eV（電子更快）';
+          document.getElementById('satEk').textContent = '+8.4 / +10.1 eV（電子更快）';
           document.getElementById('satClass').textContent = '儀器光源雜訊（可消除）';
           floatBanner.className = 'float-banner ochre';
           floatBanner.textContent = '★ 唯一出現在「低 E_B 側」的衛星峰：非單色 Al/Mg 陽極混入較高能 Kα₃,₄ 光子，打出更快電子！';
           c.innerHTML = `未使用晶體單色器的傳統 Al/Mg X 光源，除主譜線 Kα₁,₂ 外還混有 5–8% 能量更高的 <strong>Kα₃,₄ 譜線</strong>。`;
           m.innerHTML = `較高能光子打出<strong>動能 E_K 更高</strong>的光電子，但軟體仍以主線 hν 換算束縛能。`;
-          e.innerHTML = `在主峰右側（<strong>低 E_B 側約 −8.4 ~ −10 eV</strong>）產生假鬼峰；開啟<strong>單色化光源</strong>即可完全消除。`;
+          e.innerHTML = `在主峰右側（<strong>以 Mg Kα 為例，低 E_B 側 −8.4 與 −10.1 eV</strong>）產生假鬼峰；開啟<strong>單色化光源</strong>即可完全消除。`;
         }
       }
 

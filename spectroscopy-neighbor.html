@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>換一個鄰居，光譜怎麼變？｜內層電子光譜技術</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #f6f7f9;
+      --ink: #1e293b;
+      --slate: #475569;
+      --line: #dbe2ea;
+      --blue: #2b5b84;
+      --teal: #1f8a70;
+      --coral: #b5402a;
+      --ochre: #b45309;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-paper);
+      color: var(--ink);
+      font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      line-height: 1.65;
+      min-height: 0;
+      overflow-x: hidden;
+    }
+    .num { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 247, 249, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd8e1;
+      background: #ffffff;
+      color: #294d64;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-pill:hover { border-color: var(--blue); color: var(--blue); }
+    .seg-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--slate);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover { border-color: var(--blue); color: var(--ink); }
+    .seg-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+    .badge-src {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 4px;
+      vertical-align: 1px;
+    }
+    .badge-exp { background: #dcfce7; color: #15803d; }
+    .badge-calc { background: #e0f2fe; color: #0369a1; }
+    input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
+    select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #ffffff;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+    .acc-body { display: none; }
+    .acc-card.open .acc-body { display: block; }
+  </style>
+  <script defer src="thermo-katex.min.js"></script>
+  <script defer src="assets/spectroscopy-notation.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+  <!-- Sticky Top Navigation -->
+  <div class="sticky-nav">
+    <div class="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="font-bold text-slate-800 text-sm sm:text-base">換一個鄰居，光譜怎麼變？｜3D 互動實驗室</div>
+      <nav class="flex flex-wrap gap-1.5" aria-label="本頁章節">
+        <a class="nav-pill" href="#four">① 四種光譜比較</a>
+        <a class="nav-pill" href="#mix">② O / S 混合配位 3D</a>
+        <a class="nav-pill" href="#heavy">③ 鄰居變重 O→Pt 3D</a>
+        <a class="nav-pill" href="#check">④ 常見誤解檢查</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="max-w-[1440px] mx-auto px-4 py-5 space-y-6">
+    <!-- Header & Key Conclusions -->
+    <header class="card p-4 sm:p-5 bg-gradient-to-br from-white to-slate-50">
+      <h1 class="text-xl sm:text-2xl font-bold text-slate-900">換一個鄰居，光譜怎麼變？</h1>
+      <p class="text-sm text-slate-600 mt-1">同一個銅原子，旁邊分別是 O、S、N、C，或越來越重的 Cu、Ag、Pt，XPS、AES、XAS、XES 各看到什麼。</p>
+      <ol class="mt-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-xs sm:text-sm text-slate-700 list-decimal list-inside">
+        <li class="p-2.5 rounded-lg bg-sky-50/70 border border-sky-100"><strong>C、N、O</strong> 在 EXAFS 幾乎分不開，要靠 <strong>Kβ″ 發射</strong>；<strong>O 與 S</strong> 用 EXAFS 就能分。</li>
+        <li class="p-2.5 rounded-lg bg-sky-50/70 border border-sky-100"><strong>O→S 背散射相位差約 164–180°</strong>（接近反相），適合第 2→3 週期；S→Se 會偏離 14–56°。</li>
+        <li class="p-2.5 rounded-lg bg-sky-50/70 border border-sky-100"><strong>反相 ≠ 一定抵消</strong>：Cu–O (1.95 Å) 與 Cu–S (2.28 Å) 低 k 相長，<strong>k ≈ 9.4 Å⁻¹ 正好相消</strong>。</li>
+      </ol>
+    </header>
+
+    <!-- Section 1: Four Spectroscopies Table -->
+    <section id="four" class="card p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-2">
+        <h2 class="text-lg font-bold text-sky-900">① 四種光譜比較（Cu–C、Cu–N、Cu–O、Cu–S）</h2>
+        <span class="text-xs text-slate-500">先問光譜看的是銅的電荷，還是銅旁邊的原子</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]">
+          <thead>
+            <tr class="border-b-2 border-slate-300 text-slate-600 bg-slate-50">
+              <th class="py-2 px-2.5">光譜</th>
+              <th class="py-2 px-2.5">Cu–C (CuCN)</th>
+              <th class="py-2 px-2.5">Cu–N</th>
+              <th class="py-2 px-2.5">Cu–O (Cu₂O/CuO)</th>
+              <th class="py-2 px-2.5">Cu–S (CuS)</th>
+              <th class="py-2 px-2.5">能不能分辨鄰居</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="py-2.5 px-2.5 font-bold">XPS <span class="badge-src badge-exp">實驗</span><div class="text-[11px] font-normal text-slate-500">Cu 2p₃/₂ E_B</div></td>
+              <td class="py-2.5 px-2.5 num">932.8 eV</td>
+              <td class="py-2.5 px-2.5 text-slate-400">同來源無數據</td>
+              <td class="py-2.5 px-2.5 num">932.2 / 933.8 eV</td>
+              <td class="py-2.5 px-2.5 num">932.3 eV</td>
+              <td class="py-2.5 px-2.5">很難。Cu⁺ 擠在 0.6 eV 內，主要認 Cu²⁺ 衛星峰。</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-2.5 font-bold">AES <span class="badge-src badge-exp">實驗</span><div class="text-[11px] font-normal text-slate-500">Cu LMM 動能</div></td>
+              <td class="py-2.5 px-2.5 num">914.7 eV</td>
+              <td class="py-2.5 px-2.5 text-slate-400">同來源無數據</td>
+              <td class="py-2.5 px-2.5 num">916.9 / 917.8 eV</td>
+              <td class="py-2.5 px-2.5 num">918.2 eV</td>
+              <td class="py-2.5 px-2.5">較好。範圍 3.5 eV，反映鄰居遮蔽電洞能力。</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-2.5 font-bold">XAS <span class="badge-src badge-calc">計算</span><div class="text-[11px] font-normal text-slate-500">EXAFS k=8</div></td>
+              <td class="py-2.5 px-2.5">比 O 少 49°</td>
+              <td class="py-2.5 px-2.5">比 O 少 23°</td>
+              <td class="py-2.5 px-2.5">基準 (|f|=0.15 Å)</td>
+              <td class="py-2.5 px-2.5">與 O 差 171°</td>
+              <td class="py-2.5 px-2.5"><strong>S 可以</strong>；C、N、O 不行（4 O 改用 N 擬合 R 僅 0.4%）。</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-2.5 font-bold">XES <span class="badge-src badge-calc">計算</span><div class="text-[11px] font-normal text-slate-500">配體 ns→1s</div></td>
+              <td class="py-2.5 px-2.5 num">2s: −21.4 eV</td>
+              <td class="py-2.5 px-2.5 num">2s: −28.3 eV</td>
+              <td class="py-2.5 px-2.5 num">2s: −35.7 eV</td>
+              <td class="py-2.5 px-2.5 num">3s: −24.8 eV</td>
+              <td class="py-2.5 px-2.5"><strong>C、N、O 最清楚</strong>（實測 C→O 差 ~10 eV）；Cu⁺ 須先確認有無 Kβ″。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-[11px] text-slate-500">註：CuS 中的銅為 Cu⁺（氧化在硫上）。本頁 EXAFS 計算採用 FEFF8L 趨勢參數化，預設鍵長為教學示意起點。</p>
+    </section>
+
+    <!-- Section 2: Mixed-Ligand 3D Interactive Lab -->
+    <section id="mix" class="card p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+        <div>
+          <h2 class="text-lg font-bold text-sky-900">② 自己混合兩種鄰居（S / O 數量與鍵長可調 3D 模型）</h2>
+          <p class="text-xs text-slate-500">總相位差 = 2k(R_B − R_A) + Δφ_原子（同中心原子相減時 2δ_c 互消）；等於 180° 相消（紅光暈），等於 0° 相長（綠光暈）</p>
+        </div>
+        <div id="preBtns" class="flex flex-wrap gap-1.5">
+          <button type="button" class="seg-btn active" data-pre="0">一般鍵長 O+S</button>
+          <button type="button" class="seg-btn" data-pre="1">同距離 O+S (整段相消)</button>
+          <button type="button" class="seg-btn" data-pre="2">O+N</button>
+          <button type="button" class="seg-btn" data-pre="3">C+S</button>
+          <button type="button" class="seg-btn" data-pre="4">Cu+Ag 合金</button>
+        </div>
+      </div>
+
+      <!-- Controls Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-sky-50/70 p-3.5 rounded-xl border border-sky-100 text-xs">
+        <div>
+          <label class="font-bold text-slate-700 block mb-1" for="selM">中心金屬</label>
+          <select id="selM">
+            <option value="Cu">Cu (K 邊)</option>
+            <option value="Fe">Fe (K 邊)</option>
+            <option value="Ni">Ni (K 邊)</option>
+            <option value="Mo">Mo (K 邊)</option>
+            <option value="Pt">Pt (L₃ 邊)</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-bold text-sky-800 block mb-1" for="selA">鄰居 A（藍色）</label>
+          <select id="selA">
+            <option value="O" selected>O</option>
+            <option value="S">S</option>
+            <option value="N">N</option>
+            <option value="C">C</option>
+            <option value="Cu">Cu</option>
+            <option value="Ag">Ag</option>
+            <option value="Pt">Pt</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-bold text-red-700 block mb-1" for="selB">鄰居 B（珊瑚紅）</label>
+          <select id="selB">
+            <option value="O">O</option>
+            <option value="S" selected>S</option>
+            <option value="N">N</option>
+            <option value="C">C</option>
+            <option value="Cu">Cu</option>
+            <option value="Ag">Ag</option>
+            <option value="Pt">Pt</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 flex justify-between mb-1" for="slSig"><span>無序度 σ²</span><span id="valSig" class="num text-sky-800">0.005 Å²</span></label>
+          <input id="slSig" type="range" min="0.002" max="0.015" step="0.001" value="0.005" />
+        </div>
+
+        <div>
+          <label class="font-bold text-sky-800 flex justify-between mb-1" for="slRA"><span id="lblRA">Cu–O 鍵長 R_A</span><span id="valRA" class="num">1.95 Å</span></label>
+          <input id="slRA" type="range" min="1.75" max="3.00" step="0.01" value="1.95" />
+        </div>
+        <div>
+          <label class="font-bold text-red-700 flex justify-between mb-1" for="slRB"><span id="lblRB">Cu–S 鍵長 R_B</span><span id="valRB" class="num">2.28 Å</span></label>
+          <input id="slRB" type="range" min="1.75" max="3.00" step="0.01" value="2.28" />
+        </div>
+        <div>
+          <label class="font-bold text-sky-800 flex justify-between mb-1" for="slNA"><span id="lblNA">O 個數 N_A</span><span id="valNA" class="num">2</span></label>
+          <input id="slNA" type="range" min="0" max="6" step="1" value="2" />
+        </div>
+        <div>
+          <label class="font-bold text-red-700 flex justify-between mb-1" for="slNB"><span id="lblNB">S 個數 N_B</span><span id="valNB" class="num">2</span></label>
+          <input id="slNB" type="range" min="0" max="6" step="1" value="2" />
+        </div>
+      </div>
+
+      <!-- Live Readouts -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">原子相位差 (k=8)</div><div id="outAtomPhi" class="font-bold text-sm num text-slate-800">-171°</div></div>
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">路程相位差 2kΔR (k=8)</div><div id="outPathPhi" class="font-bold text-sm num text-slate-800">+303°</div></div>
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">正好 180° 相消位置</div><div id="outCancelK" class="font-bold text-sm num text-red-700">9.4 Å⁻¹</div></div>
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">k=8 總相位狀態</div><div id="outPhaseState" class="font-bold text-sm text-sky-900">接近反相</div></div>
+      </div>
+
+      <!-- Plots + Live 3D Geometry Canvas -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="card p-3">
+          <div class="text-xs font-bold text-slate-700 mb-2">k²χ(k) — 藍: A · 紅: B · 黑: 合計</div>
+          <canvas id="cvsK" class="w-full h-56 block"></canvas>
+        </div>
+        <div class="card p-3">
+          <div class="text-xs font-bold text-slate-700 mb-2">R 空間 (Å，未校正相位)</div>
+          <canvas id="cvsR" class="w-full h-56 block"></canvas>
+        </div>
+        <div class="card p-3 flex flex-col">
+          <div class="flex justify-between text-xs font-bold text-slate-700 mb-2">
+            <span>3D 配位與 k=8 相位（拖曳旋轉）</span>
+            <span id="geoTag" class="num text-slate-500">2 O + 2 S</span>
+          </div>
+          <div id="geo3dWrap" class="w-full h-56 rounded-lg overflow-hidden border border-slate-200 bg-slate-50 relative cursor-grab"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Heavy Neighbors Interactive Lab (O -> Cu -> Ag -> Pt) -->
+    <section id="heavy" class="card p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-2">
+        <h2 class="text-lg font-bold text-sky-900">③ 鄰居越來越重（Cu–O → Cu–Cu → Cu–Ag → Cu–Pt 3D 模型）</h2>
+        <div id="heavyBtns" class="flex flex-wrap gap-1.5">
+          <button type="button" class="seg-btn active" data-h="O">Cu–O</button>
+          <button type="button" class="seg-btn" data-h="Cu">Cu–Cu</button>
+          <button type="button" class="seg-btn" data-h="Ag">Cu–Ag</button>
+          <button type="button" class="seg-btn" data-h="Pt">Cu–Pt</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="card p-3">
+          <div class="text-xs font-bold text-slate-700 mb-2">背散射振幅 |f(k)|（Ramsauer–Townsend 極小值）</div>
+          <canvas id="cvsHeavyF" class="w-full h-52 block"></canvas>
+        </div>
+        <div class="card p-3">
+          <div class="text-xs font-bold text-slate-700 mb-2">R 空間（虛線為單一真實距離）</div>
+          <canvas id="cvsHeavyR" class="w-full h-52 block"></canvas>
+        </div>
+        <div class="card p-3 flex flex-col">
+          <div class="flex justify-between text-xs font-bold text-slate-700 mb-2">
+            <span>3D 六配位模型（拖曳旋轉）</span>
+            <span id="heavyTag" class="num text-slate-500">Cu–O (1.95 Å)</span>
+          </div>
+          <div id="heavy3dWrap" class="w-full h-52 rounded-lg overflow-hidden border border-slate-200 bg-slate-50 relative cursor-grab"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold text-slate-900 mb-1">為什麼會有極小值？</h3>
+          <p>重原子電子多，許多分波同時參與散射。某些能量下互相抵消，電子像直接穿過原子，稱為 <strong>Ramsauer–Townsend 效應</strong>（Pt 在 k ≈ 5.4 Å⁻¹ 有極小值）。</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold text-slate-900 mb-1">一個距離，兩個峰</h3>
+          <p>Cu–Pt 只設 2.665 Å，但因振幅中間凹陷，R 空間（k² 加權）卻出現 <strong>2.28 與 2.75 Å</strong> 兩個幾乎等高的峰，不可直接讀成兩層原子！</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold text-slate-900 mb-1">XPS 與合金量測</h3>
+          <p>Pt 4f (71.2, 74.5 eV) 與 Cu 3p (75.1, 77.3 eV) 重疊，定量須一起擬合或改用 Pt 4d。量合金建議同時量 Cu K 與 Pt L₃ 邊。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Collapsible Knowledge & Misconceptions Check -->
+    <section id="check" class="card acc-card overflow-hidden">
+      <button type="button" id="accBtn" class="w-full px-5 py-3.5 flex items-center justify-between text-left font-bold text-slate-800 hover:bg-slate-50" aria-expanded="false">
+        <span>＋ 展開：常見誤解與自我檢查（為什麼差一排就接近反相？）</span>
+        <span id="accSym" class="num text-lg text-sky-800">+</span>
+      </button>
+      <div class="acc-body px-5 pb-5 border-t border-slate-200 text-sm text-slate-700 space-y-3 pt-3">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-3.5 rounded-xl bg-red-50/60 border border-red-100">
+            <h3 class="font-bold text-red-800 mb-1">常見誤解：鄰居越重，小波轉換最大值一定越往高 k？</h3>
+            <p>O→Cu 成立（4.4 → 7.0 Å⁻¹）。但 Ag 與 Pt 有兩團訊號，在 k² 加權時最強處反而在 4.2 與 3.5 Å⁻¹；改成 k³ 加權時高 k 團才會成為最強。要看整張圖，不只看單一最大值。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100">
+            <h3 class="font-bold text-emerald-900 mb-1">自我檢查：CuOₓSᵧ 反應後第一殼層峰高下降，配位數變少了嗎？</h3>
+            <p><strong>不能直接下結論。</strong>S 取代 O 後，兩者訊號可能部分相消使峰高下降；無序度增加也會降低峰高。須同時檢查 k 空間節點，並搭配 S K 邊或 XPS S 2p 確認。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    (function () {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const wrap180 = (deg) => ((deg + 180) % 360 + 360) % 360 - 180;
+
+      // Parameterized FEFF8L-aligned scattering amplitudes |f(k)| and total phase P(k)
+      const PARAMS = {
+        C:  { R: 1.90, f: (k) => 0.88 * Math.exp(-0.34 * (k - 2.6)) + 0.02, p: (k) => 5.30 - 0.80 * (k - 3) },
+        N:  { R: 1.98, f: (k) => 1.15 * Math.exp(-0.34 * (k - 2.7)) + 0.03, p: (k) => 5.63 - 0.81 * (k - 3) },
+        O:  { R: 1.95, f: (k) => 1.20 * Math.exp(-0.34 * (k - 2.8)) + 0.03, p: (k) => 5.81 - 0.82 * (k - 3) },
+        S:  { R: 2.28, f: (k) => 1.48 * Math.exp(-0.27 * (k - 3.2)) + 0.06, p: (k) => 3.10 - 0.86 * (k - 3) },
+        Cu: { R: 2.56, f: (k) => 0.14 + 0.58 * Math.exp(-0.11 * Math.pow(k - 7.0, 2)) + 0.35 * Math.exp(-0.8 * Math.pow(k - 2.0, 2)), p: (k) => 3.20 - 0.65 * (k - 3) },
+        Ag: { R: 2.72, f: (k) => 0.28 + 0.88 * Math.exp(-0.45 * Math.pow(k - 3.6, 2)) + 0.34 * Math.exp(-0.14 * Math.pow(k - 9.4, 2)), p: (k) => -1.92 - 0.36 * (k - 3) },
+        Pt: { R: 2.67, f: (k) => 0.16 + 0.92 * Math.exp(-0.36 * Math.pow(k - 2.6, 2)) + 0.28 * Math.exp(-0.18 * Math.pow(k - 7.6, 2)) + 0.32 * Math.exp(-0.12 * Math.pow(k - 14.0, 2)), p: (k) => 4.20 - 0.85 * (k - 3) + 1.2 * Math.sin((k - 5.4) * 0.5) }
+      };
+
+      const PRESETS = [
+        { M: 'Cu', A: 'O', B: 'S', rA: 1.95, rB: 2.28, nA: 2, nB: 2, sig: 0.005 },
+        { M: 'Cu', A: 'O', B: 'S', rA: 2.28, rB: 2.28, nA: 2, nB: 2, sig: 0.005 },
+        { M: 'Cu', A: 'O', B: 'N', rA: 1.95, rB: 1.98, nA: 2, nB: 2, sig: 0.005 },
+        { M: 'Cu', A: 'C', B: 'S', rA: 1.90, rB: 2.28, nA: 2, nB: 2, sig: 0.005 },
+        { M: 'Cu', A: 'Cu', B: 'Ag', rA: 2.56, rB: 2.72, nA: 3, nB: 3, sig: 0.008 }
+      ];
+
+      function chi(X, N, R, sig, k) {
+        if (N <= 0) return 0;
+        const d = PARAMS[X];
+        const lam = 5.4 + 0.95 * k;
+        return N * 0.9 * d.f(k) / (k * R * R) * Math.exp(-2 * R / lam - 2 * sig * k * k) * Math.sin(2 * k * R + d.p(k));
+      }
+
+      function prep(canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(220, Math.floor(rect.width || 280));
+        const h = Math.max(180, Math.floor(rect.height || 200));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      // Reusable Three.js Mini-Stage Factory
+      function create3DStage(containerId, camZ = 5.8) {
+        const wrap = $(containerId);
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xf8fafc);
+        const w = Math.max(wrap.clientWidth, 220);
+        const h = Math.max(wrap.clientHeight, 200);
+        const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 40);
+        camera.position.set(2.8, 2.4, camZ);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        wrap.appendChild(renderer.domElement);
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.3));
+        const dl = new THREE.DirectionalLight(0xfffdf8, 1.1);
+        dl.position.set(5, 7, 6);
+        scene.add(dl);
+        const root = new THREE.Group();
+        scene.add(root);
+        return { wrap, scene, camera, renderer, controls, root };
+      }
+
+      const mixStage = create3DStage('geo3dWrap', 5.8);
+      const heavyStage = create3DStage('heavy3dWrap', 5.8);
+
+      function clearGrp(grp) {
+        while (grp.children.length) {
+          const c = grp.children[0];
+          grp.remove(c);
+          if (c.geometry) c.geometry.dispose();
+          if (c.material) { if (Array.isArray(c.material)) c.material.forEach(m => m.dispose()); else c.material.dispose(); }
+        }
+      }
+
+      function addBond3D(grp, pos, hex) {
+        const len = pos.length();
+        if (len < 0.01) return;
+        const m = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.032, 0.032, len, 12),
+          new THREE.MeshStandardMaterial({ color: hex, roughness: 0.55 })
+        );
+        m.position.copy(pos).multiplyScalar(0.5);
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pos.clone().normalize());
+        grp.add(m);
+      }
+
+      const DIRS_3D = [
+        [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0], [0, -1, 0],
+        [0.7, 0.7, 0], [-0.7, 0.7, 0], [0.7, -0.7, 0], [-0.7, -0.7, 0], [0, 0.7, 0.7], [0, -0.7, -0.7]
+      ].map((v) => new THREE.Vector3(...v).normalize());
+
+      function rebuildMix3D(a, b, rA, rB, nA, nB, abs8) {
+        const grp = mixStage.root;
+        clearGrp(grp);
+        grp.add(new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 18), new THREE.MeshPhysicalMaterial({ color: 0x1e293b, roughness: 0.35 })));
+        const haloCol = abs8 > 135 ? 0xb5402a : (abs8 < 45 ? 0x1f8a70 : 0x2b5b84);
+        grp.add(new THREE.Mesh(
+          new THREE.SphereGeometry(0.68, 24, 18),
+          new THREE.MeshPhysicalMaterial({ color: haloCol, transparent: true, opacity: 0.24, depthWrite: false })
+        ));
+        const sc = 0.85;
+        const matA = new THREE.MeshPhysicalMaterial({ color: 0x2b5b84, roughness: 0.35 });
+        const matB = new THREE.MeshPhysicalMaterial({ color: 0xb5402a, roughness: 0.35 });
+        for (let i = 0; i < nA; i++) {
+          const pos = DIRS_3D[i % DIRS_3D.length].clone().multiplyScalar(rA * sc);
+          const m = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 14), matA);
+          m.position.copy(pos);
+          grp.add(m);
+          addBond3D(grp, pos, 0x2b5b84);
+        }
+        for (let i = 0; i < nB; i++) {
+          const pos = DIRS_3D[(nA + i) % DIRS_3D.length].clone().multiplyScalar(rB * sc);
+          const m = new THREE.Mesh(new THREE.SphereGeometry(0.26, 20, 14), matB);
+          m.position.copy(pos);
+          grp.add(m);
+          addBond3D(grp, pos, 0xb5402a);
+        }
+      }
+
+      let curHeavy = 'O';
+      const HEAVY_META = {
+        O:  { r: 1.95, col: 0x1f8a70, hex: '#1f8a70', sz: 0.22 },
+        Cu: { r: 2.56, col: 0x2b5b84, hex: '#2b5b84', sz: 0.29 },
+        Ag: { r: 2.72, col: 0x64748b, hex: '#64748b', sz: 0.33 },
+        Pt: { r: 2.67, col: 0xb5402a, hex: '#b5402a', sz: 0.35 }
+      };
+
+      function updateHeavy() {
+        const meta = HEAVY_META[curHeavy];
+        $('heavyTag').textContent = `Cu–${curHeavy} (${meta.r.toFixed(2)} Å)`;
+
+        const grp = heavyStage.root;
+        clearGrp(grp);
+        grp.add(new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 18), new THREE.MeshPhysicalMaterial({ color: 0x1e293b, roughness: 0.35 })));
+        const matL = new THREE.MeshPhysicalMaterial({ color: meta.col, roughness: 0.32 });
+        for (let i = 0; i < 6; i++) {
+          const pos = DIRS_3D[i].clone().multiplyScalar(meta.r * 0.85);
+          const m = new THREE.Mesh(new THREE.SphereGeometry(meta.sz, 22, 16), matL);
+          m.position.copy(pos);
+          grp.add(m);
+          addBond3D(grp, pos, 0x94a3b8);
+        }
+
+        // Backscattering amplitude |f(k)|
+        const pf = prep($('cvsHeavyF'));
+        pf.ctx.fillStyle = '#ffffff';
+        pf.ctx.fillRect(0, 0, pf.w, pf.h);
+        const padL = 30, padR = 10, pw = pf.w - padL - padR, bY = pf.h - 20;
+        pf.ctx.strokeStyle = '#94a3b8';
+        pf.ctx.beginPath();
+        pf.ctx.moveTo(padL, 10);
+        pf.ctx.lineTo(padL, bY);
+        pf.ctx.lineTo(pf.w - padR, bY);
+        pf.ctx.stroke();
+
+        pf.ctx.strokeStyle = meta.hex;
+        pf.ctx.lineWidth = 2.4;
+        pf.ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const k = 2 + (i / 100) * 12;
+          const x = padL + (i / 100) * pw;
+          const y = bY - Math.min(1, PARAMS[curHeavy].f(k) / 1.35) * (pf.h * 0.78);
+          if (i === 0) pf.ctx.moveTo(x, y); else pf.ctx.lineTo(x, y);
+        }
+        pf.ctx.stroke();
+        pf.ctx.fillStyle = '#64748b'; pf.ctx.font = '10px ui-monospace, monospace'; pf.ctx.textAlign = 'center';
+        [2, 6, 10, 14].forEach(kv => pf.ctx.fillText(kv + ' Å⁻¹', padL + ((kv - 2) / 12) * pw, pf.h - 5));
+
+        // R-space FT (k^2 weighted, 3-12 Å^-1)
+        const kArr = [], yK = [];
+        for (let k = 3.0; k <= 12.01; k += 0.1) {
+          kArr.push(k);
+          yK.push(chi(curHeavy, 6, meta.r, curHeavy === 'O' ? 0.005 : 0.0085, k) * k * k);
+        }
+        const rArr = [], fR = [];
+        let mxR = 0.01;
+        for (let r = 0.5; r <= 3.8; r += 0.05) {
+          let re = 0, im = 0;
+          for (let j = 0; j < kArr.length; j++) {
+            const u = j / (kArr.length - 1);
+            const win = 0.5 * (1 - Math.cos(2 * Math.PI * u));
+            const th = 2 * kArr[j] * r;
+            re += yK[j] * win * Math.cos(th);
+            im += yK[j] * win * Math.sin(th);
+          }
+          const m = Math.hypot(re, im);
+          rArr.push(r);
+          fR.push(m);
+          mxR = Math.max(mxR, m);
+        }
+
+        const pr = prep($('cvsHeavyR'));
+        pr.ctx.fillStyle = '#ffffff';
+        pr.ctx.fillRect(0, 0, pr.w, pr.h);
+        pr.ctx.strokeStyle = '#94a3b8';
+        pr.ctx.beginPath();
+        pr.ctx.moveTo(padL, 10);
+        pr.ctx.lineTo(padL, bY);
+        pr.ctx.lineTo(pr.w - padR, bY);
+        pr.ctx.stroke();
+
+        const rx = padL + ((meta.r - 0.5) / 3.3) * pw;
+        pr.ctx.save();
+        pr.ctx.setLineDash([4, 3]);
+        pr.ctx.strokeStyle = '#475569';
+        pr.ctx.beginPath();
+        pr.ctx.moveTo(rx, 10);
+        pr.ctx.lineTo(rx, bY);
+        pr.ctx.stroke();
+        pr.ctx.restore();
+
+        pr.ctx.strokeStyle = meta.hex;
+        pr.ctx.lineWidth = 2.4;
+        pr.ctx.beginPath();
+        fR.forEach((v, i) => {
+          const x = padL + ((rArr[i] - 0.5) / 3.3) * pw;
+          const y = bY - (v / mxR) * (pr.h * 0.78);
+          if (i === 0) pr.ctx.moveTo(x, y); else pr.ctx.lineTo(x, y);
+        });
+        pr.ctx.stroke();
+        pr.ctx.fillStyle = '#64748b'; pr.ctx.font = '10px ui-monospace, monospace'; pr.ctx.textAlign = 'center';
+        [1, 2, 3].forEach(rv => pr.ctx.fillText(rv + ' Å', padL + ((rv - 0.5) / 3.3) * pw, pr.h - 5));
+      }
+
+      function update() {
+        const M = $('selM').value;
+        const a = $('selA').value;
+        const b = $('selB').value;
+        const rA = parseFloat($('slRA').value);
+        const rB = parseFloat($('slRB').value);
+        const nA = parseInt($('slNA').value, 10);
+        const nB = parseInt($('slNB').value, 10);
+        const sig = parseFloat($('slSig').value);
+
+        $('lblRA').textContent = `${M}–${a} 鍵長 R_A`;
+        $('lblRB').textContent = `${M}–${b} 鍵長 R_B`;
+        $('lblNA').textContent = `${a} 個數 N_A`;
+        $('lblNB').textContent = `${b} 個數 N_B`;
+        $('valRA').textContent = `${rA.toFixed(2)} Å`;
+        $('valRB').textContent = `${rB.toFixed(2)} Å`;
+        $('valNA').textContent = String(nA);
+        $('valNB').textContent = String(nB);
+        $('valSig').textContent = `${sig.toFixed(3)} Å²`;
+
+        const atomDeg8 = wrap180((PARAMS[b].p(8) - PARAMS[a].p(8)) * 180 / Math.PI);
+        const pathDeg8 = 16 * (rB - rA) * 180 / Math.PI;
+        const tot8 = wrap180(atomDeg8 + pathDeg8);
+        const abs8 = Math.abs(tot8);
+
+        // Find 180-degree cancellation k in [3, 12]
+        const cancels = [];
+        let prev = null;
+        for (let k = 3.0; k <= 12.01; k += 0.1) {
+          const deg = wrap180((2 * k * (rB - rA) + PARAMS[b].p(k) - PARAMS[a].p(k)) * 180 / Math.PI - 180);
+          if (prev !== null && prev * deg <= 0 && Math.abs(prev - deg) < 120) {
+            cancels.push(k.toFixed(1));
+          }
+          prev = deg;
+        }
+
+        $('outAtomPhi').textContent = `${atomDeg8.toFixed(0)}°`;
+        $('outPathPhi').textContent = `${pathDeg8 >= 0 ? '+' : ''}${pathDeg8.toFixed(0)}°`;
+        $('outCancelK').textContent = cancels.length ? `${cancels.join('、')} Å⁻¹` : '無 (3–12 範圍外)';
+        $('outPhaseState').textContent = abs8 > 135 ? `相消干涉 (${abs8.toFixed(0)}°)` : (abs8 < 45 ? `相長干涉 (${abs8.toFixed(0)}°)` : `過渡相位 (${abs8.toFixed(0)}°)`);
+
+        // Compute k²χ(k)
+        const kArr = [], yA = [], yB = [], yT = [];
+        let mxK = 0.05;
+        for (let k = 3.0; k <= 12.01; k += 0.1) {
+          const cA = chi(a, nA, rA, sig, k) * k * k;
+          const cB = chi(b, nB, rB, sig, k) * k * k;
+          kArr.push(k); yA.push(cA); yB.push(cB); yT.push(cA + cB);
+          mxK = Math.max(mxK, Math.abs(cA), Math.abs(cB), Math.abs(cA + cB));
+        }
+
+        // Draw k-space
+        const pk = prep($('cvsK'));
+        pk.ctx.fillStyle = '#ffffff';
+        pk.ctx.fillRect(0, 0, pk.w, pk.h);
+        const padL = 28, padR = 10, pw = pk.w - padL - padR, midY = pk.h / 2;
+        pk.ctx.strokeStyle = '#e2e8f0';
+        pk.ctx.beginPath();
+        pk.ctx.moveTo(padL, midY);
+        pk.ctx.lineTo(pk.w - padR, midY);
+        pk.ctx.stroke();
+
+        const lineK = (arr, col, lw, dash) => {
+          pk.ctx.save();
+          pk.ctx.strokeStyle = col;
+          pk.ctx.lineWidth = lw;
+          if (dash) pk.ctx.setLineDash(dash);
+          pk.ctx.beginPath();
+          arr.forEach((v, i) => {
+            const x = padL + ((kArr[i] - 3) / 9) * pw;
+            const y = midY - (v / mxK) * (pk.h * 0.42);
+            if (i === 0) pk.ctx.moveTo(x, y); else pk.ctx.lineTo(x, y);
+          });
+          pk.ctx.stroke();
+          pk.ctx.restore();
+        };
+        lineK(yA, '#2b5b84', 1.5, [4, 3]);
+        lineK(yB, '#b5402a', 1.5, [2, 3]);
+        lineK(yT, '#1e293b', 2.2);
+        pk.ctx.fillStyle = '#64748b'; pk.ctx.font = '10px ui-monospace, monospace'; pk.ctx.textAlign = 'center';
+        [3, 6, 9, 12].forEach(kv => pk.ctx.fillText(kv + ' Å⁻¹', padL + ((kv - 3) / 9) * pw, pk.h - 4));
+
+        // Compute R-space FT
+        const rArr = [], fA = [], fB = [], fT = [];
+        let mxR = 0.01;
+        for (let r = 0.5; r <= 3.8; r += 0.05) {
+          let reA = 0, imA = 0, reB = 0, imB = 0;
+          for (let j = 0; j < kArr.length; j++) {
+            const u = j / (kArr.length - 1);
+            const win = 0.5 * (1 - Math.cos(2 * Math.PI * u));
+            const th = 2 * kArr[j] * r;
+            const c = Math.cos(th), s = Math.sin(th);
+            reA += yA[j] * win * c; imA += yA[j] * win * s;
+            reB += yB[j] * win * c; imB += yB[j] * win * s;
+          }
+          const mA = Math.hypot(reA, imA);
+          const mB = Math.hypot(reB, imB);
+          const mT = Math.hypot(reA + reB, imA + imB);
+          rArr.push(r); fA.push(mA); fB.push(mB); fT.push(mT);
+          mxR = Math.max(mxR, mA, mB, mT);
+        }
+
+        // Draw R-space
+        const pr = prep($('cvsR'));
+        pr.ctx.fillStyle = '#ffffff';
+        pr.ctx.fillRect(0, 0, pr.w, pr.h);
+        const bY = pr.h - 20;
+        const lineR = (arr, col, lw, dash) => {
+          pr.ctx.save();
+          pr.ctx.strokeStyle = col;
+          pr.ctx.lineWidth = lw;
+          if (dash) pr.ctx.setLineDash(dash);
+          pr.ctx.beginPath();
+          arr.forEach((v, i) => {
+            const x = padL + ((rArr[i] - 0.5) / 3.3) * pw;
+            const y = bY - (v / mxR) * (pr.h * 0.78);
+            if (i === 0) pr.ctx.moveTo(x, y); else pr.ctx.lineTo(x, y);
+          });
+          pr.ctx.stroke();
+          pr.ctx.restore();
+        };
+        lineR(fA, '#2b5b84', 1.5, [4, 3]);
+        lineR(fB, '#b5402a', 1.5, [2, 3]);
+        lineR(fT, '#1e293b', 2.2);
+        pr.ctx.strokeStyle = '#94a3b8';
+        pr.ctx.beginPath();
+        pr.ctx.moveTo(padL, bY);
+        pr.ctx.lineTo(pr.w - padR, bY);
+        pr.ctx.stroke();
+        pr.ctx.fillStyle = '#64748b'; pr.ctx.font = '10px ui-monospace, monospace'; pr.ctx.textAlign = 'center';
+        [1, 2, 3].forEach(rv => pr.ctx.fillText(rv + ' Å', padL + ((rv - 0.5) / 3.3) * pw, pr.h - 5));
+
+        // Update 3D Mixed-Ligand Model
+        rebuildMix3D(a, b, rA, rB, nA, nB, abs8);
+        $('geoTag').textContent = `${nA} ${a} + ${nB} ${b}`;
+      }
+
+      // Event Bindings
+      $('heavyBtns').addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        e.currentTarget.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        curHeavy = btn.dataset.h;
+        updateHeavy();
+      });
+
+      $('preBtns').addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        e.currentTarget.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = PRESETS[parseInt(btn.dataset.pre, 10)];
+        $('selM').value = p.M;
+        $('selA').value = p.A;
+        $('selB').value = p.B;
+        $('slRA').value = p.rA;
+        $('slRB').value = p.rB;
+        $('slNA').value = p.nA;
+        $('slNB').value = p.nB;
+        $('slSig').value = p.sig;
+        update();
+      });
+
+      ['selM', 'selA', 'selB'].forEach((id) => {
+        $(id).addEventListener('change', () => {
+          if (id === 'selA') $('slRA').value = PARAMS[$('selA').value].R;
+          if (id === 'selB') $('slRB').value = PARAMS[$('selB').value].R;
+          update();
+        });
+      });
+
+      ['slRA', 'slRB', 'slNA', 'slNB', 'slSig'].forEach((id) => {
+        $(id).addEventListener('input', update);
+      });
+
+      $('accBtn').addEventListener('click', () => {
+        const card = $('check');
+        const isOpen = card.classList.toggle('open');
+        $('accBtn').setAttribute('aria-expanded', String(isOpen));
+        $('accSym').textContent = isOpen ? '−' : '+';
+      });
+
+      window.addEventListener('resize', () => {
+        update();
+        updateHeavy();
+        [mixStage, heavyStage].forEach((st) => {
+          const w = Math.max(st.wrap.clientWidth, 220);
+          const h = Math.max(st.wrap.clientHeight, 200);
+          st.camera.aspect = w / h;
+          st.camera.updateProjectionMatrix();
+          st.renderer.setSize(w, h);
+        });
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        mixStage.root.rotation.y += 0.004;
+        mixStage.controls.update();
+        mixStage.renderer.render(mixStage.scene, mixStage.camera);
+        heavyStage.root.rotation.y += 0.004;
+        heavyStage.controls.update();
+        heavyStage.renderer.render(heavyStage.scene, heavyStage.camera);
+      }
+
+      try {
+        update();
+        updateHeavy();
+        animate();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>

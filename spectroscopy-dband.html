@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>催化劑 d-band 中心理論與晶格應變｜內層電子光譜技術</title>
+
+  <!-- Three.js 0.160.0 ESM Import Map via jsDelivr -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Nature / Nature Reviews Materials Editorial Design System
+       Paper-white (#F6F7F9), Pure White Cards (#FFFFFF), NPG Muted Palette
+       ZERO dark mode, ZERO neon glow / UnrealBloomPass
+       ========================================================================== */
+    :root {
+      --bg-paper: #F6F7F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --border-hairline: #E2E6EC;
+      --border-strong: #CBD5E1;
+
+      --ink: #1E293B;
+      --slate: #475569;
+      --muted: #64748B;
+
+      /* Unified NPG Academic Palette */
+      --npg-blue: #2B5B84;      /* Surface metal & d-orbitals */
+      --npg-teal: #1F8A70;      /* Tensile strain / d->π* back-donation */
+      --npg-ochre: #D9822B;     /* σ lone-pair donation / ε_d marker */
+      --npg-coral: #C84B31;     /* Compressive strain / antibonding filled / NH3(2-) */
+      --npg-plum: #7B4B94;      /* Molecular frontier orbital cloud / scaling curve */
+      --npg-gray: #94A3B8;      /* Unstrained 0% reference */
+
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-math: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .math { font-family: var(--font-math); font-style: italic; font-size: 1.04em; }
+    .math sub, .math sup { font-style: normal; font-size: 0.72em; }
+
+    .page-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       1. Top Minimalist Header & Metal Surface Tabs
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .brand .sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .metal-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #F1F4F8;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .metal-tab {
+      background: transparent;
+      color: var(--slate);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .metal-tab:hover { color: var(--ink); }
+    .metal-tab.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(30, 41, 59, 0.10);
+    }
+
+    /* ==========================================================================
+       2. Three-Column Editorial Grid (~27% | ~41% | ~32%)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 27fr) minmax(0, 41fr) minmax(320px, 32fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .col-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.03);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-header h2 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .card-badge {
+      font-size: 0.69rem;
+      font-family: var(--font-mono);
+      color: var(--slate);
+      background: #EFF2F6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* --- Column 1: Lattice Strain & Adsorbate Controls --- */
+    .col1-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .ctrl-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .ctrl-head .val {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-size: 0.80rem;
+    }
+
+    .ads-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .ads-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 6px 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .ads-btn span {
+      display: block;
+      font-size: 0.61rem;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+    .ads-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .ads-btn.active {
+      background: var(--npg-blue);
+      border-color: var(--npg-blue);
+      color: #FFFFFF;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .quick-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 6px 4px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .quick-btn:hover { border-color: var(--border-strong); color: var(--ink); background: #FFFFFF; }
+    .quick-btn.coral { color: var(--npg-coral); border-color: rgba(200, 75, 49, 0.32); background: rgba(200, 75, 49, 0.05); }
+    .quick-btn.teal  { color: var(--npg-teal);  border-color: rgba(31, 138, 112, 0.34); background: rgba(31, 138, 112, 0.06); }
+
+    /* Strain Slider with 0% Center Tick */
+    .slider-wrap {
+      position: relative;
+      padding: 6px 0 4px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #E2E6EC;
+      cursor: pointer;
+      display: block;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--npg-blue);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.25);
+    }
+
+    .zero-tick {
+      position: absolute;
+      left: 50%;
+      top: 1px;
+      width: 2px;
+      height: 14px;
+      background: var(--muted);
+      pointer-events: none;
+      border-radius: 1px;
+    }
+
+    .slider-axis-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .ctrl-hint {
+      font-size: 0.68rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-md);
+      background: #F8FAFC;
+      border: 1px solid var(--border-hairline);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row:hover { border-color: var(--border-strong); background: #FFFFFF; }
+    .toggle-row input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--npg-teal);
+      cursor: pointer;
+    }
+
+    /* Live Side-by-Side Comparison Summary Box */
+    .summary-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    .cmp-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.70rem;
+      margin-top: 2px;
+    }
+    .cmp-mini-table th, .cmp-mini-table td {
+      padding: 3px 4px;
+      border-bottom: 1px solid #E8ECF2;
+      text-align: right;
+    }
+    .cmp-mini-table th:first-child, .cmp-mini-table td:first-child {
+      text-align: left;
+      color: var(--slate);
+      font-weight: 500;
+    }
+    .cmp-mini-table th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.66rem;
+    }
+    .cmp-mini-table td {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .regime-pill {
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 0.70rem;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+    }
+    .regime-pill.tensile  { color: var(--npg-teal);  border-color: rgba(31, 138, 112, 0.40); background: rgba(31, 138, 112, 0.08); }
+    .regime-pill.compress { color: var(--npg-coral); border-color: rgba(200, 75, 49, 0.40);  background: rgba(200, 75, 49, 0.08); }
+    .regime-pill.neutral  { color: var(--npg-blue);  border-color: rgba(43, 91, 132, 0.32);  background: rgba(43, 91, 132, 0.06); }
+
+    /* Forward vs. Backward Electron Transfer Live Meter */
+    .fb-meter {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+    }
+    .fb-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.66rem;
+    }
+    .fb-lbl {
+      width: 120px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .fb-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: #EDF1F6;
+      overflow: hidden;
+    }
+    .fb-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.16s ease;
+    }
+    .fb-pct {
+      width: 30px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* --- Column 2: 3D Catalyst Surface & Electron Cloud Interaction --- */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: #FFFFFF;
+      color: var(--slate);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.70rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .btn-mini:hover { color: var(--ink); background: #F8FAFC; }
+    .btn-mini.active { color: var(--ink); border-color: var(--ink); background: #EFF2F6; font-weight: 600; }
+
+    .stage-3d {
+      position: relative;
+      flex: 1;
+      min-height: 465px;
+      width: 100%;
+      background: var(--bg-paper);
+      cursor: grab;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .stage-3d:active { cursor: grabbing; }
+
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.16s ease;
+    }
+    .overlay-layer.hidden { opacity: 0; }
+
+    .float-banner {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      font-size: 0.71rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      text-align: center;
+      width: min(94%, 470px);
+      box-shadow: 0 3px 10px rgba(30, 41, 59, 0.08);
+    }
+    .float-banner.teal  { border-color: var(--npg-teal);  color: var(--npg-teal);  background: rgba(242, 252, 250, 0.97); }
+    .float-banner.coral { border-color: var(--npg-coral); color: var(--npg-coral); background: rgba(255, 247, 246, 0.97); }
+    .float-banner.blue  { border-color: var(--npg-blue);  color: var(--npg-blue);  background: rgba(244, 248, 252, 0.97); }
+
+    .p-tag {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid var(--border-strong);
+      font-size: 0.68rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--ink);
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(30, 41, 59, 0.07);
+      will-change: left, top;
+    }
+    .p-tag.blue  { border-color: rgba(43, 91, 132, 0.48); color: var(--npg-blue); }
+    .p-tag.teal  { border-color: rgba(31, 138, 112, 0.48); color: var(--npg-teal); }
+    .p-tag.coral { border-color: rgba(200, 75, 49, 0.48); color: var(--npg-coral); }
+    .p-tag.ochre { border-color: rgba(217, 130, 43, 0.50); color: #A6601A; }
+
+    .stage-footer {
+      padding: 9px 14px;
+      border-top: 1px solid var(--border-hairline);
+      background: #FAFBFC;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 4px 11px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      min-width: 68px;
+    }
+    .btn-dark:hover { opacity: 0.9; }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      font-size: 0.70rem;
+      color: var(--slate);
+      align-items: center;
+    }
+
+    .sw {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    /* --- Column 3: DOS & Scaling Charts + Causal Card --- */
+    .charts-wrap {
+      width: 100%;
+      height: 350px;
+      padding: 8px 8px 2px;
+      background: #FFFFFF;
+    }
+    .charts-wrap canvas { display: block; width: 100%; height: 100%; }
+
+    .causal-card {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+      background: #FFFFFF;
+    }
+
+    .causal-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.73rem;
+      line-height: 1.46;
+      color: var(--slate);
+    }
+    .causal-row strong { color: var(--ink); font-weight: 600; }
+
+    .c-tag { font-size: 0.69rem; font-weight: 700; }
+    .c-tag.cause  { color: var(--npg-blue); }
+    .c-tag.mech   { color: var(--npg-ochre); }
+    .c-tag.effect { color: var(--npg-teal); }
+
+    /* ==========================================================================
+       3. Bottom Default-Collapsed Drawer ("+" / "−")
+       ========================================================================== */
+    .accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      text-align: left;
+    }
+    .acc-trigger:hover { background: #FAFBFC; }
+
+    .acc-sym {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .accordion.open .acc-body { display: block; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .f-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--npg-teal);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .f-card h3 { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+    .f-math {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 0.83rem;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .fb-explain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .fb-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--npg-ochre);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      color: var(--slate);
+      line-height: 1.55;
+    }
+    .fb-card h3 {
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .fb-card strong { color: var(--ink); }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    .npg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 740px;
+    }
+    .npg-table th, .npg-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      color: var(--slate);
+    }
+    .npg-table th {
+      color: var(--ink);
+      font-weight: 600;
+      background: #F8FAFC;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 0.75rem;
+    }
+    .npg-table td strong { color: var(--ink); }
+
+    @media (max-width: 1180px) {
+      .main-grid { grid-template-columns: 290px 1fr; }
+      .col-card:last-child { grid-column: 1 / -1; }
+      .formula-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .stage-3d { min-height: 390px; }
+      .formula-grid, .fb-explain-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile fit & expanded accordion for embedded course iframe */
+    .col-card, .f-card { min-width: 0; }
+    .card-header, .header-actions, .btn-group { flex-wrap: wrap; }
+    .accordion > h2 { padding: 14px 18px; font-size: 1rem; color: var(--ink); }
+    .acc-body { display: block !important; padding: 12px 18px 18px; border-top: 1px solid var(--border-hairline); }
+    .f-math { max-width: 100%; overflow-x: auto; }
+    @media (max-width: 820px) {
+      .main-grid, .formula-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+    @media (max-width: 640px) {
+      .page-shell { padding: 10px 10px 20px; }
+      .preset-tabs, .sample-tabs, .metal-tabs { border-radius: 10px; width: 100%; }
+      .preset-tab, .sample-tab, .metal-tab { white-space: normal; text-align: center; flex: 1 1 auto; padding: 6px 10px; font-size: 0.74rem; }
+      .btn-mini { white-space: nowrap; flex-shrink: 0; }
+      .float-banner { font-size: 0.66rem; padding: 4px 8px; top: 6px; }
+    }
+  </style>
+  <script defer src="thermo-katex.min.js"></script>
+  <script defer src="assets/spectroscopy-notation.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. Top Minimalist Header & Metal Surface Tabs -->
+    <header class="top-header">
+      <div class="brand">
+        <h1>催化劑 d-band Center 理論與晶格應變（Hammer-Nørskov 模型）3D 模擬</h1>
+        <div class="sub">無應變 (0%) vs. 有應變 (ε) 並排對照 · 常見反應分子 (*CO₂ / *CO / *H₂O / *NH₃ / *NH) 與金屬 d 帶電子雲交互</div>
+      </div>
+
+      <nav class="metal-tabs" id="metalTabs" aria-label="催化金屬表面切換">
+        <button type="button" class="metal-tab active" data-metal="Pt">Pt (111)</button>
+        <button type="button" class="metal-tab" data-metal="Pd">Pd (111)</button>
+        <button type="button" class="metal-tab" data-metal="Cu">Cu (111)</button>
+        <button type="button" class="metal-tab" data-metal="Au">Au (111)</button>
+      </nav>
+    </header>
+
+    <!-- 2. Main 3-Column Editorial Grid -->
+    <main class="main-grid">
+      <!-- COLUMN 1: Lattice Strain, Adsorbate & Live Side-by-Side Comparison -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>① 晶格應變與反應分子調控</h2>
+          <span id="badgeMetal" class="card-badge">Pt (111)</span>
+        </div>
+
+        <div class="col1-body">
+          <!-- Adsorbate Switcher (5 Catalytic Molecules) -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>常見反應分子 (Adsorbate)</span>
+              <span id="lblAds" class="val" style="font-size:0.71rem; color:var(--npg-blue);">*CO₂ 分子</span>
+            </div>
+            <div class="ads-grid" id="adsGrid">
+              <button type="button" class="ads-btn active" data-ads="CO2">*CO₂<span>π* 彎折活化</span></button>
+              <button type="button" class="ads-btn" data-ads="CO">*CO<span>5σ / 2π* 反饋</span></button>
+              <button type="button" class="ads-btn" data-ads="H2O">*H₂O<span>O 孤對電子 1b₁</span></button>
+              <button type="button" class="ads-btn" data-ads="NH3">*NH₃<span>N 孤對 3a₁ 供電</span></button>
+              <button type="button" class="ads-btn" data-ads="NH3_2m">*NH<span>亞胺中間體 (NH²⁻)</span></button>
+            </div>
+          </div>
+
+          <!-- Quick Strain Presets -->
+          <div class="ctrl-block">
+            <div class="ctrl-head"><span>應變一鍵示範</span></div>
+            <div class="quick-grid">
+              <button type="button" id="qComp" class="quick-btn coral">壓縮 −4%</button>
+              <button type="button" id="qZero" class="quick-btn">無應變 0%</button>
+              <button type="button" id="qTens" class="quick-btn teal">拉伸 +4%</button>
+            </div>
+          </div>
+
+          <!-- Lattice Strain ε Slider -->
+          <div class="ctrl-block">
+            <div class="ctrl-head">
+              <span>雙軸晶格應變 <span class="math">ε = Δd / d₀</span></span>
+              <span id="valStrain" class="val">+4.0%</span>
+            </div>
+            <div class="slider-wrap">
+              <input id="sliderStrain" type="range" min="-6.0" max="6.0" step="0.2" value="4.0" />
+              <div class="zero-tick"></div>
+              <div class="slider-axis-labels">
+                <span style="color:var(--npg-coral);">−6% 壓縮</span>
+                <span>0%</span>
+                <span style="color:var(--npg-teal);">+6% 拉伸</span>
+              </div>
+            </div>
+            <div class="ctrl-hint">右側 3D 舞台預設將<strong>無應變 (0%)</strong> 與<strong>有應變 (ε)</strong> 並排呈現，直接觀察電子雲重疊與分子構型差異。</div>
+          </div>
+
+          <!-- Side-by-side Compare & Orbital Cloud Toggles -->
+          <label class="toggle-row" for="chkCompare">
+            <span>並排對照：無應變 (0%) vs. 有應變</span>
+            <input id="chkCompare" type="checkbox" checked />
+          </label>
+
+          <label class="toggle-row" for="chkOrbitals">
+            <span>顯示 3D 金屬 d 軌域與分子電子雲</span>
+            <input id="chkOrbitals" type="checkbox" checked />
+          </label>
+
+          <!-- Live Side-by-Side Comparison Summary Box -->
+          <div class="summary-box">
+            <table class="cmp-mini-table">
+              <thead>
+                <tr>
+                  <th>物理量</th>
+                  <th>無應變 (0%)</th>
+                  <th id="thStrained" style="color:var(--npg-teal);">有應變 (+4.0%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>金屬鍵長 d<sub>M–M</sub></td>
+                  <td id="refDmm">2.77 Å</td>
+                  <td id="outDmm">2.88 Å</td>
+                </tr>
+                <tr>
+                  <td>d 帶中心 ε<sub>d</sub></td>
+                  <td id="refEd">−2.25 eV</td>
+                  <td id="outEd" style="color:#A6601A;">−1.89 eV</td>
+                </tr>
+                <tr>
+                  <td>反鍵態佔據率</td>
+                  <td id="refAnti">32%</td>
+                  <td id="outAnti" style="color:var(--npg-coral);">19%</td>
+                </tr>
+                <tr>
+                  <td>吸附能 E<sub>ads</sub></td>
+                  <td id="refEads">−0.28 eV</td>
+                  <td id="outEads" style="color:var(--npg-teal);">−0.59 eV</td>
+                </tr>
+                <tr>
+                  <td id="lblGeomKey">O–C–O 鍵角</td>
+                  <td id="refGeom">162°</td>
+                  <td id="outGeom" style="color:var(--npg-plum);">140°</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Live Forward vs. Backward Electron Transfer Meter -->
+            <div class="fb-meter">
+              <div class="fb-row">
+                <span class="fb-lbl" style="color:#A6601A;">↓ Forward 正向供電</span>
+                <div class="fb-track"><div id="barFwd" class="fb-fill" style="width:20%; background:var(--npg-ochre);"></div></div>
+                <span id="pctFwd" class="fb-pct">20%</span>
+              </div>
+              <div class="fb-row">
+                <span class="fb-lbl" style="color:var(--npg-teal);">↑ Backward 反向回饋</span>
+                <div class="fb-track"><div id="barBwd" class="fb-fill" style="width:76%; background:var(--npg-teal);"></div></div>
+                <span id="pctBwd" class="fb-pct">76%</span>
+              </div>
+            </div>
+
+            <div id="regimePill" class="regime-pill tensile">
+              拉伸 (+4.0%) vs 0%：ε_d 上移 → 反鍵清空 → *CO₂ 吸附增強！
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: 3D Metal Catalyst Surface & Electron Cloud Interaction -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2 id="col2Title">② 3D 電子雲交互對照：無應變 (左) vs. 有應變 (右)</h2>
+          <div class="header-actions">
+            <button type="button" id="btnCompare" class="btn-mini active">並排對照：開</button>
+            <button type="button" id="btnLabels" class="btn-mini active">標註開關</button>
+            <button type="button" id="btnResetCam" class="btn-mini">↺ 重設視角</button>
+          </div>
+        </div>
+
+        <div class="stage-3d" id="stage3d">
+          <div class="overlay-layer" id="overlayLayer">
+            <div id="floatBanner" class="float-banner teal">
+              左：無應變基準 (0%) ｜ 右：有應變催化劑 — 觀察金屬 d 軌域雲、分子前線軌域雲與電荷轉移流向！
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <button type="button" id="btnPlay" class="btn-dark">❚❚ 暫停</button>
+          <div class="legend-inline">
+            <span><i class="sw" style="background:var(--npg-blue);"></i>表層金屬與 d 雲</span>
+            <span><i class="sw" style="background:var(--npg-plum);"></i>分子前線電子雲</span>
+            <span><i class="sw" style="background:var(--npg-teal);"></i>Backward 反向回饋 (d→π*)</span>
+            <span><i class="sw" style="background:var(--npg-ochre);"></i>Forward 正向供電 (σ→d)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: Live DOS (d-band + Bonding/Antibonding) & Scaling Curve -->
+      <section class="col-card">
+        <div class="card-header">
+          <h2>③ 態密度 DOS、反鍵態與吸附能曲線</h2>
+          <span id="badgeDelta" class="card-badge">ΔE_ads = −0.31 eV</span>
+        </div>
+
+        <div class="charts-wrap">
+          <canvas id="chartsCanvas"></canvas>
+        </div>
+
+        <div class="causal-card">
+          <div class="causal-row">
+            <span class="c-tag cause">【因 · 反應分子與晶格應變】</span>
+            <span id="txtCause">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag mech">【機制 · d 帶中心與反鍵態清空】</span>
+            <span id="txtMech">—</span>
+          </div>
+          <div class="causal-row">
+            <span class="c-tag effect">【果 · 電子雲耦合與分子活化】</span>
+            <span id="txtEffect">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. Bottom Default-Collapsed Accordion ("+" / "−") -->
+    <section class="accordion" id="accordion">
+      <h2>Hammer–Nørskov d-band Center 理論核心公式與電子轉移對照表</h2>
+
+      <div class="acc-body">
+        <div class="formula-grid">
+          <article class="f-card" style="border-left-color: var(--npg-blue);">
+            <h3>1. 緊束縛 d 帶寬度尺度律</h3>
+            <div class="f-math"><span class="math">W<sub>d</sub> ∝ d<sub>M–M</sub><sup>−5</sup></span> &nbsp;（拉開 → 變窄）</div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-ochre);">
+            <h3>2. 填充度守恆與 d 帶中心位移</h3>
+            <div class="f-math">後過渡金屬 (f<sub>d</sub> &gt; ½)：<span class="math">ε<sub>d</sub></span> 拉伸上移／壓縮下移</div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-coral);">
+            <h3>3. 反鍵態佔據率決定鍵強</h3>
+            <div class="f-math"><span class="math">(d − σ)* &gt; E<sub>F</sub></span> → 清空 → 鍵結增強</div>
+          </article>
+
+          <article class="f-card" style="border-left-color: var(--npg-plum);">
+            <h3>4. 吸附能線性尺度與火山原理</h3>
+            <div class="f-math"><span class="math">ΔE<sub>ads</sub> ≈ −α · Δε<sub>d</sub></span>（依 Sabatier 火山圖須適中）</div>
+          </article>
+        </div>
+
+        <!-- Dedicated Forward vs. Backward Electron Transfer Explanation -->
+        <div class="fb-explain-grid">
+          <article class="fb-card" style="border-left-color: var(--npg-ochre);">
+            <h3>↓ Forward Electron Transfer（正向電子轉移 / σ-Donation）</h3>
+            <strong>方向：反應分子（已填滿 HOMO／孤對電子） → 金屬表層（sp 帶與 d<sub>z²</sub> 混成態）</strong>。（對 Cu、Au 等 d¹⁰ 滿殼層金屬，先與 sp/d 混成成鍵態與反鍵態，再靠 ε<sub>d</sub> 上移把反鍵態推過 E<sub>F</sub> 排空來減輕排斥。）<br />
+            分子把自己的孤對電子或成鍵電子（如 CO 的 5σ、NH₃ 的 3a₁、H₂O 的 1b₁）往金屬 d<sub>z²</sub> 軌域輸送，形成金屬–分子 σ 鍵。這也是 <strong>NH₃、H₂O</strong> 等閉殼層分子最主要的吸附機制。
+          </article>
+          <article class="fb-card" style="border-left-color: var(--npg-teal);">
+            <h3>↑ Backward Electron Transfer（反向電子回饋 / π-Back-Donation）</h3>
+            <strong>方向：金屬表層（已填滿 d<sub>π</sub> 軌域） → 反應分子（空反鍵 LUMO π*）</strong>。<br />
+            當<strong>拉伸應變使 ε<sub>d</sub> 上移</strong>，金屬 d 電子能量更接近分子的 π* 空軌域，大幅強化反向回饋！電子湧入 π* 會強化 M–分子鍵，同時<strong>削弱分子內部鍵結</strong>（例如把線性 CO₂ 彎折活化、拉長 CO 的 C≡O 鍵），並與 Forward 供電形成<strong>協同效應（Synergistic Effect）</strong>。
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="npg-table">
+            <thead>
+              <tr>
+                <th>反應分子</th>
+                <th>關鍵前線軌域</th>
+                <th>電荷轉移方向（與金屬 d 帶）</th>
+                <th>無應變 (0%) vs. 拉伸應變 (+ε) 的差異</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--npg-plum);">*CO₂</strong></td>
+                <td>未佔據反鍵 2π<sub>u</sub>*</td>
+                <td>金屬 d 電子 <strong>反饋注入 2π<sub>u</sub>*</strong>（d → π*）</td>
+                <td>無應變時接近線性弱吸附；拉伸使 ε<sub>d</sub> 上移後大量電子湧入 π*，使 <strong>O–C–O 明顯彎折活化成 *CO₂<sup>δ−</sup></strong></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-teal);">*CO</strong></td>
+                <td>5σ (HOMO) 與 2π* (LUMO)</td>
+                <td><strong>Blyholder 雙向鍵結</strong>：5σ 供電 + d → 2π* 反饋</td>
+                <td>拉伸應變增強 d → 2π* 反饋，使 M–C 鍵更牢固、同時<strong>拉長並削弱 C≡O 三鍵</strong></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-blue);">*H₂O</strong></td>
+                <td>氧孤對電子 1b₁</td>
+                <td>O 1b₁ 孤對電子雲向金屬 d<sub>z²</sub> <strong>單向 σ 供電</strong></td>
+                <td>屬閉殼層弱化學吸附；拉伸應變溫和增強配位並使分子略微平躺以利 O–H 活化</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-blue);">*NH₃</strong></td>
+                <td>氮孤對電子 3a₁</td>
+                <td>N 3a₁ 孤對電子垂直指向金屬 d<sub>z²</sub> <strong>強 σ 供電</strong></td>
+                <td>拉伸使反鍵態清空、顯著縮短 M–N 鍵距並增強吸附（對合成氨 / 氨分解脫附關鍵）</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--npg-coral);">*NH（亞胺中間體）</strong></td>
+                <td>富電子膨脹負電雲</td>
+                <td>高密度負電雲與已填滿 d 帶發生<strong>強包立排斥與極化耦合</strong></td>
+                <td>壓縮時反鍵態填滿導致嚴重排斥；拉伸將反鍵態推過 E<sub>F</sub> 清空，<strong>大幅釋放排斥並強化鍵結</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. NPG Editorial Palette, Metal & 5 Catalytic Molecules Physics Engine
+    // =========================================================================
+    const HEX = {
+      paper: 0xF6F7F9,
+      blue:  0x2B5B84,
+      teal:  0x1F8A70,
+      ochre: 0xD9822B,
+      coral: 0xC84B31,
+      plum:  0x7B4B94,
+      gray:  0x94A3B8,
+      ink:   0x1E293B
+    };
+
+    const CSS = {
+      blue:  '#2B5B84',
+      teal:  '#1F8A70',
+      ochre: '#D9822B',
+      coral: '#C84B31',
+      plum:  '#7B4B94',
+      gray:  '#94A3B8',
+      ink:   '#1E293B'
+    };
+
+    // Late-transition-metal (111) parameters (Hammer & Nørskov, Adv. Catal. 2000)
+    const METALS = {
+      Pt: { name: 'Pt (111)', d0: 2.77, wd0: 5.40, ed0: -2.25, colorHex: 0x3D6285, slope: 0.62 },
+      Pd: { name: 'Pd (111)', d0: 2.75, wd0: 4.65, ed0: -1.83, colorHex: 0x4E6E8A, slope: 0.65 },
+      Cu: { name: 'Cu (111)', d0: 2.56, wd0: 3.30, ed0: -2.67, colorHex: 0xB86B43, slope: 0.56 },
+      Au: { name: 'Au (111)', d0: 2.88, wd0: 4.90, ed0: -3.56, colorHex: 0xC69A3B, slope: 0.52 }
+    };
+
+    // 5 Common Catalytic Reaction Molecules with distinct orbital interaction mechanisms
+    const ADSORBATES = {
+      CO2: {
+        name: '*CO₂ 分子',
+        short: '*CO₂',
+        splitHyb: 2.35,
+        slopeMul: 1.25,
+        eBase: { Pt: -0.28, Pd: -0.35, Cu: -0.18, Au: +0.12 },
+        geomKey: 'O–C–O 鍵角',
+        chargeMode: 'backdonate',
+        cloudHex: 0x7B4B94,
+        causeNote: '線性 CO₂ 需透過金屬 d 電子反饋填入 2πu* 反鍵軌域，才能彎折活化成 *CO₂δ⁻。'
+      },
+      CO: {
+        name: '*CO 分子',
+        short: '*CO',
+        splitHyb: 2.55,
+        slopeMul: 1.05,
+        eBase: { Pt: -1.52, Pd: -1.78, Cu: -0.72, Au: -0.22 },
+        geomKey: 'C≡O 鍵長',
+        chargeMode: 'both',
+        cloudHex: 0x1F8A70,
+        causeNote: 'CO 採 Blyholder 雙向鍵結：5σ 供電子給金屬，同時金屬 d 帶反饋電子至 2π* 拉長 C–O 鍵。'
+      },
+      H2O: {
+        name: '*H₂O 水分子',
+        short: '*H₂O',
+        splitHyb: 2.05,
+        slopeMul: 0.58,
+        eBase: { Pt: -0.36, Pd: -0.34, Cu: -0.24, Au: -0.14 },
+        geomKey: '分子傾角',
+        chargeMode: 'donate',
+        cloudHex: 0x3A86B7,
+        causeNote: 'H₂O 以氧原子 1b₁ 孤對電子雲向金屬表層供電子（弱化學吸附），拉伸應變略微增強配位與 O–H 活化。'
+      },
+      NH3: {
+        name: '*NH₃ 氨氣分子',
+        short: '*NH₃',
+        splitHyb: 2.25,
+        slopeMul: 0.78,
+        eBase: { Pt: -0.82, Pd: -0.78, Cu: -0.56, Au: -0.28 },
+        geomKey: 'M–N 鍵距',
+        chargeMode: 'donate',
+        cloudHex: 0x2B5B84,
+        causeNote: 'NH₃ 的氮原子 3a₁ 孤對電子雲垂直指向金屬 d_z² 軌域形成強 σ 鍵，ε_d 上移清空反鍵態使吸附更牢固。'
+      },
+      NH3_2m: {
+        name: '*NH 亞胺中間體 (形式 NH²⁻)',
+        short: '*NH',
+        splitHyb: 2.15,
+        slopeMul: 1.35,
+        eBase: { Pt: -1.15, Pd: -1.25, Cu: -0.85, Au: -0.32 },
+        geomKey: '電子雲排斥',
+        chargeMode: 'repulse',
+        cloudHex: 0xC84B31,
+        causeNote: '*NH（氨合成／分解的關鍵亞胺中間體，形式電荷 NH²⁻）攜帶高密度負電荷電子雲，與已填滿之金屬 d 帶產生強烈包立排斥；拉伸應變使 ε_d 上移並減少反鍵態填充，顯著釋放排斥並強化鍵結！'
+      }
+    };
+
+    const state = {
+      metalKey: 'Pt',
+      ads: 'CO2',
+      strain: 4.0,
+      compareMode: true,
+      showOrbitals: true,
+      showLabels: true,
+      playing: true,
+      time: 0
+    };
+
+    function computeForStrain(strainPct) {
+      const m = METALS[state.metalKey];
+      const ad = ADSORBATES[state.ads];
+      const eps = strainPct / 100.0;
+      const dMM = m.d0 * (1 + eps);
+
+      // Harrison's tight-binding law: W_d ∝ d^(-5)
+      const wd = m.wd0 * Math.pow(1 + eps, -5.0);
+
+      // Conservation of d-band filling f_d > 0.5: narrower band shifts ε_d UP
+      const deltaEd = (m.wd0 - wd) * 0.24;
+      const ed = m.ed0 + deltaEd;
+
+      const eBond = ed - ad.splitHyb * 0.95;
+      const eAnti = ed + ad.splitHyb * 1.15;
+      const antiSig = 0.68;
+
+      const z = (0 - eAnti) / (antiSig * Math.SQRT2);
+      const erfApprox = (x) => {
+        const sign = x >= 0 ? 1 : -1;
+        const ax = Math.abs(x);
+        const t = 1 / (1 + 0.3275911 * ax);
+        const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-ax * ax);
+        return sign * y;
+      };
+      const antiOcc = 0.5 * (1 + erfApprox(z));
+
+      const e0 = ad.eBase[state.metalKey];
+      const effSlope = m.slope * ad.slopeMul;
+      const deltaEads = -effSlope * deltaEd;
+      const eAds = e0 + deltaEads;
+
+      const bindNorm = Math.max(0, Math.min(1, (-eAds) / 1.95));
+
+      let geomText = '';
+      let co2BendDeg = 176;
+      let coStretch = 1.13;
+      if (state.ads === 'CO2') {
+        const act = Math.max(0, Math.min(1, (-eAds + 0.05) / 0.85));
+        co2BendDeg = Math.round(176 - act * 44);
+        geomText = `${co2BendDeg}°`;
+      } else if (state.ads === 'CO') {
+        coStretch = 1.13 + bindNorm * 0.09;
+        geomText = `${coStretch.toFixed(2)} Å`;
+      } else if (state.ads === 'H2O') {
+        const tilt = Math.round(52 - bindNorm * 24);
+        geomText = `${tilt}°`;
+      } else if (state.ads === 'NH3') {
+        const mn = 2.38 - bindNorm * 0.36;
+        geomText = `${mn.toFixed(2)} Å`;
+      } else {
+        geomText = antiOcc > 0.35 ? '高排斥' : (antiOcc < 0.22 ? '強極化鍵結' : '中等耦合');
+      }
+
+      // Quantify Forward (Molecule -> Metal σ-donation) vs. Backward (Metal d -> Molecule π* back-donation)
+      let fwdPct = 30, bwdPct = 30;
+      if (state.ads === 'CO2') {
+        fwdPct = Math.round(14 + bindNorm * 14);
+        bwdPct = Math.round(Math.min(96, 22 + bindNorm * 74));
+      } else if (state.ads === 'CO') {
+        fwdPct = Math.round(42 + bindNorm * 24);
+        bwdPct = Math.round(Math.min(96, 28 + bindNorm * 68));
+      } else if (state.ads === 'H2O') {
+        fwdPct = Math.round(40 + bindNorm * 40);
+        bwdPct = Math.round(8 + bindNorm * 12);
+      } else if (state.ads === 'NH3') {
+        fwdPct = Math.round(52 + bindNorm * 40);
+        bwdPct = Math.round(10 + bindNorm * 14);
+      } else {
+        // NH3(2-): Strong forward electron pressure + polarization
+        fwdPct = Math.round(68 + bindNorm * 26);
+        bwdPct = Math.round(12 + bindNorm * 18);
+      }
+
+      return { m, ad, eps, dMM, wd, ed, deltaEd, eBond, eAnti, antiSig, antiOcc, eAds, deltaEads, bindNorm, geomText, co2BendDeg, coStretch, fwdPct, bwdPct };
+    }
+
+    function computePhysics() {
+      const strained = computeForStrain(state.strain);
+      const ref = computeForStrain(0.0);
+      return { ...strained, ref };
+    }
+
+    function applyStudioEnv(renderer, scene) {
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.28;
+        pmrem.dispose();
+      } catch (e) {}
+    }
+
+    function makeCeramic(hex, opacity = 1.0) {
+      return new THREE.MeshPhysicalMaterial({
+        color: hex,
+        roughness: 0.36,
+        metalness: 0.06,
+        clearcoat: 0.14,
+        clearcoatRoughness: 0.35,
+        transparent: opacity < 1,
+        opacity
+      });
+    }
+
+    // =========================================================================
+    // 2. COLUMN 2: 3D Side-by-Side Unstrained vs. Strained Catalyst Studio
+    // =========================================================================
+    const stageEl = document.getElementById('stage3d');
+    const overlayLayer = document.getElementById('overlayLayer');
+    const floatBanner = document.getElementById('floatBanner');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(HEX.paper);
+
+    const DEF_CAM_POS_CMP = new THREE.Vector3(0.0, 3.85, 8.9);
+    const DEF_CAM_TGT_CMP = new THREE.Vector3(0.0, 0.35, 0.0);
+    const DEF_CAM_POS_ONE = new THREE.Vector3(3.6, 3.4, 5.4);
+    const DEF_CAM_TGT_ONE = new THREE.Vector3(0.0, 0.40, 0.0);
+
+    const initW = Math.max(stageEl.clientWidth, 240);
+    const initH = Math.max(stageEl.clientHeight, 300);
+
+    const camera = new THREE.PerspectiveCamera(32, initW / initH, 0.1, 80);
+    camera.position.copy(DEF_CAM_POS_CMP);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(initW, initH);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    stageEl.insertBefore(renderer.domElement, overlayLayer);
+
+    applyStudioEnv(renderer, scene);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.copy(DEF_CAM_TGT_CMP);
+    controls.minDistance = 4.0;
+    controls.maxDistance = 15.5;
+
+    scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xDDE4EE, 1.2));
+    const keyL = new THREE.DirectionalLight(0xFFFDF8, 1.25);
+    keyL.position.set(5, 10, 7);
+    keyL.castShadow = true;
+    scene.add(keyL);
+    const fillL = new THREE.DirectionalLight(0xE8F0FA, 0.55);
+    fillL.position.set(-6, 5, -5);
+    scene.add(fillL);
+
+    // Subtle studio floor shadow plate
+    const baseDisc = new THREE.Mesh(
+      new THREE.BoxGeometry(9.6, 0.06, 4.4),
+      new THREE.MeshStandardMaterial({ color: 0xEAEEF4, roughness: 0.90 })
+    );
+    baseDisc.position.y = -1.35;
+    baseDisc.receiveShadow = true;
+    scene.add(baseDisc);
+
+    // Center divider strip for side-by-side comparison mode
+    const dividerLine = new THREE.Mesh(
+      new THREE.BoxGeometry(0.02, 0.02, 3.8),
+      new THREE.MeshBasicMaterial({ color: 0xCBD5E1 })
+    );
+    dividerLine.position.set(0, -1.31, 0);
+    scene.add(dividerLine);
+
+    const atomGeo = new THREE.SphereGeometry(0.40, 28, 22);
+    const orbGeo  = new THREE.SphereGeometry(0.68, 22, 18);
+    const bondCylGeo = new THREE.CylinderGeometry(0.028, 0.028, 1.0, 10);
+
+    const topDirs = [new THREE.Vector3(0, 0, 0)];
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      topDirs.push(new THREE.Vector3(Math.cos(a), 0, Math.sin(a)));
+    }
+    const subDirs = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+      subDirs.push(new THREE.Vector3(Math.cos(a) * 0.62, 0, Math.sin(a) * 0.62));
+    }
+
+    function createSmallArrow() {
+      const grp = new THREE.Group();
+      const mat = makeCeramic(HEX.teal);
+      const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.30, 10), mat);
+      sh.position.y = 0.15;
+      const hd = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.14, 14), mat);
+      hd.position.y = 0.37;
+      grp.add(sh, hd);
+      return { grp, mat };
+    }
+
+    function placeBond(mesh, p1, p2) {
+      const diff = new THREE.Vector3().subVectors(p2, p1);
+      const len = diff.length();
+      mesh.position.copy(p1).addScaledVector(diff, 0.5);
+      mesh.scale.set(1, len, 1);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), diff.normalize());
+    }
+
+    // Reusable Factory: Complete (111) catalyst cluster + 5 adsorbates + electron clouds + charge droplets
+    function createCatalystUnit(isRef) {
+      const root = new THREE.Group();
+      scene.add(root);
+
+      const topMat = makeCeramic(HEX.blue, 1.0);
+      const subMat = makeCeramic(0x94A3B8, 0.72);
+      const orbMat = new THREE.MeshPhysicalMaterial({
+        color: 0x5A8BB0,
+        roughness: 0.25,
+        transparent: true,
+        opacity: 0.16,
+        depthWrite: false
+      });
+
+      const topAtoms = [];
+      const topOrbitals = [];
+      topDirs.forEach((dir) => {
+        const m = new THREE.Mesh(atomGeo, topMat);
+        m.castShadow = true;
+        root.add(m);
+        topAtoms.push({ mesh: m, dir });
+
+        const o = new THREE.Mesh(orbGeo, orbMat);
+        root.add(o);
+        topOrbitals.push({ mesh: o, dir });
+      });
+
+      const subAtoms = [];
+      subDirs.forEach((dir) => {
+        const m = new THREE.Mesh(atomGeo, subMat);
+        m.scale.setScalar(0.90);
+        root.add(m);
+        subAtoms.push({ mesh: m, dir });
+      });
+
+      const latticeBondMat = new THREE.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.55 });
+      const latticeBonds = [];
+      for (let i = 1; i <= 6; i++) {
+        const bRad = new THREE.Mesh(bondCylGeo, latticeBondMat);
+        const bHex = new THREE.Mesh(bondCylGeo, latticeBondMat);
+        root.add(bRad, bHex);
+        latticeBonds.push({ bRad, bHex, idx: i });
+      }
+
+      const strainArrows = [];
+      for (let i = 1; i <= 6; i++) {
+        const arr = createSmallArrow();
+        arr.grp.visible = false;
+        root.add(arr.grp);
+        strainArrows.push({ ...arr, dir: topDirs[i] });
+      }
+
+      // Adsorbate Group with all 5 Catalytic Molecules
+      const adsGroup = new THREE.Group();
+      root.add(adsGroup);
+
+      const matC = makeCeramic(HEX.ink);
+      const matO = makeCeramic(HEX.coral);
+      const matN = makeCeramic(0x3B6EA5);
+      const matH = makeCeramic(0xF8FAFC);
+      const matStick = makeCeramic(0xCBD5E1);
+
+      // 1) CO2 (C center + 2 dynamically bending O arms)
+      const grpCO2 = new THREE.Group();
+      const co2C = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 18), matC);
+      const co2O1 = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 18), matO);
+      const co2O2 = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 18), matO);
+      const co2B1 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.0, 12), matStick);
+      const co2B2 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.0, 12), matStick);
+      grpCO2.add(co2C, co2O1, co2O2, co2B1, co2B2);
+      adsGroup.add(grpCO2);
+
+      // 2) CO (C bottom + O top + dynamic stretch)
+      const grpCO = new THREE.Group();
+      const coC = new THREE.Mesh(new THREE.SphereGeometry(0.25, 24, 18), matC);
+      const coO = new THREE.Mesh(new THREE.SphereGeometry(0.23, 24, 18), matO);
+      const coB = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.0, 12), matStick);
+      grpCO.add(coC, coO, coB);
+      adsGroup.add(grpCO);
+
+      // 3) H2O (O bottom + 2 H angled at ~104.5°)
+      const grpH2O = new THREE.Group();
+      const wO = new THREE.Mesh(new THREE.SphereGeometry(0.25, 24, 18), matO);
+      const wH1 = new THREE.Mesh(new THREE.SphereGeometry(0.15, 18, 14), matH);
+      const wH2 = new THREE.Mesh(new THREE.SphereGeometry(0.15, 18, 14), matH);
+      wH1.position.set(0.38, 0.30, 0);
+      wH2.position.set(-0.38, 0.30, 0);
+      const wB1 = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.0, 10), matStick);
+      const wB2 = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.0, 10), matStick);
+      placeBond(wB1, new THREE.Vector3(0, 0, 0), wH1.position);
+      placeBond(wB2, new THREE.Vector3(0, 0, 0), wH2.position);
+      grpH2O.add(wO, wH1, wH2, wB1, wB2);
+      adsGroup.add(grpH2O);
+
+      // 4) NH3 & 5) NH3(2-) (Trigonal pyramidal N + 3 H pointing upward)
+      const grpNH3 = new THREE.Group();
+      const nAtom = new THREE.Mesh(new THREE.SphereGeometry(0.26, 24, 18), matN);
+      grpNH3.add(nAtom);
+      for (let k = 0; k < 3; k++) {
+        const a = (k / 3) * Math.PI * 2;
+        const hp = new THREE.Vector3(Math.cos(a) * 0.44, 0.28, Math.sin(a) * 0.44);
+        const hMesh = new THREE.Mesh(new THREE.SphereGeometry(0.145, 18, 14), matH);
+        hMesh.position.copy(hp);
+        const hb = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 1.0, 10), matStick);
+        placeBond(hb, new THREE.Vector3(0, 0, 0), hp);
+        grpNH3.add(hMesh, hb);
+      }
+      adsGroup.add(grpNH3);
+
+      // 5) *NH imido intermediate (1 N + 1 vertical H)
+      const grpNH = new THREE.Group();
+      const nhN = new THREE.Mesh(new THREE.SphereGeometry(0.26, 24, 18), matN);
+      const nhH = new THREE.Mesh(new THREE.SphereGeometry(0.145, 18, 14), matH);
+      nhH.position.set(0, 0.52, 0);
+      const nhB = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 1.0, 10), matStick);
+      placeBond(nhB, new THREE.Vector3(0, 0, 0), nhH.position);
+      grpNH.add(nhN, nhH, nhB);
+      adsGroup.add(grpNH);
+
+      // Molecular Frontier Orbital Electron Cloud
+      const molCloudMat = new THREE.MeshPhysicalMaterial({
+        color: HEX.plum,
+        roughness: 0.25,
+        transparent: true,
+        opacity: 0.22,
+        depthWrite: false
+      });
+      const molCloud = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 18), molCloudMat);
+      adsGroup.add(molCloud);
+
+      // M–Adsorbate Bond & Translucent Electron-Cloud Overlap Bridge
+      const mAdsBondMat = makeCeramic(HEX.teal, 0.85);
+      const mAdsBond = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.088, 1.0, 16), mAdsBondMat);
+      root.add(mAdsBond);
+
+      const bridgeMat = new THREE.MeshPhysicalMaterial({
+        color: HEX.teal, roughness: 0.25, transparent: true, opacity: 0.22, depthWrite: false
+      });
+      const mAdsBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 1.0, 22, 1, true), bridgeMat);
+      root.add(mAdsBridge);
+
+      // Animated Charge-Transfer Electron Cloud Droplets
+      const chargeDrops = [];
+      const dropGeo = new THREE.SphereGeometry(0.062, 14, 10);
+      for (let i = 0; i < 6; i++) {
+        const dMat = makeCeramic(HEX.teal, 0.88);
+        const dm = new THREE.Mesh(dropGeo, dMat);
+        root.add(dm);
+        chargeDrops.push({ mesh: dm, mat: dMat, idx: i, seed: i / 6 });
+      }
+
+      return {
+        isRef, root, topMat, orbMat, topAtoms, topOrbitals, subAtoms, latticeBonds, strainArrows,
+        adsGroup, grpCO2, co2O1, co2O2, co2B1, co2B2,
+        grpCO, coO, coB, grpH2O, grpNH3, grpNH,
+        molCloud, molCloudMat, mAdsBond, mAdsBondMat, mAdsBridge, bridgeMat,
+        chargeDrops, adsY: 1.35, spacing: 1.16
+      };
+    }
+
+    const refUnit    = createCatalystUnit(true);
+    const strainUnit = createCatalystUnit(false);
+
+    // 2D Projected Labels
+    const projTags = [];
+    function createTag(text, cls = '') {
+      const el = document.createElement('div');
+      el.className = `p-tag ${cls}`;
+      el.textContent = text;
+      overlayLayer.appendChild(el);
+      const obj = { el, pos: new THREE.Vector3(), unit: strainUnit, visible: true };
+      projTags.push(obj);
+      return obj;
+    }
+
+    const tagRefHead  = createTag('無應變基準 (0%)', 'blue');
+    tagRefHead.unit = refUnit;
+    const tagRefInfo  = createTag('E_ads', 'blue');
+    tagRefInfo.unit = refUnit;
+
+    const tagStrHead  = createTag('有應變 (+4.0%)', 'teal');
+    const tagStrInfo  = createTag('E_ads', 'teal');
+    const tagCharge   = createTag('電子雲交互', 'ochre');
+
+    function updateUnitVisual(unit, p, strainPct) {
+      const visScale = 1.0 + p.eps * 3.4;
+      const spacing = 1.15 * visScale;
+      unit.spacing = spacing;
+      const subY = -0.74 / Math.sqrt(visScale);
+
+      unit.topMat.color.setHex(p.m.colorHex);
+      unit.orbMat.color.setHex(p.m.colorHex);
+      unit.orbMat.opacity = Math.max(0.09, Math.min(0.28, 0.16 - p.eps * 1.5));
+
+      unit.topAtoms.forEach((a, idx) => {
+        a.mesh.position.set(a.dir.x * spacing, 0, a.dir.z * spacing);
+        unit.topOrbitals[idx].mesh.position.copy(a.mesh.position);
+        unit.topOrbitals[idx].mesh.visible = state.showOrbitals;
+      });
+
+      unit.subAtoms.forEach((a) => {
+        a.mesh.position.set(a.dir.x * spacing * 1.05, subY, a.dir.z * spacing * 1.05);
+      });
+
+      unit.latticeBonds.forEach((lb) => {
+        const pCenter = unit.topAtoms[0].mesh.position;
+        const pCur = unit.topAtoms[lb.idx].mesh.position;
+        const nextIdx = lb.idx === 6 ? 1 : lb.idx + 1;
+        const pNext = unit.topAtoms[nextIdx].mesh.position;
+        placeBond(lb.bRad, pCenter, pCur);
+        placeBond(lb.bHex, pCur, pNext);
+      });
+
+      const hasStrain = !unit.isRef && Math.abs(strainPct) >= 0.4;
+      const isTensile = strainPct > 0;
+      unit.strainArrows.forEach((sa) => {
+        sa.grp.visible = hasStrain;
+        if (!hasStrain) return;
+        sa.mat.color.setHex(isTensile ? HEX.teal : HEX.coral);
+        const startDist = isTensile ? (spacing + 0.45) : (spacing + 0.85);
+        sa.grp.position.set(sa.dir.x * startDist, 0, sa.dir.z * startDist);
+        const targetDir = isTensile ? sa.dir.clone() : sa.dir.clone().negate();
+        sa.grp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), targetDir);
+        const sLen = 0.60 + (Math.abs(strainPct) / 6.0) * 0.65;
+        sa.grp.scale.set(1, sLen, 1);
+      });
+
+      unit.grpCO2.visible = state.ads === 'CO2';
+      unit.grpCO.visible  = state.ads === 'CO';
+      unit.grpH2O.visible = state.ads === 'H2O';
+      unit.grpNH3.visible = state.ads === 'NH3';
+      unit.grpNH.visible = state.ads === 'NH3_2m';
+
+      const bn = p.bindNorm;
+      const adsY = 1.46 - bn * 0.40;
+      unit.adsY = adsY;
+      unit.adsGroup.position.set(0, adsY, 0);
+
+      if (state.ads === 'CO2') {
+        const halfRad = (p.co2BendDeg * 0.5) * Math.PI / 180;
+        const rCO = 0.56 + (176 - p.co2BendDeg) * 0.0025;
+        const ox = Math.sin(halfRad) * rCO;
+        const oy = Math.cos(halfRad) * rCO;
+        unit.co2O1.position.set( ox, oy, 0);
+        unit.co2O2.position.set(-ox, oy, 0);
+        placeBond(unit.co2B1, new THREE.Vector3(0, 0, 0), unit.co2O1.position);
+        placeBond(unit.co2B2, new THREE.Vector3(0, 0, 0), unit.co2O2.position);
+        unit.molCloud.scale.set(1.35, 0.72 + (176 - p.co2BendDeg) * 0.008, 0.85);
+        unit.molCloud.position.set(0, oy * 0.4, 0);
+      } else if (state.ads === 'CO') {
+        const coLen = 0.50 + bn * 0.16;
+        unit.coO.position.set(0, coLen, 0);
+        placeBond(unit.coB, new THREE.Vector3(0, 0, 0), unit.coO.position);
+        unit.molCloud.scale.set(0.85 + bn * 0.25, 1.15, 0.85 + bn * 0.25);
+        unit.molCloud.position.set(0, coLen * 0.45, 0);
+      } else if (state.ads === 'H2O') {
+        unit.grpH2O.rotation.z = (0.55 - bn * 0.35);
+        unit.molCloud.scale.set(0.95, 0.82, 0.95);
+        unit.molCloud.position.set(0, -0.08, 0);
+      } else if (state.ads === 'NH3') {
+        unit.molCloud.scale.set(0.95, 0.90, 0.95);
+        unit.molCloud.position.set(0, -0.10, 0);
+      } else {
+        const swell = 1.25 + (1 - bn) * 0.28;
+        unit.molCloud.scale.set(swell, swell * 0.92, swell);
+        unit.molCloud.position.set(0, 0.06, 0);
+      }
+
+      unit.molCloud.visible = state.showOrbitals;
+      unit.molCloudMat.color.setHex(p.ad.cloudHex);
+      unit.molCloudMat.opacity = state.ads === 'NH3_2m' ? 0.30 : (0.16 + bn * 0.16);
+
+      const bondLen = Math.max(0.32, adsY - 0.34);
+      unit.mAdsBond.position.set(0, adsY * 0.5, 0);
+      unit.mAdsBond.scale.set(0.65 + bn * 0.65, bondLen, 0.65 + bn * 0.65);
+      const bondHex = bn > 0.42 ? HEX.teal : (bn > 0.20 ? HEX.ochre : HEX.coral);
+      unit.mAdsBondMat.color.setHex(bondHex);
+
+      unit.mAdsBridge.position.set(0, adsY * 0.5, 0);
+      unit.mAdsBridge.scale.set(0.70 + bn * 0.55, bondLen, 0.70 + bn * 0.55);
+      unit.bridgeMat.color.setHex(bondHex);
+      unit.bridgeMat.opacity = state.showOrbitals ? (0.10 + bn * 0.22) : 0.04;
+    }
+
+    function update3DStatic(phys) {
+      refUnit.root.visible = state.compareMode;
+      dividerLine.visible  = state.compareMode;
+      if (state.compareMode) {
+        refUnit.root.position.set(-2.35, 0, 0);
+        strainUnit.root.position.set(2.35, 0, 0);
+      } else {
+        strainUnit.root.position.set(0, 0, 0);
+      }
+
+      updateUnitVisual(refUnit, phys.ref, 0.0);
+      updateUnitVisual(strainUnit, phys, state.strain);
+
+      const topH = state.ads === 'CO' ? 0.95 : 0.68;
+      tagRefHead.visible = state.compareMode;
+      tagRefHead.el.textContent = `無應變基準 (0%) · ${phys.ad.short}`;
+      tagRefHead.pos.set(0, refUnit.adsY + topH, 0);
+
+      tagRefInfo.visible = state.compareMode;
+      tagRefInfo.el.textContent = `E_ads=${phys.ref.eAds.toFixed(2)} eV | ${phys.ref.geomText}`;
+      tagRefInfo.pos.set(0, -1.08, 0.65);
+
+      const sSign = state.strain > 0 ? '+' : '';
+      tagStrHead.visible = true;
+      tagStrHead.el.textContent = `有應變 (${sSign}${state.strain.toFixed(1)}%) · ${phys.ad.short}`;
+      tagStrHead.el.className = `p-tag ${state.strain > 0.3 ? 'teal' : (state.strain < -0.3 ? 'coral' : 'blue')}`;
+      tagStrHead.pos.set(0, strainUnit.adsY + topH, 0);
+
+      tagStrInfo.visible = true;
+      tagStrInfo.el.textContent = `E_ads=${phys.eAds.toFixed(2)} eV | ${phys.geomText}`;
+      tagStrInfo.el.className = `p-tag ${phys.deltaEads < -0.03 ? 'teal' : (phys.deltaEads > 0.03 ? 'coral' : 'blue')}`;
+      tagStrInfo.pos.set(0, -1.08, 0.65);
+
+      tagCharge.visible = state.showOrbitals;
+      tagCharge.el.textContent = phys.ad.chargeMode === 'backdonate'
+        ? '↑ Backward 反向回饋 (d→π* 活化)'
+        : (phys.ad.chargeMode === 'both'
+          ? '↕ Forward (5σ↓) + Backward (2π*↑) 協同'
+          : (phys.ad.chargeMode === 'repulse' ? '↓ 強 Forward 負電雲 / 拉伸釋放排斥' : '↓ Forward 正向供電 (孤對→d)'));
+      tagCharge.pos.set(0.95, strainUnit.adsY * 0.55, 0.35);
+    }
+
+    function animateChargeDroplets(unit, p, t) {
+      const mode = p.ad.chargeMode;
+      const speed = 0.45 + p.bindNorm * 0.55;
+      unit.chargeDrops.forEach((cd) => {
+        cd.mesh.visible = state.showOrbitals;
+        if (!state.showOrbitals) return;
+        const u = (t * speed + cd.seed) % 1.0;
+        const ang = cd.idx * (Math.PI / 3) + t * 0.8;
+        const rad = 0.22 + 0.10 * Math.sin(u * Math.PI);
+
+        let upDir = true;
+        if (mode === 'backdonate') { upDir = true; cd.mat.color.setHex(HEX.teal); }
+        else if (mode === 'donate') { upDir = false; cd.mat.color.setHex(HEX.ochre); }
+        else if (mode === 'both') {
+          upDir = cd.idx % 2 === 0;
+          cd.mat.color.setHex(upDir ? HEX.teal : HEX.ochre);
+        } else {
+          upDir = false;
+          cd.mat.color.setHex(HEX.coral);
+        }
+
+        const y0 = 0.28, y1 = unit.adsY - 0.16;
+        const y = upDir ? (y0 + u * (y1 - y0)) : (y1 - u * (y1 - y0));
+        cd.mesh.position.set(Math.cos(ang) * rad, y, Math.sin(ang) * rad);
+        cd.mesh.scale.setScalar(Math.sin(u * Math.PI) * (0.65 + p.bindNorm * 0.55));
+      });
+    }
+
+    const projV = new THREE.Vector3();
+    function updateProjectedTags() {
+      if (!state.showLabels) return;
+      const w = stageEl.clientWidth, h = stageEl.clientHeight;
+      for (let i = 0; i < projTags.length; i++) {
+        const t = projTags[i];
+        if (!t.visible) { t.el.style.display = 'none'; continue; }
+        projV.copy(t.pos).applyMatrix4(t.unit.root.matrixWorld).project(camera);
+        if (projV.z > 1) { t.el.style.display = 'none'; continue; }
+        t.el.style.display = 'block';
+        t.el.style.left = `${((projV.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+        t.el.style.top  = `${((-projV.y * 0.5 + 0.5) * h).toFixed(1)}px`;
+      }
+    }
+
+    // =========================================================================
+    // 3. COLUMN 3: High-DPI 2D DOS (d-band + Bonding/Antibonding) & Scaling Plot
+    // =========================================================================
+    const chartsCanvas = document.getElementById('chartsCanvas');
+    const gauss = (x, mu, sig, amp) => amp * Math.exp(-0.5 * Math.pow((x - mu) / sig, 2));
+
+    function drawCharts(phys) {
+      const rect = chartsCanvas.parentElement.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(rect.width - 16), h = Math.floor(rect.height - 10);
+      if (chartsCanvas.width !== Math.floor(w * dpr) || chartsCanvas.height !== Math.floor(h * dpr)) {
+        chartsCanvas.width = Math.floor(w * dpr);
+        chartsCanvas.height = Math.floor(h * dpr);
+      }
+      const ctx = chartsCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 38, padR = 14;
+      const plotW = w - padL - padR;
+      const topH = Math.floor(h * 0.58);
+
+      // =======================================================================
+      // TOP PANEL: DOS (Left: Metal d-band | Right: Bonding & Antibonding)
+      // =======================================================================
+      const tPadT = 18, tPadB = 22;
+      const tPlotH = topH - tPadT - tPadB;
+      const minE = -7.5, maxE = 3.2;
+      const eToY = (e) => tPadT + tPlotH - ((e - minE) / (maxE - minE)) * tPlotH;
+
+      const leftBaseX = padL;
+      const leftSpanW = plotW * 0.45;
+      const rightBaseX = padL + plotW * 0.54;
+      const rightSpanW = plotW * 0.44;
+
+      // Fermi Level E_F = 0 eV horizontal dashed line across both sub-panels
+      const yEF = eToY(0);
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = CSS.ink;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(padL, yEF);
+      ctx.lineTo(padL + plotW, yEF);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '700 9px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('E_F', padL - 4, yEF + 3);
+
+      // --- Left Sub-panel: Metal d-band DOS (0% dashed vs. strained filled) ---
+      const evalD = (e, ed, wd) => {
+        const sig = wd * 0.34;
+        const ampScale = Math.min(1.38, Math.pow(phys.m.wd0 / wd, 0.78));
+        return ampScale * (gauss(e, ed - sig * 0.35, sig * 0.72, 0.56) + gauss(e, ed + sig * 0.42, sig * 0.62, 0.50));
+      };
+
+      // Unstrained 0% reference d-band
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const e = minE + (i / 120) * (maxE - minE);
+        const x = leftBaseX + Math.min(1.0, evalD(e, phys.ref.ed, phys.ref.wd)) * leftSpanW;
+        if (i === 0) ctx.moveTo(x, eToY(e)); else ctx.lineTo(x, eToY(e));
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Strained d-band filled below E_F
+      ctx.fillStyle = 'rgba(43, 91, 132, 0.22)';
+      ctx.beginPath();
+      ctx.moveTo(leftBaseX, eToY(minE));
+      for (let i = 0; i <= 120; i++) {
+        const e = minE + (i / 120) * (0 - minE);
+        const x = leftBaseX + Math.min(1.0, evalD(e, phys.ed, phys.wd)) * leftSpanW;
+        ctx.lineTo(x, eToY(e));
+      }
+      ctx.lineTo(leftBaseX, yEF);
+      ctx.closePath();
+      ctx.fill();
+
+      // Strained d-band outline
+      ctx.strokeStyle = CSS.blue;
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const e = minE + (i / 120) * (maxE - minE);
+        const x = leftBaseX + Math.min(1.0, evalD(e, phys.ed, phys.wd)) * leftSpanW;
+        if (i === 0) ctx.moveTo(x, eToY(e)); else ctx.lineTo(x, eToY(e));
+      }
+      ctx.stroke();
+
+      // ε_d marker line
+      const yEd = eToY(phys.ed);
+      ctx.strokeStyle = CSS.ochre;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(leftBaseX, yEd); ctx.lineTo(leftBaseX + leftSpanW * 0.92, yEd); ctx.stroke();
+      ctx.fillStyle = '#A6601A';
+      ctx.font = '700 8.8px ui-monospace, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`ε_d=${phys.ed.toFixed(2)}`, leftBaseX + 3, yEd - 3);
+
+      // --- Right Sub-panel: Hybridized Bonding (d-σ) & Antibonding (d-σ)* States ---
+      const evalBond = (e) => gauss(e, phys.eBond, 0.58, 0.72);
+      const evalAnti = (e) => gauss(e, phys.eAnti, phys.antiSig, 0.78);
+      const evalAntiRef = (e) => gauss(e, phys.ref.eAnti, phys.ref.antiSig, 0.78);
+
+      // Unstrained (0%) reference antibonding dashed curve
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const e = minE + (i / 120) * (maxE - minE);
+        const x = rightBaseX + Math.min(1.0, evalAntiRef(e)) * rightSpanW;
+        if (i === 0) ctx.moveTo(x, eToY(e)); else ctx.lineTo(x, eToY(e));
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Bonding state fill (teal)
+      ctx.fillStyle = 'rgba(31, 138, 112, 0.22)';
+      ctx.beginPath();
+      ctx.moveTo(rightBaseX, eToY(minE));
+      for (let i = 0; i <= 100; i++) {
+        const e = minE + (i / 100) * (maxE - minE);
+        ctx.lineTo(rightBaseX + Math.min(1.0, evalBond(e)) * rightSpanW, eToY(e));
+      }
+      ctx.lineTo(rightBaseX, eToY(maxE));
+      ctx.closePath();
+      ctx.fill();
+
+      // Filled portion of Antibonding state BELOW E_F (coral)
+      ctx.fillStyle = 'rgba(200, 75, 49, 0.28)';
+      ctx.beginPath();
+      ctx.moveTo(rightBaseX, eToY(minE));
+      for (let i = 0; i <= 100; i++) {
+        const e = minE + (i / 100) * (0 - minE);
+        ctx.lineTo(rightBaseX + Math.min(1.0, evalAnti(e)) * rightSpanW, eToY(e));
+      }
+      ctx.lineTo(rightBaseX, yEF);
+      ctx.closePath();
+      ctx.fill();
+
+      // Bonding & Antibonding outlines
+      ctx.strokeStyle = CSS.teal;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const e = minE + (i / 120) * (maxE - minE);
+        const x = rightBaseX + Math.min(1.0, evalBond(e)) * rightSpanW;
+        if (i === 0) ctx.moveTo(x, eToY(e)); else ctx.lineTo(x, eToY(e));
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = CSS.coral;
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const e = minE + (i / 120) * (maxE - minE);
+        const x = rightBaseX + Math.min(1.0, evalAnti(e)) * rightSpanW;
+        if (i === 0) ctx.moveTo(x, eToY(e)); else ctx.lineTo(x, eToY(e));
+      }
+      ctx.stroke();
+
+      // Sub-panel Titles & Axes
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(leftBaseX, tPadT); ctx.lineTo(leftBaseX, tPadT + tPlotH); ctx.lineTo(leftBaseX + leftSpanW, tPadT + tPlotH);
+      ctx.moveTo(rightBaseX, tPadT); ctx.lineTo(rightBaseX, tPadT + tPlotH); ctx.lineTo(rightBaseX + rightSpanW, tPadT + tPlotH);
+      ctx.stroke();
+
+      ctx.font = '600 9.2px "Inter", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = CSS.blue;  ctx.fillText('金屬 d 帶 DOS', leftBaseX + 2, tPadT - 5);
+      ctx.fillStyle = CSS.coral; ctx.fillText(`反鍵態 (佔據 ${Math.round(phys.antiOcc * 100)}%)`, rightBaseX + 2, tPadT - 5);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 8.5px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      [-6, -3, 0, 2].forEach(ev => {
+        if (ev !== 0) ctx.fillText(`${ev}`, padL - 5, eToY(ev) + 3);
+      });
+
+      // =======================================================================
+      // BOTTOM PANEL: Hammer-Nørskov Scaling Line (E_ads vs. Strain ε)
+      // =======================================================================
+      const bPadT = topH + 14, bPadB = 28;
+      const bPlotH = h - bPadT - bPadB;
+      const minS = -6.0, maxS = 6.0;
+      const e0 = phys.ad.eBase[state.metalKey];
+      const effSlope = phys.m.slope * phys.ad.slopeMul;
+      const minAds = e0 - 0.75, maxAds = e0 + 0.75;
+
+      const sToX = (s) => padL + ((s - minS) / (maxS - minS)) * plotW;
+      const aToY = (a) => bPadT + bPlotH - ((a - minAds) / (maxAds - minAds)) * bPlotH;
+
+      // Zero strain vertical guide
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.beginPath(); ctx.moveTo(sToX(0), bPadT); ctx.lineTo(sToX(0), bPadT + bPlotH); ctx.stroke();
+      ctx.restore();
+
+      // Scaling curve
+      ctx.strokeStyle = CSS.plum;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const s = minS + (i / 80) * (maxS - minS);
+        const wdS = phys.m.wd0 * Math.pow(1 + s / 100, -5.0);
+        const eaS = e0 - effSlope * ((phys.m.wd0 - wdS) * 0.24);
+        const x = sToX(s), y = Math.max(bPadT, Math.min(bPadT + bPlotH, aToY(eaS)));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Unstrained (0%) reference hollow dot
+      const rx0 = sToX(0), ry0 = Math.max(bPadT, Math.min(bPadT + bPlotH, aToY(e0)));
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(rx0, ry0, 4.0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Current strained live point
+      const cx = sToX(state.strain);
+      const cy = Math.max(bPadT, Math.min(bPadT + bPlotH, aToY(phys.eAds)));
+      ctx.fillStyle = state.strain > 0.2 ? CSS.teal : (state.strain < -0.2 ? CSS.coral : CSS.blue);
+      ctx.beginPath(); ctx.arc(cx, cy, 4.8, 0, Math.PI * 2); ctx.fill();
+
+      // Bottom Axes & Labels
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(padL, bPadT); ctx.lineTo(padL, bPadT + bPlotH); ctx.lineTo(padL + plotW, bPadT + bPlotH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 8.5px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      [-6, -3, 0, 3, 6].forEach(sv => {
+        ctx.fillText(`${sv > 0 ? '+' : ''}${sv}%`, sToX(sv), bPadT + bPlotH + 11);
+      });
+      ctx.fillStyle = CSS.ink;
+      ctx.font = '600 9.2px "Inter", "Noto Sans TC", sans-serif';
+      ctx.fillText(`晶格應變 ε (%) — 吸附能 E_ads (越負越強)`, padL + plotW / 2, bPadT + bPlotH + 23);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#64748B';
+      ctx.font = '500 8.5px ui-monospace, monospace';
+      ctx.fillText(maxAds.toFixed(1), padL - 4, bPadT + 6);
+      ctx.fillText(minAds.toFixed(1), padL - 4, bPadT + bPlotH);
+    }
+
+    // =========================================================================
+    // 4. Sync All UI, Causal Card & Event Listeners
+    // =========================================================================
+    let curPhys = computePhysics();
+
+    function syncAll() {
+      const p = computePhysics();
+      curPhys = p;
+
+      const sSign = state.strain > 0 ? '+' : '';
+      document.getElementById('badgeMetal').textContent = p.m.name;
+      document.getElementById('lblAds').textContent = p.ad.name;
+      document.getElementById('valStrain').textContent = `${sSign}${state.strain.toFixed(1)}%`;
+
+      document.getElementById('thStrained').textContent = `有應變 (${sSign}${state.strain.toFixed(1)}%)`;
+      document.getElementById('thStrained').style.color = state.strain > 0.2 ? CSS.teal : (state.strain < -0.2 ? CSS.coral : CSS.blue);
+
+      document.getElementById('refDmm').textContent = `${p.ref.dMM.toFixed(2)} Å`;
+      document.getElementById('outDmm').textContent = `${p.dMM.toFixed(2)} Å`;
+      document.getElementById('refEd').textContent  = `${p.ref.ed.toFixed(2)} eV`;
+      document.getElementById('outEd').textContent  = `${p.ed.toFixed(2)} eV`;
+      document.getElementById('refAnti').textContent = `${Math.round(p.ref.antiOcc * 100)}%`;
+      document.getElementById('outAnti').textContent = `${Math.round(p.antiOcc * 100)}%`;
+      document.getElementById('refEads').textContent = `${p.ref.eAds.toFixed(2)} eV`;
+      document.getElementById('outEads').textContent = `${p.eAds.toFixed(2)} eV`;
+      document.getElementById('lblGeomKey').textContent = p.ad.geomKey;
+      document.getElementById('refGeom').textContent = p.ref.geomText;
+      document.getElementById('outGeom').textContent = p.geomText;
+
+      document.getElementById('barFwd').style.width = `${p.fwdPct}%`;
+      document.getElementById('pctFwd').textContent = `${p.fwdPct}%`;
+      document.getElementById('barBwd').style.width = `${p.bwdPct}%`;
+      document.getElementById('pctBwd').textContent = `${p.bwdPct}%`;
+
+      document.getElementById('chkCompare').checked = state.compareMode;
+      const btnCmp = document.getElementById('btnCompare');
+      btnCmp.classList.toggle('active', state.compareMode);
+      btnCmp.textContent = state.compareMode ? '並排對照：開' : '並排對照：關';
+      document.getElementById('col2Title').textContent = state.compareMode
+        ? '② 3D 電子雲交互對照：無應變 (左) vs. 有應變 (右)'
+        : '② 3D 催化劑表層晶格與電子雲交互';
+
+      const signD = p.deltaEads >= 0 ? '+' : '';
+      document.getElementById('badgeDelta').textContent = `ΔE_ads = ${signD}${p.deltaEads.toFixed(2)} eV`;
+
+      const pill = document.getElementById('regimePill');
+      if (state.strain > 0.3) {
+        pill.className = 'regime-pill tensile';
+        pill.textContent = `拉伸 (+${state.strain.toFixed(1)}%) vs 0%：ε_d 上移 → 反鍵清空 → ${p.ad.short} 吸附增強！`;
+        floatBanner.className = 'float-banner teal';
+        floatBanner.textContent = `對照 ${p.ad.short}：無應變 (左 ${p.ref.eAds.toFixed(2)} eV, ${p.ref.geomText}) vs. 拉伸 +${state.strain.toFixed(1)}% (右 ${p.eAds.toFixed(2)} eV, ${p.geomText})`;
+      } else if (state.strain < -0.3) {
+        pill.className = 'regime-pill compress';
+        pill.textContent = `壓縮 (${state.strain.toFixed(1)}%) vs 0%：ε_d 下移 → 反鍵填滿 → ${p.ad.short} 吸附減弱！`;
+        floatBanner.className = 'float-banner coral';
+        floatBanner.textContent = `對照 ${p.ad.short}：無應變 (左 ${p.ref.eAds.toFixed(2)} eV, ${p.ref.geomText}) vs. 壓縮 ${state.strain.toFixed(1)}% (右 ${p.eAds.toFixed(2)} eV, ${p.geomText})`;
+      } else {
+        pill.className = 'regime-pill neutral';
+        pill.textContent = `兩側皆為無應變基準 (ε = 0%)：拖動滑桿觀察拉伸/壓縮差異`;
+        floatBanner.className = 'float-banner blue';
+        floatBanner.textContent = `${p.m.name} + ${p.ad.name} 基準態：試著點擊「拉伸 +4%」或「壓縮 −4%」對比左右 3D 差異！`;
+      }
+
+      document.getElementById('txtCause').innerHTML = `${p.ad.causeNote} 目前比較 <strong>無應變 (d = ${p.ref.dMM.toFixed(2)} Å)</strong> 與 <strong>${sSign}${state.strain.toFixed(1)}% 應變 (d = ${p.dMM.toFixed(2)} Å)</strong>。`;
+
+      document.getElementById('txtMech').innerHTML = state.strain > 0.3
+        ? `拉伸使 d 軌域重疊減少、d 帶中心由 <strong>${p.ref.ed.toFixed(2)} eV 上移至 ${p.ed.toFixed(2)} eV</strong>；反鍵態 (d−σ)* 佔據率由 ${Math.round(p.ref.antiOcc * 100)}% 降至 <strong>${Math.round(p.antiOcc * 100)}%</strong>，電子雲耦合顯著強化。`
+        : (state.strain < -0.3
+          ? `壓縮使 d 軌域重疊增加、d 帶中心由 <strong>${p.ref.ed.toFixed(2)} eV 下移至 ${p.ed.toFixed(2)} eV</strong>；反鍵態佔據率由 ${Math.round(p.ref.antiOcc * 100)}% 升至 <strong>${Math.round(p.antiOcc * 100)}%</strong>，削弱分子鍵結。`
+          : `左右兩組晶格皆處於無應變基準態（ε_d = ${p.ed.toFixed(2)} eV，反鍵態佔據 ${Math.round(p.antiOcc * 100)}%）。`);
+
+      document.getElementById('txtEffect').innerHTML = state.ads === 'CO2'
+        ? `<strong>Backward 反向回饋 (${p.bwdPct}%)</strong> 主導：拉伸將 d 電子推入 CO₂ 的 2πu*，把線性 CO₂ <strong>彎折活化 (${p.ref.geomText} → ${p.geomText})</strong>，E_ads 變化 <strong>${signD}${p.deltaEads.toFixed(2)} eV</strong>！`
+        : (state.ads === 'CO'
+          ? `<strong>Forward (${p.fwdPct}%) + Backward (${p.bwdPct}%) 雙向協同</strong>：拉伸顯著放大 d→2π* 反向回饋，使 M–C 更穩、同時拉長 C≡O 鍵 (${p.ref.geomText} → <strong>${p.geomText}</strong>)。`
+          : `以 <strong>Forward 正向供電 (${p.fwdPct}%)</strong> 為主（Backward ${p.bwdPct}%）：吸附能由 ${p.ref.eAds.toFixed(2)} eV 變為 <strong>${p.eAds.toFixed(2)} eV</strong>（${p.ad.geomKey}：${p.ref.geomText} → <strong>${p.geomText}</strong>）。`);
+
+      update3DStatic(p);
+      drawCharts(p);
+    }
+
+    // Event Listeners
+    document.getElementById('metalTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.metal-tab'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.metal-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.metalKey = btn.dataset.metal;
+      syncAll();
+    });
+
+    document.getElementById('adsGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.ads-btn'); if (!btn) return;
+      e.currentTarget.querySelectorAll('.ads-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.ads = btn.dataset.ads;
+      syncAll();
+    });
+
+    const sliderStrain = document.getElementById('sliderStrain');
+    sliderStrain.addEventListener('input', (e) => {
+      state.strain = parseFloat(e.target.value);
+      syncAll();
+    });
+
+    document.getElementById('qComp').addEventListener('click', () => { state.strain = -4.0; sliderStrain.value = '-4.0'; syncAll(); });
+    document.getElementById('qZero').addEventListener('click', () => { state.strain =  0.0; sliderStrain.value =  '0.0'; syncAll(); });
+    document.getElementById('qTens').addEventListener('click', () => { state.strain =  4.0; sliderStrain.value =  '4.0'; syncAll(); });
+
+    document.getElementById('chkOrbitals').addEventListener('change', (e) => {
+      state.showOrbitals = e.target.checked;
+      syncAll();
+    });
+
+    function setCompareMode(flag) {
+      state.compareMode = flag;
+      camera.position.copy(flag ? DEF_CAM_POS_CMP : DEF_CAM_POS_ONE);
+      controls.target.copy(flag ? DEF_CAM_TGT_CMP : DEF_CAM_TGT_ONE);
+      controls.update();
+      syncAll();
+    }
+    document.getElementById('chkCompare').addEventListener('change', (e) => setCompareMode(e.target.checked));
+    document.getElementById('btnCompare').addEventListener('click', () => setCompareMode(!state.compareMode));
+
+    const btnPlay = document.getElementById('btnPlay');
+    btnPlay.addEventListener('click', () => {
+      state.playing = !state.playing;
+      btnPlay.textContent = state.playing ? '❚❚ 暫停' : '▶ 播放';
+    });
+
+    const btnLabels = document.getElementById('btnLabels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      overlayLayer.classList.toggle('hidden', !state.showLabels);
+      btnLabels.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btnResetCam').addEventListener('click', () => {
+      camera.position.copy(state.compareMode ? DEF_CAM_POS_CMP : DEF_CAM_POS_ONE);
+      controls.target.copy(state.compareMode ? DEF_CAM_TGT_CMP : DEF_CAM_TGT_ONE);
+      refUnit.root.rotation.set(0, 0, 0);
+      strainUnit.root.rotation.set(0, 0, 0);
+      controls.update();
+    });
+
+    const acc = document.getElementById('accordion');
+    document.getElementById('accTrigger')?.addEventListener('click', () => {
+      const open = acc.classList.toggle('open');
+      document.getElementById('accTrigger').setAttribute('aria-expanded', String(open));
+      document.getElementById('accSym').textContent = open ? '−' : '+';
+      document.getElementById('accTitle').textContent = open
+        ? '－ 收合：Hammer-Nørskov d-band 理論公式與五大反應分子電子雲交互對照表'
+        : '＋ 展開：Hammer-Nørskov d-band 理論公式與五大反應分子電子雲交互對照表';
+    });
+
+    function handleResize() {
+      const w = Math.max(stageEl.clientWidth, 240);
+      const h = Math.max(stageEl.clientHeight, 300);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      drawCharts(curPhys);
+    }
+
+    const ro = new ResizeObserver(handleResize);
+    ro.observe(stageEl);
+    ro.observe(chartsCanvas.parentElement);
+
+    // 60fps Main Animation Loop
+    let lastNow = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+
+      if (state.playing) {
+        state.time += dt;
+        refUnit.root.rotation.y += dt * 0.20;
+        strainUnit.root.rotation.y += dt * 0.20;
+      }
+
+      animateChargeDroplets(refUnit, curPhys.ref, state.time);
+      animateChargeDroplets(strainUnit, curPhys, state.time);
+
+      refUnit.root.updateMatrixWorld();
+      strainUnit.root.updateMatrixWorld();
+      controls.update();
+      renderer.render(scene, camera);
+      updateProjectedTags();
+    }
+
+    syncAll();
+    handleResize();
+    requestAnimationFrame(() => {
+      handleResize();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>
