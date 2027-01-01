@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Collaborator | CORE Lab</title>
+  <title>Collaborators | CORE Lab</title>
   <meta name="description" content="Research collaborators and partner groups working with CORE Lab." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://sathla7832.github.io/core-lab-site/collaborator.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CORE Lab" />
-  <meta property="og:title" content="Collaborator | CORE Lab" />
+  <meta property="og:title" content="Collaborators | CORE Lab" />
   <meta property="og:description" content="Research collaborators and partner groups working with CORE Lab." />
   <meta property="og:url" content="https://sathla7832.github.io/core-lab-site/collaborator.html" />
   <meta property="og:image" content="https://sathla7832.github.io/core-lab-site/assets/images/og-image.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Collaborator | CORE Lab" />
+  <meta name="twitter:title" content="Collaborators | CORE Lab" />
   <meta name="twitter:description" content="Research collaborators and partner groups working with CORE Lab." />
   <meta name="twitter:image" content="https://sathla7832.github.io/core-lab-site/assets/images/og-image.webp" />
   <link rel="icon" type="image/webp" href="assets/images/lab-icon.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=core-2027-1" />
+  <link rel="stylesheet" href="assets/styles.css?v=core-2027-2" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CORE Lab","alternateName":"Catalysis & Operando Research for Energy","url":"https://sathla7832.github.io/core-lab-site/index.html","logo":"https://sathla7832.github.io/core-lab-site/assets/images/lab-icon.webp","email":"ychungchang@o365.fcu.edu.tw","parentOrganization":{"@type":"CollegeOrUniversity","name":"Feng Chia University"},"sameAs":["https://scholar.google.com/citations?hl=zh-TW&user=eIZESKAAAAAJ&view_op=list_works&sortby=pubdate","https://orcid.org/0009-0006-7764-4332"]}</script>
 </head>
-<body>
+<body class="site site-collaborator" id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="nav">
     <div class="nav-inner">
@@ -36,8 +36,8 @@
         <a class="" href="index.html">Home</a>
         <a class="" href="news.html">News</a>
         <a class="" href="research.html">Research</a>
-        <a class="" href="about.html">PI</a>
-        <a class="" href="members.html">Members</a>
+        <a class="" href="about.html" aria-label="Principal investigator">PI</a>
+        <a class="" href="members.html">Lab members</a>
         <a class="" href="publications.html">Publications</a>
         <a class="active" href="collaborator.html" aria-current="page">Collaborators</a>
         <a class="" href="course.html">Courses</a>
@@ -51,7 +51,9 @@
     <div class="container hero-grid">
       <div class="hero-copy">
         
-        <h1>Research Collaborators</h1>
+        <p class="kicker">Partnerships</p>
+        <h1>Research collaborators</h1>
+        <p class="intro">Browse by institution. Select a name to open the researcher’s profile.</p>
         
         
       </div>
@@ -60,7 +62,7 @@
   </section>
   <section class="section-soft collaborator-section">
     <div class="container collaborator-container">
-      <iframe class="collaborator-embed" title="CORE Lab research collaborators" src="assets/collaborators_cards_5.html?v=786f78fe16d8" loading="lazy"></iframe>
+      <iframe class="collaborator-embed" title="CORE Lab research collaborators" src="assets/collaborators_cards_5.html?v=core-2027-2" loading="lazy"></iframe>
     </div>
   </section>
   </main>
@@ -71,6 +73,12 @@
         <p>Feng Chia University<br>No. 100, Wenhua Rd., Xitun Dist., Taichung 407102, Taiwan</p>
       </div>
     </div>
+    <nav class="container footer-links" aria-label="Footer">
+      <a href="about.html">Principal investigator</a>
+      <a href="index.html#recruitment">Join the lab</a>
+      <a href="contact.html">Contact</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
     <div class="container fine">
       <span>&copy; 2026 CORE Lab. All rights reserved.</span>
       <span class="visitor-stats" aria-label="Visitor statistics" data-visitor-stats>
@@ -95,10 +103,10 @@
     }
   }, { once: true });
   </script>
-  <script defer src="assets/main.js?v=core-2027-1"></script>
+  <script defer src="assets/main.js?v=core-2027-2"></script>
   <script>
 window.addEventListener('message', (event) => {
-  if (event.origin !== window.location.origin || event.data?.type !== 'core-lab-collaborators-resize') return;
+  if (event.source !== document.querySelector(".collaborator-embed").contentWindow || event.origin !== window.location.origin || event.data?.type !== 'core-lab-collaborators-resize') return;
   const height = Number(event.data.height);
   if (Number.isFinite(height) && height > 0) document.querySelector('.collaborator-embed').style.height = `${height}px`;
 });

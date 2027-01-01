@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>XAS 光電子：單一與多重散射｜內層電子光譜技術</title>
 
-  <!-- KaTeX CDN for publication-grade LaTeX math -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <!-- KaTeX for publication-grade LaTeX math -->
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
   <script defer src="thermo-katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="assets/vendor/katex/auto-render.min.js"></script>
 
   <!-- Three.js 0.160.0 ESM Import Map -->
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        "three": "./assets/vendor/three/three.module.js",
+        "three/addons/": "./assets/vendor/three/"
       }
     }
   </script>
@@ -608,8 +608,10 @@
     }
   </style>
 <script defer src="assets/spectroscopy-notation.js"></script>
+<link rel="stylesheet" href="assets/learning.css?v=2">
+<script defer src="assets/learning.js?v=2"></script>
 </head>
-<body>
+<body class="spectra">
   <div class="page-shell">
     <!-- 1. Top Minimalist Header & 3-Mode Tab Switcher -->
     <header class="top-header">

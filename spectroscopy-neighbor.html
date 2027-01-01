@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>換一個鄰居，光譜怎麼變？｜內層電子光譜技術</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/vendor/neighbor.min.css">
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        "three": "./assets/vendor/three/three.module.js",
+        "three/addons/": "./assets/vendor/three/"
       }
     }
   </script>
@@ -106,8 +106,10 @@
   </style>
   <script defer src="thermo-katex.min.js"></script>
   <script defer src="assets/spectroscopy-notation.js"></script>
+<link rel="stylesheet" href="assets/learning.css?v=2">
+<script defer src="assets/learning.js?v=2"></script>
 </head>
-<body>
+<body class="spectra">
   <div class="page-shell">
   <!-- Sticky Top Navigation -->
   <div class="sticky-nav">

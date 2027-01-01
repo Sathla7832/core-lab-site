@@ -705,6 +705,7 @@ if ((loginPage || portalPage) && !memberPageIsFramed) {
       };
 
       const signInButton = document.querySelector("[data-member-sign-in]");
+      if (signInButton) signInButton.disabled = false;
       signInButton?.addEventListener("click", async () => {
         signInButton.disabled = true;
         setStatus("Opening Google sign-in...");
@@ -712,8 +713,14 @@ if ((loginPage || portalPage) && !memberPageIsFramed) {
           await authSdk.signInWithPopup(auth, provider);
         } catch (error) {
           if (String(error?.code || "").includes("popup-blocked")) {
-            await authSdk.signInWithRedirect(auth, provider);
-            return;
+            try {
+              await authSdk.signInWithRedirect(auth, provider);
+              return;
+            } catch (redirectError) {
+              setStatus(friendlyError(redirectError), "error");
+              signInButton.disabled = false;
+              return;
+            }
           }
           setStatus(friendlyError(error), "error");
           signInButton.disabled = false;
@@ -1693,6 +1700,16 @@ if ((loginPage || portalPage) && !memberPageIsFramed) {
           setStatus(friendlyError(error), "error");
         }
       });
-    })().catch((error) => setStatus(friendlyError(error), "error"));
+    })().catch((error) => {
+      console.error("[member-portal] Initialization failed", error);
+      setStatus("Sign-in is unavailable. Check your connection and reload this page.", "error");
+      const retry = document.createElement("button");
+      retry.className = "btn btn-secondary";
+      retry.textContent = "Reload page";
+      retry.addEventListener("click", () => location.reload());
+      const signIn = document.querySelector("[data-member-sign-in]");
+      if (signIn) signIn.replaceWith(retry);
+      else statusElement.after(retry);
+    });
   }
 }

@@ -21,10 +21,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=core-2027-1" />
+  <link rel="stylesheet" href="assets/styles.css?v=core-2027-2" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CORE Lab","alternateName":"Catalysis & Operando Research for Energy","url":"https://sathla7832.github.io/core-lab-site/index.html","logo":"https://sathla7832.github.io/core-lab-site/assets/images/lab-icon.webp","email":"ychungchang@o365.fcu.edu.tw","parentOrganization":{"@type":"CollegeOrUniversity","name":"Feng Chia University"},"sameAs":["https://scholar.google.com/citations?hl=zh-TW&user=eIZESKAAAAAJ&view_op=list_works&sortby=pubdate","https://orcid.org/0009-0006-7764-4332"]}</script>
 </head>
-<body>
+<body class="site site-contact" id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="nav">
     <div class="nav-inner">
@@ -36,8 +36,8 @@
         <a class="" href="index.html">Home</a>
         <a class="" href="news.html">News</a>
         <a class="" href="research.html">Research</a>
-        <a class="" href="about.html">PI</a>
-        <a class="" href="members.html">Members</a>
+        <a class="" href="about.html" aria-label="Principal investigator">PI</a>
+        <a class="" href="members.html">Lab members</a>
         <a class="" href="publications.html">Publications</a>
         <a class="" href="collaborator.html">Collaborators</a>
         <a class="" href="course.html">Courses</a>
@@ -47,20 +47,15 @@
     </div>
   </header>
   <main id="main-content">
-  <section class="hero">
+  <section class="hero simple-page-hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Contact</p>
+        <p class="kicker">Get in touch</p>
         <h1>Contact</h1>
-        <p class="lead">We welcome students and collaborators interested in energy catalysis, electrochemistry, and operando X-ray absorption spectroscopy.</p>
+        <p class="intro">We welcome students and collaborators interested in energy catalysis, electrochemistry, and operando X-ray absorption spectroscopy.</p>
         
       </div>
-      <div class="spectrum" aria-hidden="true">
-        <div class="axis"></div>
-        <div class="peak peak-one"></div>
-        <div class="peak peak-two"></div>
-        <div class="peak peak-three"></div>
-      </div>
+
     </div>
   </section>
   <section>
@@ -72,10 +67,12 @@
         <p><strong>Dr. Yu-Chung Chang (張又中) Assistant Professor</strong><br><a href="mailto:ychungchang@o365.fcu.edu.tw">ychungchang@o365.fcu.edu.tw</a></p>
       </div>
       <form class="contact-form" data-mailto="ychungchang@o365.fcu.edu.tw">
+        <h2>Write to Prof. Chang</h2>
+        <p>This opens a draft in your email app. Review it and send it there, or use the email address on this page.</p>
         <label>Name<input type="text" name="name" autocomplete="name" required></label>
         <label>Email<input type="email" name="email" autocomplete="email" required></label>
         <label>Message<textarea name="message" rows="5" required></textarea></label>
-        <button class="btn btn-primary" type="submit">Send message</button>
+        <button class="btn btn-primary" type="submit">Open email draft →</button>
       </form>
     </div>
   </section>
@@ -87,6 +84,12 @@
         <p>Feng Chia University<br>No. 100, Wenhua Rd., Xitun Dist., Taichung 407102, Taiwan</p>
       </div>
     </div>
+    <nav class="container footer-links" aria-label="Footer">
+      <a href="about.html">Principal investigator</a>
+      <a href="index.html#recruitment">Join the lab</a>
+      <a href="contact.html">Contact</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
     <div class="container fine">
       <span>&copy; 2026 CORE Lab. All rights reserved.</span>
       <span class="visitor-stats" aria-label="Visitor statistics" data-visitor-stats>
@@ -111,7 +114,7 @@
     }
   }, { once: true });
   </script>
-  <script defer src="assets/main.js?v=core-2027-1"></script>
+  <script defer src="assets/main.js?v=core-2027-2"></script>
   
 </body>
 </html>

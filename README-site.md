@@ -40,3 +40,13 @@ The generated site is in `C:\AI\Website\lab-site`.
 
 The legacy team URL redirects to `members.html`; it is excluded from the sitemap to prevent duplicate indexing.
 The contact form opens the visitor's default email client with a prefilled message.
+
+## Editorial redesign
+
+Serve the directory over HTTP for ES modules, course frames and browser storage. For example, run `python3 -m http.server 8123 --bind 127.0.0.1` from the project root and visit `http://127.0.0.1:8123/`. The static HTML in this repository is the source for this version. The historical Windows/Excel builder above is not included and may overwrite the redesign.
+
+- Public and member page styles live in `assets/styles.css`. Standalone lessons use `assets/learning.css` and `assets/learning.js`. The AI illustration on the homepage is not a photograph of a CORE Lab instrument.
+- The publication list supports `publications.html?area=HER#filters`. Use the option values from the area selector when adding links. Keep publication data and statistics up to date together.
+- The two collaborator monograms stand in for missing portraits. Replace them with approved photos when available.
+- Course runtime files in `assets/vendor` use Three.js 0.160.0, KaTeX 0.16.22 (WOFF2) and precompiled Tailwind CSS 3.4.17 utilities for spectroscopy-neighbor.html. Keep the license files. Regenerate the utilities after changing that lesson's Tailwind classes.
+- Sign-in, server-backed operations, Google Drive links, visitor counts and the external quiz service still require a network connection and their original service configuration. Test sign-in only on a registered domain.

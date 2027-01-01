@@ -1,0 +1,69 @@
+/* Shared classroom palette. Keep chart and simulation colors meaningful. */
+:root {
+  --paper:#fafaf6; --bg-paper:#fafaf6; --cream:#fafaf6;
+  --ink:#152335; --slate:#435262; --border-hairline:#dedfdc;
+  --line:#dedfdc; --muted:#536171; --rust:#ac3e0d; --teal:#a9390b;
+}
+body:is(.spectra,.thermal,.utility,.topic,.languages,.draw) {background:#fafaf6;color:#152335}
+.lesson-nav {box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 4%;border-bottom:1px solid #dadbd6;background:#fafaf6}
+.lesson-nav a {font:600 14px/1.5 system-ui,sans-serif;color:var(--rust);text-decoration:none}
+.lesson-nav a:first-child {font:bold 23px/1 Georgia,serif;color:#152335}
+.lesson-nav a:hover {text-decoration:underline}
+.thermal header a[href^="course.html"] {display:none}
+body :focus-visible {outline:3px solid #c7470d;outline-offset:2px}
+body :is(button,select,summary){cursor:pointer}
+body :is(.col-card,.concept-card,.subj-banner,.card,.week-panel,.course-dates,.daily-applied-task,.note){
+  border-radius:3px;box-shadow:none;border-color:#dedfdc
+}
+.spectra :is(.top-header,.top-wrap),.thermal .app-head {border-bottom:1px solid #d6d8d5}
+.spectra .top-header {background:#fafaf6;padding-block:18px}
+.spectra .top-header h1, .thermal h1, .languages .language-course h1, .utility h1 {
+  font-family:Georgia,"Noto Serif CJK TC","Songti TC",serif;line-height:1.4;letter-spacing:-.02em;color:#142337
+}
+.spectra .top-header h1 {font-size:clamp(20px,1.95vw,30px)}
+.spectra .card-header {background:#f2f2ed;border-top:2px solid #17283d}
+.spectra .top-header nav button,.thermal .chapter-picks button,.languages .language-course .week-tabs button {border-radius:3px;min-height:40px}
+.spectra .top-header nav button:is(.active,[aria-selected=true]),
+.languages .language-course :is(.week-tabs button[aria-selected=true],.language-switch a[aria-current=page]),
+.thermal .chapter-picks button[aria-pressed=true]{background:#152335;border-color:#152335;color:white;box-shadow:inset 0 -3px #eb783c}
+.spectra :is(.col-card,.concept-card,.formula-grid,.concepts-grid,.subj-panel,.formula-box,.f-math,.table-wrap){min-width:0;max-width:100%}
+.spectra :is(.table-wrap,.formula-box,.f-math),.languages .table-wrap {overflow-x:auto;scrollbar-color:#8f999f #eeeee9}
+.languages .language-course .course-dates {background:#f0efe9;border-left:3px solid var(--rust)}
+.languages .language-course h1 {font-size:clamp(28px,4vw,46px)}
+.languages .language-course :is(h2,h3) {color:#152335;line-height:1.45}
+.languages .language-course .back {color:var(--rust)}
+.languages .language-course .daily-applied-task {border-top:2px solid #a54518}
+.thermal .chapter-picks,.languages .language-course .week-tabs {border-radius:0;background:#fafaf6}
+.utility main {border-radius:3px;border-top:3px solid var(--rust);box-shadow:none}
+.utility .eyebrow {color:var(--rust)}
+.utility main :is(button,a),.draw .primary {background:var(--rust);border-radius:3px;color:#fff}
+.draw .top {border-bottom:1px solid #dadbd6}
+.draw :is(h1,h2),.topic .hero h1 {font-family:Georgia,"Noto Serif CJK TC",serif;line-height:1.35}
+.draw :is(.panel,.card,.login-card,.secondary,.auth-card,.tab){border-radius:3px;box-shadow:none}
+.topic .hero {background:#152335;border-bottom:3px solid #ba460f}
+.topic .hero :is(.eyebrow,.crumb) {color:#ffad83}
+@media(max-width:760px){
+ .spectra .concepts-grid,.spectra .main-grid,.spectra .formula-grid {grid-template-columns:minmax(0,1fr)}
+ .spectra .top-header {align-items:stretch;flex-wrap:wrap}
+ .spectra .top-header nav {max-width:100%;flex-wrap:wrap;min-width:0}
+ .spectra .top-header nav button {white-space:normal}
+ .spectra .concept-head {flex-wrap:wrap}
+ .languages .language-course {padding-inline:14px}
+ .languages .language-course h1 {font-size:26px}
+ .utility main {margin:24px 12px;padding:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body *{transition:none!important}}
+.spectra .reference {max-width:100%;min-width:0}
+.spectra .reference .formula-list, .spectra .reference .formula-item {min-width:0;max-width:100%;overflow-x:auto}
+.spectra .reference .katex-display {max-width:100%;overflow-x:auto;overflow-y:hidden}
+.spectra .reference > div {min-width:0;max-width:100%;overflow-x:auto}
+/* Constrain projected canvas overlays without clipping the scrollable data tables. */
+.spectra .studio, .spectra .reference {contain:layout paint}
+.spectra .lesson-nav + .studio {height:clamp(650px,calc(100svh - 51px),1060px)}
+@media(max-width:540px){
+ .spectra .studio .step-tab {font-size:12px}
+ .spectra .studio .top-wrap {inset-inline:8px}
+}
+
+.spectra .katex {position:relative}
+.spectra :is(.table-wrap,.formula-item,.f-math) {position:relative}

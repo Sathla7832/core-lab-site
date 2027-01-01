@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>晶格場與光譜分峰｜內層電子光譜技術</title>
 
-  <!-- Three.js 0.160.0 ESM Import Map via jsDelivr -->
+  <!-- Three.js 0.160.0 ESM Import Map (local) -->
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        "three": "./assets/vendor/three/three.module.js",
+        "three/addons/": "./assets/vendor/three/"
       }
     }
   </script>
@@ -748,8 +748,10 @@
   </style>
 <script defer src="thermo-katex.min.js"></script>
 <script defer src="assets/spectroscopy-notation.js"></script>
+<link rel="stylesheet" href="assets/learning.css?v=2">
+<script defer src="assets/learning.js?v=2"></script>
 </head>
-<body>
+<body class="spectra">
   <div class="page-shell">
     <!-- 1. Top Header & 6 Spectroscopy Mode Tabs -->
     <header class="top-header">
@@ -2178,7 +2180,7 @@
     let lastNow = performance.now();
     function animate(now) {
       requestAnimationFrame(animate);
-      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      const dt = Math.max(0, Math.min((now - lastNow) / 1000, 0.05));
       lastNow = now;
 
       polyRoot.rotation.y += dt * 0.28;

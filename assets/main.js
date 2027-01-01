@@ -40,11 +40,9 @@ document.addEventListener("click", (event) => {
     return;
   }
 
-  if (event.target.closest(".nav-links.open a")) {
-    document.querySelector(".nav-links").classList.remove("open");
-    const button = document.querySelector(".nav-toggle");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", "Open menu");
+  if (document.querySelector(".nav-links.open") &&
+      (!event.target.closest(".nav") || event.target.closest(".nav a"))) {
+    closeNavigation();
     return;
   }
   const toggle = event.target.closest(".nav-toggle");
@@ -58,16 +56,22 @@ document.addEventListener("click", (event) => {
   toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 });
 
-document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") return;
+function closeNavigation(restoreFocus = false) {
   const nav = document.querySelector(".nav-links.open");
   const toggle = document.querySelector(".nav-toggle");
   if (!nav || !toggle) return;
   nav.classList.remove("open");
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-label", "Open menu");
-  toggle.focus();
+  if (restoreFocus) toggle.focus();
+}
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeNavigation(true);
 });
+document.addEventListener("focusin", event => {
+  if (!event.target.closest(".nav")) closeNavigation();
+});
+window.matchMedia("(min-width: 1051px)").addEventListener("change", () => closeNavigation());
 
 document.addEventListener("submit", (event) => {
   const form = event.target.closest(".contact-form[data-mailto]");
@@ -116,7 +120,10 @@ if (publicationTools) {
   }
   if (yearFilter) yearFilter.value = "";
 
+  const countLabel = publicationTools.querySelector("[data-result-count]");
+  const reset = publicationTools.querySelector("[data-reset-filters]");
   const applyPublicationFilters = () => {
+    let matches = 0;
     const query = String(search?.value || "").trim().toLocaleLowerCase();
     const selectedArea = String(area?.value || "");
     const selectedYear = String(yearFilter?.value || "");
@@ -137,6 +144,7 @@ if (publicationTools) {
         if (!item.hidden) visibleYear += 1;
       });
 
+      matches += visibleYear;
       year.hidden = visibleYear === 0;
       year.open = filtersActive ? visibleYear > 0 : year.dataset.defaultOpen === "true";
       const count = year.querySelector(".publication-year-count");
@@ -149,8 +157,24 @@ if (publicationTools) {
         divider.hidden = !(before && after);
       }
     });
+    countLabel.textContent = matches ? `${matches} ${matches === 1 ? "article" : "articles"}` : "No matches. Try another keyword or clear the filters.";
+    reset.disabled = !filtersActive;
   };
 
+  const updateAreaLink = () => {
+    const url = new URL(location.href);
+    if (area.value) url.searchParams.set("area", area.value);
+    else url.searchParams.delete("area");
+    if (location.protocol !== "file:") history.replaceState(history.state, "", url);
+  };
+  reset.addEventListener("click", () => {
+    search.value = area.value = yearFilter.value = "";
+    roleButtons.forEach(button => button.setAttribute("aria-pressed", "false"));
+    updateAreaLink();
+    applyPublicationFilters();
+    search.focus();
+  });
+  area.addEventListener("change", updateAreaLink);
   search?.addEventListener("input", applyPublicationFilters);
   area?.addEventListener("change", applyPublicationFilters);
   yearFilter?.addEventListener("change", applyPublicationFilters);

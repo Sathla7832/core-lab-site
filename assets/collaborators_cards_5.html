@@ -145,6 +145,21 @@
   }
   .card:nth-child(1) .collaborator-name-link:hover,.card:nth-child(2) .collaborator-name-link:hover,.card:nth-child(3) .collaborator-name-link:hover,.card:nth-child(4) .collaborator-name-link:hover,.card:nth-child(5) .collaborator-name-link:hover{color:var(--accent);}
 </style>
+<style>
+  :root{--wash:#fafaf6;--accent:#aa3c0e;--rule:#dcdedb;--ink:#152335}
+  .wrap{padding:0 0 36px}
+  .wrap .grid .card{background:#fff;border-color:var(--rule);padding:16px;min-width:0}
+  .wrap .photo{margin:0 0 15px;border:0;aspect-ratio:1/1.1}
+  .wrap .monogram{background:#152335;color:#fafaf6;font:42px Georgia,serif}
+  .wrap .collaborator-profile{height:auto;flex-basis:auto;overflow-wrap:anywhere}
+  .wrap .name .en{font-size:15px}
+  .wrap .fieldlabel{margin-top:18px}
+  .filter-button{border-radius:2px;min-height:44px;font-size:14px}
+  .filter-button:focus-visible{outline:2px solid #c7470d;outline-offset:3px}
+  .collaborator-filters{margin-bottom:12px}
+  output{display:block;color:#525d69;font-size:14px;margin:0 0 20px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}.filter-button{padding:8px;font-size:13px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -281,7 +296,7 @@
 
     <!-- 09 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="photos/09.jpg" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/09.jpg&lt;/span&gt;&lt;/div&gt;'"></div>
+<div class="photo monogram" aria-hidden="true">STC</div>
       <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://scholar.google.com/citations?user=kTqubB8AAAAJ&hl=zh-TW" target="_blank" rel="noopener noreferrer">張孫堂 <span class="title">助理教授</span><span class="en">Sun-Tang Chang</span></a></p>
       <p class="affil">國立臺灣科技大學<br>全球發展工程學士學位學程</p></div>
       <div class="fieldlabel">研究領域</div>
@@ -390,7 +405,7 @@
 
     <!-- 14 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="photos/14.jpg" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/14.jpg&lt;/span&gt;&lt;/div&gt;'"></div>
+<div class="photo monogram" aria-hidden="true">LYC</div>
       <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.nsrrc.org.tw/chinese/personal.aspx?ID=00289&Dept_UID=7&Type=D" target="_blank" rel="noopener noreferrer">張羅嶽 <span class="title">助理研究員</span><span class="en">Lo-Yueh Chang</span></a></p>
       <p class="affil">國家同步輻射研究中心</p>
       <p class="role">TPS 35A 光束線經理</p></div>
@@ -454,7 +469,7 @@
     card.dataset.category = categories[name] || 'other';
   });
   const resizeEmbed = () => window.parent.postMessage(
-    { type: 'core-lab-collaborators-resize', height: document.documentElement.scrollHeight },
+    { type: 'core-lab-collaborators-resize', height: Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height) },
     window.location.origin,
   );
   document.querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => {
@@ -465,9 +480,18 @@
       item.classList.toggle('is-active', active);
       item.setAttribute('aria-pressed', String(active));
     });
-    requestAnimationFrame(resizeEmbed);
+
   }));
-  window.addEventListener('load', resizeEmbed);
+  const report = document.createElement("output");
+  document.querySelector(".collaborator-filters").after(report);
+  function updateCount() {
+    report.textContent = cards.filter(card => !card.hidden).length + " 位合作學者";
+  }
+  document.querySelector(".collaborator-filters").addEventListener("click", updateCount);
+  updateCount();
+  if (window.parent !== window && location.protocol !== "file:") {
+    new ResizeObserver(resizeEmbed).observe(document.querySelector(".wrap"));
+  }
 })();
 </script>
 </body>

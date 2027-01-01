@@ -21,10 +21,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=core-2027-1" />
+  <link rel="stylesheet" href="assets/styles.css?v=core-2027-2" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CORE Lab","alternateName":"Catalysis & Operando Research for Energy","url":"https://sathla7832.github.io/core-lab-site/course.html","logo":"https://sathla7832.github.io/core-lab-site/assets/images/lab-icon.webp","email":"ychungchang@o365.fcu.edu.tw","parentOrganization":{"@type":"CollegeOrUniversity","name":"Feng Chia University"},"sameAs":["https://scholar.google.com/citations?hl=zh-TW&user=eIZESKAAAAAJ&view_op=list_works&sortby=pubdate","https://orcid.org/0009-0006-7764-4332"]}</script>
 </head>
-<body>
+<body class="site site-course" id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="nav">
     <div class="nav-inner">
@@ -36,8 +36,8 @@
         <a class="" href="index.html">Home</a>
         <a class="" href="news.html">News</a>
         <a class="" href="research.html">Research</a>
-        <a class="" href="about.html">PI</a>
-        <a class="" href="members.html">Members</a>
+        <a class="" href="about.html" aria-label="Principal investigator">PI</a>
+        <a class="" href="members.html">Lab members</a>
         <a class="" href="publications.html">Publications</a>
         <a class="" href="collaborator.html">Collaborators</a>
         <a class="active" href="course.html" aria-current="page">Courses</a>
@@ -47,8 +47,9 @@
     </div>
   </header>
   <main id="main-content"><section class="section" lang="zh-Hant"><div class="container" style="padding-top:28px;padding-bottom:36px;max-width:1600px">
-<h1 style="margin-bottom:8px">Course</h1>
-<p style="margin:0 0 18px;color:#5f6c76">依課目分類瀏覽課程與教材。</p>
+<p class="kicker">Learning resources</p>
+<h1 style="margin-bottom:8px" lang="en">Courses</h1>
+<p style="margin:0 0 18px;color:#5f6c76">選擇課程或工具，查看互動教材、參加小考或抽選報告順序。</p>
 <style>
 .course-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #ccd3db;margin:16px 0 28px}
 .course-tabs button{padding:12px 20px;border:0;border-bottom:3px solid transparent;background:transparent;color:#17518c;font:inherit;font-weight:700;cursor:pointer}
@@ -112,7 +113,7 @@
   <button id="tab-presentation-draw" type="button" role="tab" aria-controls="presentation-draw" aria-selected="false" tabindex="-1">報告順序抽選</button>
   <button id="tab-materials-thermodynamics" type="button" role="tab" aria-controls="materials-thermodynamics" aria-selected="false" tabindex="-1">材料熱力學</button>
   <button id="tab-core-level-spectroscopy" type="button" role="tab" aria-controls="core-level-spectroscopy" aria-selected="false" tabindex="-1">內層電子光譜技術</button>
-  <button id="tab-language" type="button" role="tab" aria-controls="language" aria-selected="false" tabindex="-1">語言</button>
+  <button id="tab-language" type="button" role="tab" aria-controls="language" aria-selected="false" tabindex="-1">華語教材</button>
 </nav>
 <section id="online-quiz" class="course-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-online-quiz" style="scroll-margin-top:24px;margin:0 0 36px;padding:28px 32px;border:1px solid #cbd8e1;border-left:6px solid #17518c;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(18,55,85,.08)">
   <p style="margin:0 0 8px;color:#17518c;font-weight:700;letter-spacing:.04em">CORE LAB · ONLINE QUIZ</p>
@@ -157,6 +158,7 @@
 </section>
 <section id="core-level-spectroscopy" class="course-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-core-level-spectroscopy" hidden style="margin:0 0 36px">
   <h2>內層電子光譜技術</h2>
+  <label class="model-picker">選擇光譜模型<select id="model-picker"></select></label>
   <nav class="model-tabs" role="tablist" aria-label="內層電子光譜模型">
     <button type="button" role="tab" id="model-tab-overview" aria-controls="model-overview" aria-selected="true" tabindex="0">XPS、AES、XAS、XES 機制總覽</button>
     <button type="button" role="tab" id="model-tab-prerequisites" aria-controls="model-prerequisites" aria-selected="false" tabindex="-1">四科先備觀念（近物・無機・固化・固物）</button>
@@ -331,7 +333,10 @@
      fit();
    });
  }
- function showModel(on){models.forEach(t=>{const p=document.getElementById(t.getAttribute('aria-controls')),active=p.id===model,f=p.querySelector('iframe');p.hidden=!active;t.tabIndex=active?0:-1;t.setAttribute('aria-selected',active);if(on&&active){if(!f.hasAttribute('src'))f.src=f.dataset.src;}else if(f.hasAttribute('src'))f.removeAttribute('src');});}
+ const picker=document.querySelector('#model-picker');
+ models.forEach(t=>picker.add(new Option(t.textContent,t.getAttribute('aria-controls'))));
+ picker.addEventListener('change',()=>models[picker.selectedIndex].click());
+ function showModel(on){picker.value=model;models.forEach(t=>{const p=document.getElementById(t.getAttribute('aria-controls')),active=p.id===model,f=p.querySelector('iframe');p.hidden=!active;t.tabIndex=active?0:-1;t.setAttribute('aria-selected',active);if(on&&active){if(!f.hasAttribute('src'))f.src=f.dataset.src;}else if(f.hasAttribute('src'))f.removeAttribute('src');});}
  models.forEach((t,i)=>{function choose(target){model=target.getAttribute('aria-controls');if(location.hash!=='#'+model)history.pushState(null,'','#'+model);showModel(true);}
  t.onclick=()=>choose(t);t.onkeydown=e=>{const j=({ArrowRight:(i+1)%models.length,ArrowLeft:(i+models.length-1)%models.length,Home:0,End:models.length-1})[e.key];if(j!==undefined){e.preventDefault();models[j].focus();choose(models[j]);}};});
  function select(id,focus=false){
@@ -341,7 +346,7 @@
   showModel(id==='core-level-spectroscopy');
   if(id==='language'){const frame=document.getElementById('language-lesson');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;else frame.contentWindow.postMessage({type:'language-course-resize'},location.origin);}
  }
- function activate(index,focus=false){const id=ids[index];history.pushState(null,'','#'+(id==='materials-thermodynamics'&&currentChapter!==chapterIds[0]?currentChapter:id==='core-level-spectroscopy'?model:id));select(id,focus);}
+ function activate(index,focus=false){const id=ids[index];const hash='#'+(id==='materials-thermodynamics'&&currentChapter!==chapterIds[0]?currentChapter:id==='core-level-spectroscopy'?model:id);if(location.hash!==hash)history.pushState(null,'',hash);select(id,focus);}
  tabs.forEach((tab,index)=>{
   tab.addEventListener('click',()=>activate(index));
   tab.addEventListener('keydown',event=>{const next=event.key==='ArrowRight'?(index+1)%tabs.length:event.key==='ArrowLeft'?(index+tabs.length-1)%tabs.length:event.key==='Home'?0:event.key==='End'?tabs.length-1:null;if(next===null)return;event.preventDefault();activate(next,true);});
@@ -374,6 +379,12 @@ window.addEventListener('message',function(event){var frame=document.getElementB
         <p>Feng Chia University<br>No. 100, Wenhua Rd., Xitun Dist., Taichung 407102, Taiwan</p>
       </div>
     </div>
+    <nav class="container footer-links" aria-label="Footer">
+      <a href="about.html">Principal investigator</a>
+      <a href="index.html#recruitment">Join the lab</a>
+      <a href="contact.html">Contact</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
     <div class="container fine">
       <span>&copy; 2026 CORE Lab. All rights reserved.</span>
       <span class="visitor-stats" aria-label="Visitor statistics" data-visitor-stats>
@@ -398,7 +409,7 @@ window.addEventListener('message',function(event){var frame=document.getElementB
     }
   }, { once: true });
   </script>
-  <script defer src="assets/main.js?v=core-2027-1"></script>
+  <script defer src="assets/main.js?v=core-2027-2"></script>
 
 </body>
 </html>

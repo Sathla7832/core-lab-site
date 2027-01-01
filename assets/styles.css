@@ -838,3 +838,174 @@ html { scroll-padding-top: 96px; }
   .home-highlight .btn { padding-inline: 13px; }
   .topics a { font-size: 21px; }
 }
+
+/* Shared interior pages */
+.site { --soft:#f0f0ea; --muted:#4d5a67; --line:#d9dbd6; --brand:#234767; --maxw:1290px; }
+.site .nav-links {gap:clamp(13px,1.65vw,30px)}
+.site .nav-links a {font-size:14px}
+.site .btn {border-radius:2px;cursor:pointer}
+.site .btn:disabled {cursor:default}
+.site .footer-links {display:flex;gap:12px 28px;flex-wrap:wrap;margin:24px auto;font-size:14px}
+.site .footer-links a:hover,.site .footer-links a:focus {text-decoration:underline;color:#ffae85}
+.site .footer-links a:last-child {margin-left:auto}
+.site .intro {margin:20px 0 0;font-size:clamp(17px,1.5vw,20px);max-width:69ch;color:var(--muted);line-height:1.65}
+.site :is(.simple-page-hero,.publication-hero,.profile,.member-auth-section) {background:var(--paper);padding-block:clamp(40px,5.3vw,84px);border-bottom:1px solid var(--line)}
+.site .hero .kicker,.site-course .kicker {margin-bottom:14px}
+.site:not(.site-index) #main-content > section > .container {width:100%;padding-inline:var(--gutter);max-width:1512px;margin-inline:auto}
+.site :is(.simple-page-hero,.publication-hero) h1,.site-course .section h1,.site .member-auth-copy h1,.site .member-portal-head h1 {
+ font:400 clamp(42px,5.25vw,76px)/1.08 var(--serif);letter-spacing:-.045em;margin:0;color:var(--ink);
+}
+.site :is(.study,.member-group,.appointment-head,.news-category,.publication-stats-head,.publication-tools,.member-security-note,.two-col) h2 {
+ font:400 clamp(31px,3.1vw,46px)/1.15 var(--serif);letter-spacing:-.035em;color:var(--ink)
+}
+.more,.site :is(.study-links,.profile-links) a {font-size:15px;color:var(--accent);font-weight:600;display:inline-block;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#c9a188;padding-block:9px}
+.more:hover,.site :is(.study-links,.profile-links) a:hover {text-decoration-color:currentColor}
+.recruitment-panel .more {margin:12px}
+.site .hero-actions .btn,.site .contact-form button,.site .member-auth-actions .btn {padding:12px 20px;font:600 15px/1.5 var(--sans);background:transparent;border-color:#9fa5a8;color:var(--ink)}
+.site :is(.hero-actions .jump,.contact-form button,.member-auth-actions .btn-member-login) {background:#b4400d;border-color:#b4400d;color:white}
+.site :is(.hero-actions,.member-auth-actions,.contact-form) .btn:hover {background:var(--ink);color:white}
+.site .profile-links,.study-links {display:flex;gap:6px 24px;flex-wrap:wrap;margin-top:14px}
+.site .profile-links .btn {background:transparent;border:none;padding-inline:0}
+.site .profile-card {grid-template-columns:minmax(220px,30%) minmax(0,1fr);gap:clamp(28px,6vw,100px)}
+.site .profile-photo {border-radius:0;border:none;max-width:420px}
+.site .profile-info h1 {font-size:clamp(36px,4vw,60px)}
+.profile-info h1 span {white-space:nowrap;font-size:.67em}
+.site .profile-h {font:500 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border-top:1px solid var(--line);padding-top:16px}
+.site :is(.profile-line,.profile-honors,.profile-role) {white-space:normal;font-size:16px;color:var(--muted);line-height:1.65;overflow-wrap:anywhere}
+.site .profile-info em {font-style:normal}
+.site .profile-honors {list-style:none;padding:0}
+.site .profile-info :is(.profile-line,.profile-honors) a {text-decoration:underline;text-underline-offset:4px;color:var(--brand)}
+.site .appointment-timeline li {border-color:#cbd0ce}
+.site .appointment-timeline time {color:var(--accent)}
+.site .member-groups {gap:clamp(26px,4vw,60px)}
+.site .member-group {padding:0;border:none;background:none}
+.site .member-group h2 {font-size:clamp(28px,2.5vw,40px)}
+.site .member-table {border:0;border-top:2px solid var(--ink);border-radius:0}
+.site .member-row {grid-template-columns:minmax(60px,.8fr) minmax(0,1.9fr) minmax(52px,.62fr);gap:12px;background:transparent;border-bottom:1px solid var(--line);font-size:16px;padding:17px 8px}
+.site .member-head {font-size:14px;background:#efefe9}
+.site .member-row span:last-child {text-align:right}
+.site #members .more {margin-top:20px}
+.site .research-directions-page,.site .records {padding-top:0}
+.study {display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,108px);padding:clamp(40px,5vw,78px) 0;border-bottom:1px solid var(--line)}
+.study:nth-child(even) .study-image {order:-1}
+.study .kicker {margin-bottom:15px}
+.study :is(p:not(.kicker),.question) {font-size:17px;line-height:1.7;color:var(--muted);max-width:60ch}
+.study p.question {font-size:20px;font-weight:500;color:var(--ink);line-height:1.45}
+.study h3 {font-size:16px;margin-top:23px}
+.study .study-links {margin-top:4px}
+.study-image {margin:0}
+.study-image img {display:block;width:100%;height:auto}
+.site .news-category-nav {border:none;padding-bottom:12px}
+.site .news-category-nav a {font-weight:500;border:1px solid #c8cece;border-radius:2px;font-size:15px}
+.site .news-category {padding:32px 0 10px}
+.site .news-category h2 {margin:0}
+.site .news-card-grid {display:block}
+.site .news-card {background:none;border:none;border-top:1px solid var(--line);min-height:auto;padding:28px 0}
+.site .news-card.has-media {grid-template-columns:minmax(180px,26%) minmax(0,1fr);gap:4vw;align-items:center}
+.site .news-card-media,.site .news-card-media img {min-height:0;height:auto;max-height:240px;border:0;background:none;display:block}
+.site .news-card-copy {padding:0;max-width:86ch}
+.site .news-card-copy h3 {font:400 clamp(24px,2.1vw,32px)/1.22 var(--serif);letter-spacing:-.018em;text-align:left}
+.site .news-card-copy p {font-size:16px;text-align:left}
+.site .news-card-copy time {font:14px var(--mono)}
+.site .news-card-copy a {color:var(--accent);font-weight:500}
+.site .news-card:target {border-color:var(--accent)}
+.site .collaborator-section {background:none;padding-top:36px}
+.site .collaborator-embed {height:80vh;background:transparent}
+.site .two-col {gap:clamp(30px,6vw,90px)}
+.site .contact-form,.site :is(.member-auth-copy,.member-security-note,.member-access-panel,.member-card,.member-portal-tabs,.member-admin-panel,.member-section) {border-radius:2px;box-shadow:none}
+.site .contact-form {border-top:2px solid var(--ink);padding:clamp(18px,3vw,44px)}
+.site .contact-form :is(input,textarea) {border-radius:2px;font-size:16px}
+.site .contact-form p {margin:0 0 10px;color:var(--muted)}
+.site .two-col a {overflow-wrap:anywhere;text-decoration:underline}
+.site .member-auth-copy {background:none;padding:0;border:none}
+.site .member-security-note {border:0;background:var(--soft);border-top:2px solid var(--accent)}
+.site .member-security-note h2 {font-size:30px}
+.site .member-security-note a {color:var(--accent);text-decoration:underline}
+.site .member-portal-tabs button {border-radius:2px}
+.site .member-portal-tabs button[aria-selected=true] {background:var(--ink);color:white}
+.site .member-section-head h2 {font:400 32px var(--serif);letter-spacing:-.025em}
+@media(max-width:1050px){
+ .site .nav-links {gap:0}
+ .site .member-groups {grid-template-columns:1fr}
+ .site .profile-card {grid-template-columns:1fr 2fr}
+}
+@media(max-width:760px){
+ .site .profile-card,.study,.site .news-card.has-media,.site .two-col {grid-template-columns:minmax(0,1fr)}
+ .site .profile-photo {max-width:210px}
+ .study:nth-child(even) .study-image {order:initial}
+ .site .member-row {font-size:14px;padding:12px 4px;gap:6px}
+ .site .member-head {font-size:13px}
+ .site .footer-links a:last-child {margin:0}
+ .site .news-category-nav a {font-size:14px;padding:10px}
+ .site .news-card-media img {object-position:left}
+ .site .hero-actions .btn {padding:12px 14px}
+}
+
+/* Article search and reading */
+.site .metric-grid,.site .chart-card {border-radius:1px;box-shadow:none}
+.site .metric-card {border-top:2px solid var(--accent)}
+.site .metric-card strong,.site .publication-year-title {font-family:var(--serif);font-weight:400}
+.site .metric-card span {font-size:15px}
+.site .publication-stats {padding:38px 0;background:var(--soft)}
+.site .publication-stats-head h2 {font-size:clamp(26px,2.6vw,36px)}
+.site .chart-card h3 {font-size:17px;font-weight:500}
+.site .publication-tools-section {padding:42px 0 14px}
+.site .publication-filter-row {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.6fr);gap:12px 18px}
+.filter-label {display:block;font-size:14px;font-weight:500;margin-bottom:5px}
+.site .publication-filter-row :is(input,select) {height:50px;padding:8px 12px;border-radius:2px;background:white;color:var(--ink);font:16px var(--sans)}
+.site .publication-role-filters {grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.site .publication-role-filter {height:auto;min-height:44px;width:auto;padding:10px 14px;font:500 14px/1.35 var(--sans);box-shadow:none}
+.filter-summary {display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:2px solid var(--ink);color:var(--muted)}
+.filter-summary button {border:none;font:600 14px var(--sans);background:none;color:var(--accent);cursor:pointer;padding:12px 0;white-space:nowrap;text-decoration:underline}
+.filter-summary button:disabled {color:#626c78;text-decoration:none;cursor:default}
+.site .pub-list li.pub-item {background:none;border-top:1px solid var(--line)}
+.site .pub-list .pub-body {padding:28px 0;gap:clamp(18px,3vw,48px)}
+.site .pub-title {text-align:left;font:400 clamp(23px,2vw,31px)/1.22 var(--serif);letter-spacing:-.012em}
+.site .pub-citation {font-size:15px;line-height:1.62;overflow-wrap:anywhere}
+.site .pub-citation .doi-wrap {white-space:normal}
+.site .pub-citation .article-link {color:var(--accent);font-weight:500;display:inline-block;text-decoration:underline}
+.site .pub-citation .article-link::before,.site .pub-citation .article-link::after {content:none}
+.journal {margin-top:10px;font-size:14px;color:var(--muted)}
+.journal summary {cursor:pointer;width:fit-content;padding:4px 0}
+.site .journal .pub-note {font-size:14px;font-weight:400;color:var(--muted)}
+.site .pub-media {border-radius:0}
+@media(max-width:880px){
+ .site .publication-filter-row {grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:12px}
+ .site .publication-search {grid-column:1/-1}
+ .site .metric-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .site .metric-card {padding:16px}
+ .site .metric-card span {font-size:14px}
+ .site .publication-role-filter {flex:1;padding:8px;font-size:13px}
+ .site .pub-list .pub-body {display:flex;flex-direction:column}
+ .site .pub-media {order:1;width:100%;max-width:340px;align-self:center}
+ .site .pub-media img {max-height:205px}
+}
+
+/* Teaching navigation shares the site header, lessons keep separate controls. */
+.site-course .section {padding:clamp(28px,4.5vw,64px) 0}
+.site-course .section > .container {padding-block:0!important}
+.site-course .course-tabs {margin:28px 0;gap:8px;border-bottom:1px solid var(--line)}
+.site-course .course-tabs button {border-radius:0;color:var(--ink);font-size:16px;font-weight:500}
+.site-course .course-tabs button[aria-selected=true] {background:var(--ink);color:white;border-color:#d6571d}
+.site-course :is(#online-quiz,#presentation-draw) {padding:clamp(20px,4vw,50px)!important;background:#eeeee9!important;border:0!important;border-top:2px solid var(--accent)!important;border-radius:0!important;box-shadow:none!important}
+.site-course .course-panel > p:first-child {font:13px var(--mono)!important;color:var(--accent)!important}
+.site-course .course-panel .button {display:inline-block;padding:12px 18px;background:#b4400d;color:white;font-size:16px;border-radius:2px}
+.site-course .course-panel .button:hover {background:var(--ink)}
+.site-course .course-panel h2 {font:600 clamp(25px,2.5vw,36px)/1.45 Georgia,"Noto Serif CJK TC",serif}
+.site-course :is(.model-tabs,.thermo-tabs) button {border-radius:2px;min-height:44px;font-size:15px;text-align:left}
+.site-course :is(.model-tabs,.thermo-tabs) button[aria-selected=true] {background:var(--ink);border-color:var(--ink);color:white}
+.site-course .thermo-chapter {border:1px solid var(--line);border-radius:0}
+.site-course .thermo-chapter-heading {background:#eeeee9;padding:15px 18px;gap:10px}
+.site-course .thermo-chapter-heading h3 {font-size:18px;line-height:1.5}
+.site-course .thermo-chapter-heading a {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.model-picker {display:none}
+@media(max-width:760px){
+ .site-course .model-tabs {display:none}
+ .model-picker {display:block;font-size:14px;margin-bottom:18px}
+ .model-picker select {display:block;width:100%;background:white;font:16px var(--sans);color:var(--ink);border:1px solid #91989e;margin-top:6px;padding:12px}
+ .site-course .course-tabs {display:grid;grid-template-columns:1fr 1fr;border:0;gap:6px}
+ .site-course .course-tabs button {padding:11px 4px;background:#eeeee9;font-size:14px}
+ .site-course .course-tabs button:last-child {grid-column:1/-1}
+ .site-course .thermo-tabs button {width:100%}
+ .site-course .section > .container {padding-inline:14px!important}
+}
