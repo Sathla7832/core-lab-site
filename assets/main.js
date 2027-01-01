@@ -40,6 +40,13 @@ document.addEventListener("click", (event) => {
     return;
   }
 
+  if (event.target.closest(".nav-links.open a")) {
+    document.querySelector(".nav-links").classList.remove("open");
+    const button = document.querySelector(".nav-toggle");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Open menu");
+    return;
+  }
   const toggle = event.target.closest(".nav-toggle");
   if (!toggle) return;
 
@@ -103,7 +110,10 @@ if (publicationTools) {
   const yearFilter = publicationTools.querySelector("[data-publication-year-filter]");
   const roleButtons = Array.from(publicationTools.querySelectorAll("[data-publication-role]"));
   const years = Array.from(document.querySelectorAll("[data-publication-year]"));
-  if (area) area.value = "";
+  if (area) {
+    const requested = new URLSearchParams(location.search).get("area");
+    area.value = Array.from(area.options).some(option => option.value === requested) ? requested : "";
+  }
   if (yearFilter) yearFilter.value = "";
 
   const applyPublicationFilters = () => {
