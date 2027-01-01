@@ -71,7 +71,7 @@ document.addEventListener("keydown", event => {
 document.addEventListener("focusin", event => {
   if (!event.target.closest(".nav")) closeNavigation();
 });
-window.matchMedia("(min-width: 1051px)").addEventListener("change", () => closeNavigation());
+window.matchMedia("(min-width: 1191px)").addEventListener("change", () => closeNavigation());
 
 document.addEventListener("submit", (event) => {
   const form = event.target.closest(".contact-form[data-mailto]");
@@ -122,7 +122,12 @@ if (publicationTools) {
 
   const countLabel = publicationTools.querySelector("[data-result-count]");
   const reset = publicationTools.querySelector("[data-reset-filters]");
-  const applyPublicationFilters = () => {
+  const formatCount = n => {
+    if (document.documentElement.lang === "ja") return n + " 件";
+    if (document.documentElement.lang === "zh-Hant") return n + " 篇";
+    return n + (n === 1 ? " article" : " articles");
+  };
+  const applyPublicationFilters = (keepExpanded = false) => {
     let matches = 0;
     const query = String(search?.value || "").trim().toLocaleLowerCase();
     const selectedArea = String(area?.value || "");
@@ -146,9 +151,9 @@ if (publicationTools) {
 
       matches += visibleYear;
       year.hidden = visibleYear === 0;
-      year.open = filtersActive ? visibleYear > 0 : year.dataset.defaultOpen === "true";
+      if (keepExpanded !== true) year.open = filtersActive ? visibleYear > 0 : year.dataset.defaultOpen === "true";
       const count = year.querySelector(".publication-year-count");
-      if (count) count.textContent = `${visibleYear} ${visibleYear === 1 ? "article" : "articles"}`;
+      if (count) count.textContent = formatCount(visibleYear);
 
       const divider = year.querySelector(".publication-divider");
       if (divider) {
@@ -157,7 +162,12 @@ if (publicationTools) {
         divider.hidden = !(before && after);
       }
     });
-    countLabel.textContent = matches ? `${matches} ${matches === 1 ? "article" : "articles"}` : "No matches. Try another keyword or clear the filters.";
+    const noResults = {
+      "zh-Hant": "找不到符合的論文，請更換關鍵字或清除篩選。",
+      ja: "該当する論文がありません。キーワードを変更するか、条件をクリアしてください。",
+      en: "No matches. Try another keyword or clear the filters."
+    };
+    countLabel.textContent = matches ? formatCount(matches) : noResults[document.documentElement.lang] || noResults.en;
     reset.disabled = !filtersActive;
   };
 
@@ -174,6 +184,7 @@ if (publicationTools) {
     applyPublicationFilters();
     search.focus();
   });
+  document.querySelector("#language-choice")?.addEventListener("change", () => applyPublicationFilters(true));
   area.addEventListener("change", updateAreaLink);
   search?.addEventListener("input", applyPublicationFilters);
   area?.addEventListener("change", applyPublicationFilters);

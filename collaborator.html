@@ -21,29 +21,36 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=core-2027-2" />
+  <link rel="stylesheet" href="assets/styles.css?v=core-2027-3" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CORE Lab","alternateName":"Catalysis & Operando Research for Energy","url":"https://sathla7832.github.io/core-lab-site/index.html","logo":"https://sathla7832.github.io/core-lab-site/assets/images/lab-icon.webp","email":"ychungchang@o365.fcu.edu.tw","parentOrganization":{"@type":"CollegeOrUniversity","name":"Feng Chia University"},"sameAs":["https://scholar.google.com/citations?hl=zh-TW&user=eIZESKAAAAAJ&view_op=list_works&sortby=pubdate","https://orcid.org/0009-0006-7764-4332"]}</script>
+  <link rel="stylesheet" href="assets/editorial.css?v=3">
+  <script defer src="assets/edition.js?v=3"></script>
 </head>
 <body class="site site-collaborator" id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="index.html" aria-label="CORE Lab">
+        <svg class="orbit" aria-hidden="true" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.55"><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(-36 24 24)"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(36 24 24)"/><circle cx="24" cy="24" r="15"/></g><circle cx="24" cy="24" r="4" fill="#ba430e"/></svg>
         <span class="brand-text">CORE Lab<small>Feng Chia University</small></span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-controls="main-menu" aria-expanded="false" type="button">Menu</button>
       <nav class="nav-links" id="main-menu" aria-label="Main menu">
         <a class="" href="index.html">Home</a>
-        <a class="" href="news.html">News</a>
         <a class="" href="research.html">Research</a>
         <a class="" href="about.html" aria-label="Principal investigator">PI</a>
-        <a class="" href="members.html">Lab members</a>
-        <a class="" href="publications.html">Publications</a>
+        <a class="" href="members.html">Members</a>
         <a class="active" href="collaborator.html" aria-current="page">Collaborators</a>
+        <a class="" href="publications.html">Publications</a>
+        <a class="" href="news.html">News</a>
         <a class="" href="course.html">Courses</a>
         <a href="index.html#recruitment">Join</a>
-        <a class="" href="member-login.html">Member Login</a>
+        <a class="" href="member-login.html">Login</a>
       </nav>
+      <label class="lang-select" hidden>
+        <span class="visually-hidden">Language / 語言 / 言語</span>
+        <select id="language-choice"><option value="en">EN</option><option value="zh-Hant">繁中</option><option value="ja">日本語</option></select>
+      </label>
     </div>
   </header>
   <main id="main-content">
@@ -53,16 +60,43 @@
         
         <p class="kicker">Partnerships</p>
         <h1>Research collaborators</h1>
-        <p class="intro">Browse by institution. Select a name to open the researcher’s profile.</p>
+        <p class="intro">Explore our academic exchanges and find researchers by institution.</p>
+        <div class="hero-actions"><a class="btn jump" href="#directory">Find a researcher ↓</a><a class="btn" href="#exchange">Taiwan × Japan ↓</a></div>
         
         
       </div>
       
     </div>
   </section>
-  <section class="section-soft collaborator-section">
+  <section id="exchange" class="exchange">
+    <div class="container">
+      <p class="chapter"><span>01</span><i></i>Academic exchange</p>
+      <h2>Taiwan × Japan</h2>
+      <div class="dispatches">
+        <article>
+          <img src="assets/images/activity-kyushu-workshop-qubest.webp" alt="Workshop participants at Kyushu University" width="1200" height="900">
+          <time datetime="2026-06-25">2026.06.25</time>
+          <h3>Kyushu University × Feng Chia University</h3>
+          <p>Yu-Chung Chang gave an invited talk on functional materials for energy applications at the international interdisciplinary workshop.</p>
+          <a class="more" href="news.html#kyushu-2026">Workshop report →</a>
+        </article>
+        <article>
+          <img src="assets/images/activity-mrm-2025.webp" alt="Oral presentation at Materials Research Meeting 2025 in Yokohama" width="719" height="428">
+          <time datetime="2025-12-08">2025.12.08</time>
+          <h3>Materials Research Meeting in Yokohama</h3>
+          <p>The presentation at Pacifico Yokohama examined iron-modified platinum nanocatalysts for hydrogen evolution in alkaline media.</p>
+          <a class="more" href="news.html#mrm-2025">Conference report →</a>
+        </article>
+      </div>
+      <a class="btn jump" href="contact.html">Discuss a collaboration →</a>
+    </div>
+  </section>
+  <section class="section-soft collaborator-section" id="directory">
     <div class="container collaborator-container">
-      <iframe class="collaborator-embed" title="CORE Lab research collaborators" src="assets/collaborators_cards_5.html?v=core-2027-2" loading="lazy"></iframe>
+      <p class="chapter"><span>02</span><i></i>Directory</p>
+      <h2>Find a researcher</h2>
+      <p class="intro">Select an institution type, then a name to open the researcher’s profile.</p>
+      <iframe class="collaborator-embed" title="CORE Lab research collaborators" src="assets/collaborators_cards_5.html?v=core-2027-3" loading="lazy"></iframe>
     </div>
   </section>
   </main>
@@ -75,6 +109,7 @@
     </div>
     <nav class="container footer-links" aria-label="Footer">
       <a href="about.html">Principal investigator</a>
+      <a href="collaborator.html#exchange">Taiwan × Japan</a>
       <a href="index.html#recruitment">Join the lab</a>
       <a href="contact.html">Contact</a>
       <a href="#top">Back to top ↑</a>
@@ -103,7 +138,7 @@
     }
   }, { once: true });
   </script>
-  <script defer src="assets/main.js?v=core-2027-2"></script>
+  <script defer src="assets/main.js?v=core-2027-4"></script>
   <script>
 window.addEventListener('message', (event) => {
   if (event.source !== document.querySelector(".collaborator-embed").contentWindow || event.origin !== window.location.origin || event.data?.type !== 'core-lab-collaborators-resize') return;

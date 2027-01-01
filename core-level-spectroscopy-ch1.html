@@ -1212,6 +1212,14 @@
       }
     });
 
+    const focusMode = new URLSearchParams(location.search).get('focus');
+    if (['XPS', 'AES', 'XAS', 'XES'].includes(focusMode)) {
+      camSwitcher.querySelector('[data-focus="' + focusMode + '"]').click();
+      camera.position.copy(state.flyPos);
+      controls.target.copy(state.flyTarget);
+      controls.update();
+    }
+
     // Floating Callout Toggle
     const btnToggleLabels = document.getElementById('btnToggleLabels');
     btnToggleLabels.addEventListener('click', () => {

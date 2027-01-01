@@ -21,54 +21,71 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=core-2027-2" />
+  <link rel="stylesheet" href="assets/styles.css?v=core-2027-3" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CORE Lab","alternateName":"Catalysis & Operando Research for Energy","url":"https://sathla7832.github.io/core-lab-site/index.html","logo":"https://sathla7832.github.io/core-lab-site/assets/images/lab-icon.webp","email":"ychungchang@o365.fcu.edu.tw","parentOrganization":{"@type":"CollegeOrUniversity","name":"Feng Chia University"},"sameAs":["https://scholar.google.com/citations?hl=zh-TW&user=eIZESKAAAAAJ&view_op=list_works&sortby=pubdate","https://orcid.org/0009-0006-7764-4332"]}</script>
+  <link rel="stylesheet" href="assets/editorial.css?v=3">
+  <script defer src="assets/edition.js?v=3"></script>
 </head>
 <body class="site site-index" id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="index.html" aria-label="CORE Lab">
+        <svg class="orbit" aria-hidden="true" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.55"><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(-36 24 24)"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(36 24 24)"/><circle cx="24" cy="24" r="15"/></g><circle cx="24" cy="24" r="4" fill="#ba430e"/></svg>
         <span class="brand-text">CORE Lab<small>Feng Chia University</small></span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-controls="main-menu" aria-expanded="false" type="button">Menu</button>
       <nav class="nav-links" id="main-menu" aria-label="Main menu">
         <a class="active" href="index.html" aria-current="page">Home</a>
-        <a class="" href="news.html">News</a>
         <a class="" href="research.html">Research</a>
         <a class="" href="about.html" aria-label="Principal investigator">PI</a>
-        <a class="" href="members.html">Lab members</a>
-        <a class="" href="publications.html">Publications</a>
+        <a class="" href="members.html">Members</a>
         <a class="" href="collaborator.html">Collaborators</a>
+        <a class="" href="publications.html">Publications</a>
+        <a class="" href="news.html">News</a>
         <a class="" href="course.html">Courses</a>
         <a href="index.html#recruitment">Join</a>
-        <a class="" href="member-login.html">Member Login</a>
+        <a class="" href="member-login.html">Login</a>
       </nav>
+      <label class="lang-select" hidden>
+        <span class="visually-hidden">Language / 語言 / 言語</span>
+        <select id="language-choice"><option value="en">EN</option><option value="zh-Hant">繁中</option><option value="ja">日本語</option></select>
+      </label>
     </div>
   </header>
   <main id="main-content">
   <section class="cover" aria-labelledby="cover-title">
     <div class="container">
-      <p class="kicker">Catalysis &amp; Operando Research for Energy</p>
-      <h1 id="cover-title">Seeing catalysts at work<br> with operando X-ray spectroscopy.</h1>
-      <p class="affiliation">Department of Materials Science and Engineering <span>·</span> Feng Chia University</p>
-      <div class="cover-links">
-        <a class="btn btn-primary" href="research.html">Explore research <span aria-hidden="true">→</span></a>
-        <a class="btn btn-secondary" href="#recruitment">Join the lab <span aria-hidden="true">→</span></a>
+      <div id="story" aria-live="polite" aria-atomic="true">
+        <p class="kicker">Catalysis &amp; Operando Research for Energy</p>
+        <h1 id="cover-title">Seeing catalysts at work<br> with operando X-ray spectroscopy.</h1>
+        <p class="affiliation">Feng Chia University <span>·</span> Materials Science and Engineering</p>
+        <div class="cover-links">
+          <a class="btn btn-primary" href="research.html">Explore research <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="#recruitment">Join the lab <span aria-hidden="true">→</span></a>
+        </div>
       </div>
-      <a class="callout" href="#recruitment">We welcome graduate and undergraduate researchers <span aria-hidden="true">→</span></a>
+      <div class="cover-base">
+        <div class="story-controls" hidden>
+          <button type="button" data-step="-1" aria-label="Previous slide">←</button>
+          <span class="counter">01</span><span class="track"></span><span>03</span>
+          <button type="button" data-step="1" aria-label="Next slide">→</button>
+        </div>
+        <small class="credit">AI illustration · Operando cell</small>
+      </div>
     </div>
-    <small class="image-credit">AI illustration · Operando cell</small>
   </section>
   <section class="focus" aria-labelledby="focus-title">
     <div class="container">
-      <p class="kicker">Research</p>
-      <h2 id="focus-title">What we study</h2>
-      <p class="focus-intro">At CORE Lab, we use X-rays to track how catalysts change during electrochemical reactions. What we learn about their atomic structure guides the design of new materials for energy conversion.</p>
+      <p class="chapter"><span>01</span><i></i>Research</p>
+      <div class="split-title">
+        <h2 id="focus-title">What we study</h2>
+        <p class="focus-intro">We track changes in catalysts as reactions happen. These observations guide the design of materials for cleaner fuels and energy storage.</p>
+      </div>
       <div class="topics">
-        <a href="research.html#design"><span>01</span> Catalyst design <b aria-hidden="true">→</b></a>
-        <a href="research.html#operando"><span>02</span> Operando spectroscopy <b aria-hidden="true">→</b></a>
-        <a href="research.html#energy"><span>03</span> Energy conversion <b aria-hidden="true">→</b></a>
+        <a href="research.html#design"><figure><img src="assets/images/catalyst-materials-design.webp" loading="lazy" alt="" width="960" height="540"></figure><span>01</span>Catalyst design<b aria-hidden="true">→</b></a>
+        <a href="research.html#operando"><figure><img src="assets/images/operando-spectroscopy.webp" loading="lazy" alt="" width="960" height="540"></figure><span>02</span>Operando spectroscopy<b aria-hidden="true">→</b></a>
+        <a href="research.html#energy"><figure><img src="assets/images/electrochemical-conversion.webp" loading="lazy" alt="" width="960" height="540"></figure><span>03</span>Energy conversion<b aria-hidden="true">→</b></a>
       </div>
     </div>
   </section>
@@ -78,9 +95,10 @@
         <img src="assets/images/activity-urea-taiwan-new-discoveries.webp" alt="Urea electrosynthesis research highlighted as Taiwan New Discoveries" loading="lazy" width="901" height="930">
       </figure>
       <div class="home-highlight-copy">
-        <p class="eyebrow">Research Highlight</p>
+        <p class="chapter"><span>02</span><i></i>Research highlight</p>
         <h2 id="home-research-highlight">How palladium helps a catalyst make urea</h2>
         <p>Using operando synchrotron X-ray spectroscopy, we studied how inserting palladium between layers of BiOCl promotes urea electrosynthesis under ambient conditions. Taiwan New Discoveries featured this work.</p>
+        <a href="research.html#inside" class="more">Explore the operando cell →</a>
         <div class="home-highlight-actions">
           <a class="btn btn-primary" href="https://archive.benchmarkemail.com/beer_beer/newsletter/%E5%9C%8B%E7%A7%91%E6%9C%83%E8%87%AA%E7%84%B6%E8%99%95%E3%80%8A%E5%8C%96%E5%AD%B8%E5%9C%96%E6%9B%B8%E6%9C%8D%E5%8B%99%E8%A8%88%E7%95%AB%E3%80%8B115%E5%B9%B47%E6%9C%88%E8%99%9F%E9%9B%BB%E5%AD%90%E5%A0%B1" target="_blank" rel="noopener noreferrer">Read the Feature</a>
           <a class="btn btn-secondary" href="https://doi.org/10.1021/acsami.6c03918" target="_blank" rel="noopener noreferrer">Read the Paper</a>
@@ -88,8 +106,23 @@
       </div>
     </div>
   </section>
+  <section class="exchange">
+    <div class="container">
+      <p class="chapter"><span>03</span><i></i>Academic exchange</p>
+      <div class="exchange-grid">
+        <figure><img src="assets/images/activity-kyushu-workshop-talk.webp" alt="Yu-Chung Chang presenting at the Kyushu and Feng Chia workshop" width="1466" height="1100" loading="lazy"></figure>
+        <div>
+          <p class="place">Taiwan <span>×</span> Japan</p>
+          <h2>Research across borders</h2>
+          <p>At the 2026 Kyushu University and Feng Chia University workshop, Yu-Chung Chang discussed how synthesis, spectroscopy and interface engineering inform the design of energy materials.</p>
+          <a class="more" href="collaborator.html#exchange">Explore academic exchange →</a>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="home-news-section" aria-labelledby="latest-news-title">
     <div class="container">
+      <p class="chapter"><span>04</span><i></i>Latest</p>
       <div class="section-head home-news-head">
         <h2 id="latest-news-title">News &amp; updates</h2>
         <a class="section-link" href="news.html">All news <span aria-hidden="true">&rarr;</span></a>
@@ -125,12 +158,12 @@
   <section id="recruitment" class="recruitment-section">
     <div class="container recruitment-panel">
       <div>
-        <p class="eyebrow">Join CORE Lab</p>
+        <p class="chapter"><span>05</span><i></i>Join CORE Lab</p>
         <h2>Join our research team</h2>
       </div>
       <div>
-        <p>We welcome inquiries from prospective graduate students and undergraduate students interested in joining a faculty-supervised research project in electrocatalysis, energy materials, or operando X-ray absorption spectroscopy.</p>
-        <p class="recruitment-highlight"><strong>We especially welcome first- and second-year undergraduate students who wish to join the lab early and develop their research experience over time.</strong></p>
+        <p>Graduate and undergraduate students can work on electrocatalysis, energy materials or operando X-ray absorption spectroscopy.</p>
+        <p class="recruitment-highlight"><strong>First- and second-year undergraduates are welcome to start early.</strong></p>
         <p class="muted">Please include a short CV, academic transcript, and a brief description of your research interests.</p>
         <a class="btn btn-primary" href="mailto:ychungchang@o365.fcu.edu.tw?subject=Prospective%20student%20research%20inquiry">Email Prof. Chang</a>
         <a class="more" href="contact.html">Contact details →</a>
@@ -147,6 +180,7 @@
     </div>
     <nav class="container footer-links" aria-label="Footer">
       <a href="about.html">Principal investigator</a>
+      <a href="collaborator.html#exchange">Taiwan × Japan</a>
       <a href="index.html#recruitment">Join the lab</a>
       <a href="contact.html">Contact</a>
       <a href="#top">Back to top ↑</a>
@@ -175,7 +209,7 @@
     }
   }, { once: true });
   </script>
-  <script defer src="assets/main.js?v=core-2027-2"></script>
+  <script defer src="assets/main.js?v=core-2027-4"></script>
 
 </body>
 </html>

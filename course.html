@@ -21,34 +21,41 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=core-2027-2" />
+  <link rel="stylesheet" href="assets/styles.css?v=core-2027-3" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CORE Lab","alternateName":"Catalysis & Operando Research for Energy","url":"https://sathla7832.github.io/core-lab-site/course.html","logo":"https://sathla7832.github.io/core-lab-site/assets/images/lab-icon.webp","email":"ychungchang@o365.fcu.edu.tw","parentOrganization":{"@type":"CollegeOrUniversity","name":"Feng Chia University"},"sameAs":["https://scholar.google.com/citations?hl=zh-TW&user=eIZESKAAAAAJ&view_op=list_works&sortby=pubdate","https://orcid.org/0009-0006-7764-4332"]}</script>
+  <link rel="stylesheet" href="assets/editorial.css?v=3">
+  <script defer src="assets/edition.js?v=3"></script>
 </head>
 <body class="site site-course" id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="index.html" aria-label="CORE Lab">
+        <svg class="orbit" aria-hidden="true" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.55"><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(-36 24 24)"/><ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(36 24 24)"/><circle cx="24" cy="24" r="15"/></g><circle cx="24" cy="24" r="4" fill="#ba430e"/></svg>
         <span class="brand-text">CORE Lab<small>Feng Chia University</small></span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-controls="main-menu" aria-expanded="false" type="button">Menu</button>
       <nav class="nav-links" id="main-menu" aria-label="Main menu">
         <a class="" href="index.html">Home</a>
-        <a class="" href="news.html">News</a>
         <a class="" href="research.html">Research</a>
         <a class="" href="about.html" aria-label="Principal investigator">PI</a>
-        <a class="" href="members.html">Lab members</a>
-        <a class="" href="publications.html">Publications</a>
+        <a class="" href="members.html">Members</a>
         <a class="" href="collaborator.html">Collaborators</a>
+        <a class="" href="publications.html">Publications</a>
+        <a class="" href="news.html">News</a>
         <a class="active" href="course.html" aria-current="page">Courses</a>
         <a href="index.html#recruitment">Join</a>
-        <a class="" href="member-login.html">Member Login</a>
+        <a class="" href="member-login.html">Login</a>
       </nav>
+      <label class="lang-select" hidden>
+        <span class="visually-hidden">Language / 語言 / 言語</span>
+        <select id="language-choice"><option value="en">EN</option><option value="zh-Hant">繁中</option><option value="ja">日本語</option></select>
+      </label>
     </div>
   </header>
   <main id="main-content"><section class="section" lang="zh-Hant"><div class="container" style="padding-top:28px;padding-bottom:36px;max-width:1600px">
-<p class="kicker">Learning resources</p>
-<h1 style="margin-bottom:8px" lang="en">Courses</h1>
+<p class="kicker" lang="en" data-interface-language>Learning resources</p>
+<h1 style="margin-bottom:8px" lang="en" data-interface-language>Courses</h1>
 <p style="margin:0 0 18px;color:#5f6c76">選擇課程或工具，查看互動教材、參加小考或抽選報告順序。</p>
 <style>
 .course-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #ccd3db;margin:16px 0 28px}
@@ -158,6 +165,16 @@
 </section>
 <section id="core-level-spectroscopy" class="course-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-core-level-spectroscopy" hidden style="margin:0 0 36px">
   <h2>內層電子光譜技術</h2>
+  <details class="signals" open>
+    <summary>想觀察什麼訊號？</summary>
+    <p>選擇偵測訊號，直接在 3D 模型中查看對應的激發與弛豫過程。</p>
+    <div>
+      <a href="core-level-spectroscopy-ch1.html?focus=XPS">光電子<strong>XPS</strong>電子束縛能</a>
+      <a href="core-level-spectroscopy-ch1.html?focus=AES">歐傑電子<strong>AES</strong>表面元素組成</a>
+      <a href="core-level-spectroscopy-ch1.html?focus=XAS">X 光吸收<strong>XAS</strong>未佔據態與局部結構</a>
+      <a href="core-level-spectroscopy-ch1.html?focus=XES">放射的 X 光<strong>XES</strong>已佔據電子態</a>
+    </div>
+  </details>
   <label class="model-picker">選擇光譜模型<select id="model-picker"></select></label>
   <nav class="model-tabs" role="tablist" aria-label="內層電子光譜模型">
     <button type="button" role="tab" id="model-tab-overview" aria-controls="model-overview" aria-selected="true" tabindex="0">XPS、AES、XAS、XES 機制總覽</button>
@@ -381,6 +398,7 @@ window.addEventListener('message',function(event){var frame=document.getElementB
     </div>
     <nav class="container footer-links" aria-label="Footer">
       <a href="about.html">Principal investigator</a>
+      <a href="collaborator.html#exchange">Taiwan × Japan</a>
       <a href="index.html#recruitment">Join the lab</a>
       <a href="contact.html">Contact</a>
       <a href="#top">Back to top ↑</a>
@@ -409,7 +427,7 @@ window.addEventListener('message',function(event){var frame=document.getElementB
     }
   }, { once: true });
   </script>
-  <script defer src="assets/main.js?v=core-2027-2"></script>
+  <script defer src="assets/main.js?v=core-2027-4"></script>
 
 </body>
 </html>

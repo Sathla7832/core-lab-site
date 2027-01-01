@@ -50,3 +50,10 @@ Serve the directory over HTTP for ES modules, course frames and browser storage.
 - The two collaborator monograms stand in for missing portraits. Replace them with approved photos when available.
 - Course runtime files in `assets/vendor` use Three.js 0.160.0, KaTeX 0.16.22 (WOFF2) and precompiled Tailwind CSS 3.4.17 utilities for spectroscopy-neighbor.html. Keep the license files. Regenerate the utilities after changing that lesson's Tailwind classes.
 - Sign-in, server-backed operations, Google Drive links, visitor counts and the external quiz service still require a network connection and their original service configuration. Test sign-in only on a registered domain.
+
+## Taiwan and Japan exchange edition
+
+- The shared navigation and page layouts load `assets/editorial.css` after the original stylesheet. The cover changes only on request. The measurement guide in `research.html#inside` uses a conceptual transmission XAS diagram.
+- English is the default interface language. Use `?lang=zh-Hant`, `?lang=ja` or `?lang=en` to open a particular version. The language preference is stored locally as `core.locale`. Update the matching English key and its translations in `assets/edition.js` when changing localized copy. The course materials, directory profiles, citations and portions of the news archive and member tools retain their source languages.
+- `collaborator.html#exchange` links to the two archived event reports in `news.html`. These are records of academic exchange. Confirm any formal affiliations and photo permissions before adding new projects.
+- The course shortcuts open `core-level-spectroscopy-ch1.html?focus=XAS`, with XPS, AES and XES also available. An unknown or missing focus opens the four-technique overview.
