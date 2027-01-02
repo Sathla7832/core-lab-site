@@ -133,6 +133,7 @@
     ["All research areas","全部研究領域","すべての研究分野"],["All years","全部年份","すべての年"],
     ["Clear filters","清除篩選","条件をクリア"],["Member Login","成員登入","メンバーログイン"],
     ["Learning resources","學習資源","学習資料"],
+    ["Explore interactive lessons, take a quiz, or draw a presentation slot.","選擇課程或工具，查看互動教材、參加小考或抽選報告順序。","インタラクティブ教材、小テスト、発表順の抽選を利用できます。"],
     ["Measurement steps","量測步驟","測定手順"],
     ["Schematic of an X-ray beam crossing a reacting sample and reaching a detector","X 光束穿過反應中的樣品後到達偵測器的示意圖","反応中の試料を透過した X 線が検出器に届く様子を示す模式図"],
     ["Lab activities","實驗室動態","研究室の活動"],["News categories","消息分類","お知らせの種類"],
@@ -157,7 +158,9 @@
   let stored;
   try { stored = localStorage.getItem("core.locale"); } catch {}
   const languageParam = params.get("lang");
-  const requested = languages.includes(languageParam) ? languageParam : stored;
+  const availableLanguages = ["en","ja"];
+  const requested = availableLanguages.includes(languageParam) ? languageParam :
+    languageParam ? "en" : availableLanguages.includes(stored) ? stored : "en";
   if (languageParam && requested === languageParam) {
     try { localStorage.setItem("core.locale", requested); } catch {}
   }
@@ -165,7 +168,7 @@
   const updates = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    if (node.parentElement.closest("script,style,svg,#story,.credit,.lang-select,.course-panel,.member-portal-content")) continue;
+    if (node.parentElement.closest("script,style,svg,#story,.brand,.credit,.lang-select,.course-panel,.member-portal-content")) continue;
     const key = node.data.trim();
     if (phrases.has(key)) {
       const original = node.data;
@@ -190,7 +193,7 @@
       ],
       tag:["Catalysis & Operando Research for Energy","催化與能源材料研究","触媒とエネルギー材料の研究"],
       detail:["Feng Chia University · Materials Science and Engineering","逢甲大學 · 材料科學與工程學系","逢甲大学 ・ 材料科学・工学科"],
-      links:[["research.html","Explore research","探索研究","研究内容を見る"],["#recruitment","Join the lab","加入實驗室","参加案内"]],
+      links:[["#focus-title","Explore research","探索研究","研究内容を見る"],["#recruitment","Join the lab","加入實驗室","参加案内"]],
       credit:["AI illustration · Operando cell","AI 示意圖 · 操作中量測池","AI イメージ図 ・ オペランド測定セル"]
     },
     {
@@ -204,7 +207,7 @@
       title:[["Research exchange","between Taiwan and Japan."],["從臺灣到日本，","以研究展開對話。"],["研究を通してつながる","台湾と日本。"]],
       tag:["Academic exchange","學術交流","学術交流"],
       detail:["Kyushu University × Feng Chia University","九州大學 × 逢甲大學","九州大学 × 逢甲大学"],
-      links:[["collaborator.html#exchange","View exchanges","查看交流紀錄","交流の記録"],["contact.html","Contact us","聯絡我們","お問い合わせ"]],
+      links:[["news.html#kyushu-2026","View exchanges","查看交流紀錄","交流の記録"],["contact.html","Contact us","聯絡我們","お問い合わせ"]],
       credit:["Workshop · June 2026","跨領域工作坊 · 2026 年 6 月","ワークショップ ・ 2026年6月"]
     }
   ];
@@ -217,7 +220,9 @@
     cover.querySelector("h1").replaceChildren(item.title[locale][0],document.createElement("br"),(locale === 0 ? " " : "") + item.title[locale][1]);
     cover.querySelector(".kicker").textContent = item.tag[locale];
     cover.querySelector(".affiliation").textContent = item.detail[locale];
-    cover.querySelector(".credit").textContent = item.credit[locale];
+    const credit = cover.querySelector(".credit");
+    credit.textContent = item.credit[locale];
+    credit.hidden = slide < 2;
     cover.querySelector(".counter").textContent = "0" + (slide+1);
     cover.style.setProperty("--offset", slide*100+"%");
     cover.querySelectorAll(".cover-links a").forEach((link,index) => {
@@ -252,6 +257,7 @@
   render();
   select.parentElement.hidden = false;
   select.addEventListener("change", () => {
+    if (!availableLanguages.includes(select.value)) return;
     locale = languages.indexOf(select.value);
     try { localStorage.setItem("core.locale", select.value); } catch {}
     const url = new URL(location.href);

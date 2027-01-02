@@ -695,7 +695,7 @@ input:focus, textarea:focus { outline: 3px solid rgba(23,81,140,.18); border-col
   --ink: var(--lab-ink);
   --brand-dark: var(--lab-ink);
   --accent: var(--lab-action);
-  --serif: Georgia, "Times New Roman", serif;
+  --serif: Georgia, "Noto Sans JP", "Noto Sans TC", "Yu Gothic", "Microsoft JhengHei", sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --gutter: clamp(22px, 4.4vw, 76px);
 }
@@ -991,7 +991,7 @@ html { scroll-padding-top: 96px; }
 .site-course .course-panel > p:first-child {font:13px var(--mono)!important;color:var(--accent)!important}
 .site-course .course-panel .button {display:inline-block;padding:12px 18px;background:var(--lab-action);color:white;font-size:16px;border-radius:2px}
 .site-course .course-panel .button:hover {background:var(--ink)}
-.site-course .course-panel h2 {font:600 clamp(25px,2.5vw,36px)/1.45 Georgia,"Noto Serif CJK TC",serif}
+.site-course .course-panel h2 {font:600 clamp(25px,2.5vw,36px)/1.45 var(--lab-sans,var(--sans))}
 .site-course :is(.model-tabs,.thermo-tabs) button {border-radius:2px;min-height:44px;font-size:15px;text-align:left}
 .site-course :is(.model-tabs,.thermo-tabs) button[aria-selected=true] {background:var(--ink);border-color:var(--ink);color:white}
 .site-course .thermo-chapter {border:1px solid var(--line);border-radius:0}

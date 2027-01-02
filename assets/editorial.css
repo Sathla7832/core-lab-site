@@ -114,11 +114,10 @@
 .site .footer-links a {padding-block:8px}
 .site .footer-links {gap:8px 30px}
 .site .profile-info h1 span {display:inline-block}
-.site:not(:lang(en)) {--serif:"Noto Serif CJK TC","Noto Serif CJK JP","Yu Mincho",serif}
-.site:lang(ja) {--serif:"Noto Serif CJK JP","Yu Mincho",serif}
+.site:not(:lang(en)) {--serif:var(--lab-sans)}
 .site:not(:lang(en)) :is(h1,h2,h3) {line-height:1.38;letter-spacing:.01em;font-weight:500}
 .site:not(:lang(en)) .cover h1 {font-size:clamp(40px,4.4vw,68px);max-width:13em}
-.site:not(:lang(en)) .brand-text {font-family:Georgia,serif}
+.site:not(:lang(en)) .brand-text {font-family:var(--lab-sans)}
 .site:not(:lang(en)) .brand-text small {letter-spacing:.08em;font-size:11px}
 .site:not(:lang(en)) .kicker,.site:not(:lang(en)) .chapter {letter-spacing:.08em;font-size:14px}
 .site:not(:lang(en)) .topics a {font-size:clamp(19px,1.75vw,27px)}

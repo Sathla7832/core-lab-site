@@ -18,7 +18,7 @@ body :is(.col-card,.concept-card,.subj-banner,.card,.week-panel,.course-dates,.d
 .spectra :is(.top-header,.top-wrap),.thermal .app-head {border-bottom:1px solid var(--lab-line)}
 .spectra .top-header {background:var(--lab-paper);padding-block:18px}
 .spectra .top-header h1, .thermal h1, .languages .language-course h1, .utility h1 {
-  font-family:Georgia,"Noto Serif CJK TC","Songti TC",serif;line-height:1.4;letter-spacing:-.02em;color:var(--lab-ink)
+  font-family:var(--lab-sans);line-height:1.4;letter-spacing:-.02em;color:var(--lab-ink)
 }
 .spectra .top-header h1 {font-size:clamp(20px,1.95vw,30px)}
 .spectra .card-header {background:var(--lab-soft);border-top:2px solid var(--lab-ink)}
@@ -38,7 +38,7 @@ body :is(.col-card,.concept-card,.subj-banner,.card,.week-panel,.course-dates,.d
 .utility .eyebrow {color:var(--rust)}
 .utility main :is(button,a),.draw .primary {background:var(--rust);border-radius:3px;color:#fff}
 .draw .top {border-bottom:1px solid var(--lab-line)}
-.draw :is(h1,h2),.topic .hero h1 {font-family:Georgia,"Noto Serif CJK TC",serif;line-height:1.35}
+.draw :is(h1,h2),.topic .hero h1 {font-family:var(--lab-sans);line-height:1.35}
 .draw :is(.panel,.card,.login-card,.secondary,.auth-card,.tab){border-radius:3px;box-shadow:none}
 .topic .hero {background:var(--lab-ink);border-bottom:3px solid var(--lab-marker)}
 .topic .hero :is(.eyebrow,.crumb) {color:var(--lab-light)}

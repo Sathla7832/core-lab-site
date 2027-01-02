@@ -13,8 +13,8 @@
   --lab-hover:#852e0b;
   --lab-marker:#de682e;
   --lab-light:#ffac80;
-  --lab-display:Georgia,"Times New Roman","Noto Serif TC","Noto Serif CJK TC","Yu Mincho","Songti TC",serif;
-  --lab-sans:"Noto Sans TC",system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+  --lab-display:"Source Serif 4",Georgia,"Noto Sans JP","Noto Sans TC","Yu Gothic","Microsoft JhengHei",sans-serif;
+  --lab-sans:Inter,"Source Sans 3","Noto Sans JP","Noto Sans TC","Segoe UI","Yu Gothic","Microsoft JhengHei",system-ui,sans-serif;
   --lab-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
   --paper:var(--lab-paper);
   --surface:#fff;
@@ -231,6 +231,33 @@ body:is(.draw,.languages,.thermal,.spectra,.utility,.topic) h1,
 .thermal :is(.chapter-picks,.filter) button[aria-pressed=true],
 .spectra :is(.top-header nav button.active,.cam-btn.active,.seg-btn.active,.step-tab.active,.subj-tab[aria-selected=true]) {
   background:var(--lab-ink);border-color:var(--lab-ink);color:#fff;box-shadow:inset 0 -3px var(--lab-marker);
+}
+
+/* Only reading copy is justified; controls and metadata keep their alignment. */
+.site, .site .brand-text {font-family:var(--lab-sans)}
+.site:lang(ja), .site :lang(ja) {--serif:var(--lab-sans);--lab-display:var(--lab-sans)}
+.site [hidden] {display:none!important}
+:root { --lab-prose-align: justify; }
+@media (max-width: 760px) {
+  :root { --lab-prose-align: start; }
+}
+.site-index .focus-intro,
+.site-index .home-highlight-copy > p:not([class]),
+.site-index .exchange-grid > div > p:not([class]),
+.site-index .home-news-card p:not([class]),
+.site-about .profile-education,
+.site-research .hero-copy .intro,
+.site-research .study p:not([class]),
+.site-research .guide-copy article > p,
+.site-course :is(#online-quiz,#presentation-draw) > p:not(:first-of-type),
+.site-course :is(.signals,.spectra-guide) > p,
+.site-course .course-intro,
+.site-news .news-card-copy > p:not(.activity-links),
+.site-publications .pub-citation > .pub-authors {
+  text-align: var(--lab-prose-align);
+  text-align-last: start;
+  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 /* The standalone presentation tool has its own navigation. */
