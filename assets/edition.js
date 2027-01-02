@@ -172,14 +172,14 @@
     const key = node.data.trim();
     if (phrases.has(key)) {
       const original = node.data;
-      updates.push(() => { node.data = original.replace(key, phrases.get(key)[locale]); });
+      updates.push(() => { node.data = original.replace(key, phrases.get(key)[locale].replaceAll("張又中", "Yu-Chung Chang")); });
     }
   }
   for (const attribute of ["aria-label", "placeholder", "alt"]) {
     for (const element of document.querySelectorAll(`[${attribute}]`)) {
       const label = element.getAttribute(attribute);
       if (phrases.has(label) && !element.matches(".nav-toggle")) {
-        updates.push(() => element.setAttribute(attribute, phrases.get(label)[locale]));
+        updates.push(() => element.setAttribute(attribute, phrases.get(label)[locale].replaceAll("張又中", "Yu-Chung Chang")));
       }
     }
   }

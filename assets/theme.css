@@ -36,7 +36,10 @@ body :is(.cover,.footer,.instrument,.signals,.topic .hero) :focus-visible {
   outline-color:var(--lab-light);box-shadow:none;
 }
 .site .nav {background:rgb(250 249 245 / 97%)}
-.site .orbit > circle:last-child {fill:var(--lab-action)}
+.site .brand .orbit {display:none!important}
+.site .brand-mark {display:block;position:relative;background:none}
+.site .brand-mark::before,.site .brand-mark::after {content:none}
+.site .brand-mark > img {display:block;object-fit:contain}
 .site .nav-links a.active {border-color:var(--lab-action)}
 .site .nav-toggle,.site .lang-select select {color:var(--lab-ink)}
 .site .nav-toggle {border-color:var(--lab-rule)}
