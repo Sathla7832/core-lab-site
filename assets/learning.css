@@ -1,47 +1,47 @@
 /* Shared classroom palette. Keep chart and simulation colors meaningful. */
 :root {
-  --paper:#fafaf6; --bg-paper:#fafaf6; --cream:#fafaf6;
-  --ink:#152335; --slate:#435262; --border-hairline:#dedfdc;
-  --line:#dedfdc; --muted:#536171; --rust:#ac3e0d; --teal:#a9390b;
+  --paper:var(--lab-paper); --bg-paper:var(--lab-paper); --cream:var(--lab-paper);
+  --ink:var(--lab-ink); --slate:var(--lab-muted); --border-hairline:var(--lab-line);
+  --line:var(--lab-line); --muted:var(--lab-muted); --rust:var(--lab-action); --teal:var(--lab-action);
 }
-body:is(.spectra,.thermal,.utility,.topic,.languages,.draw) {background:#fafaf6;color:#152335}
-.lesson-nav {box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 4%;border-bottom:1px solid #dadbd6;background:#fafaf6}
+body:is(.spectra,.thermal,.utility,.topic,.languages,.draw) {background:var(--lab-paper);color:var(--lab-ink)}
+.lesson-nav {box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 4%;border-bottom:1px solid var(--lab-line);background:var(--lab-paper)}
 .lesson-nav a {font:600 14px/1.5 system-ui,sans-serif;color:var(--rust);text-decoration:none}
-.lesson-nav a:first-child {font:bold 23px/1 Georgia,serif;color:#152335}
+.lesson-nav a:first-child {font:bold 23px/1 Georgia,serif;color:var(--lab-ink)}
 .lesson-nav a:hover {text-decoration:underline}
 .thermal header a[href^="course.html"] {display:none}
-body :focus-visible {outline:3px solid #c7470d;outline-offset:2px}
+body :focus-visible {outline:3px solid var(--lab-action);outline-offset:2px}
 body :is(button,select,summary){cursor:pointer}
 body :is(.col-card,.concept-card,.subj-banner,.card,.week-panel,.course-dates,.daily-applied-task,.note){
-  border-radius:3px;box-shadow:none;border-color:#dedfdc
+  border-radius:3px;box-shadow:none;border-color:var(--lab-line)
 }
-.spectra :is(.top-header,.top-wrap),.thermal .app-head {border-bottom:1px solid #d6d8d5}
-.spectra .top-header {background:#fafaf6;padding-block:18px}
+.spectra :is(.top-header,.top-wrap),.thermal .app-head {border-bottom:1px solid var(--lab-line)}
+.spectra .top-header {background:var(--lab-paper);padding-block:18px}
 .spectra .top-header h1, .thermal h1, .languages .language-course h1, .utility h1 {
-  font-family:Georgia,"Noto Serif CJK TC","Songti TC",serif;line-height:1.4;letter-spacing:-.02em;color:#142337
+  font-family:Georgia,"Noto Serif CJK TC","Songti TC",serif;line-height:1.4;letter-spacing:-.02em;color:var(--lab-ink)
 }
 .spectra .top-header h1 {font-size:clamp(20px,1.95vw,30px)}
-.spectra .card-header {background:#f2f2ed;border-top:2px solid #17283d}
+.spectra .card-header {background:var(--lab-soft);border-top:2px solid var(--lab-ink)}
 .spectra .top-header nav button,.thermal .chapter-picks button,.languages .language-course .week-tabs button {border-radius:3px;min-height:40px}
 .spectra .top-header nav button:is(.active,[aria-selected=true]),
 .languages .language-course :is(.week-tabs button[aria-selected=true],.language-switch a[aria-current=page]),
-.thermal .chapter-picks button[aria-pressed=true]{background:#152335;border-color:#152335;color:white;box-shadow:inset 0 -3px #eb783c}
+.thermal .chapter-picks button[aria-pressed=true]{background:var(--lab-ink);border-color:var(--lab-ink);color:white;box-shadow:inset 0 -3px var(--lab-marker)}
 .spectra :is(.col-card,.concept-card,.formula-grid,.concepts-grid,.subj-panel,.formula-box,.f-math,.table-wrap){min-width:0;max-width:100%}
-.spectra :is(.table-wrap,.formula-box,.f-math),.languages .table-wrap {overflow-x:auto;scrollbar-color:#8f999f #eeeee9}
-.languages .language-course .course-dates {background:#f0efe9;border-left:3px solid var(--rust)}
+.spectra :is(.table-wrap,.formula-box,.f-math),.languages .table-wrap {overflow-x:auto;scrollbar-color:#8f999f var(--lab-soft)}
+.languages .language-course .course-dates {background:var(--lab-soft);border-left:3px solid var(--rust)}
 .languages .language-course h1 {font-size:clamp(28px,4vw,46px)}
-.languages .language-course :is(h2,h3) {color:#152335;line-height:1.45}
+.languages .language-course :is(h2,h3) {color:var(--lab-ink);line-height:1.45}
 .languages .language-course .back {color:var(--rust)}
-.languages .language-course .daily-applied-task {border-top:2px solid #a54518}
-.thermal .chapter-picks,.languages .language-course .week-tabs {border-radius:0;background:#fafaf6}
+.languages .language-course .daily-applied-task {border-top:2px solid var(--lab-action)}
+.thermal .chapter-picks,.languages .language-course .week-tabs {border-radius:0;background:var(--lab-paper)}
 .utility main {border-radius:3px;border-top:3px solid var(--rust);box-shadow:none}
 .utility .eyebrow {color:var(--rust)}
 .utility main :is(button,a),.draw .primary {background:var(--rust);border-radius:3px;color:#fff}
-.draw .top {border-bottom:1px solid #dadbd6}
+.draw .top {border-bottom:1px solid var(--lab-line)}
 .draw :is(h1,h2),.topic .hero h1 {font-family:Georgia,"Noto Serif CJK TC",serif;line-height:1.35}
 .draw :is(.panel,.card,.login-card,.secondary,.auth-card,.tab){border-radius:3px;box-shadow:none}
-.topic .hero {background:#152335;border-bottom:3px solid #ba460f}
-.topic .hero :is(.eyebrow,.crumb) {color:#ffad83}
+.topic .hero {background:var(--lab-ink);border-bottom:3px solid var(--lab-marker)}
+.topic .hero :is(.eyebrow,.crumb) {color:var(--lab-light)}
 @media(max-width:760px){
  .spectra .concepts-grid,.spectra .main-grid,.spectra .formula-grid {grid-template-columns:minmax(0,1fr)}
  .spectra .top-header {align-items:stretch;flex-wrap:wrap}

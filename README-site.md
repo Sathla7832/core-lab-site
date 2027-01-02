@@ -57,3 +57,7 @@ Serve the directory over HTTP for ES modules, course frames and browser storage.
 - English is the default interface language. Use `?lang=zh-Hant`, `?lang=ja` or `?lang=en` to open a particular version. The language preference is stored locally as `core.locale`. Update the matching English key and its translations in `assets/edition.js` when changing localized copy. The course materials, directory profiles, citations and portions of the news archive and member tools retain their source languages.
 - `collaborator.html#exchange` links to the two archived event reports in `news.html`. These are records of academic exchange. Confirm any formal affiliations and photo permissions before adding new projects.
 - The course shortcuts open `core-level-spectroscopy-ch1.html?focus=XAS`, with XPS, AES and XES also available. An unknown or missing focus opens the four-technique overview.
+
+## V2 shared palette
+
+Load `assets/theme.css` on each public page, standalone lesson and embedded directory. It defines the warm paper, navy, rust and neutral colours used in the interface. Keep scientific plot colours and instrument legends paired with the corresponding data. For a palette change, edit the shared properties and update the stylesheet version in each HTML file. Test standalone lessons as well as the same lessons embedded in the course tabs.

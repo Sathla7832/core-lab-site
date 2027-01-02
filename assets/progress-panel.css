@@ -1,25 +1,25 @@
 /* CORE Lab Progress — full interactive panel, scoped under #cl-progress.
    Faithful to the original drop-in; colours inherit the portal variables. */
 #cl-progress {
-  --clg: var(--surface, #fff); --cli: var(--ink, #132029); --cls: var(--muted, #546570);
-  --clf: #8496a0; --cll: var(--line, #dae3e6); --clgr: #e9eff1;
-  --clt: var(--brand, #0c6b75); --clt2: #16a9b5; --cla: #c2801a; --clr: #c0453a;
+  --clg: var(--surface, #fff); --cli: var(--ink, #132029); --cls: var(--muted, var(--lab-muted));
+  --clf: var(--lab-muted); --cll: var(--line, #dae3e6); --clgr: var(--lab-soft);
+  --clt: var(--lab-ink); --clt2: var(--lab-action); --cla: #c2801a; --clr: #c0453a;
   --clgn: #2e8b6a; --cldc: #5865f2;
   --clm: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color: var(--cli); line-height: 1.45;
 }
 #cl-progress * { box-sizing: border-box; }
-#cl-progress .cl-card { background: var(--clg); border: 1px solid var(--cll); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+#cl-progress .cl-card { background: var(--clg); border: 1px solid var(--cll); border-radius: 2px; padding: 16px; margin-bottom: 14px; }
 #cl-progress .cl-h { font-family: var(--clm); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--cls); margin: 0 0 12px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
 #cl-progress .cl-cnt { margin-left: auto; font-family: var(--clm); font-size: 11px; color: var(--clf); }
 #cl-progress .cl-hint { font-size: 11.5px; color: var(--clf); margin: -2px 0 10px; }
 #cl-progress .cl-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-#cl-progress .cl-seg { display: inline-flex; border: 1px solid var(--cll); border-radius: 999px; overflow: hidden; background: var(--clg); }
+#cl-progress .cl-seg { display: inline-flex; border: 1px solid var(--cll); border-radius: 2px; overflow: hidden; background: var(--clg); }
 #cl-progress .cl-seg button { border: 0; background: transparent; padding: 6px 12px; font-family: var(--clm); font-size: 12px; color: var(--cls); cursor: pointer; }
 #cl-progress .cl-seg button.cl-on { background: var(--clt); color: #fff; }
 #cl-progress select, #cl-progress input[type=text], #cl-progress input[type=date] { font: inherit; font-size: 13px; padding: 6px 10px; border: 1px solid var(--cll); border-radius: 8px; background: var(--clg); color: var(--cli); }
 #cl-progress input[type=file] { font: inherit; font-size: 12px; color: var(--cls); }
-#cl-progress .cl-lock { display: inline-flex; align-items: center; gap: 6px; font-family: var(--clm); font-size: 11px; color: var(--cls); border: 1px solid var(--cll); border-radius: 999px; padding: 5px 10px; }
+#cl-progress .cl-lock { display: inline-flex; align-items: center; gap: 6px; font-family: var(--clm); font-size: 11px; color: var(--cls); border: 1px solid var(--cll); border-radius: 2px; padding: 5px 10px; }
 #cl-progress .cl-audit { font-family: var(--clm); font-size: 10.5px; color: var(--clf); margin-top: 8px; }
 #cl-progress .cl-hero { display: grid; grid-template-columns: 1fr; gap: 18px; }
 #cl-progress .cl-ringbox { display: flex; align-items: center; gap: 18px; }
@@ -122,7 +122,7 @@
 #cl-progress .cl-mo { font-family: var(--clm); font-size: 11px; color: var(--clf); margin-top: 1px; }
 #cl-progress .cl-mm { display: flex; align-items: center; gap: 8px; }
 #cl-progress .cl-wt { font-family: var(--clm); font-size: 11px; color: var(--cls); border: 1px solid var(--cll); border-radius: 6px; padding: 2px 6px; }
-#cl-progress .cl-bn { font-family: var(--clm); font-size: 10px; background: var(--clt); color: #fff; border-radius: 999px; padding: 1px 6px; }
+#cl-progress .cl-bn { font-family: var(--clm); font-size: 10px; background: var(--clt); color: #fff; border-radius: 2px; padding: 1px 6px; }
 #cl-progress .cl-stt { font-family: var(--clm); font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
 #cl-progress .cl-stt.done { background: #e7f3ee; color: var(--clgn); }
 #cl-progress .cl-stt.doing { background: #e3f1f2; color: var(--clt); }

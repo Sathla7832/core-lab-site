@@ -1,0 +1,254 @@
+/* Shared by public pages, embedded directories, member tools and standalone lessons.
+   Keep scientific data, status colours and third-party marks independent. */
+:root {
+  --lab-paper:#faf9f5;
+  --lab-soft:#efeee7;
+  --lab-line:#d9d9d2;
+  --lab-rule:#888e91;
+  --lab-ink:#142234;
+  --lab-deep:#101c2e;
+  --lab-link:#243e56;
+  --lab-muted:#4c5966;
+  --lab-action:#ab3b0e;
+  --lab-hover:#852e0b;
+  --lab-marker:#de682e;
+  --lab-light:#ffac80;
+  --lab-display:Georgia,"Times New Roman","Noto Serif TC","Noto Serif CJK TC","Yu Mincho","Songti TC",serif;
+  --lab-sans:"Noto Sans TC",system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+  --lab-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --paper:var(--lab-paper);
+  --surface:#fff;
+  --line:var(--lab-line);
+  --ink:var(--lab-ink);
+  --muted:var(--lab-muted);
+  --soft:var(--lab-soft);
+  --accent:var(--lab-action);
+  --serif:var(--lab-display);
+  accent-color:var(--lab-action);
+}
+::selection {background:#f9d1b8;color:var(--lab-ink)}
+body {background-color:var(--lab-paper);color:var(--lab-ink)}
+body :is(a,button,select,input,textarea,summary,[tabindex]):focus-visible {
+  outline:2px solid var(--lab-action);outline-offset:3px;
+  box-shadow:0 0 0 3px var(--lab-paper);
+}
+body :is(.cover,.footer,.instrument,.signals,.topic .hero) :focus-visible {
+  outline-color:var(--lab-light);box-shadow:none;
+}
+.site .nav {background:rgb(250 249 245 / 97%)}
+.site .orbit > circle:last-child {fill:var(--lab-action)}
+.site .nav-links a.active {border-color:var(--lab-action)}
+.site .nav-toggle,.site .lang-select select {color:var(--lab-ink)}
+.site .nav-toggle {border-color:var(--lab-rule)}
+.site .nav-toggle[aria-expanded=true] {color:white;background:var(--lab-ink)}
+.site .lang-select {border-color:var(--lab-line)}
+.site .hero .kicker,.site .chapter,.site .profile-h,.site .eyebrow,
+.site .home-news-meta,.site .news-card-copy time,.site .dispatches time {color:var(--lab-action)}
+.site .cover .kicker,.site .instrument .chapter {color:var(--lab-light)}
+.site .cover .btn-primary,.site .home-highlight .btn-primary,
+.site .recruitment-panel .btn-primary,.site .hero-actions .jump,.site .contact-form button,
+.site .exchange .jump,.site .member-auth-actions .btn-member-login,.site .course-panel .button {
+  background:var(--lab-action);border:1px solid var(--lab-action);color:#fff;
+  font:600 15px/1.5 var(--lab-sans);border-radius:2px;
+}
+.site :is(.cover,.home-highlight,.recruitment-panel) .btn-primary:hover,
+.site .hero-actions .jump:hover,.site .contact-form button:hover,
+.site .member-auth-actions .btn-member-login:hover,.site .course-panel .button:hover,
+.site .exchange .jump:hover {background:var(--lab-hover);border-color:var(--lab-hover)}
+.site .cover .btn-secondary {color:white}
+.site .cover .btn-secondary:hover {color:var(--lab-ink)}
+.site .btn:disabled {cursor:not-allowed;opacity:.64}
+.site .member-head,.site .appointment-timeline li,.site .news-card,.site .home-news-card {border-color:var(--lab-line)}
+.site :is(.profile-info,.member-table) a:hover,.site .pub-title a:hover {color:var(--lab-action)}
+.site .pub-title a,.site .publication-year-title,.site .metric-card strong {color:var(--lab-ink)}
+.site .news-category-nav a,.site .publication-role-filter,.directory .filter-button,
+.site .member-auth-actions .btn-secondary,.site .member-account .btn-secondary {
+  background:transparent;color:var(--lab-ink);border:1px solid var(--lab-rule);
+  font:500 14px/1.5 var(--lab-sans);min-height:44px;border-radius:2px;
+}
+.site .news-category-nav a:hover,.site .publication-role-filter:hover,.directory .filter-button:hover,
+.site .member-auth-actions .btn-secondary:hover,.site .member-account .btn-secondary:hover {
+  border-color:var(--lab-action);color:var(--lab-action);background:var(--lab-soft);
+}
+.site .publication-year[open]>summary::before {color:white;background:var(--lab-ink)}
+.site .publication-year>summary::before {border-color:var(--lab-ink);border-radius:2px}
+.site .publication-year>summary:hover .publication-year-title {color:var(--lab-action)}
+.site .sankey-toggle[aria-pressed=true] {opacity:1;color:var(--lab-muted)}
+.site .sankey-toggle[aria-pressed=true] .sankey-dot {opacity:.4}
+.site .contact-form {background:var(--lab-soft);border-top:2px solid var(--lab-ink)}
+.site .contact-form label,.site .publication-tools .filter-label,.draw label {color:var(--lab-ink);font-size:14px;font-weight:600}
+.site :is(.contact-form,.publication-tools,.member-portal-section) :is(input:not([type=checkbox],[type=radio]),textarea,select),
+.draw :is(input,textarea),.thermal select,.spectra select,.site .model-picker select {
+  border:1px solid var(--lab-rule);color:var(--lab-ink);background:white;border-radius:2px;
+}
+.site .contact-form :is(input,textarea):focus,.draw :is(input,textarea):focus {border-color:var(--lab-action)}
+.site .publication-tools input::placeholder,.draw :is(input,textarea)::placeholder {color:var(--lab-muted)}
+.site .guide-buttons button,.site .signals a {border-radius:2px}
+.site .signals a:hover {background:#20334a;border-color:var(--lab-light)}
+.site .footer {background:var(--lab-deep)}
+.site .footer-links a {color:var(--lab-paper)}
+.site .footer-links a:hover {color:var(--lab-light)}
+.site .footer .fine,.site .visitor-stats {color:#c7cfd6}
+
+/* Directory and member tools, including content rendered after login. */
+.directory {--wash:var(--lab-paper);--rule:var(--lab-line);--accent:var(--lab-action);--ink:var(--lab-ink)}
+.directory .wrap .grid .card {border-top:2px solid var(--lab-ink);border-radius:2px;box-shadow:none}
+.directory .wrap .monogram {background:var(--lab-ink);color:var(--lab-paper)}
+.directory .wrap .name {font-family:var(--lab-display);font-size:19px}
+.directory .wrap .name .en,.directory .wrap .affil,.directory .wrap .role,.directory output {color:var(--lab-muted)}
+.site-member-portal .member-portal-section,.site-member-login .member-auth-section {background:var(--lab-paper)}
+.site .member-portal-section :is(.member-progress-card,.member-learning-card,.member-experiment-row,
+.member-calendar-card,.member-schedule-date-card,.member-card,.member-form,.member-resource,
+.member-approval-section,.member-schedule-presenter-card,.member-calendar-surface,.member-directory-table-wrap,
+.member-research-map-frame,.member-roadmap-frame,.member-masters-scroll) {
+  border-color:var(--lab-line);background:#fff;border-radius:2px;box-shadow:none;
+}
+.site .member-portal-section :is(.member-calendar-weekday,.member-schedule-date-head,.member-directory-table th,.member-masters-table th) {
+  color:var(--lab-ink);background:var(--lab-soft);
+}
+.site .member-portal-section :is(.member-schedule-date-kicker,.member-report-schedule-eyebrow,
+.member-schedule-group-label) {
+  color:var(--lab-action);font:600 12px/1.6 var(--lab-mono);letter-spacing:.09em;
+}
+.site .member-portal-section :is(.member-schedule-paper-link,.member-directory-table a,.member-resource a) {color:var(--lab-action);text-underline-offset:3px}
+.site .member-portal-section :is(.member-portal-tab,.member-resource-tab,.member-schedule-tab,.member-calendar-nav) {
+  background:transparent;color:var(--lab-ink);border-radius:2px;min-height:42px;
+}
+.site .member-portal-section .member-schedule-next-date {border-color:var(--lab-action)}
+.site .member-portal-section .member-schedule-next-label {background:var(--lab-action);color:white;border-radius:2px}
+.site .member-portal-section :is(.member-report-schedule-heading h2,.member-section-head h2,.member-schedule-date-head h3) {
+  font-family:var(--lab-display);font-weight:500;letter-spacing:-.025em;
+}
+.site .member-portal-section :is(.member-report-schedule-total,.member-schedule-history>summary,.member-schedule-presenter-count,.member-schedule-duration,.member-schedule-empty-state,.member-masters-discussion-reading,.member-masters-week-badge) {border-radius:2px}
+.site .member-portal-section .btn-primary {background:var(--lab-action);border-color:var(--lab-action);color:#fff}
+.site .member-portal-section .btn-primary:hover {background:var(--lab-hover)}
+.site .member-portal-section .member-status[data-tone=error] {color:#992e1a}
+.site #cl-progress :is(.cl-card,.cl-seg,input,select,textarea,button) {border-radius:2px}
+.site #cl-progress .cl-h {color:var(--lab-ink);font-weight:600}
+.site #cl-progress .cl-seg button.cl-on {background:var(--lab-ink);box-shadow:inset 0 -3px var(--lab-marker);color:#fff}
+
+/* Teaching and standalone pages. No overrides to graph, atom or waveform keys. */
+body:is(.topic,.draw,.languages,.utility,.thermal,.spectra) {
+  --bg-paper:var(--lab-paper);--bg-subtle:var(--lab-soft);
+  --border-hairline:var(--lab-line);--border-strong:var(--lab-rule);
+  --rule:var(--lab-line);--text-primary:var(--lab-ink);--text-secondary:var(--lab-muted);
+  --ui-bg:var(--lab-paper);--ui-ink:var(--lab-ink);--ui-muted:var(--lab-muted);
+  --ui-line:var(--lab-line);--ui-blue:var(--lab-link);
+  --font-sans:var(--lab-sans);--font-mono:var(--lab-mono);
+  color:var(--lab-ink);background:var(--lab-paper);font-family:var(--lab-sans);
+}
+body .lesson-nav {margin:0;background:var(--lab-paper);border-color:var(--lab-line)}
+body .lesson-nav a {background:none;border:0;padding:5px 0;color:var(--lab-action)}
+body .lesson-nav a:first-child {font:bold 24px/1.2 var(--lab-display);letter-spacing:-.035em;color:var(--lab-ink)}
+body:is(.draw,.languages,.thermal,.spectra,.utility,.topic) h1,
+.languages .language-course :is(h2,h3),.topic .card h2,.draw h2,.thermal .model-menu h2 {
+  font-family:var(--lab-display);letter-spacing:-.015em;line-height:1.36;
+}
+.topic {--c:var(--lab-action);--mute:var(--lab-muted)}
+.topic .card h2 {color:var(--lab-ink)}
+.topic .card {border-top:2px solid var(--lab-action);border-radius:2px}
+.topic .person,.topic .pill,.utility main,.draw .steps,.draw .ticket,.draw .reminder {
+  background:var(--lab-soft);border-radius:2px;
+}
+.topic .btn,.utility main :is(a,button),.draw :is(.primary,.secondary) {border-radius:2px;font-size:15px;min-height:44px}
+.topic .btn.primary:hover,.utility main :is(a,button):hover,.draw .primary:hover:not(:disabled) {background:var(--lab-hover)}
+.utility main {background:white}
+.utility main p,.topic .person span {color:var(--lab-muted)}
+.site-course .section .course-panel .thermo-chapter-heading,.site-course #overview-reference th,
+.site-course .section .spectra-table thead,.site-course .section .thermo-chapter-heading h3 {
+  background:var(--lab-soft);color:var(--lab-ink);border-color:var(--lab-line);
+}
+.site-course .section :is(.model-tabs,.thermo-tabs) button,.thermal .model-menu button,
+.thermal .filter button,.thermal .figure-actions button,.thermal header nav button,
+.languages .language-course .week-tabs button,.languages .language-course .language-switch a,
+.spectra :is(.cam-btn,.nav-pill,.mode-tab,.orb-tab,.sample-tab,.preset-tab,.metal-tab,.step-tab,.seg-btn,.subj-tab) {
+  background-color:transparent;color:var(--lab-ink);border-radius:2px;border-color:var(--lab-line);
+}
+.site-course .section :is(.model-tabs,.thermo-tabs,.course-tabs) button:not([aria-selected=true]):hover,
+.languages .language-course .week-tabs button:not([aria-selected=true]):hover,
+.thermal .model-menu ol button:hover,.spectra .top-header nav button:not(.active):hover {
+  background:var(--lab-soft);color:var(--lab-action);
+}
+.languages .language-course :is(.course-dates,.daily-applied-task,blockquote,.applied-language,.english-cell,code,th) {
+  color:var(--lab-ink);background:var(--lab-soft);border-color:var(--lab-line);border-radius:2px;
+}
+.languages .language-course :is(.course-dates,blockquote) {border-left:3px solid var(--lab-action)}
+.languages .language-course :is(.english-coverage,.comparison-scroll-hint,.comparison-line[lang=en],.en-translation) {color:var(--lab-muted)}
+.languages .language-course :is(.course-dates summary,.comparison-line strong,.back,.week-quiz-title) {color:var(--lab-action)}
+.languages .language-course :is(.week-panel,td,.parallel-language-table td,.table-wrap) {border-color:var(--lab-line);border-radius:2px}
+.languages .language-course :is(.language-switch,.week-tabs) {border-color:var(--lab-line);background:var(--lab-paper)}
+.languages .language-course .daily-applied-task {border-top:2px solid var(--lab-action)}
+.thermal .model-menu,.thermal .frame,.thermal .model-stage,.thermal .stage,.thermal aside,.thermal article.card,
+.spectra :is(.tool-card,.concept-card,.subj-banner,.title-card,.cam-switcher,.card,.bottom-dock,.col-card,.card-header,.mode-tabs,.sample-tabs,.metal-tabs,.preset-tabs,.orb-tabs,.step-tabs) {
+  border-radius:2px;box-shadow:none;border-color:var(--lab-line);
+}
+.thermal .model-menu ol button[aria-current=true],.thermal header nav button[aria-current=true] {
+  border-color:var(--lab-line);background:var(--lab-soft);color:var(--lab-ink);box-shadow:inset 3px 0 var(--lab-action);
+}
+.thermal header nav button[aria-current=true] .n {background:var(--lab-action);color:white}
+.thermal button.act,.spectra .btn-dark,.spectra .tb-btn {color:#fff;background:var(--lab-ink);border-color:var(--lab-ink)}
+.spectra :is(.top-header,.sticky-nav,.top-wrap) {border-color:var(--lab-line)}
+.spectra :is(.top-header,.sticky-nav) {background:var(--lab-paper)}
+.spectra .card-header {background:var(--lab-soft);border-top:2px solid var(--lab-ink)}
+.spectra :is(.npg-table, .reference) th,.thermal table th {background:var(--lab-soft);color:var(--lab-ink)}
+.spectra :is(.step-tab,.cam-btn,.mode-tab,.preset-tab,.orb-tab,.metal-tab,.sample-tab,.seg-btn) {font-weight:600}
+.spectra .nav-pill:hover {color:var(--lab-action);background:var(--lab-soft)}
+.draw .brand-icon {background:var(--lab-ink);color:var(--lab-light)}
+.draw :is(.eyebrow,.text-button,.tabs button.active,.serif,.steps b,.week-top) {color:var(--lab-action)}
+.draw .tabs button.active {border-color:var(--lab-action)}
+.draw :is(.card,.week-card,.hero-tags span,.ticket,.steps,.reminder,.mini-stats,.secondary,.preview,.teacher-note,.file-label) {
+  border-radius:2px;box-shadow:none;border-color:var(--lab-line);
+}
+.draw .card {border-top:2px solid var(--lab-ink)}
+.draw .primary>span {color:white}
+.draw :is(.intro,.muted,.tabs button,label,.schedule-desc,.steps strong,.week-caption) {font-size:14px}
+.draw .week-grid .slot {background:var(--lab-paper);border-color:var(--lab-line);border-radius:2px}
+.draw .week-grid .slot.taken,.draw .legend i.filled {background:#e7e3d9;border-color:#c8c4b8}
+.draw .week-grid .slot.taken :is(b,small) {color:var(--lab-ink)}
+.draw .week-grid .slot.mine {color:white;background:var(--lab-action);border-color:var(--lab-action)}
+.draw .week-grid .slot.mine :is(b,small) {color:white}
+.draw .week-grid .slot small {font-size:11px}
+.draw .week-grid .week-card {padding-inline:12px}
+@media(max-width:500px){
+  .draw .week-grid {grid-template-columns:1fr}
+  .draw .week-grid .week-card:last-child .slot-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .draw .steps {flex-wrap:wrap;align-items:start}
+  .draw .steps>div {flex:1 1 100%}
+  .draw .step-arrow {display:none}
+  .draw .stats>div {padding-inline:9px}
+  .draw .stats p {white-space:normal}
+  .draw :is(input,textarea) {font-size:16px}
+}
+@media(max-width:760px){
+  .site .cover-links .btn {font-size:13px;padding-inline:13px}
+  .site-course .section :is(.course-tabs,.model-tabs,.thermo-tabs) button {font-size:14px}
+}
+/* One selection treatment for navigation and filtering on every page. */
+.site .publication-role-filter[aria-pressed=true],.directory .filter-button.is-active,
+.site .member-portal-section :is(.member-portal-tab,.member-resource-tab,.member-schedule-tab)[aria-selected=true],
+.site-course .section :is(.course-tabs,.model-tabs,.thermo-tabs) button[aria-selected=true],
+.languages .language-course :is(.week-tabs button[aria-selected=true],.language-switch a[aria-current=page]),
+.thermal :is(.chapter-picks,.filter) button[aria-pressed=true],
+.spectra :is(.top-header nav button.active,.cam-btn.active,.seg-btn.active,.step-tab.active,.subj-tab[aria-selected=true]) {
+  background:var(--lab-ink);border-color:var(--lab-ink);color:#fff;box-shadow:inset 0 -3px var(--lab-marker);
+}
+
+/* The standalone presentation tool has its own navigation. */
+.draw .top .brand {font:700 23px/1.15 var(--lab-display);letter-spacing:-.035em}
+.draw .top .brand-en {font:10px/1.4 var(--lab-mono);letter-spacing:.1em;margin-top:5px}
+.draw .top .brand-icon {border-radius:2px}
+.draw .top nav :is(.course-back,.nav-button) {color:var(--lab-action);font:600 14px/1.5 var(--lab-sans);white-space:nowrap}
+.draw .top nav .nav-button span {margin-left:4px}
+.draw :is(.step-arrow,.stats strong,.week-card h3) {color:var(--lab-ink)}
+.draw .status:not(.live) {color:var(--lab-muted)}
+.draw .status:not(.live) i,.draw .week-foot i {background:var(--lab-rule)}
+.draw .status.live {background:var(--lab-soft);color:var(--lab-ink)}
+.draw .status.live i {background:var(--lab-action)}
+@media(max-width:520px) {
+  .draw .hero h1 {font-size:clamp(30px,9.2vw,39px);line-height:1.4}
+  .draw .top nav {gap:12px}
+  .draw .top .brand-icon,.draw .top .brand-en {display:none}
+  .draw .top {height:auto;min-height:68px;flex-wrap:wrap;gap:4px;padding-block:10px}
+  .draw .top .brand {font-size:21px}
+  .draw .top nav :is(.course-back,.nav-button) {font-size:13px}
+}

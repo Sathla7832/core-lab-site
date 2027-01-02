@@ -516,7 +516,7 @@ if ((loginPage || portalPage) && !memberPageIsFramed) {
         progressAssetsPromise = new Promise((resolve, reject) => {
           if (!document.querySelector("link[data-progress-panel-css]")) {
             const link = document.createElement("link");
-            link.rel = "stylesheet"; link.href = "assets/progress-panel.css";
+            link.rel = "stylesheet"; link.href = "assets/progress-panel.css?v=editorial-5";
             link.setAttribute("data-progress-panel-css", "");
             document.head.appendChild(link);
           }
