@@ -36,3 +36,19 @@
  .research-fields{grid-template-columns:1fr}
  .research-fields article:nth-child(n){margin-top:0}
 }
+
+/* Homepage carousel title rhythm */
+.site-index:lang(en) .cover h1 {
+  font-size:clamp(36px,4.15vw,62px);
+  font-weight:600;line-height:1.16;letter-spacing:-.032em;
+  max-width:min(100%,17.6em);text-align:left;text-wrap:balance;
+}
+@media (max-width:650px) {
+  .site-index:lang(en) .cover h1 {
+    font-size:clamp(28px,8.1vw,40px);max-width:100%;
+    min-height:3.48em;text-wrap:balance;
+  }
+}
+@media (min-width:601px) and (max-width:650px) {
+  .site-index:lang(en) .cover h1 {min-height:2.32em}
+}
