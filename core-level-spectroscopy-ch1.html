@@ -109,6 +109,11 @@
       will-change: transform, left, top, opacity;
     }
     .p-label.visible { opacity: 1; }
+    @media(max-width:740px){
+      #labels-layer{display:flex;flex-direction:column;align-items:center;gap:4px;top:var(--label-top,170px)}
+      #labels-layer .p-label{display:none;position:static;transform:none;max-width:96%;white-space:normal}
+      #labels-layer .p-label.visible{display:flex}
+    }
     .p-label.below { transform: translate(-50%, 60%); }
 
     .p-label .badge {
@@ -644,6 +649,7 @@
     const labelsLayer = document.getElementById('labels-layer');
 
     const scene = new THREE.Scene();
+    const axis = new THREE.Group(); scene.add(axis);
     scene.background = new THREE.Color(NPG.paper);
     // Keep the four-panel view visible at portrait camera distances.
     scene.fog = new THREE.Fog(NPG.paper, 115, 145);
@@ -837,14 +843,14 @@
     ].forEach(lb => {
       const sp = createEditorialSprite(lb.t, lb.c, 30, 320, 56, 'right');
       sp.position.set(-8.15, lb.y, 0);
-      scene.add(sp);
+      axis.add(sp);
       if(lb.math){
         // The transparent textures are typeset from the same LaTeX as the 2D diagram.
         new THREE.TextureLoader().load('assets/images/core-level-'+lb.math+'.svg', tex=>{
           tex.colorSpace=THREE.SRGBColorSpace;
           const label=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
           const h=.28, w=h*tex.image.width/tex.image.height;
-          label.scale.set(w,h,1); label.position.set(-7.25-w/2,lb.y+.28,0);scene.add(label);
+          label.scale.set(w,h,1); label.position.set(-7.25-w/2,lb.y+.28,0);axis.add(label);
         });
       }
     });
@@ -869,6 +875,8 @@
 
     STATIONS.forEach(st => {
       const sx = st.x;
+      const station = new THREE.Group(); scene.add(station);
+      const startLabel = trackedLabels.length;
 
       // Subtle architectural base slab
       const base = new THREE.Mesh(
@@ -878,35 +886,35 @@
       base.position.set(sx, 0.05, 0);
       base.receiveShadow = true;
       base.castShadow = true;
-      scene.add(base);
+      station.add(base);
 
       // Station Title
       const titleSp = createEditorialSprite(st.id, st.hex, 54, 180, 68, 'center');
       titleSp.position.set(sx, 0.44, 0.68);
-      scene.add(titleSp);
+      station.add(titleSp);
 
       // 1s & 2p core level cylinders
-      const b1s = new THREE.Mesh(barGeo, matCoreBar); b1s.position.set(sx, Z_1S, 0); b1s.castShadow = true; scene.add(b1s);
-      const b2p = new THREE.Mesh(barGeo, matCoreBar); b2p.position.set(sx, Z_2P, 0); b2p.castShadow = true; scene.add(b2p);
+      const b1s = new THREE.Mesh(barGeo, matCoreBar); b1s.position.set(sx, Z_1S, 0); b1s.castShadow = true; station.add(b1s);
+      const b2p = new THREE.Mesh(barGeo, matCoreBar); b2p.position.set(sx, Z_2P, 0); b2p.castShadow = true; station.add(b2p);
 
       // Frosted acrylic VB & CB with clean hairline edges
-      const vb = new THREE.Mesh(vbGeo, matVB); vb.position.set(sx, Z_VB, 0); scene.add(vb);
+      const vb = new THREE.Mesh(vbGeo, matVB); vb.position.set(sx, Z_VB, 0); station.add(vb);
       const vbEdges = new THREE.LineSegments(new THREE.EdgesGeometry(vbGeo), vbEdgeMat);
-      vbEdges.position.copy(vb.position); scene.add(vbEdges);
+      vbEdges.position.copy(vb.position); station.add(vbEdges);
 
-      const cb = new THREE.Mesh(cbGeo, matCB); cb.position.set(sx, Z_CB, 0); scene.add(cb);
+      const cb = new THREE.Mesh(cbGeo, matCB); cb.position.set(sx, Z_CB, 0); station.add(cb);
       const cbEdges = new THREE.LineSegments(new THREE.EdgesGeometry(cbGeo), cbEdgeMat);
-      cbEdges.position.copy(cb.position); scene.add(cbEdges);
+      cbEdges.position.copy(cb.position); station.add(cbEdges);
 
       // Fermi Level hairline (E_F)
       const efPts = [new THREE.Vector3(sx - 1.25, Z_EF, 0.30), new THREE.Vector3(sx + 1.25, Z_EF, 0.30)];
-      scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(efPts), efLineMat));
+      station.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(efPts), efLineMat));
 
       // Vacuum Level (E_vac) segmented coral-slate line
       for (let d = -3; d <= 3; d++) {
         const dash = new THREE.Mesh(evacDashGeo, matEvacDash);
         dash.position.set(sx + d * 0.36, Z_EVAC, 0);
-        scene.add(dash);
+        station.add(dash);
       }
 
       // Per-station dynamic actors
@@ -926,30 +934,32 @@
       a.e1s.scale.setScalar(.45);a.e1s.castShadow = true;
       a.hole.position.set(sx, Z_1S, 0);
       a.hole.scale.setScalar(0.001);
-      scene.add(a.photonIn, a.e1s, a.e1sTrail, a.hole);
+      station.add(a.photonIn, a.e1s, a.e1sTrail, a.hole);
 
       if (st.id === 'XPS') {
         a.lblDetect = registerLabel('electron', '③', '偵測：光電子動能 '+kineticMath);
       } else if (st.id === 'AES') {
         a.e2pDrop = new THREE.Mesh(sphereGeo, matStaticElec);
-        a.e2pDrop.scale.setScalar(.45);a.dropArrow=electronArrow();scene.add(a.dropArrow);
+        a.e2pDrop.scale.setScalar(.45);a.dropArrow=electronArrow();station.add(a.dropArrow);
         a.e2pDrop.castShadow = true;
         a.e2pAuger = new THREE.Mesh(sphereGeo, matAugerElectron);
         a.e2pAuger.scale.setScalar(.45);a.e2pAuger.castShadow = true;
         a.augerTrail = electronArrow();
         a.lblDrop = registerLabel('electron', '③a', '2p 回填');
         a.lblAuger = registerLabel('auger', '③b', '歐傑電子飛出');
-        scene.add(a.e2pDrop, a.e2pAuger, a.augerTrail);
+        station.add(a.e2pDrop, a.e2pAuger, a.augerTrail);
       } else if (st.id === 'XES') {
         a.e2pDrop = new THREE.Mesh(sphereGeo, matStaticElec);
-        a.e2pDrop.scale.setScalar(.45);a.dropArrow=electronArrow();scene.add(a.dropArrow);
+        a.e2pDrop.scale.setScalar(.45);a.dropArrow=electronArrow();station.add(a.dropArrow);
         a.e2pDrop.castShadow = true;
         a.photonOut = createWavePhoton(NPG.amber);
         a.lblDrop = registerLabel('electron', '③a', '2p 回填');
         a.lblPhotonOut = registerLabel('photon-out', '③b', '螢光光子 hν\'');
-        scene.add(a.e2pDrop, a.photonOut);
+        station.add(a.e2pDrop, a.photonOut);
       }
 
+      a.station = station;
+      trackedLabels.slice(startLabel).forEach(item=>item.station=st.id);
       actors[st.id] = a;
     });
 
@@ -1122,7 +1132,8 @@
     // Project active 3D callout positions to 2D screen coordinates
     const projV = new THREE.Vector3();
     function updateProjectedLabels() {
-      if (!state.showLabels || (container.clientWidth <= 600 && document.querySelector('.cam-btn.active')?.dataset.focus === 'all')) {
+      const focus = camSwitcher.querySelector('.active').dataset.focus;
+      if (!state.showLabels || (container.clientWidth <= 740 && focus === 'all')) {
         trackedLabels.forEach(({el})=>el.classList.remove('visible'));
         return;
       }
@@ -1130,8 +1141,12 @@
       const h = container.clientHeight;
       for (let i = 0; i < trackedLabels.length; i++) {
         const item = trackedLabels[i];
-        if (!item.active) {
+        if (!item.active || (focus !== 'all' && focus !== item.station)) {
           item.el.classList.remove('visible');
+          continue;
+        }
+        if (container.clientWidth <= 740) {
+          item.el.classList.add('visible');
           continue;
         }
         projV.copy(item.worldPos).project(camera);
@@ -1209,7 +1224,7 @@
       if (!btn) return;
       camSwitcher.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const preset = CAM_PRESETS[btn.dataset.focus];
+      const preset = fitView(btn.dataset.focus);
       if (preset) {
         state.flyPos.copy(preset.pos);
         state.flyTarget.copy(preset.target);
@@ -1235,27 +1250,42 @@
     });
 
 
-    function fitAllCamera() {
-      const aspect = Math.max(0.3, container.clientWidth / Math.max(1, container.clientHeight));
-      const minZ = 8.6 / (Math.tan(THREE.MathUtils.degToRad(15)) * aspect);
-      CAM_PRESETS.all.pos.set(-0.75, 4.4, Math.min(108, Math.max(21.5, minZ)));
+    function fitView(focus) {
+      const w=container.clientWidth, h=container.clientHeight;
+      const header=document.querySelector('.top-wrap').getBoundingClientRect();
+      const top=header.bottom-container.getBoundingClientRect().top+6;
+      const bottom=container.getBoundingClientRect().bottom-document.querySelector('.bottom-dock').getBoundingClientRect().top;
+      labelsLayer.style.setProperty('--label-top',top+'px');
+      const all=focus==='all';
+      for(const st of STATIONS)actors[st.id].station.visible=all||st.id===focus;
+      const x=all ? -5.4 : actors[focus].sx;
+      axis.position.x=x+5.4;
+      const center=all ? -1.25 : x-1.28;
+      const upper=top+(!all&&w<=740?84:0);
+      const span=Math.max((all?17.8:6.3)*h/w,7.4*h/Math.max(170,h-upper-bottom));
+      const y=3.4+(upper-bottom)*span/(2*h);
+      const preset=CAM_PRESETS[focus];
+      preset.target.set(center,y,0);
+      preset.pos.set(center,y+.35,Math.min(108,span/(2*Math.tan(Math.PI/12))));
+      return preset;
     }
-    fitAllCamera();
-    camera.position.copy(CAM_PRESETS.all.pos);
-    controls.target.copy(CAM_PRESETS.all.target);
-    controls.update();
-    window.addEventListener('resize', () => {
-      const w = container.clientWidth, h = container.clientHeight;
-      camera.aspect = w / h;
+    function resetView(){
+      const preset=fitView(camSwitcher.querySelector('.active').dataset.focus);
+      state.flyActive=false;
+      camera.position.copy(preset.pos);
+      controls.target.copy(preset.target);
+      controls.update();
+    }
+    resetView();
+    const layoutObserver=new ResizeObserver(()=>{
+      const w=container.clientWidth, h=container.clientHeight;
+      if(!w||!h)return;
+      camera.aspect=w/h;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      fitAllCamera();
-      if (document.querySelector('.cam-btn.active')?.dataset.focus === 'all') {
-        camera.position.copy(CAM_PRESETS.all.pos);
-        controls.target.copy(CAM_PRESETS.all.target);
-        controls.update();
-      }
+      renderer.setSize(w,h);
+      resetView();
     });
+    for(const el of [container,document.querySelector('.top-wrap'),document.querySelector('.bottom-dock')])layoutObserver.observe(el);
 
     // =========================================================================
     // 9. Main Render Loop (Clean, Crisp 60fps)

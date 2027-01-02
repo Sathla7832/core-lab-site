@@ -1,0 +1,13 @@
+.join-switch{white-space:nowrap;border-left:1px solid var(--lab-line);padding:6px 0 6px 14px;font-size:15px;font-weight:600}
+.site-join main>section:not(.hero){padding-block:clamp(40px,5vw,80px)}
+.site-join .join-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);margin-top:30px}
+.join-topics article{border-top:1px solid var(--lab-rule);padding-top:18px}
+.site-join main p:not(.chapter,.kicker),.site-join li{max-width:68ch;line-height:1.75}
+.site-join .hero-actions{display:flex;flex-wrap:wrap;gap:10px 26px}
+.site-join ol{padding-left:1.4em;margin:20px 0 28px}
+.site-join li{padding:4px}
+.site-join li::marker{color:var(--lab-action);font-weight:700}
+.site-join #apply{scroll-margin-top:80px}
+.site-join:lang(zh-Hant){font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}
+@media(max-width:850px){.site-join .join-topics{grid-template-columns:1fr}.join-switch{padding-left:4px;border:0;font-size:14px}}
+@media(max-width:400px){.site-join #apply .btn{padding-inline:9px;font-size:14px}.site-join .brand-text small{display:none}}

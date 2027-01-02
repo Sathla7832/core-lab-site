@@ -2,6 +2,14 @@
   // The HTML remains the English fallback. Translate text nodes, preserving form
   // state, scientific notation, and event handlers on the surrounding markup.
   const phrases = new Map([
+    ["How does a change in coordination affect a catalyst? In one study, we followed changes in the bonds around nickel during oxygen evolution.","How does a change in coordination affect a catalyst? In one study, we followed changes in the bonds around nickel during oxygen evolution.","配位の変化は触媒にどう影響するのでしょうか。酸素発生に伴うニッケル周囲の結合の変化を調べました。"],
+    ["What happens to a catalyst under an applied voltage? We used synchrotron X-rays to study palladium inserted between BiOCl layers during urea synthesis.","What happens to a catalyst under an applied voltage? We used synchrotron X-rays to study palladium inserted between BiOCl layers during urea synthesis.","電圧を加えると触媒はどう変わるのでしょうか。尿素合成中に、BiOCl 層間にパラジウムを挿入した触媒を放射光 X 線で調べました。"],
+    ["Can we lower the voltage needed for water electrolysis without sacrificing stability? We studied a single layer of ruthenium oxide in acidic conditions.","Can we lower the voltage needed for water electrolysis without sacrificing stability? We studied a single layer of ruthenium oxide in acidic conditions.","安定性を保ちながら水電解に必要な電圧を下げられるでしょうか。酸性条件で酸化ルテニウム単層を調べました。"],
+    ["Research question","研究問題","研究の問い"],
+    ["Browse publications","瀏覽論文","論文一覧"],
+    ["Read the feature article","閱讀專文","紹介記事を読む"],
+    ["Read our paper","閱讀論文","論文を読む"],
+    ["We welcome joint projects in electrocatalysis, energy materials and operando X-ray spectroscopy. To discuss a material, a measurement or an academic exchange, email Prof. Chang with your research question.","歡迎來信討論研究合作。","電極触媒、エネルギー材料、オペランド X 線分光に関する共同研究を歓迎します。試料の評価や測定、学術交流について、研究課題を添えてご連絡ください。"],
     ["Home","首頁","ホーム"],
     ["Research","研究方向","研究内容"],
     ["Members","研究成員","メンバー"],
@@ -184,7 +192,7 @@
     ["Journal Articles","期刊論文","学術誌論文"],["Total Citations","總引用次數","総被引用数"],
     ["Publication flows by year and area (2017–2026)","各年度論文的研究領域分布（2017–2026）","発表年と研究分野の関係（2017–2026）"],
     ["Annual publications by area (2017–2026)","各領域年度論文數（2017–2026）","分野別の年間論文数（2017–2026）"],
-    ["Source: Google Scholar. These figures include work published before joining Feng Chia University.","資料來自 Google Scholar，包含到逢甲大學任職前發表的成果。","Google Scholar のデータに基づき、逢甲大学着任前の業績も含みます。"],
+    ["Source: Google Scholar. Figures last updated on this site: 7 September 2026. These figures include work published before joining Feng Chia University.","資料來自 Google Scholar，包含到逢甲大學任職前發表的成果。","本サイトの数値更新日：2026年9月7日。Google Scholar のデータに基づき、逢甲大学着任前の業績も含みます。"],
     ["Title, author, journal, or DOI","標題、作者、期刊或 DOI","題名、著者、学術誌名、DOI"],
     ["First / Co-First Author","第一／共同第一作者","筆頭・共同筆頭著者"],["Corresponding Author","通訊作者","責任著者"],
     ["Footer","頁尾","フッター"],["Visitor statistics","瀏覽統計","アクセス統計"],
@@ -231,8 +239,8 @@
       ],
       tag:["Catalysis & Operando Research for Energy","催化與能源材料研究","触媒とエネルギー材料の研究"],
       detail:["Feng Chia University · Materials Science and Engineering","逢甲大學 · 材料科學與工程學系","逢甲大学 ・ 材料科学・工学科"],
-      links:[["#focus-title","Explore research","探索研究","研究内容を見る"],["#recruitment","Join the lab","加入實驗室","参加案内"]],
-      credit:["AI illustration · Operando cell","AI 示意圖 · 操作中量測池","AI イメージ図 ・ オペランド測定セル"]
+      links:[["#focus-title","Explore research","探索研究","研究内容を見る"],["join.html","Join the lab","加入實驗室","参加案内"]],
+      credit:["AI-generated illustration · Operando cell","AI 示意圖 · 操作中量測池","AI イメージ図 ・ オペランド測定セル"]
     },
     {
       title:[["Designing catalysts","one atomic site at a time"],["從原子尺度出發，","設計新型催化劑。"],["原子レベルから考える","触媒設計。"]],
@@ -260,7 +268,7 @@
     cover.querySelector(".affiliation").textContent = item.detail[locale];
     const credit = cover.querySelector(".credit");
     credit.textContent = item.credit[locale];
-    credit.hidden = slide < 2;
+    credit.hidden = false;
     cover.querySelector(".counter").textContent = "0" + (slide+1);
     cover.style.setProperty("--offset", slide*100+"%");
     cover.querySelectorAll(".cover-links a").forEach((link,index) => {

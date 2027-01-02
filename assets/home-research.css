@@ -68,3 +68,10 @@
   margin:0 0 26px;
 }
 .site-index main .chapter i {width:100%}
+.research-fields summary{cursor:pointer;list-style:none}
+.research-fields summary::-webkit-details-marker{display:none}
+.research-fields summary .more{display:inline-block;margin-block:12px}
+.research-fields summary .more::after{content:" ＋"}
+.research-fields details[open] summary .more::after{content:" −"}
+.research-fields details>p{margin-bottom:14px}
+.site-index .cover .credit{background:#06182bba;padding:3px 7px;color:white}
