@@ -52,3 +52,19 @@
 @media (min-width:601px) and (max-width:650px) {
   .site-index:lang(en) .cover h1 {min-height:2.32em}
 }
+
+/* Keep all five section labels on the same page grid, independent of the media columns. */
+.site-index .home-highlight-section > .container {
+  max-width:1512px;
+  padding-inline:var(--gutter);
+}
+.site-index main .chapter {
+  display:grid;
+  grid-template-columns:20px clamp(36px,10vw,62px) minmax(0,1fr);
+  align-items:center;
+  column-gap:clamp(8px,2.5vw,13px);
+  text-align:left;
+  font-variant-numeric:tabular-nums;
+  margin:0 0 26px;
+}
+.site-index main .chapter i {width:100%}
