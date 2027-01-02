@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>四科先備觀念：從孤立原子到週期晶體｜內層電子光譜技術</title>
+  <title>背景知識：從孤立原子到週期晶體｜內層電子光譜技術</title>
   <script defer src="thermo-katex.min.js"></script>
   <script defer src="assets/spectroscopy-notation.js"></script>
   <style>
@@ -588,38 +588,38 @@
   <div class="page-shell">
     <header class="top-header">
       <div class="header-top">
-        <h1>四科先備觀念：從孤立原子到週期晶體</h1>
+        <h1>背景知識：從孤立原子到週期晶體</h1>
         <span style="font-size:0.8rem;color:var(--muted)">先備基礎 · 算例 · 互動計算器 · 自我檢查</span>
       </div>
-      <p class="lead">判讀內層電子光譜（XPS、AES、XAS、XES）需要把四門基礎課串成同一條尺度鏈：先看<strong>一顆孤立原子</strong>的量子能階與光電子物質波（近代物理），再放進<strong>配位多面體</strong>看價態、晶格場與共價電荷轉移（無機化學），接著延伸到<strong>短程配位殼層與厚樣品體相效應</strong>（固態化學），最後進入<strong>週期晶體的連續能帶、費米能階與催化 <span class="math">d</span>-band 中心</strong>（固態物理）。</p>
-      <nav class="scale-progression" role="tablist" aria-label="四科先備觀念分頁">
+      <p class="lead">判讀內層電子光譜（XPS、AES、XAS、XES）需要沿著從原子到晶體的尺度鏈理解：先看<strong>一顆孤立原子</strong>的量子能階與光電子物質波，再放進<strong>配位多面體</strong>看價態、晶格場與共價電荷轉移，接著延伸到<strong>短程配位殼層與厚樣品體相效應</strong>，最後進入<strong>週期晶體的連續能帶、費米能階與催化 <span class="math">d</span>-band 中心</strong>。</p>
+      <nav class="scale-progression" role="tablist" aria-label="背景知識分頁">
         <button type="button" role="tab" class="subj-tab" id="stab-modphys" aria-controls="spanel-modphys" aria-selected="true" tabindex="0">
           <span class="step-tag">尺度 1 · 單一原子</span>
-          <span class="subj-name">近代物理</span>
+          <span class="subj-name">原子能階</span>
           <span class="subj-scope">能量守恆、自旋軌道耦合、物質波與自由徑</span>
         </button>
         <button type="button" role="tab" class="subj-tab" id="stab-inorg" aria-controls="spanel-inorg" aria-selected="false" tabindex="-1">
           <span class="step-tag">尺度 2 · 配位錯合物</span>
-          <span class="subj-name">無機化學</span>
+          <span class="subj-name">配位與價態</span>
           <span class="subj-scope">氧化態位移、晶格場分裂、配體電荷轉移</span>
         </button>
         <button type="button" role="tab" class="subj-tab" id="stab-sschem" aria-controls="spanel-sschem" aria-selected="false" tabindex="-1">
           <span class="step-tag">尺度 3 · 局部殼層與體相</span>
-          <span class="subj-name">固態化學</span>
+          <span class="subj-name">短程結構</span>
           <span class="subj-scope">配位殼層 <span class="math">N/R/σ²</span>、背散射辨識、自吸收</span>
         </button>
         <button type="button" role="tab" class="subj-tab" id="stab-ssphys" aria-controls="spanel-ssphys" aria-selected="false" tabindex="-1">
           <span class="step-tag">尺度 4 · 週期晶格能帶</span>
-          <span class="subj-name">固態物理</span>
+          <span class="subj-name">晶體能帶</span>
           <span class="subj-scope">費米能階、<span class="math">d</span>-band 應變調控、金屬多體屏蔽</span>
         </button>
       </nav>
     </header>
 
-    <!-- ==================== 1. 近代物理 ==================== -->
+    <!-- ==================== 1. 原子能階 ==================== -->
     <section class="subj-panel" id="spanel-modphys" role="tabpanel" aria-labelledby="stab-modphys">
       <div class="subj-banner">
-        <h2>近代物理：單一原子的量子能階、光電效應與物質波</h2>
+        <h2>單一原子的量子能階、光電效應與物質波</h2>
         <p>決定光譜橫軸能量換算、雙峰分裂比例，以及光電子能走多遠才失去能量。</p>
       </div>
 
@@ -674,7 +674,7 @@
       <div class="tool-card">
         <div class="tool-head">
           <h3>互動計算工具 1：光電子動能、波向量 <span class="math">k</span> 與表面逃逸深度換算器</h3>
-          <span class="tool-badge">近代物理 · 單一原子激發與逃逸</span>
+          <span class="tool-badge">背景知識 · 單一原子激發與逃逸</span>
         </div>
         <div class="tool-layout">
           <div class="tool-controls">
@@ -750,10 +750,10 @@
       </div>
     </section>
 
-    <!-- ==================== 2. 無機化學 ==================== -->
+    <!-- ==================== 2. 配位與價態 ==================== -->
     <section class="subj-panel" id="spanel-inorg" role="tabpanel" aria-labelledby="stab-inorg" hidden>
       <div class="subj-banner teal">
-        <h2>無機化學：氧化態、配位場分裂與配體–金屬電荷轉移</h2>
+        <h2>氧化態、配位場分裂與配體–金屬電荷轉移</h2>
         <p>原子放進配體環境後，化學位移、多重態分峰與衛星峰如何反映局部電子組態。</p>
       </div>
 
@@ -806,7 +806,7 @@
       <div class="tool-card">
         <div class="tool-head">
           <h3>互動計算工具 2：過渡金屬 <span class="math">3dⁿ</span> 配位場組態、總自旋 <span class="math">S</span> 與光譜特徵判讀器</h3>
-          <span class="tool-badge">無機化學 · 晶格場分裂與自旋態</span>
+          <span class="tool-badge">背景知識 · 晶格場分裂與自旋態</span>
         </div>
         <div class="tool-layout">
           <div class="tool-controls">
@@ -880,10 +880,10 @@
       </div>
     </section>
 
-    <!-- ==================== 3. 固態化學 ==================== -->
+    <!-- ==================== 3. 短程結構 ==================== -->
     <section class="subj-panel" id="spanel-sschem" role="tabpanel" aria-labelledby="stab-sschem" hidden>
       <div class="subj-banner ochre">
-        <h2>固態化學：短程配位殼層、多面體連接與厚樣品自吸收</h2>
+        <h2>短程配位殼層、多面體連接與厚樣品自吸收</h2>
         <p>不必仰賴長程晶格週期性，從吸收原子出發解讀第一／第二近鄰結構與固體量測假象。</p>
       </div>
 
@@ -938,7 +938,7 @@
       <div class="tool-card">
         <div class="tool-head">
           <h3>互動計算工具 3：晶體配位殼層鍵長、奈米尺寸配位數折減與 EXAFS 表觀峰位計算器</h3>
-          <span class="tool-badge">固態化學 · 晶格幾何與短程配位</span>
+          <span class="tool-badge">背景知識 · 晶格幾何與短程配位</span>
         </div>
         <div class="tool-layout">
           <div class="tool-controls">
@@ -1012,10 +1012,10 @@
       </div>
     </section>
 
-    <!-- ==================== 4. 固態物理 ==================== -->
+    <!-- ==================== 4. 晶體能帶 ==================== -->
     <section class="subj-panel" id="spanel-ssphys" role="tabpanel" aria-labelledby="stab-ssphys" hidden>
       <div class="subj-banner plum">
-        <h2>固態物理：連續能帶、費米能階、<span class="math">d</span>-band 應變調控與多體屏蔽</h2>
+        <h2>連續能帶、費米能階、<span class="math">d</span>-band 應變調控與多體屏蔽</h2>
         <p>當百萬顆原子排成週期晶格，離散分子軌域展寬為能態密度 <span class="math">N(E)</span>，連結光譜與表面催化活性。</p>
       </div>
 
@@ -1068,7 +1068,7 @@
       <div class="tool-card">
         <div class="tool-head">
           <h3>互動計算工具 4：矩形能帶態數守恆、晶格應變與 <span class="math">d</span>-band 中心 <span class="math">ε<sub>d</sub></span> 模擬器</h3>
-          <span class="tool-badge">固態物理 · 能態密度面積守恆</span>
+          <span class="tool-badge">背景知識 · 能態密度面積守恆</span>
         </div>
         <div class="tool-layout">
           <div class="tool-controls">
