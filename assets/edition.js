@@ -205,7 +205,7 @@
   const slides = [
     {
       title:[
-        ["Seeing catalysts at work","with operando X-ray spectroscopy."],
+        ["Seeing catalysts at work","with operando X-ray spectroscopy"],
         ["以 X 光光譜追蹤","反應中的催化劑。"],
         ["オペランド X 線分光で","触媒の働きを捉える。"]
       ],
@@ -215,14 +215,14 @@
       credit:["AI illustration · Operando cell","AI 示意圖 · 操作中量測池","AI イメージ図 ・ オペランド測定セル"]
     },
     {
-      title:[["Designing catalysts","one atomic site at a time."],["從原子尺度出發，","設計新型催化劑。"],["原子レベルから考える","触媒設計。"]],
+      title:[["Designing catalysts","one atomic site at a time"],["從原子尺度出發，","設計新型催化劑。"],["原子レベルから考える","触媒設計。"]],
       tag:["Materials design","材料設計","材料設計"],
       detail:["Single atoms · Core–shell structures · High-entropy materials","單原子 · 核殼結構 · 高熵材料","単原子 ・ コアシェル構造 ・ 高エントロピー材料"],
       links:[["#catalyst-design","Catalyst design","催化劑設計","触媒設計"],["publications.html?area=Materials%20Design#filters","Related papers","相關論文","関連論文"]],
       credit:["Illustration · Catalyst structure","示意圖 · 催化劑結構","模式図 ・ 触媒構造"]
     },
     {
-      title:[["Research exchange","between Taiwan and Japan."],["從臺灣到日本，","以研究展開對話。"],["研究を通してつながる","台湾と日本。"]],
+      title:[["Research exchange","between Taiwan and Japan"],["從臺灣到日本，","以研究展開對話。"],["研究を通してつながる","台湾と日本。"]],
       tag:["Academic exchange","學術交流","学術交流"],
       detail:["Kyushu University × Feng Chia University","九州大學 × 逢甲大學","九州大学 × 逢甲大学"],
       links:[["news.html#kyushu-2026","View exchanges","查看交流紀錄","交流の記録"],["contact.html","Contact us","聯絡我們","お問い合わせ"]],
