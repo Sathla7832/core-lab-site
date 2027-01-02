@@ -22,6 +22,7 @@
 .cell-course{display:inline-block;color:#284e63;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .research-fields{display:grid;grid-template-columns:1.16fr 1fr .92fr;gap:clamp(16px,3vw,42px);margin-top:30px}
 .research-fields article{border-top:1px solid #b1bfc3;padding-top:12px;min-width:0}
+#catalyst-design{scroll-margin-top:100px}
 .research-fields article:nth-child(2){margin-top:21px}.research-fields article:nth-child(3){margin-top:42px}
 .research-fields figure{margin:0;background:#eaf1f2}
 .research-fields img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
