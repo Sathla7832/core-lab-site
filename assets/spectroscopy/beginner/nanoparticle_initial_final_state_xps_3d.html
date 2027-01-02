@@ -17,7 +17,7 @@
     body { background:#f6f7f9; color:#1e293b; font-family:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; overflow-x:hidden; }
     .num { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; }
     .card { background:#fff; border:1px solid #e2e6ec; border-radius:12px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
-    input[type=range] { width:100%; accent-color:#0f766e; cursor:pointer; }
+    input[type=range] { width:100%; min-height:28px; accent-color:#0f766e; cursor:pointer; }
     .step-btn { width:100%; text-align:left; padding:10px 12px; border-radius:10px; border:1.5px solid #e2e8f0; background:#f8fafc; transition:all .15s ease; cursor:pointer; }
     .step-btn:hover { border-color:#94a3b8; background:#fff; }
     .step-btn.act-blue   { border-color:#2b5b84; background:#eff6ff; }
@@ -74,7 +74,7 @@
           <p class="text-[11px] text-slate-600 mt-1">導電底座立刻送電子幫忙遮擋正電，假位移大幅縮水！</p>
         </button></div>
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
-          <div><div class="flex justify-between font-semibold text-slate-600 mb-1"><span>金顆粒直徑 D</span><span id="vD" class="num">10.0 nm</span></div><input id="slD" type="range" min="1" max="10" step="0.2" value="10"/></div>
+          <div><div class="flex justify-between font-semibold text-slate-600 mb-1"><span>金顆粒直徑 D</span><span id="vD" class="num">10.0 nm</span></div><input id="slD" type="range" min="1" max="10" step="0.2" value="10"/ aria-label="金奈米顆粒直徑 D（nm）"></div>
         </div>
 
       </section>

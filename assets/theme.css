@@ -293,3 +293,20 @@ html:lang(ja), [lang=ja] {--lab-display:var(--lab-jp);--lab-sans:var(--lab-jp)}
   .draw .top .brand {font-size:21px}
   .draw .top nav :is(.course-back,.nav-button) {font-size:13px}
 }
+
+/* Site audit: preserve the visual track while making controls easier to operate. */
+.site .sankey-toggle {min-height:32px;padding:4px 5px;gap:7px;}
+body:is(.spectra,.thermal) input[type=range] {min-height:28px;}
+body:is(.spectra,.thermal,.draw) input[type=range]:focus-visible {outline:2px solid var(--lab-action);outline-offset:4px;}
+@media (pointer:coarse) { .site .sankey-toggle {min-height:44px;} }
+
+.site-publications .chart-data{margin-top:12px;border-top:1px solid var(--lab-line);padding-top:7px}
+.site-publications .chart-data summary{cursor:pointer;color:var(--lab-link);font-weight:600;padding:9px 0}
+.site-publications .chart-table-scroll{max-width:100%;overflow:auto;margin-block:5px}
+.site-publications .chart-data table{border-collapse:collapse;width:100%;min-width:420px;font-size:.86rem;font-variant-numeric:tabular-nums}
+.site-publications .chart-data caption{text-align:left;color:var(--lab-muted);padding:4px 0 9px}
+.site-publications .chart-data th,.site-publications .chart-data td{border:1px solid var(--lab-line);padding:5px 8px;text-align:right}
+.site-publications .chart-data th{background:var(--lab-soft);font-weight:600}
+
+.site-publications .chart-scroll-hint{display:none;font-size:.86rem;color:var(--lab-muted);margin:4px 0}
+@media(max-width:600px){.site-publications .chart-scroll-hint{display:block}}

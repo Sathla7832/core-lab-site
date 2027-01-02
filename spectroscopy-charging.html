@@ -275,16 +275,16 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
+      height: 28px;
       border-radius: 999px;
-      background: #E2E6EC;
+      background: linear-gradient(#E2E6EC, #E2E6EC) center / 100% 5px no-repeat;
       cursor: pointer;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--npg-teal);
       border: 2.5px solid #FFFFFF;
@@ -656,7 +656,7 @@
   <script defer src="assets/spectroscopy-notation.js"></script>
 <link rel="stylesheet" href="assets/learning.css?v=editorial-5">
 <script defer src="assets/learning.js?v=2"></script>
-<link rel="stylesheet" href="assets/theme.css?v=2-manrope">
+<link rel="stylesheet" href="assets/theme.css?v=3-audit">
 </head>
 <body class="spectra">
   <div class="page-shell">
@@ -701,7 +701,7 @@
               <span>中和電子槍通量（低能 1–5 eV e⁻）</span>
               <span id="valFlood" class="val">100%</span>
             </div>
-            <input id="sliderFlood" type="range" min="0" max="150" step="2" value="100" disabled />
+            <input id="sliderFlood" type="range" min="0" max="150" step="2" value="100" disabled / aria-label="中和電子槍通量（%）">
             <div class="quick-grid">
               <button type="button" id="qUnder" class="quick-btn">不足 (40%)</button>
               <button type="button" id="qOpt" class="quick-btn teal">剛好中和 (100%)</button>
@@ -717,7 +717,7 @@
               <span>單色 X 光通量（Al Kα 1486.7 eV）</span>
               <span id="valFlux" class="val">100%</span>
             </div>
-            <input id="sliderFlux" class="ochre-thumb" type="range" min="30" max="150" step="5" value="100" />
+            <input id="sliderFlux" class="ochre-thumb" type="range" min="30" max="150" step="5" value="100" / aria-label="單色 X 光通量（%）">
             <div class="ctrl-hint">X 光越強，每秒逃離絕緣體表面的光電子越多，累積的正電位 <span class="math">+V<sub>s</sub></span> 越高。</div>
           </div>
 

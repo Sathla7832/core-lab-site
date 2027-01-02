@@ -274,16 +274,16 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
+      height: 28px;
       border-radius: 999px;
-      background: #E2E6EC;
+      background: linear-gradient(#E2E6EC, #E2E6EC) center / 100% 5px no-repeat;
       cursor: pointer;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--npg-blue);
       border: 2.5px solid #FFFFFF;
@@ -653,7 +653,7 @@
 <script defer src="assets/spectroscopy-notation.js"></script>
 <link rel="stylesheet" href="assets/learning.css?v=editorial-5">
 <script defer src="assets/learning.js?v=2"></script>
-<link rel="stylesheet" href="assets/theme.css?v=2-manrope">
+<link rel="stylesheet" href="assets/theme.css?v=3-audit">
 </head>
 <body class="spectra">
   <div class="page-shell">
@@ -712,7 +712,7 @@
               <span>電荷轉移能 <span class="math">Δ</span>（配體 → 3d 代價）</span>
               <span id="valDelta" class="val">2.80 eV</span>
             </div>
-            <input id="sliderDelta" class="teal-thumb" type="range" min="0.6" max="6.8" step="0.1" value="2.8" />
+            <input id="sliderDelta" class="teal-thumb" type="range" min="0.6" max="6.8" step="0.1" value="2.8" / aria-label="電荷轉移能 Δ（eV）">
             <div class="ctrl-hint"><strong>Δ 越小 = 配體越共價（易供電子）</strong>：配體電子雲更容易湧向核心空穴進行屏蔽。</div>
           </div>
 
@@ -722,7 +722,7 @@
               <span>核心空穴吸引勢 <span class="math">Q</span></span>
               <span id="valQ" class="val">8.00 eV</span>
             </div>
-            <input id="sliderQ" class="coral-thumb" type="range" min="4.5" max="9.5" step="0.1" value="8.0" />
+            <input id="sliderQ" class="coral-thumb" type="range" min="4.5" max="9.5" step="0.1" value="8.0" / aria-label="核心空穴吸引勢 Q（eV）">
             <div class="ctrl-hint">當 <span class="math">Q &gt; Δ</span> 時，良好屏蔽態 |c⁻¹3d¹⁰<span class="lig-hole">L</span>⟩ 能量會<strong>反超跌落</strong>至未屏蔽態下方！</div>
           </div>
 

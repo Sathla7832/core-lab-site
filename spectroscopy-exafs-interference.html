@@ -237,16 +237,16 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
+      height: 28px;
       border-radius: 999px;
-      background: #E2E6EC;
+      background: linear-gradient(#E2E6EC, #E2E6EC) center / 100% 5px no-repeat;
       cursor: pointer;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--npg-blue);
       border: 2.5px solid #FFFFFF;
@@ -631,7 +631,7 @@
   <script defer src="assets/spectroscopy-notation.js"></script>
 <link rel="stylesheet" href="assets/learning.css?v=editorial-5">
 <script defer src="assets/learning.js?v=2"></script>
-<link rel="stylesheet" href="assets/theme.css?v=2-manrope">
+<link rel="stylesheet" href="assets/theme.css?v=3-audit">
 </head>
 <body class="spectra">
   <div class="page-shell">
@@ -666,14 +666,14 @@
                 <span>單色光能量 <span class="math">E</span>（Fe K-edge = 7112 eV）</span>
                 <span id="valMonoE" class="val" style="color:var(--npg-ochre);">7215 eV</span>
               </div>
-              <input id="sliderE" class="ochre-thumb" type="range" min="7127" max="7660" step="1" value="7215" />
+              <input id="sliderE" class="ochre-thumb" type="range" min="7127" max="7660" step="1" value="7215" / aria-label="單色光能量 E（eV）">
             </div>
             <div class="ctrl-block">
               <div class="ctrl-head">
                 <span>同步波向量 <span class="math">k = √[0.2625(E − E₀)]</span></span>
                 <span id="valK" class="val" style="color:var(--npg-blue);">5.20 Å⁻¹</span>
               </div>
-              <input id="sliderK" type="range" min="2.00" max="12.00" step="0.05" value="5.20" />
+              <input id="sliderK" type="range" min="2.00" max="12.00" step="0.05" value="5.20" / aria-label="波向量 k（Å⁻¹）">
             </div>
             <div class="quick-grid">
               <button type="button" id="qConst" class="quick-btn teal">跳至建設性 (+)</button>
@@ -691,11 +691,11 @@
             <div class="dual-sliders">
               <div class="ctrl-block">
                 <div class="ctrl-head"><span>鍵長 <span class="math">R₁</span></span><span id="valR1" class="val">2.00 Å</span></div>
-                <input id="sliderR1" class="teal-thumb" type="range" min="1.75" max="2.45" step="0.02" value="2.00" />
+                <input id="sliderR1" class="teal-thumb" type="range" min="1.75" max="2.45" step="0.02" value="2.00" / aria-label="第一殼層鍵長 R₁（Å）">
               </div>
               <div class="ctrl-block">
                 <div class="ctrl-head"><span>配位數 <span class="math">N₁</span></span><span id="valN1" class="val">6</span></div>
-                <input id="sliderN1" class="teal-thumb" type="range" min="1" max="6" step="1" value="6" />
+                <input id="sliderN1" class="teal-thumb" type="range" min="1" max="6" step="1" value="6" / aria-label="第一殼層配位數 N₁">
               </div>
             </div>
           </div>
@@ -712,11 +712,11 @@
             <div class="dual-sliders">
               <div class="ctrl-block">
                 <div class="ctrl-head"><span>鍵長 <span class="math">R₂</span></span><span id="valR2" class="val">3.05 Å</span></div>
-                <input id="sliderR2" class="ochre-thumb" type="range" min="2.60" max="3.50" step="0.02" value="3.05" disabled />
+                <input id="sliderR2" class="ochre-thumb" type="range" min="2.60" max="3.50" step="0.02" value="3.05" disabled / aria-label="第二殼層鍵長 R₂（Å）">
               </div>
               <div class="ctrl-block">
                 <div class="ctrl-head"><span>配位數 <span class="math">N₂</span></span><span id="valN2" class="val">4</span></div>
-                <input id="sliderN2" class="ochre-thumb" type="range" min="1" max="6" step="1" value="4" disabled />
+                <input id="sliderN2" class="ochre-thumb" type="range" min="1" max="6" step="1" value="4" disabled / aria-label="第二殼層配位數 N₂">
               </div>
             </div>
           </div>
@@ -727,7 +727,7 @@
               <span>熱／結構無序度 <span class="math">σ²</span>（高 <span class="math">k</span> 振幅衰減）</span>
               <span id="valSig" class="val">0.004 Å²</span>
             </div>
-            <input id="sliderSig" class="plum-thumb" type="range" min="0.002" max="0.016" step="0.001" value="0.004" />
+            <input id="sliderSig" class="plum-thumb" type="range" min="0.002" max="0.016" step="0.001" value="0.004" / aria-label="熱與結構無序度 σ²（Å²）">
           </div>
 
           <!-- Live Interference Summary Box -->

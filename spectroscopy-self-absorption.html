@@ -273,16 +273,16 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
+      height: 28px;
       border-radius: 999px;
-      background: #E2E6EC;
+      background: linear-gradient(#E2E6EC, #E2E6EC) center / 100% 5px no-repeat;
       cursor: pointer;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--npg-blue);
       border: 2.5px solid #FFFFFF;
@@ -632,7 +632,7 @@
   <script defer src="assets/spectroscopy-notation.js"></script>
 <link rel="stylesheet" href="assets/learning.css?v=editorial-5">
 <script defer src="assets/learning.js?v=2"></script>
-<link rel="stylesheet" href="assets/theme.css?v=2-manrope">
+<link rel="stylesheet" href="assets/theme.css?v=3-audit">
 </head>
 <body class="spectra">
   <div class="page-shell">
@@ -666,7 +666,7 @@
               <span>吸收元素濃度 <span class="math">c</span>（Fe / BN 基質）</span>
               <span id="valConc" class="val">100 wt%</span>
             </div>
-            <input id="sliderConc" class="coral-thumb" type="range" min="1" max="100" step="1" value="100" />
+            <input id="sliderConc" class="coral-thumb" type="range" min="1" max="100" step="1" value="100" / aria-label="吸收元素濃度（wt%）">
             <div class="ctrl-hint">濃度越高，<span class="math">μ<sub>a</sub>(E)</span> 佔總吸收比例越大，跨越吸收邊時反應體積縮減越劇烈。</div>
           </div>
 
@@ -676,7 +676,7 @@
               <span>樣品厚度 <span class="math">t</span>（薄膜 ↔ 厚片）</span>
               <span id="valThick" class="val">50.0 μm</span>
             </div>
-            <input id="sliderThick" type="range" min="0" max="100" step="1" value="100" />
+            <input id="sliderThick" type="range" min="0" max="100" step="1" value="100" / aria-label="樣品厚度（μm）">
           </div>
 
           <!-- Scanning Photon Energy E Slider -->
@@ -685,7 +685,7 @@
               <span>掃描入射能量 <span class="math">E</span>（Fe K-edge = 7112 eV）</span>
               <span id="valE" class="val">7126.0 eV</span>
             </div>
-            <input id="sliderE" class="ochre-thumb" type="range" min="7105" max="7155" step="0.5" value="7126" />
+            <input id="sliderE" class="ochre-thumb" type="range" min="7105" max="7155" step="0.5" value="7126" / aria-label="入射能量（eV）">
             <div class="quick-grid">
               <button type="button" id="qPre" class="quick-btn">邊前 7108</button>
               <button type="button" id="qWL" class="quick-btn coral">白線 7126</button>

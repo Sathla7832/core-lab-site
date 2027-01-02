@@ -44,7 +44,7 @@ async function main(){
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
  const page=await browser.newPage();
  const archive=path.join(__dirname,'language-course-source.html');
- const html=fs.readFileSync(archive,'utf8').replace(/<script[\s\S]*?<\/script>/g,'');
+ const html=fs.readFileSync(archive,'utf8').replace(/<script[\s\S]*?<\/script>/g,'').replace(/(href|src)="\.\.\/(assets\/|course\.html)/g,'$1="$2');
  await page.setContent(html);
  const data=await page.evaluate(()=>{
   const article=document.querySelector('article');

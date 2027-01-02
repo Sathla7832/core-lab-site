@@ -218,16 +218,16 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
+      height: 28px;
       border-radius: 999px;
-      background: #E2E6EC;
+      background: linear-gradient(#E2E6EC, #E2E6EC) center / 100% 5px no-repeat;
       cursor: pointer;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--npg-blue);
       border: 2.5px solid #FFFFFF;
@@ -610,7 +610,7 @@
 <script defer src="assets/spectroscopy-notation.js"></script>
 <link rel="stylesheet" href="assets/learning.css?v=editorial-5">
 <script defer src="assets/learning.js?v=2"></script>
-<link rel="stylesheet" href="assets/theme.css?v=2-manrope">
+<link rel="stylesheet" href="assets/theme.css?v=3-audit">
 </head>
 <body class="spectra">
   <div class="page-shell">
@@ -644,7 +644,7 @@
               <span>光電子動能 $E_K$</span>
               <span id="valEk" class="val">20 eV</span>
             </div>
-            <input id="sliderEk" type="range" min="5" max="500" step="1" value="20" />
+            <input id="sliderEk" type="range" min="5" max="500" step="1" value="20" / aria-label="光電子動能 Eₖ（eV）">
           </div>
 
           <!-- Live Physics Readouts -->
@@ -694,7 +694,7 @@
               <span>橋聯鍵角 $\theta(\text{M–L–M'})$</span>
               <span id="valTheta" class="val" style="color:var(--npg-coral);">180°</span>
             </div>
-            <input id="sliderTheta" class="coral-thumb" type="range" min="110" max="180" step="1" value="180" />
+            <input id="sliderTheta" class="coral-thumb" type="range" min="110" max="180" step="1" value="180" / aria-label="橋聯鍵角 θ（度）">
             <div id="focusAlert" class="focus-alert">★ 前向聚焦啟動（θ ≥ 160°）：MS 振幅暴增</div>
           </div>
 
@@ -704,7 +704,7 @@
               <span>第一殼層鍵長 $R_1$</span>
               <span id="valR1" class="val">2.00 Å</span>
             </div>
-            <input id="sliderR1" type="range" min="1.80" max="2.30" step="0.02" value="2.00" />
+            <input id="sliderR1" type="range" min="1.80" max="2.30" step="0.02" value="2.00" / aria-label="第一殼層鍵長 R₁（Å）">
           </div>
 
           <!-- Scattering Path Visibility Checkboxes -->

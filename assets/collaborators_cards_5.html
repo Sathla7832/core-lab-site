@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>研究合作者一覽</title>
+<title>Research collaborators | CORE Lab</title>
 <style>
   :root{
     --ink:#17212b;
@@ -159,303 +159,326 @@
   .collaborator-filters{margin-bottom:12px}
   output{display:block;color:#525d69;font-size:14px;margin:0 0 20px}
   @media(max-width:520px){.grid{grid-template-columns:1fr}.filter-button{padding:8px;font-size:13px}}
+
+  .directory-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+  .wrap .name .en{display:block;font-family:var(--lab-display,system-ui);font-size:clamp(15px,1.3vw,19px);font-weight:700;line-height:1.25;color:var(--ink)}
+  .wrap .name .title{display:block;margin:5px 0 0;white-space:normal;font-size:.85rem;line-height:1.3}
+  .wrap .affil,.wrap .role{font-size:.88rem;line-height:1.5}
+  .directory .wrap .grid .card ul.fields li{font-size:.86rem;line-height:1.45;color:var(--ink)}
+  @media(min-width:1121px){.wrap .collaborator-profile{min-height:205px}}
+  .wrap .collaborator-filters{gap:8px}
+  @media(max-width:520px){
+    .wrap .grid{grid-template-columns:1fr;gap:14px}
+    .wrap .grid .card{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px 13px;padding:14px;align-items:start}
+    .wrap .photo{grid-column:1;grid-row:1;margin:0;aspect-ratio:1/1.15;align-self:start}
+    .wrap .collaborator-profile{grid-column:2;grid-row:1;min-width:0}
+    .wrap .name .en{font-size:16px}.wrap .name .title{font-size:.85rem}
+    .wrap .fieldlabel,.wrap .fields{grid-column:1/-1}
+    .wrap .fieldlabel{margin:0;padding-top:10px}
+    .wrap .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
+    .wrap .fields li{font-size:.86rem}
+    .wrap .grid .card::after{grid-column:1/-1;justify-self:end;padding-top:4px}
+    .wrap .grid .card[hidden]{display:none}
+  }
+  @media(max-width:350px){.wrap .fields{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="theme.css?v=2-manrope">
+<link rel="stylesheet" href="theme.css?v=3-audit">
 </head>
 <body class="directory">
 <div class="wrap">
+<h1 class="directory-sr-only">Research collaborators</h1>
 <nav class="collaborator-filters" aria-label="Collaborator categories">
-  <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">&#20840;&#37096; (All)</button>
-  <button class="filter-button" type="button" data-filter="university" aria-pressed="false">&#22823;&#23416; (University)</button>
-  <button class="filter-button" type="button" data-filter="academia-sinica" aria-pressed="false">&#20013;&#22830;&#30740;&#31350;&#38498; (Academia Sinica)</button>
-  <button class="filter-button" type="button" data-filter="nsrrc" aria-pressed="false">&#22283;&#23478;&#21516;&#27493;&#36667;&#23556;&#30740;&#31350;&#20013;&#24515; (NSRRC)</button>
-  <button class="filter-button" type="button" data-filter="international" aria-pressed="false">&#28023;&#22806; (International)</button>
+  <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+  <button class="filter-button" type="button" data-filter="university" aria-pressed="false">Universities</button>
+  <button class="filter-button" type="button" data-filter="academia-sinica" aria-pressed="false">Academia Sinica</button>
+  <button class="filter-button" type="button" data-filter="nsrrc" aria-pressed="false">NSRRC</button>
+  <button class="filter-button" type="button" data-filter="international" aria-pressed="false">International</button>
 </nav>
 <div class="grid">
 
     <!-- 01 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-01.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/01.jpg&lt;/span&gt;&lt;/div&gt;'" width="193" height="247"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://rfb.tw/" target="_blank" rel="noopener noreferrer">王丞浩 <span class="title">教授</span><span class="en">Chen-Hao Wang</span></a></p>
-      <p class="affil">國立臺灣科技大學<br>材料科學與工程系</p>
-      <p class="role">系主任、工程學院副院長</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-01.webp" alt=""  width="193" height="247"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://rfb.tw/" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="王丞浩">Chen-Hao Wang</span><span class="title">Professor</span></a></p>
+      <p class="affil">National Taiwan University of Science and Technology<br>Department of Materials Science and Engineering</p>
+      <p class="role">Department chair; Associate dean, College of Engineering</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>氫能和燃料電池</li>
-        <li>液流電池</li>
-        <li>超級電容</li>
-        <li>電鍍和無電鍍製程</li>
-        <li>電化學科技</li>
+        <li>Hydrogen energy and fuel cells</li>
+        <li>Flow batteries</li>
+        <li>Supercapacitors</li>
+        <li>Electroplating and electroless plating</li>
+        <li>Electrochemical technology</li>
       </ul>
     </article>
 
     <!-- 02 -->
     <article class="card">
-<div class="photo"><a class="collaborator-photo-link" href="https://towis.loreal.com.tw/taiwan-FWIS-detail.php?id=18" target="_blank" rel="noopener noreferrer" aria-label="Open Li-Chyong Chen award profile"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-04.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/02.jpg&lt;/span&gt;&lt;/div&gt;'" width="458" height="550"></a></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.phys.ntu.edu.tw/chenlc.html" target="_blank" rel="noopener noreferrer">林麗瓊 <span class="title">院士</span><span class="en">Li-Chyong Chen</span></a></p>
-      <p class="affil">國立臺灣大學<br>凝態科學研究中心／物理系</p>
-      <p class="role">國家講座、特聘研究員、教授</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><a class="collaborator-photo-link" href="https://towis.loreal.com.tw/taiwan-FWIS-detail.php?id=18" target="_blank" rel="noopener noreferrer" aria-label="Open Li-Chyong Chen award profile"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-04.webp" alt=""  width="458" height="550"></a></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.phys.ntu.edu.tw/chenlc.html" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="林麗瓊">Li-Chyong Chen</span><span class="title">Academician</span></a></p>
+      <p class="affil">National Taiwan University<br>Center for Condensed Matter Sciences / Department of Physics</p>
+      <p class="role">National chair; Distinguished research fellow; Professor</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>低維度奈米材料與二維材料</li>
-        <li>光催化與人工光合作用</li>
-        <li>燃料電池與太陽能燃料</li>
-        <li>半導體與光電材料</li>
-        <li>熱電材料</li>
+        <li>Low-dimensional nanomaterials and 2D materials</li>
+        <li>Photocatalysis and artificial photosynthesis</li>
+        <li>Fuel cells and solar fuels</li>
+        <li>Semiconductor and optoelectronic materials</li>
+        <li>Thermoelectric materials</li>
       </ul>
     </article>
 
     <!-- 03 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-05.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/03.jpg&lt;/span&gt;&lt;/div&gt;'" width="826" height="826"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.iams.sinica.edu.tw/staff/primary-faculty/6/" target="_blank" rel="noopener noreferrer">陳貴賢 <span class="title">特聘研究員</span><span class="en">Kuei-Hsien Chen</span></a></p>
-      <p class="affil">中央研究院<br>原子與分子科學研究所</p>
-      <p class="role">合聘凝態科學研究中心</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-05.webp" alt=""  width="826" height="826"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.iams.sinica.edu.tw/staff/primary-faculty/6/" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="陳貴賢">Kuei-Hsien Chen</span><span class="title">Distinguished Research Fellow</span></a></p>
+      <p class="affil">Academia Sinica<br>Institute of Atomic and Molecular Sciences</p>
+      <p class="role">Joint appointment, Center for Condensed Matter Sciences</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>尖端材料之合成、檢測與應用</li>
-        <li>人工光合作用</li>
-        <li>燃料電池觸媒與傳輸</li>
-        <li>熱電材料</li>
-        <li>奈米材料與奈米科技</li>
+        <li>Advanced materials synthesis, characterization and applications</li>
+        <li>Artificial photosynthesis</li>
+        <li>Fuel cell catalysis and transport</li>
+        <li>Thermoelectric materials</li>
+        <li>Nanomaterials and nanotechnology</li>
       </ul>
     </article>
 
     <!-- 04 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-18.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/04.jpg&lt;/span&gt;&lt;/div&gt;'" width="344" height="367"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.nsrrc.org.tw/chinese/personal.aspx?ID=10127&Dept_UID=56&Type=D" target="_blank" rel="noopener noreferrer">包志文 <span class="title">副研究員</span><span class="en">Chih-Wen Pao</span></a></p>
-      <p class="affil">國家同步輻射研究中心</p>
-      <p class="role">TPS 44A 發言人</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-18.webp" alt=""  width="344" height="367"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.nsrrc.org.tw/chinese/personal.aspx?ID=10127&Dept_UID=56&Type=D" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="包志文">Chih-Wen Pao</span><span class="title">Associate Research Fellow</span></a></p>
+      <p class="affil">National Synchrotron Radiation Research Center</p>
+      <p class="role">TPS 44A spokesperson</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>X 光吸收光譜（XAS／XAFS）</li>
-        <li>時間解析與快速掃描 XAS</li>
-        <li>能源材料臨場分析</li>
+        <li>X-ray absorption spectroscopy (XAS/XAFS)</li>
+        <li>Time-resolved and quick-scanning XAS</li>
+        <li>Operando characterization of energy materials</li>
       </ul>
     </article>
 
     <!-- 06 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-06.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/06.jpg&lt;/span&gt;&lt;/div&gt;'" width="403" height="334"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://knanochem.site44.com/" target="_blank" rel="noopener noreferrer">郭俊宏 <span class="title">副教授</span><span class="en">Chun-Hong Kuo</span></a></p>
-      <p class="affil">國立陽明交通大學<br>應用化學系</p>
-      <p class="role">合聘國家同步輻射研究中心</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-06.webp" alt=""  width="403" height="334"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://knanochem.site44.com/" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="郭俊宏">Chun-Hong Kuo</span><span class="title">Associate Professor</span></a></p>
+      <p class="affil">National Yang Ming Chiao Tung University<br>Department of Applied Chemistry</p>
+      <p class="role">Joint appointment, National Synchrotron Radiation Research Center</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>奈米結構工程</li>
-        <li>異相催化</li>
-        <li>電催化</li>
-        <li>同步輻射分析</li>
-        <li>奈米與能源化學</li>
+        <li>Nanostructure engineering</li>
+        <li>Heterogeneous catalysis</li>
+        <li>Electrocatalysis</li>
+        <li>Synchrotron characterization</li>
+        <li>Nano and energy chemistry</li>
       </ul>
     </article>
 
     <!-- 07 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-08.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/07.jpg&lt;/span&gt;&lt;/div&gt;'" width="274" height="300"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://cpwlab.project.sinica.edu.tw/" target="_blank" rel="noopener noreferrer">鍾博文 <span class="title">副研究員</span><span class="en">Cedric Po-Wen Chung</span></a></p>
-      <p class="affil">中央研究院<br>化學研究所</p>
-      <p class="role">合聘國立臺灣大學化學系</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-08.webp" alt=""  width="274" height="300"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://cpwlab.project.sinica.edu.tw/" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="鍾博文">Cedric Po-Wen Chung</span><span class="title">Associate Research Fellow</span></a></p>
+      <p class="affil">Academia Sinica<br>Institute of Chemistry</p>
+      <p class="role">Joint appointment, Department of Chemistry, National Taiwan University</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>物理無機化學與無機材料</li>
-        <li>生質物衍生物催化轉化</li>
-        <li>原子級分散金屬觸媒</li>
-        <li>碳基觸媒</li>
-        <li>永續化學</li>
+        <li>Physical inorganic chemistry and inorganic materials</li>
+        <li>Catalytic conversion of biomass derivatives</li>
+        <li>Atomically dispersed metal catalysts</li>
+        <li>Carbon-based catalysts</li>
+        <li>Sustainable chemistry</li>
       </ul>
     </article>
 
     <!-- 05 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-07.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/05.jpg&lt;/span&gt;&lt;/div&gt;'" width="440" height="441"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.nsrrc.org.tw/chinese/personal.aspx?ID=10164&Dept_UID=56&Type=D" target="_blank" rel="noopener noreferrer">陳政龍 <span class="title">副研究員</span><span class="en">Jeng-Lung Chen</span></a></p>
-      <p class="affil">國家同步輻射研究中心</p>
-      <p class="role">TPS 44A 光束線經理</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-07.webp" alt=""  width="440" height="441"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.nsrrc.org.tw/chinese/personal.aspx?ID=10164&Dept_UID=56&Type=D" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="陳政龍">Jeng-Lung Chen</span><span class="title">Associate Research Fellow</span></a></p>
+      <p class="affil">National Synchrotron Radiation Research Center</p>
+      <p class="role">TPS 44A beamline manager</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>X 光吸收光譜（XAS／XAFS）</li>
-        <li>能源與催化材料臨場分析</li>
+        <li>X-ray absorption spectroscopy (XAS/XAFS)</li>
+        <li>Operando characterization of energy and catalytic materials</li>
       </ul>
     </article>
 
     <!-- 08 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-09.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/08.jpg&lt;/span&gt;&lt;/div&gt;'" width="278" height="300"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://scellse.weebly.com/" target="_blank" rel="noopener noreferrer">涂熊林 <span class="title">副研究員</span><span class="en">Hsiung-Lin Tu</span></a></p>
-      <p class="affil">中央研究院<br>化學研究所</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-09.webp" alt=""  width="278" height="300"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://scellse.weebly.com/" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="涂熊林">Hsiung-Lin Tu</span><span class="title">Associate Research Fellow</span></a></p>
+      <p class="affil">Academia Sinica<br>Institute of Chemistry</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>微流體生物感測</li>
-        <li>單細胞分析</li>
-        <li>DNA 張力探針與細胞力學</li>
-        <li>奈米界面材料</li>
-        <li>化學與系統生物</li>
+        <li>Microfluidic biosensing</li>
+        <li>Single-cell analysis</li>
+        <li>DNA tension probes and cell mechanics</li>
+        <li>Nanointerface materials</li>
+        <li>Chemistry and systems biology</li>
       </ul>
     </article>
 
     <!-- 09 -->
     <article class="card">
 <div class="photo monogram" aria-hidden="true">STC</div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://scholar.google.com/citations?user=kTqubB8AAAAJ&hl=zh-TW" target="_blank" rel="noopener noreferrer">張孫堂 <span class="title">助理教授</span><span class="en">Sun-Tang Chang</span></a></p>
-      <p class="affil">國立臺灣科技大學<br>全球發展工程學士學位學程</p></div>
-      <div class="fieldlabel">研究領域</div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://scholar.google.com/citations?user=kTqubB8AAAAJ&hl=zh-TW" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="張孫堂">Sun-Tang Chang</span><span class="title">Assistant Professor</span></a></p>
+      <p class="affil">National Taiwan University of Science and Technology<br>Undergraduate Program in Global Development Engineering</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>太陽能電池</li>
-        <li>燃料電池</li>
-        <li>能源材料</li>
+        <li>Solar cells</li>
+        <li>Fuel cells</li>
+        <li>Energy materials</li>
       </ul>
     </article>
 
     <!-- 10 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-10.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/10.jpg&lt;/span&gt;&lt;/div&gt;'" width="520" height="640"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://chem.nuk.edu.tw/p/405-1036-80123,c3310.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">呂煉明 <span class="title">助理教授</span><span class="en">Lian-Ming Lyu</span></a></p>
-      <p class="affil">國立高雄大學<br>應用化學系</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-10.webp" alt=""  width="520" height="640"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://chem.nuk.edu.tw/p/405-1036-80123,c3310.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="呂煉明">Lian-Ming Lyu</span><span class="title">Assistant Professor</span></a></p>
+      <p class="affil">National University of Kaohsiung<br>Department of Applied Chemistry</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>光增益催化</li>
-        <li>奈米材料結構設計</li>
-        <li>材料分析</li>
+        <li>Light-enhanced catalysis</li>
+        <li>Structural design of nanomaterials</li>
+        <li>Materials characterization</li>
       </ul>
     </article>
 
     <!-- 20 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-17.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/20.jpg&lt;/span&gt;&lt;/div&gt;'" width="786" height="980"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://sites.google.com/email.nchu.edu.tw/soil-chem-lab" target="_blank" rel="noopener noreferrer">許良境 <span class="title">助理教授</span><span class="en">Liang-Ching Hsu</span></a></p>
-      <p class="affil">國立中興大學<br>土壤環境科學系</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-17.webp" alt=""  width="786" height="980"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://sites.google.com/email.nchu.edu.tw/soil-chem-lab" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="許良境">Liang-Ching Hsu</span><span class="title">Assistant Professor</span></a></p>
+      <p class="affil">National Chung Hsing University<br>Department of Soil and Environmental Sciences</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>土壤化學</li>
-        <li>土壤礦物學</li>
-        <li>X 光吸收光譜</li>
-        <li>同步輻射臨場實驗</li>
+        <li>Soil chemistry</li>
+        <li>Soil mineralogy</li>
+        <li>X-ray absorption spectroscopy</li>
+        <li>Operando synchrotron experiments</li>
       </ul>
     </article>
 
     <!-- 12 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-11.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/12.jpg&lt;/span&gt;&lt;/div&gt;'" width="668" height="801"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://sites.google.com/view/vickis-laboratory/home" target="_blank" rel="noopener noreferrer">楊詠荍 <span class="title">助理教授</span><span class="en">Vicki Yeung</span></a></p>
-      <p class="affil">國立臺北科技大學<br>材料及資源工程系／資源工程研究所</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-11.webp" alt=""  width="668" height="801"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://sites.google.com/view/vickis-laboratory/home" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="楊詠荍">Vicki Yeung</span><span class="title">Assistant Professor</span></a></p>
+      <p class="affil">National Taipei University of Technology<br>Department of Materials and Mineral Resources Engineering / Graduate Institute of Mineral Resources Engineering</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>功能陶瓷薄膜</li>
-        <li>表面處理</li>
-        <li>電化學</li>
-        <li>孔洞材料</li>
-        <li>電漿電解氧化合成</li>
+        <li>Functional ceramic thin films</li>
+        <li>Surface treatment</li>
+        <li>Electrochemistry</li>
+        <li>Porous materials</li>
+        <li>Plasma electrolytic oxidation synthesis</li>
       </ul>
     </article>
 
     <!-- 13 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-12.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/13.jpg&lt;/span&gt;&lt;/div&gt;'" width="425" height="420"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://che.nuu.edu.tw/p/404-1053-67551.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">張哲瑋 <span class="title">助理教授</span><span class="en">Je-Wei Chang</span></a></p>
-      <p class="affil">國立聯合大學<br>化學工程學系</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-12.webp" alt=""  width="425" height="420"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://che.nuu.edu.tw/p/404-1053-67551.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="張哲瑋">Je-Wei Chang</span><span class="title">Assistant Professor</span></a></p>
+      <p class="affil">National United University<br>Department of Chemical Engineering</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>小／廣角度 X 光散射</li>
-        <li>中孔洞材料</li>
-        <li>材料結構分析</li>
-        <li>光催化產氫</li>
-        <li>同步輻射應用</li>
+        <li>Small- and wide-angle X-ray scattering</li>
+        <li>Mesoporous materials</li>
+        <li>Structural characterization of materials</li>
+        <li>Photocatalytic hydrogen production</li>
+        <li>Synchrotron applications</li>
       </ul>
     </article>
 
     <!-- 18 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-13.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/18.jpg&lt;/span&gt;&lt;/div&gt;'" width="320" height="375"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://hub.tmu.edu.tw/zh/persons/chia-che-chang/" target="_blank" rel="noopener noreferrer">張嘉哲 <span class="title">助理教授</span><span class="en">Chia-Che Chang</span></a></p>
-      <p class="affil">臺北醫學大學<br>奈米醫學工程研究所</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-13.webp" alt=""  width="320" height="375"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://hub.tmu.edu.tw/zh/persons/chia-che-chang/" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="張嘉哲">Chia-Che Chang</span><span class="title">Assistant Professor</span></a></p>
+      <p class="affil">Taipei Medical University<br>Graduate Institute of Nanomedical Engineering</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>超分子催化系統</li>
-        <li>水膠醫學應用</li>
+        <li>Supramolecular catalytic systems</li>
+        <li>Medical applications of hydrogels</li>
       </ul>
     </article>
 
     <!-- 11 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-02.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/11.jpg&lt;/span&gt;&lt;/div&gt;'" width="193" height="247"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://mse.nfu.edu.tw/zh_tw/department/Full_time/Hsin-Chih-Huang-57548255" target="_blank" rel="noopener noreferrer">黃信智 <span class="title">助理教授</span><span class="en">Hsin-Chih Huang</span></a></p>
-      <p class="affil">國立虎尾科技大學<br>材料科學與工程系</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-02.webp" alt=""  width="193" height="247"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://mse.nfu.edu.tw/zh_tw/department/Full_time/Hsin-Chih-Huang-57548255" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="黃信智">Hsin-Chih Huang</span><span class="title">Assistant Professor</span></a></p>
+      <p class="affil">National Formosa University<br>Department of Materials Science and Engineering</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>能源材料</li>
-        <li>電化學觸媒</li>
-        <li>氫能和燃料電池</li>
+        <li>Energy materials</li>
+        <li>Electrochemical catalysts</li>
+        <li>Hydrogen energy and fuel cells</li>
       </ul>
     </article>
 
     <!-- 15 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-16.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/15.jpg&lt;/span&gt;&lt;/div&gt;'" width="256" height="256"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.nsrrc.org.tw/chinese/personal.aspx?ID=00285&Dept_UID=56&Type=D" target="_blank" rel="noopener noreferrer">盧英睿 <span class="title">助理研究員</span><span class="en">Ying-Rui Lu</span></a></p>
-      <p class="affil">國家同步輻射研究中心</p>
-      <p class="role">TPS 32A 光束線經理</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-16.webp" alt=""  width="256" height="256"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.nsrrc.org.tw/chinese/personal.aspx?ID=00285&Dept_UID=56&Type=D" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="盧英睿">Ying-Rui Lu</span><span class="title">Assistant Research Fellow</span></a></p>
+      <p class="affil">National Synchrotron Radiation Research Center</p>
+      <p class="role">TPS 32A beamline manager</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>同步輻射 X 光光譜</li>
-        <li>奈米結構材料</li>
-        <li>能源相關材料</li>
+        <li>Synchrotron X-ray spectroscopy</li>
+        <li>Nanostructured materials</li>
+        <li>Energy-related materials</li>
       </ul>
     </article>
 
     <!-- 14 -->
     <article class="card">
 <div class="photo monogram" aria-hidden="true">LYC</div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.nsrrc.org.tw/chinese/personal.aspx?ID=00289&Dept_UID=7&Type=D" target="_blank" rel="noopener noreferrer">張羅嶽 <span class="title">助理研究員</span><span class="en">Lo-Yueh Chang</span></a></p>
-      <p class="affil">國家同步輻射研究中心</p>
-      <p class="role">TPS 35A 光束線經理</p></div>
-      <div class="fieldlabel">研究領域</div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.nsrrc.org.tw/chinese/personal.aspx?ID=00289&Dept_UID=7&Type=D" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="張羅嶽">Lo-Yueh Chang</span><span class="title">Assistant Research Fellow</span></a></p>
+      <p class="affil">National Synchrotron Radiation Research Center</p>
+      <p class="role">TPS 35A beamline manager</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>軟 X 光光譜與光電子能譜</li>
-        <li>表面與界面電子結構</li>
-        <li>二維材料</li>
-        <li>電池與催化材料 XAS 分析</li>
+        <li>Soft X-ray spectroscopy and photoelectron spectroscopy</li>
+        <li>Surface and interface electronic structure</li>
+        <li>2D materials</li>
+        <li>XAS of battery and catalytic materials</li>
       </ul>
     </article>
 
     <!-- 16 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-14.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/16.jpg&lt;/span&gt;&lt;/div&gt;'" width="256" height="253"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.nsrrc.org.tw/Chinese/personal.aspx?ID=00327&Dept_UID=56&Type=D" target="_blank" rel="noopener noreferrer">林佑錩 <span class="title">助理研究員</span><span class="en">Yu-Chang Lin</span></a></p>
-      <p class="affil">國家同步輻射研究中心</p>
-      <p class="role">TPS 38A 光束線經理</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-14.webp" alt=""  width="256" height="253"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.nsrrc.org.tw/Chinese/personal.aspx?ID=00327&Dept_UID=56&Type=D" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="林佑錩">Yu-Chang Lin</span><span class="title">Assistant Research Fellow</span></a></p>
+      <p class="affil">National Synchrotron Radiation Research Center</p>
+      <p class="role">TPS 38A beamline manager</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>X 光能譜學</li>
-        <li>臨場 X 光技術分析</li>
+        <li>X-ray spectroscopy</li>
+        <li>Operando X-ray characterization</li>
       </ul>
     </article>
 
     <!-- 17 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-03.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/17.jpg&lt;/span&gt;&lt;/div&gt;'" width="242" height="256"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.nsrrc.org.tw/chinese/personal.aspx?ID=00328&Dept_UID=56&Type=D" target="_blank" rel="noopener noreferrer">黃偉翔 <span class="title">助理研究員</span><span class="en">Wei-Hsiang Huang</span></a></p>
-      <p class="affil">國家同步輻射研究中心</p>
-      <p class="role">TPS 44A 光束線經理<br>合聘國立臺灣科技大學應用科技研究所</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-03.webp" alt=""  width="242" height="256"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www.nsrrc.org.tw/chinese/personal.aspx?ID=00328&Dept_UID=56&Type=D" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="黃偉翔">Wei-Hsiang Huang</span><span class="title">Assistant Research Fellow</span></a></p>
+      <p class="affil">National Synchrotron Radiation Research Center</p>
+      <p class="role">TPS 44A beamline manager<br>Joint appointment, Graduate Institute of Applied Science and Technology, National Taiwan University of Science and Technology</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>X 光吸收光譜（XAS／XAFS）</li>
-        <li>時間解析 XAS</li>
-        <li>電催化與電池材料臨場分析</li>
+        <li>X-ray absorption spectroscopy (XAS/XAFS)</li>
+        <li>Time-resolved XAS</li>
+        <li>Operando characterization of electrocatalysts and battery materials</li>
       </ul>
     </article>
 
     <!-- 19 -->
     <article class="card">
-<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-15.webp" alt="" onerror="this.outerHTML='&lt;div class=\'ph\'&gt;照 片&lt;span&gt;photos/19.jpg&lt;/span&gt;&lt;/div&gt;'" width="113" height="150"></div>
-      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www2.cpfs.mpg.de/~hu/" target="_blank" rel="noopener noreferrer">胡志偉 <span class="title">研究群主持人</span><span class="en">Zhiwei Hu</span></a></p>
-      <p class="affil">馬克斯普朗克固體化學物理研究所<br>X 光光譜研究群</p></div>
-      <div class="fieldlabel">研究領域</div>
+<div class="photo"><img loading="lazy" decoding="async" src="images/collaborators/collaborator-15.webp" alt=""  width="113" height="150"></div>
+      <div class="collaborator-profile"><p class="name"><a class="collaborator-name-link" href="https://www2.cpfs.mpg.de/~hu/" target="_blank" rel="noopener noreferrer"><span class="en" data-original-name="胡志偉">Zhiwei Hu</span><span class="title">Research Group Leader</span></a></p>
+      <p class="affil">Max Planck Institute for Chemical Physics of Solids<br>X-ray spectroscopy group</p></div>
+      <div class="fieldlabel">Research interests</div>
       <ul class="fields">
-        <li>X 光光譜學</li>
-        <li>強關聯電子材料</li>
-        <li>能源材料</li>
+        <li>X-ray spectroscopy</li>
+        <li>Strongly correlated electronic materials</li>
+        <li>Energy materials</li>
       </ul>
     </article>
 
@@ -484,9 +507,11 @@
 
   }));
   const report = document.createElement("output");
+  report.setAttribute("aria-live", "polite");
   document.querySelector(".collaborator-filters").after(report);
   function updateCount() {
-    report.textContent = cards.filter(card => !card.hidden).length + " 位合作學者";
+    const count = cards.filter(card => !card.hidden).length;
+    report.textContent = count + (count === 1 ? " collaborator" : " collaborators");
   }
   document.querySelector(".collaborator-filters").addEventListener("click", updateCount);
   updateCount();

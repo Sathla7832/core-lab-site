@@ -322,16 +322,16 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
+      height: 28px;
       border-radius: 999px;
-      background: #E2E6EC;
+      background: linear-gradient(#E2E6EC, #E2E6EC) center / 100% 5px no-repeat;
       cursor: pointer;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--npg-blue);
       border: 2.5px solid #FFFFFF;
@@ -664,7 +664,7 @@
 <script defer src="assets/spectroscopy-notation.js"></script>
 <link rel="stylesheet" href="assets/learning.css?v=editorial-5">
 <script defer src="assets/learning.js?v=2"></script>
-<link rel="stylesheet" href="assets/theme.css?v=2-manrope">
+<link rel="stylesheet" href="assets/theme.css?v=3-audit">
 </head>
 <body class="spectra">
   <div class="page-shell">
@@ -726,7 +726,7 @@
                 <span>原子序 <span class="math">Z</span>（重元素 <span class="math">Z⁴</span> 分裂急劇拉大）</span>
                 <span id="valZ" class="val">Z = 29</span>
               </div>
-              <input id="sliderZ" class="plum-thumb" type="range" min="10" max="82" step="1" value="29" />
+              <input id="sliderZ" class="plum-thumb" type="range" min="10" max="82" step="1" value="29" / aria-label="原子序 Z">
               <div class="ctrl-hint">核電荷越大，電子繞核相對論磁場越強：<span class="math">ΔE<sub>SO</sub> ∝ Z<sub>eff</sub>⁴ / n³</span>。</div>
             </div>
 
@@ -777,7 +777,7 @@
                 <span id="lblSatParam">衛星峰耦合強度 / 機率</span>
                 <span id="valSatParam" class="val">70%</span>
               </div>
-              <input id="sliderSat" class="coral-thumb" type="range" min="0" max="100" step="2" value="70" />
+              <input id="sliderSat" class="coral-thumb" type="range" min="0" max="100" step="2" value="70" / aria-label="衛星峰耦合強度（%）">
               <div id="satParamHint" class="ctrl-hint">調為 0% 可對照無衛星峰（如閉殼層 Cu⁺ 或開啟單色器）的乾淨主峰。</div>
             </div>
 

@@ -284,17 +284,17 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
+      height: 28px;
       border-radius: 999px;
-      background: #E2E6EC;
+      background: linear-gradient(#E2E6EC, #E2E6EC) center / 100% 5px no-repeat;
       cursor: pointer;
       display: block;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--npg-blue);
       border: 2.5px solid #FFFFFF;
@@ -750,7 +750,7 @@
 <script defer src="assets/spectroscopy-notation.js"></script>
 <link rel="stylesheet" href="assets/learning.css?v=editorial-5">
 <script defer src="assets/learning.js?v=2"></script>
-<link rel="stylesheet" href="assets/theme.css?v=2-manrope">
+<link rel="stylesheet" href="assets/theme.css?v=3-audit">
 </head>
 <body class="spectra">
   <div class="page-shell">
@@ -803,7 +803,7 @@
               <span id="valDq" class="val">1.20 eV</span>
             </div>
             <div class="slider-wrap">
-              <input id="sliderDq" type="range" min="0.40" max="3.20" step="0.05" value="1.20" />
+              <input id="sliderDq" type="range" min="0.40" max="3.20" step="0.05" value="1.20" / aria-label="晶格場分裂能參數（eV）">
               <div class="p-tick"></div>
               <div class="p-label">P = 1.85 eV</div>
             </div>

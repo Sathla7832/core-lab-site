@@ -20,14 +20,14 @@
 .cell-buttons button[aria-pressed=true]{background:#23475b;border-color:#23475b;color:#fff}
 .cell-notes p{color:#355365;margin:8px 0;min-height:2.5em}
 .cell-course{display:inline-block;color:#284e63;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.research-fields{display:grid;grid-template-columns:1.16fr 1fr .92fr;gap:clamp(16px,3vw,42px);margin-top:30px}
+.research-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,42px);margin-top:30px}
 .research-fields article{border-top:1px solid #b1bfc3;padding-top:12px;min-width:0}
 #catalyst-design{scroll-margin-top:100px}
-.research-fields article:nth-child(2){margin-top:21px}.research-fields article:nth-child(3){margin-top:42px}
+.research-fields article{margin-top:0}
 .research-fields figure{margin:0;background:#eaf1f2}
 .research-fields img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .site .research-fields h3{font-size:clamp(19px,2vw,27px);margin:11px 0 5px;line-height:1.2}
-.research-fields p{margin:0;color:#405969;font-size:1.04rem;line-height:1.55}
+.research-fields p{margin:0;color:#405969;font-size:1.04rem;line-height:1.55;text-wrap:pretty}
 @media(max-width:760px){
  .research-grid{grid-template-columns:1fr;padding-block:28px 34px;gap:24px}
  .site .research-opening h2{max-width:20ch;font-size:clamp(28px,7vw,42px)}

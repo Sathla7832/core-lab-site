@@ -302,9 +302,9 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
+      height: 28px;
       border-radius: 999px;
-      background: #E2E6EC;
+      background: linear-gradient(#E2E6EC, #E2E6EC) center / 100% 5px no-repeat;
       cursor: pointer;
     }
     input[type="range"]::-webkit-slider-thumb {
@@ -721,7 +721,7 @@
   <script defer src="assets/spectroscopy-notation.js"></script>
 <link rel="stylesheet" href="assets/learning.css?v=editorial-5">
 <script defer src="assets/learning.js?v=2"></script>
-<link rel="stylesheet" href="assets/theme.css?v=2-manrope">
+<link rel="stylesheet" href="assets/theme.css?v=3-audit">
 </head>
 <body class="spectra">
   <div class="page-shell">
@@ -764,16 +764,16 @@
             <div class="dual-sliders">
               <div class="ctrl-block">
                 <div class="ctrl-head"><span>鍵長 <span class="math">R₁</span></span><span id="valR1" class="val">1.98 Å</span></div>
-                <input id="slR1" class="teal-thumb" type="range" min="1.75" max="2.30" step="0.01" value="1.98" />
+                <input id="slR1" class="teal-thumb" type="range" min="1.75" max="2.30" step="0.01" value="1.98" / aria-label="第一殼層鍵長 R₁（Å）">
               </div>
               <div class="ctrl-block">
                 <div class="ctrl-head"><span>配位數 <span class="math">N₁</span></span><span id="valN1" class="val">4.0</span></div>
-                <input id="slN1" class="teal-thumb" type="range" min="1.0" max="8.0" step="0.2" value="4.0" />
+                <input id="slN1" class="teal-thumb" type="range" min="1.0" max="8.0" step="0.2" value="4.0" / aria-label="第一殼層配位數 N₁">
               </div>
             </div>
             <div class="ctrl-block">
               <div class="ctrl-head"><span>無序度 <span class="math">σ₁²</span>（與 <span class="math">N₁</span> 高度相關）</span><span id="valSig1" class="val">0.005 Å²</span></div>
-              <input id="slSig1" class="teal-thumb" type="range" min="0.002" max="0.014" step="0.001" value="0.005" />
+              <input id="slSig1" class="teal-thumb" type="range" min="0.002" max="0.014" step="0.001" value="0.005" / aria-label="第一殼層無序度 σ₁²（Å²）">
             </div>
           </div>
 
@@ -791,11 +791,11 @@
             <div class="dual-sliders">
               <div class="ctrl-block">
                 <div class="ctrl-head"><span>鍵長 <span class="math">R₂</span></span><span id="valR2" class="val">2.95 Å</span></div>
-                <input id="slR2" class="ochre-thumb" type="range" min="2.35" max="3.35" step="0.01" value="2.95" />
+                <input id="slR2" class="ochre-thumb" type="range" min="2.35" max="3.35" step="0.01" value="2.95" / aria-label="第二殼層鍵長 R₂（Å）">
               </div>
               <div class="ctrl-block">
                 <div class="ctrl-head"><span>配位數 <span class="math">N₂</span></span><span id="valN2" class="val">4.0</span></div>
-                <input id="slN2" class="ochre-thumb" type="range" min="0.5" max="8.0" step="0.2" value="4.0" />
+                <input id="slN2" class="ochre-thumb" type="range" min="0.5" max="8.0" step="0.2" value="4.0" / aria-label="第二殼層配位數 N₂">
               </div>
             </div>
           </div>

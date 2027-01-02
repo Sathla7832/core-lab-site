@@ -114,7 +114,7 @@ input[type=range]#a-x0,input[type=range]#b-x0,input[type=range]#b-y0,input[type=
 <script defer src="thermo-latex.js"></script>
 <link rel="stylesheet" href="assets/learning.css?v=editorial-5">
 <script defer src="assets/learning.js?v=2"></script>
-<link rel="stylesheet" href="assets/theme.css?v=2-manrope">
+<link rel="stylesheet" href="assets/theme.css?v=3-audit">
 </head>
 <body class="thermal">
 <header>
@@ -714,13 +714,13 @@ const STEPS=[
  },
  panel:`
   <h2>選曲線，移動看看</h2>
-  <div class="ctl"><label>選一條曲線</label><select id="a-fn"></select></div>
+  <div class="ctl"><label>選一條曲線</label><select id="a-fn" aria-label="選擇函數曲線"></select></div>
   <div class="ctl"><label>切點 <span class="math"><i>x</i><sub>0</sub></span>
       <input class="num" type="number" id="a-x0v"></label>
     <input type="range" id="a-x0"></div>
   <div class="ctl"><label>步長 <span class="math">Δ<i>x</i></span>
       <input class="num" type="number" id="a-dxv"></label>
-    <input type="range" id="a-dx"></div>
+    <input type="range" id="a-dx" aria-label="步長 Δx"></div>
   <div class="quick" id="a-quick"></div>
   <div class="ctl"><label>薄片位置 <span class="math"><i>y</i><sub>0</sub></span>
       <input class="num" type="number" id="a-y0v"></label>
