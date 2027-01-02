@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>③ 為什麼在水裡量 X 光時，「水不能太厚」而且「超怕氣泡」？</title>
+  <link rel="stylesheet" href="beginner-models.css?v=1">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../vendor/three/three.module.js",
+        "three/addons/": "../../vendor/three/"
+      }
+    }
+  </script>
+  <style>
+    body { background:#f6f7f9; color:#1e293b; font-family:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; overflow-x:hidden; }
+    .num { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; }
+    .card { background:#fff; border:1px solid #e2e6ec; border-radius:12px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
+    input[type=range] { width:100%; accent-color:#0f766e; cursor:pointer; }
+    .step-btn { width:100%; text-align:left; padding:10px 12px; border-radius:10px; border:1.5px solid #e2e8f0; background:#f8fafc; transition:all .15s ease; cursor:pointer; }
+    .step-btn:hover { border-color:#94a3b8; background:#fff; }
+    .step-btn.act-blue   { border-color:#2b5b84; background:#eff6ff; }
+    .step-btn.act-red    { border-color:#c84b31; background:#fef2f2; }
+    .step-btn.act-teal   { border-color:#0f766e; background:#f0fdfa; }
+    .step-btn.act-purple { border-color:#7e22ce; background:#faf5ff; }
+    .tag3d {
+      position:absolute; transform:translate(-50%,-50%); padding:2px 8px; border-radius:999px;
+      font-size:11px; font-weight:700; white-space:nowrap; pointer-events:none;
+      background:rgba(255,255,255,.95); border:1px solid #cbd5e1; color:#1e293b;
+      box-shadow:0 2px 6px rgba(15,23,42,.08); will-change:left,top;
+    }
+    .tag-ochre { color:#b45309; border-color:#fde68a; }
+    .tag-teal  { color:#0f766e; border-color:#99f6e4; }
+    .tag-red   { color:#b91c1c; border-color:#fecaca; }
+    .tag-blue  { color:#1d4ed8; border-color:#bfdbfe; }
+    .tag-dark  { background:#1e293b; color:#fff; border-color:#1e293b; }
+    .tag-proj  { background:#2b5b84; color:#fff; border-color:#2b5b84; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="page-shell max-w-[1480px] mx-auto p-3 sm:p-4 space-y-3">
+    <header class="card p-4 sm:px-5 space-y-1">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h1 class="text-base sm:text-lg font-bold text-slate-900">③ 為什麼在水裡量 X 光時，「水不能太厚」而且「超怕氣泡」？</h1>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-sky-900 border border-sky-200">液態反應槽</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600"><strong>一句話看懂：</strong>水會吃掉 X 光（尤其低能軟 X 光幾乎穿不透水！）；而且電極冒出的<strong>氣泡</strong>飄過光束時會讓光突然變亮，害光譜狂跳假尖刺！</p>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+      <section class="card lg:col-span-3 p-4 flex flex-col gap-3">
+        <h2 class="text-sm font-bold text-slate-900 border-b border-slate-200 pb-2">第一步：照順序點這三顆按鈕</h2>
+        <div id="stepBtns" class="space-y-2">
+        <button type="button" data-st="hardOk" class="step-btn act-teal">
+          <div class="flex justify-between items-center gap-1">
+            <span class="text-xs font-bold text-teal-800">① 高能硬 X 光 + 1 mm 水</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 font-bold shrink-0">穿過 49% ✓</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">硬 X 光穿透力強，能穩穩穿過 1 毫米水層量到平滑訊號。</p>
+        </button>
+        <button type="button" data-st="softDead" class="step-btn ">
+          <div class="flex justify-between items-center gap-1">
+            <span class="text-xs font-bold text-red-700">② 換成低能軟 X 光（被吃光！）</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-red-100 text-red-700 font-bold shrink-0">訊號 0%</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">軟 X 光非常怕水，進水一點點就被吃光，訊號直接歸零！</p>
+        </button>
+        <button type="button" data-st="bubbles" class="step-btn ">
+          <div class="flex justify-between items-center gap-1">
+            <span class="text-xs font-bold text-sky-900">③ 電極開始冒泡（氣泡干擾！）</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold shrink-0">狂跳尖刺</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">白氣泡飄過橘光束，右側曲線立刻狂跳出一根根干擾尖刺！</p>
+        </button></div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+          <div><div class="flex justify-between font-semibold text-slate-600 mb-1"><span>水層厚度</span><span id="vW" class="num">1.00 mm</span></div><input id="slW" type="range" min="1" max="2500" step="10" value="1000"/></div>
+          <div><div class="flex justify-between font-semibold text-slate-600 mb-1"><span>電極冒泡速度</span><span id="vB" class="num">0%</span></div><input id="slB" type="range" min="0" max="100" step="10" value="0"/></div>
+        </div>
+
+      </section>
+
+      <section class="card lg:col-span-5 flex flex-col overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+          <h2 class="text-sm font-bold text-slate-900">第二步：觀察 3D 水槽內光束穿透與氣泡</h2>
+          <button id="btnReset" type="button" class="text-xs px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer">↺ 重設視角</button>
+        </div>
+        <div id="stage3d" class="relative w-full h-[370px] sm:h-[430px] bg-[#f3f5f8] cursor-grab overflow-hidden">
+          <div id="labelsLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+          <div class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] text-slate-600 pointer-events-none">左鍵拖曳旋轉 · 滾輪縮放</div>
+        </div>
+        <div class="px-4 py-2 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-600"><strong>構造對照：</strong>黃片 = 防漏窗膜 ｜ 藍塊 = 水層 ｜ 深灰 = 樣品電極 ｜ 白球 = 氣泡</div>
+      </section>
+
+      <section class="card lg:col-span-4 flex flex-col">
+        <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+          <h2 id="title2d" class="text-sm font-bold text-slate-900">第三步：偵測器即時收到的光強度</h2>
+          <span id="badge2d" class="num text-[11px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 font-bold">—</span>
+        </div>
+        <div class="p-3 flex-1 flex flex-col gap-2.5">
+          <canvas id="cvsPlot" class="w-full h-[285px] block rounded-lg border border-slate-100"></canvas>
+          <div id="noteBox" class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-slate-700 space-y-1">
+            <div id="noteTitle" class="font-bold text-sky-900">—</div>
+            <p id="noteBody" class="leading-relaxed">—</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="card p-4 bg-amber-50/40 border-amber-200/80">
+      <h3 class="text-xs sm:text-sm font-bold text-amber-950 mb-2">📖 新手白話小字典（這頁的專業名詞是什麼意思？）</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-slate-700">
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">硬 X 光 vs. 軟 X 光</div>
+          <p class="mt-0.5 text-slate-600">「硬」代表能量高穿透力強；「軟」代表能量低，很容易被水吸收。</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">Kapton 窗膜</div>
+          <p class="mt-0.5 text-slate-600">很薄的耐酸鹼黃色塑膠膜，像潛水艇窗戶把水關住又讓 X 光通過。</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">氣泡偽影（假尖刺）</div>
+          <p class="mt-0.5 text-slate-600">氣泡裡是氣體不擋光，飄過光束會讓光突變亮，留下尖刺雜訊。</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">流動槽 (Flow Cell)</div>
+          <p class="mt-0.5 text-slate-600">讓電解液持續流動，像水柱把剛冒出的氣泡馬上沖走。</p>
+        </div></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    const $ = (id) => document.getElementById(id);
+    const wrap = $('stage3d'), labelsLayer = $('labelsLayer');
+    const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf3f5f8);
+    const w0 = Math.max(wrap.clientWidth, 240), h0 = Math.max(wrap.clientHeight, 260);
+    const camera = new THREE.PerspectiveCamera(34, w0 / h0, 0.1, 60);
+    camera.position.set(3.2,2.3,6.2);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w0, h0);
+    wrap.insertBefore(renderer.domElement, labelsLayer);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xdce3ec, 1.35));
+    const dl = new THREE.DirectionalLight(0xfffdf8, 1.15); dl.position.set(5, 9, 6); scene.add(dl);
+
+    const tags = [];
+    function mkTag(text, x, y, z, cls = '') {
+      const el = document.createElement('div'); el.className = 'tag3d ' + cls; el.textContent = text;
+      labelsLayer.appendChild(el);
+      const obj = { el, pos: new THREE.Vector3(x, y, z), visible: true }; tags.push(obj); return obj;
+    }
+    const projV = new THREE.Vector3();
+    function updateLabels() {
+      const w = wrap.clientWidth, h = wrap.clientHeight;
+      for (const item of tags) {
+        if (!item.visible) { item.el.style.display = 'none'; continue; }
+        projV.copy(item.pos).project(camera);
+        if (projV.z > 1) { item.el.style.display = 'none'; continue; }
+        item.el.style.display = 'block';
+        item.el.style.left = ((projV.x * 0.5 + 0.5) * w).toFixed(1) + 'px';
+        item.el.style.top  = ((-projV.y * 0.5 + 0.5) * h).toFixed(1) + 'px';
+      }
+    }
+    function prep2D() {
+      const c = $('cvsPlot'), r = c.getBoundingClientRect();
+      const w = Math.max(220, Math.floor(r.width || 300)), h = Math.max(230, Math.floor(r.height || 280));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = w * dpr; c.height = h * dpr;
+      const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+      return { ctx, w, h };
+    }
+    function setNote(kind, title, body) {
+      const map = {
+        blue:   ['bg-sky-50 border-sky-200', 'text-sky-900', 'bg-sky-100 text-sky-900'],
+        red:    ['bg-red-50 border-red-200', 'text-red-800', 'bg-red-100 text-red-700'],
+        teal:   ['bg-teal-50 border-teal-200', 'text-teal-900', 'bg-teal-100 text-teal-800'],
+        amber:  ['bg-amber-50 border-amber-200', 'text-amber-900', 'bg-amber-100 text-amber-800'],
+        purple: ['bg-purple-50 border-purple-200', 'text-purple-900', 'bg-purple-100 text-purple-800']
+      }[kind];
+      $('noteBox').className = 'p-3 rounded-xl border text-xs text-slate-700 space-y-1 ' + map[0];
+      $('noteTitle').className = 'font-bold ' + map[1]; $('noteTitle').textContent = title;
+      $('noteBody').innerHTML = body;
+      $('badge2d').className = 'num text-[11px] px-2 py-0.5 rounded-full font-bold ' + map[2];
+    }
+    $('btnReset').onclick = () => { camera.position.set(3.2,2.3,6.2); controls.target.set(0, 0, 0); controls.update(); };
+
+
+          const st = { step:'hardOk', em:'hard', w:1000, bub:0, tr:new Array(80).fill(.49), fr:0 };
+          const att = () => st.em==='hard'?1390:1.8;
+          const win = new THREE.Mesh(new THREE.BoxGeometry(.12,2.4,2.4), new THREE.MeshPhysicalMaterial({color:0xf59e0b,transparent:true,opacity:.6})); win.position.x=-1.2;
+          const wat = new THREE.Mesh(new THREE.BoxGeometry(1.6,2.4,2.4), new THREE.MeshPhysicalMaterial({color:0x38bdf8,transparent:true,opacity:.28,depthWrite:false}));
+          const elc = new THREE.Mesh(new THREE.BoxGeometry(.26,2.4,2.4), new THREE.MeshPhysicalMaterial({color:0x334155,roughness:.4}));
+          const bI = new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,2.2,14), new THREE.MeshBasicMaterial({color:0xd9822b})); bI.rotation.z=Math.PI/2; bI.position.x=-2.3;
+          const bOM = new THREE.MeshBasicMaterial({color:0xd9822b,transparent:true,opacity:.8});
+          const bO = new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,3.4,14), bOM); bO.rotation.z=Math.PI/2; bO.position.x=.5;
+          scene.add(win,wat,elc,bI,bO);
+          const bubs=[]; for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.14,14,10),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.9}));scene.add(m);bubs.push({m,y:-1.1+Math.random()*2.2,z:(Math.random()-.5)*1.2,sp:.02+Math.random()*.02});}
+          mkTag('防漏窗膜',-1.2,1.4,0,'tag-ochre'); const tW=mkTag('水層',-.3,1.4,0,'tag-blue'), tE=mkTag('樣品電極',.7,1.4,0);
+          function drawPlot(){
+            const {ctx,w,h}=prep2D(), pL=34,pR=14,pT=22,pB=32,pw=w-pL-pR,ph=h-pT-pB;
+            ctx.strokeStyle='#64748b'; ctx.beginPath(); ctx.moveTo(pL,pT); ctx.lineTo(pL,pT+ph); ctx.lineTo(pL+pw,pT+ph); ctx.stroke();
+            ctx.strokeStyle=st.em==='soft'&&st.w>10?'#c84b31':(st.bub>25?'#b45309':'#0f766e'); ctx.lineWidth=2.4; ctx.beginPath();
+            st.tr.forEach((v,i)=>{ const x=pL+i/(st.tr.length-1)*pw, y=pT+ph-Math.min(.98,Math.max(.02,v))*ph*.9; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.stroke();
+            ctx.fillStyle='#475569'; ctx.font='600 10px "Noto Sans TC",sans-serif'; ctx.textAlign='center'; ctx.fillText('時間 (秒) — 穿透水層後收到的光強度',pL+pw/2,h-8);
+          }
+          function syncAll(){
+            const tr = Math.exp(-st.w/att()); $('vW').textContent=st.w>=1000?(st.w/1000).toFixed(2)+' mm':st.w+' μm'; $('vB').textContent=st.bub+'%';
+            $('stepBtns').querySelectorAll('button').forEach(b=>{ b.classList.remove('act-teal','act-red','act-blue'); if(b.dataset.st===st.step) b.classList.add(st.step==='hardOk'?'act-teal':st.step==='softDead'?'act-red':'act-blue'); });
+            const wv=.28+(st.w/2500)*1.7; wat.scale.x=wv/1.6; wat.position.x=-1.14+wv/2; elc.position.x=-1.14+wv+.13; tW.pos.x=wat.position.x; tE.pos.x=elc.position.x;
+            bOM.opacity=Math.max(.06,Math.min(.9,tr*1.4));
+            $('badge2d').textContent=tr<.02?'被水吃光 0%':(st.bub>25?'氣泡尖刺!':'穿透 '+Math.round(tr*100)+'%');
+            if(tr<.02) setNote('red','訊號趴在地上 (0%)！','低能軟 X 光超怕水，絕不能用毫米級水槽！');
+            else if(st.bub>25) setNote('amber','曲線狂跳假尖刺！','氣泡飄過光束讓穿透光突然變亮，實驗室需用流動槽沖走氣泡。');
+            else setNote('teal','訊號平穩乾淨 ✓','高能硬 X 光順利穿過水層且無氣泡干擾。');
+          }
+          $('stepBtns').onclick=(e)=>{ const b=e.target.closest('button'); if(!b)return; st.step=b.dataset.st;
+            if(st.step==='hardOk'){st.em='hard';st.w=1000;st.bub=0;} else if(st.step==='softDead'){st.em='soft';st.w=200;st.bub=0;} else {st.em='hard';st.w=1000;st.bub=80;}
+            $('slW').value=st.w; $('slB').value=st.bub; syncAll(); };
+          $('slW').oninput=(e)=>{st.w=+e.target.value;st.step='';syncAll();};
+          $('slB').oninput=(e)=>{st.bub=+e.target.value;st.step='';syncAll();};
+          function onTick(){ st.fr++; const bT=Math.exp(-st.w/att()), nA=Math.round(st.bub/100*bubs.length); let spk=0;
+            bubs.forEach((b,i)=>{ b.m.visible=i<nA; if(!b.m.visible)return; b.y+=b.sp; if(b.y>1.2){b.y=-1.2;b.z=(Math.random()-.5)*1.2;} b.m.position.set(elc.position.x-.24,b.y,b.z); if(Math.abs(b.y)<.22&&Math.abs(b.z)<.28)spk+=.28*bT; });
+            if(st.fr%3===0){ st.tr.push(Math.min(.96,bT+spk+(Math.random()-.5)*.01)); st.tr.shift(); drawPlot(); } }
+
+
+    new ResizeObserver(() => {
+      const w = Math.max(wrap.clientWidth, 240), h = Math.max(wrap.clientHeight, 260);
+      camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+      if (typeof drawPlot === 'function') drawPlot();
+    }).observe(wrap);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (typeof onTick === 'function') onTick();
+      controls.update(); renderer.render(scene, camera); updateLabels();
+    }
+    window.onload = () => { syncAll(); animate(); };
+  </script>
+</body>
+</html>

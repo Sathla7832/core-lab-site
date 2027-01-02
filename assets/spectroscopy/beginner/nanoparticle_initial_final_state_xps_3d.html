@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⑤ 為什麼越小的金奈米顆粒，XPS 看起來越像「氧化生鏽」了？</title>
+  <link rel="stylesheet" href="beginner-models.css?v=1">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../vendor/three/three.module.js",
+        "three/addons/": "../../vendor/three/"
+      }
+    }
+  </script>
+  <style>
+    body { background:#f6f7f9; color:#1e293b; font-family:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; overflow-x:hidden; }
+    .num { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; }
+    .card { background:#fff; border:1px solid #e2e6ec; border-radius:12px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
+    input[type=range] { width:100%; accent-color:#0f766e; cursor:pointer; }
+    .step-btn { width:100%; text-align:left; padding:10px 12px; border-radius:10px; border:1.5px solid #e2e8f0; background:#f8fafc; transition:all .15s ease; cursor:pointer; }
+    .step-btn:hover { border-color:#94a3b8; background:#fff; }
+    .step-btn.act-blue   { border-color:#2b5b84; background:#eff6ff; }
+    .step-btn.act-red    { border-color:#c84b31; background:#fef2f2; }
+    .step-btn.act-teal   { border-color:#0f766e; background:#f0fdfa; }
+    .step-btn.act-purple { border-color:#7e22ce; background:#faf5ff; }
+    .tag3d {
+      position:absolute; transform:translate(-50%,-50%); padding:2px 8px; border-radius:999px;
+      font-size:11px; font-weight:700; white-space:nowrap; pointer-events:none;
+      background:rgba(255,255,255,.95); border:1px solid #cbd5e1; color:#1e293b;
+      box-shadow:0 2px 6px rgba(15,23,42,.08); will-change:left,top;
+    }
+    .tag-ochre { color:#b45309; border-color:#fde68a; }
+    .tag-teal  { color:#0f766e; border-color:#99f6e4; }
+    .tag-red   { color:#b91c1c; border-color:#fecaca; }
+    .tag-blue  { color:#1d4ed8; border-color:#bfdbfe; }
+    .tag-dark  { background:#1e293b; color:#fff; border-color:#1e293b; }
+    .tag-proj  { background:#2b5b84; color:#fff; border-color:#2b5b84; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="page-shell max-w-[1480px] mx-auto p-3 sm:p-4 space-y-3">
+    <header class="card p-4 sm:px-5 space-y-1">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h1 class="text-base sm:text-lg font-bold text-slate-900">⑤ 為什麼越小的金奈米顆粒，XPS 看起來越像「氧化生鏽」了？</h1>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">奈米尺寸假氧化陷阱</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600"><strong>一句話看懂：</strong>當電子從<strong>超小金球</strong>飛走時，金球太小來不及補位，瞬間留下<strong class="text-red-700">正電光暈</strong>把電子往回拉慢——讓你誤判成「金被氧化了」！</p>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+      <section class="card lg:col-span-3 p-4 flex flex-col gap-3">
+        <h2 class="text-sm font-bold text-slate-900 border-b border-slate-200 pb-2">第一步：照順序點這三顆按鈕</h2>
+        <div id="stepBtns" class="space-y-2">
+        <button type="button" data-st="big" class="step-btn act-blue">
+          <div class="flex justify-between items-center gap-1">
+            <span class="text-xs font-bold text-sky-900">① 大顆金球（10 nm 基準）</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold shrink-0">幾乎無位移</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">大金球電子充足，正電幾乎為零，停在標準 84.0 eV。</p>
+        </button>
+        <button type="button" data-st="smallIns" class="step-btn ">
+          <div class="flex justify-between items-center gap-1">
+            <span class="text-xs font-bold text-red-700">② 縮小成 1.2 nm 放絕緣玻璃上</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-red-100 text-red-700 font-bold shrink-0">往左跑 +0.8 eV!</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">玻璃不補電，紅光暈把電子拉慢，超像氧化生鏽！</p>
+        </button>
+        <button type="button" data-st="smallCond" class="step-btn ">
+          <div class="flex justify-between items-center gap-1">
+            <span class="text-xs font-bold text-teal-800">③ 一樣 1.2 nm 改放導電碳上</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 font-bold shrink-0">底座補電 ✓</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">導電底座立刻送電子幫忙遮擋正電，假位移大幅縮水！</p>
+        </button></div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+          <div><div class="flex justify-between font-semibold text-slate-600 mb-1"><span>金顆粒直徑 D</span><span id="vD" class="num">10.0 nm</span></div><input id="slD" type="range" min="1" max="10" step="0.2" value="10"/></div>
+        </div>
+
+      </section>
+
+      <section class="card lg:col-span-5 flex flex-col overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+          <h2 class="text-sm font-bold text-slate-900">第二步：觀察 3D 金球周圍的「正電拉回光暈」</h2>
+          <button id="btnReset" type="button" class="text-xs px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer">↺ 重設視角</button>
+        </div>
+        <div id="stage3d" class="relative w-full h-[370px] sm:h-[430px] bg-[#f3f5f8] cursor-grab overflow-hidden">
+          <div id="labelsLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+          <div class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] text-slate-600 pointer-events-none">左鍵拖曳旋轉 · 滾輪縮放</div>
+        </div>
+        <div class="px-4 py-2 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-600"><strong>顏色對照：</strong>金球 = 純金屬金 ｜ 紅光暈 = 殘留正電拉回力 ｜ 藍球 = 飛走的電子</div>
+      </section>
+
+      <section class="card lg:col-span-4 flex flex-col">
+        <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+          <h2 id="title2d" class="text-sm font-bold text-slate-900">第三步：看顆粒越小，假位移怎麼暴增</h2>
+          <span id="badge2d" class="num text-[11px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 font-bold">—</span>
+        </div>
+        <div class="p-3 flex-1 flex flex-col gap-2.5">
+          <canvas id="cvsPlot" class="w-full h-[285px] block rounded-lg border border-slate-100"></canvas>
+          <div id="noteBox" class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-slate-700 space-y-1">
+            <div id="noteTitle" class="font-bold text-sky-900">—</div>
+            <p id="noteBody" class="leading-relaxed">—</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="card p-4 bg-amber-50/40 border-amber-200/80">
+      <h3 class="text-xs sm:text-sm font-bold text-amber-950 mb-2">📖 新手白話小字典（這頁的專業名詞是什麼意思？）</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-slate-700">
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">初態效應（真的變質）</div>
+          <p class="mt-0.5 text-slate-600">在 X 光打進來前，金原子本身就已經真的被氧化了。</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">終態屏蔽（飛走被拉慢）</div>
+          <p class="mt-0.5 text-slate-600">金本身還是純金屬，但顆粒太小來不及補位，電子被殘留正電拉慢。</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">高束縛能位移 (+ΔE_B)</div>
+          <p class="mt-0.5 text-slate-600">真氧化跟被拉慢都會往高束縛能跑，單看主峰很容易搞混！</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">歐傑參數 Δα'（照妖鏡）</div>
+          <p class="mt-0.5 text-slate-600">把 XPS 與歐傑能量相加：若 Δα' 劇降就證明只是太小被拉慢。</p>
+        </div></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    const $ = (id) => document.getElementById(id);
+    const wrap = $('stage3d'), labelsLayer = $('labelsLayer');
+    const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf3f5f8);
+    const w0 = Math.max(wrap.clientWidth, 240), h0 = Math.max(wrap.clientHeight, 260);
+    const camera = new THREE.PerspectiveCamera(34, w0 / h0, 0.1, 60);
+    camera.position.set(3.4,2.5,5.4);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w0, h0);
+    wrap.insertBefore(renderer.domElement, labelsLayer);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xdce3ec, 1.35));
+    const dl = new THREE.DirectionalLight(0xfffdf8, 1.15); dl.position.set(5, 9, 6); scene.add(dl);
+
+    const tags = [];
+    function mkTag(text, x, y, z, cls = '') {
+      const el = document.createElement('div'); el.className = 'tag3d ' + cls; el.textContent = text;
+      labelsLayer.appendChild(el);
+      const obj = { el, pos: new THREE.Vector3(x, y, z), visible: true }; tags.push(obj); return obj;
+    }
+    const projV = new THREE.Vector3();
+    function updateLabels() {
+      const w = wrap.clientWidth, h = wrap.clientHeight;
+      for (const item of tags) {
+        if (!item.visible) { item.el.style.display = 'none'; continue; }
+        projV.copy(item.pos).project(camera);
+        if (projV.z > 1) { item.el.style.display = 'none'; continue; }
+        item.el.style.display = 'block';
+        item.el.style.left = ((projV.x * 0.5 + 0.5) * w).toFixed(1) + 'px';
+        item.el.style.top  = ((-projV.y * 0.5 + 0.5) * h).toFixed(1) + 'px';
+      }
+    }
+    function prep2D() {
+      const c = $('cvsPlot'), r = c.getBoundingClientRect();
+      const w = Math.max(220, Math.floor(r.width || 300)), h = Math.max(230, Math.floor(r.height || 280));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = w * dpr; c.height = h * dpr;
+      const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+      return { ctx, w, h };
+    }
+    function setNote(kind, title, body) {
+      const map = {
+        blue:   ['bg-sky-50 border-sky-200', 'text-sky-900', 'bg-sky-100 text-sky-900'],
+        red:    ['bg-red-50 border-red-200', 'text-red-800', 'bg-red-100 text-red-700'],
+        teal:   ['bg-teal-50 border-teal-200', 'text-teal-900', 'bg-teal-100 text-teal-800'],
+        amber:  ['bg-amber-50 border-amber-200', 'text-amber-900', 'bg-amber-100 text-amber-800'],
+        purple: ['bg-purple-50 border-purple-200', 'text-purple-900', 'bg-purple-100 text-purple-800']
+      }[kind];
+      $('noteBox').className = 'p-3 rounded-xl border text-xs text-slate-700 space-y-1 ' + map[0];
+      $('noteTitle').className = 'font-bold ' + map[1]; $('noteTitle').textContent = title;
+      $('noteBody').innerHTML = body;
+      $('badge2d').className = 'num text-[11px] px-2 py-0.5 rounded-full font-bold ' + map[2];
+    }
+    $('btnReset').onclick = () => { camera.position.set(3.4,2.5,5.4); controls.target.set(0, 0, 0); controls.update(); };
+
+
+          const st = { step:'big', D:10, sup:'ins', t:0 };
+          const sh = (D,s) => { const f=(s==='ins'?.87:.25)/D, i=.09/D; return {f,tot:f+i}; };
+          const sMat = new THREE.MeshPhysicalMaterial({color:0xe2e8f0,roughness:.6});
+          const sup = new THREE.Mesh(new THREE.BoxGeometry(4.2,.5,2.8), sMat); sup.position.y=-.25;
+          const np = new THREE.Mesh(new THREE.SphereGeometry(.6,28,22), new THREE.MeshPhysicalMaterial({color:0xd9822b,roughness:.25,metalness:.5}));
+          const hl = new THREE.Mesh(new THREE.SphereGeometry(.85,24,18), new THREE.MeshPhysicalMaterial({color:0xc84b31,transparent:true,opacity:.35,depthWrite:false}));
+          const ef = new THREE.Mesh(new THREE.SphereGeometry(.11,14,10), new THREE.MeshPhysicalMaterial({color:0x2b5b84}));
+          scene.add(sup,np,hl,ef);
+          const tH=mkTag('殘留正電光暈 (拉慢電子!)',1.2,.9,.2,'tag-red'), tS=mkTag('底下絕緣玻璃',0,-.55,1.2,'tag-blue');
+          function drawPlot(){
+            const {ctx,w,h}=prep2D(), pL=38,pR=14,pT=24,pB=34,pw=w-pL-pR,ph=h-pT-pB, dX=(d)=>pL+(d-1)/9*pw;
+            ctx.strokeStyle='#64748b'; ctx.beginPath(); ctx.moveTo(pL,pT); ctx.lineTo(pL,pT+ph); ctx.lineTo(pL+pw,pT+ph); ctx.stroke();
+            const dr=(s,col,dash)=>{ ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=dash?1.6:2.5; if(dash)ctx.setLineDash(dash); ctx.beginPath();
+              for(let d=1;d<=10;d+=.2){const x=dX(d), y=pT+ph-Math.min(1,sh(d,s).tot/1.1)*ph*.88; d===1?ctx.moveTo(x,y):ctx.lineTo(x,y);} ctx.stroke(); ctx.restore(); };
+            dr('cond','#0f766e',st.sup==='ins'?[5,4]:null); dr('ins','#c84b31',st.sup==='cond'?[5,4]:null);
+            ctx.fillStyle='#1e293b'; ctx.beginPath(); ctx.arc(dX(st.D),pT+ph-Math.min(1,sh(st.D,st.sup).tot/1.1)*ph*.88,5,0,6.28); ctx.fill();
+            ctx.fillStyle='#475569'; ctx.font='600 10px "Noto Sans TC",sans-serif'; ctx.textAlign='center'; ctx.fillText('金顆粒直徑 D (1 → 10 nm) — 假氧化位移 ΔE_B',pL+pw/2,h-8);
+          }
+          function syncAll(){
+            const r=sh(st.D,st.sup); $('vD').textContent=st.D.toFixed(1)+' nm';
+            $('stepBtns').querySelectorAll('button').forEach(b=>{ b.classList.remove('act-blue','act-red','act-teal'); if(b.dataset.st===st.step) b.classList.add(st.step==='big'?'act-blue':st.step==='smallIns'?'act-red':'act-teal'); });
+            const rv=.28+(st.D/10)*.9; np.scale.setScalar(rv/.6); np.position.y=rv*.85; hl.scale.setScalar((rv*1.38)/.85); hl.position.y=rv*.85; hl.material.opacity=Math.min(.6,r.f*.72);
+            sMat.color.setHex(st.sup==='ins'?0xe2e8f0:0x475569); tH.visible=r.f>.22; tS.el.textContent=st.sup==='ins'?'絕緣玻璃 (不補電)':'導電碳 (送電子補位 ✓)';
+            $('badge2d').textContent='位移 +'+r.tot.toFixed(2)+' eV';
+            if(r.tot>.45) setNote('red','⚠ 小心假氧化！位移高達 +'+r.tot.toFixed(2)+' eV','金球還是純金屬，只是太小來不及補位！點「③ 改放導電碳上」看看！');
+            else if(st.sup==='cond'&&st.D<=2.5) setNote('teal','★ 換成導電底座後假位移大幅縮水！','底座幫忙送電子中和正電，證明這不是真的生鏽氧化。');
+            else setNote('blue','大顆金球幾乎無位移','點「② 縮小成 1.2 nm 放絕緣玻璃上」看正電光暈變大！');
+            drawPlot();
+          }
+          $('stepBtns').onclick=(e)=>{ const b=e.target.closest('button'); if(!b)return; st.step=b.dataset.st;
+            if(st.step==='big'){st.D=10;st.sup='ins';} else if(st.step==='smallIns'){st.D=1.2;st.sup='ins';} else {st.D=1.2;st.sup='cond';} $('slD').value=st.D; syncAll(); };
+          $('slD').oninput=(e)=>{st.D=+e.target.value;st.step='';syncAll();};
+          function onTick(){ const r=sh(st.D,st.sup); st.t+=Math.max(.012,.032-r.f*.018); const rv=.28+(st.D/10)*.9; ef.position.set(.15,rv+(st.t%1)*2,0); }
+
+
+    new ResizeObserver(() => {
+      const w = Math.max(wrap.clientWidth, 240), h = Math.max(wrap.clientHeight, 260);
+      camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+      if (typeof drawPlot === 'function') drawPlot();
+    }).observe(wrap);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (typeof onTick === 'function') onTick();
+      controls.update(); renderer.render(scene, camera); updateLabels();
+    }
+    window.onload = () => { syncAll(); animate(); };
+  </script>
+</body>
+</html>

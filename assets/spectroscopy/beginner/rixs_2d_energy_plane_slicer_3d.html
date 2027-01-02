@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⑨ 一刀看懂 XAS、XES 與高解析光譜：其實都在切同一座「3D 能量山脈」</title>
+  <link rel="stylesheet" href="beginner-models.css?v=1">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../vendor/three/three.module.js",
+        "three/addons/": "../../vendor/three/"
+      }
+    }
+  </script>
+  <style>
+    body { background:#f6f7f9; color:#1e293b; font-family:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; overflow-x:hidden; }
+    .num { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; }
+    .card { background:#fff; border:1px solid #e2e6ec; border-radius:12px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
+    input[type=range] { width:100%; accent-color:#0f766e; cursor:pointer; }
+    .step-btn { width:100%; text-align:left; padding:10px 12px; border-radius:10px; border:1.5px solid #e2e8f0; background:#f8fafc; transition:all .15s ease; cursor:pointer; }
+    .step-btn:hover { border-color:#94a3b8; background:#fff; }
+    .step-btn.act-blue   { border-color:#2b5b84; background:#eff6ff; }
+    .step-btn.act-red    { border-color:#c84b31; background:#fef2f2; }
+    .step-btn.act-teal   { border-color:#0f766e; background:#f0fdfa; }
+    .step-btn.act-purple { border-color:#7e22ce; background:#faf5ff; }
+    .tag3d {
+      position:absolute; transform:translate(-50%,-50%); padding:2px 8px; border-radius:999px;
+      font-size:11px; font-weight:700; white-space:nowrap; pointer-events:none;
+      background:rgba(255,255,255,.95); border:1px solid #cbd5e1; color:#1e293b;
+      box-shadow:0 2px 6px rgba(15,23,42,.08); will-change:left,top;
+    }
+    .tag-ochre { color:#b45309; border-color:#fde68a; }
+    .tag-teal  { color:#0f766e; border-color:#99f6e4; }
+    .tag-red   { color:#b91c1c; border-color:#fecaca; }
+    .tag-blue  { color:#1d4ed8; border-color:#bfdbfe; }
+    .tag-dark  { background:#1e293b; color:#fff; border-color:#1e293b; }
+    .tag-proj  { background:#2b5b84; color:#fff; border-color:#2b5b84; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="page-shell max-w-[1480px] mx-auto p-3 sm:p-4 space-y-3">
+    <header class="card p-4 sm:px-5 space-y-1">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h1 class="text-base sm:text-lg font-bold text-slate-900">⑨ 一刀看懂 XAS、XES 與高解析光譜：其實都在切同一座「3D 能量山脈」</h1>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">大統一能量地圖</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600"><strong>一句話看懂：</strong>把實驗想成「<strong class="text-teal-800">打進去一道光</strong>，再量<strong class="text-purple-800">吐出來的螢光</strong>」，這兩個能量會畫出一座有峰 A、峰 B 的 3D 山脈——你怎麼切它，就得到哪種光譜！</p>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+      <section class="card lg:col-span-3 p-4 flex flex-col gap-3">
+        <h2 class="text-sm font-bold text-slate-900 border-b border-slate-200 pb-2">第一步：照順序點這三顆按鈕</h2>
+        <div id="stepBtns" class="space-y-2">
+        <button type="button" data-st="tfy" class="step-btn act-blue">
+          <div class="flex justify-between items-center gap-1">
+            <span class="text-xs font-bold text-sky-900">① 傳統吸收光譜（整座壓扁）</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold shrink-0">不挑螢光</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">不管吐出什麼螢光通通加在一起 → 兩座山疊在一起糊成一團！</p>
+        </button>
+        <button type="button" data-st="herfd" class="step-btn ">
+          <div class="flex justify-between items-center gap-1">
+            <span class="text-xs font-bold text-teal-800">② 高解析光譜（水平切一刀）</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 font-bold shrink-0">只收一種螢光</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">戴上濾光眼鏡只收特定螢光（綠刀水平切）→ 瞬間把峰 A 和峰 B 分開！</p>
+        </button>
+        <button type="button" data-st="xes" class="step-btn ">
+          <div class="flex justify-between items-center gap-1">
+            <span class="text-xs font-bold text-purple-800">③ 螢光放射光譜（垂直切一刀）</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 font-bold shrink-0">固定入射光</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">固定打進去的 X 光能量（紫刀垂直切），只看吐出來的螢光分佈！</p>
+        </button></div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>移動切片刀位置</span><span id="vP" class="num">全壓扁</span></div>
+          <input id="slP" type="range" min="-1.8" max="1.8" step="0.05" value="0" disabled/>
+        </div>
+
+      </section>
+
+      <section class="card lg:col-span-5 flex flex-col overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+          <h2 class="text-sm font-bold text-slate-900">第二步：看 3D 山脈上的「粗切線」或「藍色壓扁投影」</h2>
+          <button id="btnReset" type="button" class="text-xs px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer">↺ 重設視角</button>
+        </div>
+        <div id="stage3d" class="relative w-full h-[370px] sm:h-[430px] bg-[#f3f5f8] cursor-grab overflow-hidden">
+          <div id="labelsLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+          <div class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] text-slate-600 pointer-events-none">左鍵拖曳旋轉 · 滾輪縮放</div>
+        </div>
+        <div class="px-4 py-2 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-600"><strong>顏色對照：</strong>藍線 = 全部壓扁糊掉 ｜ 綠線 = 水平切開變清晰 ｜ 紫線 = 垂直切出螢光</div>
+      </section>
+
+      <section class="card lg:col-span-4 flex flex-col">
+        <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+          <h2 id="title2d" class="text-sm font-bold text-slate-900">第三步：切出來的 2D 光譜</h2>
+          <span id="badge2d" class="num text-[11px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 font-bold">—</span>
+        </div>
+        <div class="p-3 flex-1 flex flex-col gap-2.5">
+          <canvas id="cvsPlot" class="w-full h-[285px] block rounded-lg border border-slate-100"></canvas>
+          <div id="noteBox" class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-slate-700 space-y-1">
+            <div id="noteTitle" class="font-bold text-sky-900">—</div>
+            <p id="noteBody" class="leading-relaxed">—</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="card p-4 bg-amber-50/40 border-amber-200/80">
+      <h3 class="text-xs sm:text-sm font-bold text-amber-950 mb-2">📖 新手白話小字典（這頁的專業名詞是什麼意思？）</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-slate-700">
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">傳統 XAS (TFY-XAS)</div>
+          <p class="mt-0.5 text-slate-600">只算總共吐出多少螢光而不挑顏色，靠近的兩顆峰容易糊在一起。</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">高解析光譜 (HERFD)</div>
+          <p class="mt-0.5 text-slate-600">加裝分光鏡只收單一顏色螢光，像幫相機對焦把糊掉的山峰分開。</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">放射光譜 (XES)</div>
+          <p class="mt-0.5 text-slate-600">固定打進去的 X 光能量，專門分析吐出來的螢光由哪些能量組成。</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">2D 能量地圖 (RIXS)</div>
+          <p class="mt-0.5 text-slate-600">同時記錄打進去與吐出來兩個能量畫出的 3D 山脈，統一上面三種光譜！</p>
+        </div></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    const $ = (id) => document.getElementById(id);
+    const wrap = $('stage3d'), labelsLayer = $('labelsLayer');
+    const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf3f5f8);
+    const w0 = Math.max(wrap.clientWidth, 240), h0 = Math.max(wrap.clientHeight, 260);
+    const camera = new THREE.PerspectiveCamera(34, w0 / h0, 0.1, 60);
+    camera.position.set(2.8,3.6,7.6);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w0, h0);
+    wrap.insertBefore(renderer.domElement, labelsLayer);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xdce3ec, 1.35));
+    const dl = new THREE.DirectionalLight(0xfffdf8, 1.15); dl.position.set(5, 9, 6); scene.add(dl);
+
+    const tags = [];
+    function mkTag(text, x, y, z, cls = '') {
+      const el = document.createElement('div'); el.className = 'tag3d ' + cls; el.textContent = text;
+      labelsLayer.appendChild(el);
+      const obj = { el, pos: new THREE.Vector3(x, y, z), visible: true }; tags.push(obj); return obj;
+    }
+    const projV = new THREE.Vector3();
+    function updateLabels() {
+      const w = wrap.clientWidth, h = wrap.clientHeight;
+      for (const item of tags) {
+        if (!item.visible) { item.el.style.display = 'none'; continue; }
+        projV.copy(item.pos).project(camera);
+        if (projV.z > 1) { item.el.style.display = 'none'; continue; }
+        item.el.style.display = 'block';
+        item.el.style.left = ((projV.x * 0.5 + 0.5) * w).toFixed(1) + 'px';
+        item.el.style.top  = ((-projV.y * 0.5 + 0.5) * h).toFixed(1) + 'px';
+      }
+    }
+    function prep2D() {
+      const c = $('cvsPlot'), r = c.getBoundingClientRect();
+      const w = Math.max(220, Math.floor(r.width || 300)), h = Math.max(230, Math.floor(r.height || 280));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = w * dpr; c.height = h * dpr;
+      const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+      return { ctx, w, h };
+    }
+    function setNote(kind, title, body) {
+      const map = {
+        blue:   ['bg-sky-50 border-sky-200', 'text-sky-900', 'bg-sky-100 text-sky-900'],
+        red:    ['bg-red-50 border-red-200', 'text-red-800', 'bg-red-100 text-red-700'],
+        teal:   ['bg-teal-50 border-teal-200', 'text-teal-900', 'bg-teal-100 text-teal-800'],
+        amber:  ['bg-amber-50 border-amber-200', 'text-amber-900', 'bg-amber-100 text-amber-800'],
+        purple: ['bg-purple-50 border-purple-200', 'text-purple-900', 'bg-purple-100 text-purple-800']
+      }[kind];
+      $('noteBox').className = 'p-3 rounded-xl border text-xs text-slate-700 space-y-1 ' + map[0];
+      $('noteTitle').className = 'font-bold ' + map[1]; $('noteTitle').textContent = title;
+      $('noteBody').innerHTML = body;
+      $('badge2d').className = 'num text-[11px] px-2 py-0.5 rounded-full font-bold ' + map[2];
+    }
+    $('btnReset').onclick = () => { camera.position.set(2.8,3.6,7.6); controls.target.set(0, 0, 0); controls.update(); };
+
+
+          const st = { step:'tfy', pos:0 };
+          const evR=(x,z)=>{const g1=.95,g2=.28,pk=(e0,a)=>a*(g1*g1/((x-e0)**2+g1*g1))*(g2*g2/((x-z-e0)**2+g2*g2));return pk(-.85,.92)+pk(.85,1);};
+          const evT=(x)=>{let s=0;for(let j=0;j<=40;j++)s+=evR(x,-2.5+j/40*5);return s/41;};
+          let mxT=.01; for(let i=0;i<=80;i++)mxT=Math.max(mxT,evT(-2.5+i/80*5));
+          const S=5, tg=new THREE.PlaneGeometry(S,S,56,56); tg.rotateX(-Math.PI/2);
+          const pa=tg.attributes.position, cs=new Float32Array(pa.count*3), c0=new THREE.Color(0xeef2f6), c1=new THREE.Color(0x5ea3b3), c2=new THREE.Color(0xd97742), tc=new THREE.Color();
+          for(let i=0;i<pa.count;i++){const v=Math.min(1.05,evR(pa.getX(i),pa.getZ(i)));pa.setY(i,v*1.8);(v<.45?tc.copy(c0).lerp(c1,v/.45):tc.copy(c1).lerp(c2,(v-.45)/.55));cs[i*3]=tc.r;cs[i*3+1]=tc.g;cs[i*3+2]=tc.b;}
+          tg.setAttribute('color',new THREE.BufferAttribute(cs,3)); tg.computeVertexNormals();
+          const tMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.48,side:THREE.DoubleSide,transparent:true,opacity:.9});
+          scene.add(new THREE.Mesh(tg,tMat));
+          const slMat=new THREE.MeshPhysicalMaterial({color:0x0f766e,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false});
+          const slP=new THREE.Mesh(new THREE.PlaneGeometry(5.1,2.2),slMat); slP.position.y=1.1; scene.add(slP);
+          const tfyG=new THREE.Group();
+          const bw=new THREE.Mesh(new THREE.PlaneGeometry(5,2.2),new THREE.MeshBasicMaterial({color:0x2b5b84,transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false})); bw.position.set(0,1.1,-2.52); tfyG.add(bw);
+          const tPts=[]; for(let i=0;i<=70;i++){const x=-2.5+i/70*5;tPts.push(new THREE.Vector3(x,evT(x)/mxT*1.75+.04,-2.5));}
+          tfyG.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tPts),80,.055,8,false),new THREE.MeshBasicMaterial({color:0x2b5b84})));
+          scene.add(tfyG);
+          let tube=null;
+          mkTag('峰 A',-.85,evR(-.85,0)*1.8+.32,0,'tag-dark'); mkTag('峰 B',.85,evR(.85,0)*1.8+.32,0,'tag-dark');
+          const tPr=mkTag('壓扁投影 = 傳統吸收 (糊掉)',0,2.0,-2.52,'tag-proj');
+          function drawPlot(){
+            const {ctx,w,h}=prep2D(), pL=34,pR=14,pT=24,pB=34,pw=w-pL-pR,ph=h-pT-pB, uX=(u)=>pL+(u+2.5)/5*pw;
+            ctx.strokeStyle='#64748b'; ctx.beginPath(); ctx.moveTo(pL,pT); ctx.lineTo(pL,pT+ph); ctx.lineTo(pL+pw,pT+ph); ctx.stroke();
+            if(st.step==='herfd'){ ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle='#94a3b8'; ctx.lineWidth=1.7; ctx.beginPath(); for(let i=0;i<=120;i++){const u=-2.5+i/120*5;i?ctx.lineTo(uX(u),pT+ph-evT(u)/mxT*ph*.85):ctx.moveTo(uX(u),pT+ph-evT(u)/mxT*ph*.85);} ctx.stroke(); ctx.restore(); }
+            const arr=[]; let mx=.01; for(let i=0;i<=140;i++){const u=-2.5+i/140*5, v=st.step==='herfd'?evR(u,st.pos):(st.step==='xes'?evR(st.pos,u):evT(u)); arr.push({u,v}); mx=Math.max(mx,v);}
+            ctx.strokeStyle=st.step==='herfd'?'#0f766e':(st.step==='xes'?'#7e22ce':'#2b5b84'); ctx.lineWidth=2.5; ctx.beginPath();
+            arr.forEach((p,i)=>{const x=uX(p.u),y=pT+ph-p.v/mx*ph*.85;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke();
+            ctx.fillStyle='#475569'; ctx.font='600 10px "Noto Sans TC",sans-serif'; ctx.textAlign='center'; ctx.fillText(st.step==='xes'?'吐出來的螢光能量 (相對 eV)':'打進去的光能量 (相對 eV)',pL+pw/2,h-8);
+          }
+          function syncAll(){
+            const isT=st.step==='tfy', isH=st.step==='herfd';
+            $('slP').disabled=isT; $('vP').textContent=isT?'全壓扁':st.pos.toFixed(2)+' eV';
+            $('stepBtns').querySelectorAll('button').forEach(b=>{ b.classList.remove('act-blue','act-teal','act-purple'); if(b.dataset.st===st.step) b.classList.add(isT?'act-blue':isH?'act-teal':'act-purple'); });
+            if(tube){scene.remove(tube);tube=null;}
+            if(!isT){
+              const pts=[]; for(let i=0;i<=70;i++){const u=-2.5+i/70*5;pts.push(isH?new THREE.Vector3(u,evR(u,st.pos)*1.8+.04,st.pos):new THREE.Vector3(st.pos,evR(st.pos,u)*1.8+.04,u));}
+              tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),80,.055,8,false),new THREE.MeshBasicMaterial({color:isH?0x0f766e:0x7e22ce})); scene.add(tube);
+            }
+            slP.visible=!isT; tfyG.visible=isT; tPr.visible=isT; tMat.opacity=isT?.72:.90;
+            if(isH){slP.rotation.y=0;slP.position.set(0,1.1,st.pos);slMat.color.setHex(0x0f766e);$('badge2d').textContent='綠刀水平切';setNote('teal','峰 A 與峰 B 瞬間分開！','對照灰色虛線：只收特定螢光就能把原本糊掉的山峰清清楚楚分開！');}
+            else if(st.step==='xes'){slP.rotation.y=Math.PI/2;slP.position.set(st.pos,1.1,0);slMat.color.setHex(0x7e22ce);$('badge2d').textContent='紫刀垂直切';setNote('purple','這就是螢光放射光譜 (XES)！','固定打進去的光能量，只看吐出來的螢光分佈。');}
+            else {$('badge2d').textContent='藍色壓扁投影';setNote('blue','兩顆峰糊成一團！','所有螢光通通壓扁加在一起。點「② 高解析光譜」看它瞬間分開！');}
+            drawPlot();
+          }
+          $('stepBtns').onclick=(e)=>{ const b=e.target.closest('button'); if(!b)return; st.step=b.dataset.st; st.pos=st.step==='xes'?.85:0; $('slP').value=st.pos; syncAll(); };
+          $('slP').oninput=(e)=>{st.pos=+e.target.value;syncAll();};
+
+
+    new ResizeObserver(() => {
+      const w = Math.max(wrap.clientWidth, 240), h = Math.max(wrap.clientHeight, 260);
+      camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+      if (typeof drawPlot === 'function') drawPlot();
+    }).observe(wrap);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (typeof onTick === 'function') onTick();
+      controls.update(); renderer.render(scene, camera); updateLabels();
+    }
+    window.onload = () => { syncAll(); animate(); };
+  </script>
+</body>
+</html>

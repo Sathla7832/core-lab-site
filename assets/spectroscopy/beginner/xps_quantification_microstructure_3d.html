@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⑧ 明明藍球和紅球各占 50%，為什麼 XPS 測出的比例卻差了好幾倍？</title>
+  <link rel="stylesheet" href="beginner-models.css?v=1">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../vendor/three/three.module.js",
+        "three/addons/": "../../vendor/three/"
+      }
+    }
+  </script>
+  <style>
+    body { background:#f6f7f9; color:#1e293b; font-family:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; overflow-x:hidden; }
+    .num { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; }
+    .card { background:#fff; border:1px solid #e2e6ec; border-radius:12px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
+    input[type=range] { width:100%; accent-color:#0f766e; cursor:pointer; }
+    .step-btn { width:100%; text-align:left; padding:10px 12px; border-radius:10px; border:1.5px solid #e2e8f0; background:#f8fafc; transition:all .15s ease; cursor:pointer; }
+    .step-btn:hover { border-color:#94a3b8; background:#fff; }
+    .step-btn.act-blue   { border-color:#2b5b84; background:#eff6ff; }
+    .step-btn.act-red    { border-color:#c84b31; background:#fef2f2; }
+    .step-btn.act-teal   { border-color:#0f766e; background:#f0fdfa; }
+    .step-btn.act-purple { border-color:#7e22ce; background:#faf5ff; }
+    .tag3d {
+      position:absolute; transform:translate(-50%,-50%); padding:2px 8px; border-radius:999px;
+      font-size:11px; font-weight:700; white-space:nowrap; pointer-events:none;
+      background:rgba(255,255,255,.95); border:1px solid #cbd5e1; color:#1e293b;
+      box-shadow:0 2px 6px rgba(15,23,42,.08); will-change:left,top;
+    }
+    .tag-ochre { color:#b45309; border-color:#fde68a; }
+    .tag-teal  { color:#0f766e; border-color:#99f6e4; }
+    .tag-red   { color:#b91c1c; border-color:#fecaca; }
+    .tag-blue  { color:#1d4ed8; border-color:#bfdbfe; }
+    .tag-dark  { background:#1e293b; color:#fff; border-color:#1e293b; }
+    .tag-proj  { background:#2b5b84; color:#fff; border-color:#2b5b84; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="page-shell max-w-[1480px] mx-auto p-3 sm:p-4 space-y-3">
+    <header class="card p-4 sm:px-5 space-y-1">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h1 class="text-base sm:text-lg font-bold text-slate-900">⑧ 明明藍球和紅球各占 50%，為什麼 XPS 測出的比例卻差了好幾倍？</h1>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200">永遠是 32 藍 + 32 紅</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600"><strong>一句話看懂：</strong>XPS 只能清楚看到<strong>最上面幾層</strong>，埋在底下的電子飛不太出來！所以就算整塊藍紅各半，誰蓋在上面，XPS 就會以為誰占大多數！</p>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+      <section class="card lg:col-span-3 p-4 flex flex-col gap-3">
+        <h2 class="text-sm font-bold text-slate-900 border-b border-slate-200 pb-2">第一步：照順序點這三顆按鈕</h2>
+        <div id="stepBtns" class="space-y-2">
+        <button type="button" data-st="alloy" class="step-btn act-teal">
+          <div class="flex justify-between items-center gap-1">
+            <span class="text-xs font-bold text-teal-800">① 均勻混合（上下一樣）</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 font-bold shrink-0">準確 50:50 ✓</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">每一層藍紅各半，XPS 測出的比例跟真實完全一致！</p>
+        </button>
+        <button type="button" data-st="core" class="step-btn ">
+          <div class="flex justify-between items-center gap-1">
+            <span class="text-xs font-bold text-red-700">② 藍球蓋在紅球上面（覆層）</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-red-100 text-red-700 font-bold shrink-0">嚴重偏離!</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">一樣 32 藍 + 32 紅，但紅球被壓在下面，XPS 誤以為藍球超過 75%！</p>
+        </button>
+        <button type="button" data-st="graz" class="step-btn ">
+          <div class="flex justify-between items-center gap-1">
+            <span class="text-xs font-bold text-sky-900">③ 把樣品傾斜 60° 斜著看</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold shrink-0">抓出誰在上面!</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">斜著看更只看表面，藍球飆破 90%——反過來能證明藍的蓋在上面！</p>
+        </button></div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+          <div><div class="flex justify-between font-semibold text-slate-600 mb-1"><span>傾斜角度 θ</span><span id="vTh" class="num">0°</span></div><input id="slTh" type="range" min="0" max="70" step="5" value="0"/></div>
+          <label class="flex items-center justify-between font-semibold text-slate-700 cursor-pointer"><span>扣除天生亮度差 (RSF)</span><input id="chkRsf" type="checkbox" checked class="w-4 h-4 accent-teal-700"/></label>
+        </div>
+
+      </section>
+
+      <section class="card lg:col-span-5 flex flex-col overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+          <h2 class="text-sm font-bold text-slate-900">第二步：觀察 3D 方塊裡 32 藍 + 32 紅的排法</h2>
+          <button id="btnReset" type="button" class="text-xs px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-100 cursor-pointer">↺ 重設視角</button>
+        </div>
+        <div id="stage3d" class="relative w-full h-[370px] sm:h-[430px] bg-[#f3f5f8] cursor-grab overflow-hidden">
+          <div id="labelsLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+          <div class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-full bg-white/90 border border-slate-200 text-[11px] text-slate-600 pointer-events-none">左鍵拖曳旋轉 · 滾輪縮放</div>
+        </div>
+        <div class="px-4 py-2 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-600"><strong>看點：</strong>電子必須「往上飛出表面」才算數，埋在越底層訊號越弱！</div>
+      </section>
+
+      <section class="card lg:col-span-4 flex flex-col">
+        <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+          <h2 id="title2d" class="text-sm font-bold text-slate-900">第三步：XPS 測出的長條圖比例</h2>
+          <span id="badge2d" class="num text-[11px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 font-bold">—</span>
+        </div>
+        <div class="p-3 flex-1 flex flex-col gap-2.5">
+          <canvas id="cvsPlot" class="w-full h-[285px] block rounded-lg border border-slate-100"></canvas>
+          <div id="noteBox" class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-slate-700 space-y-1">
+            <div id="noteTitle" class="font-bold text-sky-900">—</div>
+            <p id="noteBody" class="leading-relaxed">—</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="card p-4 bg-amber-50/40 border-amber-200/80">
+      <h3 class="text-xs sm:text-sm font-bold text-amber-950 mb-2">📖 新手白話小字典（這頁的專業名詞是什麼意思？）</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-slate-700">
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">表面敏感度 (深度衰減)</div>
+          <p class="mt-0.5 text-slate-600">電子在固體裡走沒幾奈米就撞壞了，所以 XPS 主要只看最表層。</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">RSF（靈敏度因子）</div>
+          <p class="mt-0.5 text-slate-600">不同元素天生放出電子的亮度不同，定量前需除以靈敏度因子才公平。</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">角度解析 XPS (斜著看)</div>
+          <p class="mt-0.5 text-slate-600">把樣品傾斜看會更只看表面，若某元素比例飆升就代表它蓋在上面。</p>
+        </div>
+        <div class="p-2.5 rounded-lg bg-white border border-amber-100">
+          <div class="font-bold text-slate-900">XPS 定量 ≠ 體相成分</div>
+          <p class="mt-0.5 text-slate-600">只有上下完全均勻的材料，XPS 測出的比例才等於整塊平均成分。</p>
+        </div></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    const $ = (id) => document.getElementById(id);
+    const wrap = $('stage3d'), labelsLayer = $('labelsLayer');
+    const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf3f5f8);
+    const w0 = Math.max(wrap.clientWidth, 240), h0 = Math.max(wrap.clientHeight, 260);
+    const camera = new THREE.PerspectiveCamera(34, w0 / h0, 0.1, 60);
+    camera.position.set(4.2,3.2,5.4);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w0, h0);
+    wrap.insertBefore(renderer.domElement, labelsLayer);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xdce3ec, 1.35));
+    const dl = new THREE.DirectionalLight(0xfffdf8, 1.15); dl.position.set(5, 9, 6); scene.add(dl);
+
+    const tags = [];
+    function mkTag(text, x, y, z, cls = '') {
+      const el = document.createElement('div'); el.className = 'tag3d ' + cls; el.textContent = text;
+      labelsLayer.appendChild(el);
+      const obj = { el, pos: new THREE.Vector3(x, y, z), visible: true }; tags.push(obj); return obj;
+    }
+    const projV = new THREE.Vector3();
+    function updateLabels() {
+      const w = wrap.clientWidth, h = wrap.clientHeight;
+      for (const item of tags) {
+        if (!item.visible) { item.el.style.display = 'none'; continue; }
+        projV.copy(item.pos).project(camera);
+        if (projV.z > 1) { item.el.style.display = 'none'; continue; }
+        item.el.style.display = 'block';
+        item.el.style.left = ((projV.x * 0.5 + 0.5) * w).toFixed(1) + 'px';
+        item.el.style.top  = ((-projV.y * 0.5 + 0.5) * h).toFixed(1) + 'px';
+      }
+    }
+    function prep2D() {
+      const c = $('cvsPlot'), r = c.getBoundingClientRect();
+      const w = Math.max(220, Math.floor(r.width || 300)), h = Math.max(230, Math.floor(r.height || 280));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = w * dpr; c.height = h * dpr;
+      const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+      return { ctx, w, h };
+    }
+    function setNote(kind, title, body) {
+      const map = {
+        blue:   ['bg-sky-50 border-sky-200', 'text-sky-900', 'bg-sky-100 text-sky-900'],
+        red:    ['bg-red-50 border-red-200', 'text-red-800', 'bg-red-100 text-red-700'],
+        teal:   ['bg-teal-50 border-teal-200', 'text-teal-900', 'bg-teal-100 text-teal-800'],
+        amber:  ['bg-amber-50 border-amber-200', 'text-amber-900', 'bg-amber-100 text-amber-800'],
+        purple: ['bg-purple-50 border-purple-200', 'text-purple-900', 'bg-purple-100 text-purple-800']
+      }[kind];
+      $('noteBox').className = 'p-3 rounded-xl border text-xs text-slate-700 space-y-1 ' + map[0];
+      $('noteTitle').className = 'font-bold ' + map[1]; $('noteTitle').textContent = title;
+      $('noteBody').innerHTML = body;
+      $('badge2d').className = 'num text-[11px] px-2 py-0.5 rounded-full font-bold ' + map[2];
+    }
+    $('btnReset').onclick = () => { camera.position.set(4.2,3.2,5.4); controls.target.set(0, 0, 0); controls.update(); };
+
+
+          const st = { step:'alloy', mode:'alloy', th:0, rsf:true };
+          const grp = new THREE.Group(); scene.add(grp);
+          const mA=new THREE.MeshPhysicalMaterial({color:0x2b5b84}), mB=new THREE.MeshPhysicalMaterial({color:0xc84b31}), gB=new THREE.SphereGeometry(.24,14,10);
+          mkTag('↑ 電子往上飛進偵測器',0,1.65,0,'tag-dark');
+          let pA=50, pB=50;
+          function build(){
+            while(grp.children.length)grp.remove(grp.children[0]);
+            const lam=1.6*Math.cos(st.th*Math.PI/180); let sA=0,sB=0;
+            for(let x=0;x<4;x++)for(let y=0;y<4;y++)for(let z=0;z<4;z++){
+              const isA=st.mode==='alloy'?((x+y+z)%2===0):(y>=2), w=Math.exp(-(3-y)/lam);
+              if(isA)sA+=w; else sB+=w;
+              const m=new THREE.Mesh(gB,isA?mA:mB); m.position.set((x-1.5)*.62,(y-1.5)*.62,(z-1.5)*.62); grp.add(m);
+            }
+            const fB=st.rsf?sB:sB*2.2, tot=sA+fB; return {a:sA/tot*100, b:fB/tot*100};
+          }
+          function drawPlot(){
+            const {ctx,w,h}=prep2D(), pL=36,pR=16,pT=24,pB=36,pw=w-pL-pR,ph=h-pT-pB;
+            ctx.strokeStyle='#64748b'; ctx.beginPath(); ctx.moveTo(pL,pT); ctx.lineTo(pL,pT+ph); ctx.lineTo(pL+pw,pT+ph); ctx.stroke();
+            const y50=pT+ph-.5*ph*.9; ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle='#94a3b8'; ctx.beginPath(); ctx.moveTo(pL,y50); ctx.lineTo(pL+pw,y50); ctx.stroke(); ctx.restore();
+            const bw=pw*.28, bar=(x,p,c,l)=>{const bh=p/100*ph*.9;ctx.fillStyle=c;ctx.fillRect(x,pT+ph-bh,bw,bh);ctx.fillStyle='#1e293b';ctx.font='700 11px ui-monospace,monospace';ctx.textAlign='center';ctx.fillText(p.toFixed(1)+'%',x+bw/2,pT+ph-bh-6);ctx.font='600 10px "Noto Sans TC",sans-serif';ctx.fillText(l,x+bw/2,pT+ph+16);};
+            bar(pL+pw*.14,pA,'#2b5b84','藍球 A (真實 50%)'); bar(pL+pw*.58,pB,'#c84b31','紅球 B (真實 50%)');
+          }
+          function syncAll(){
+            $('vTh').textContent=st.th+'°'; const r=build(); pA=r.a; pB=r.b;
+            $('stepBtns').querySelectorAll('button').forEach(b=>{ b.classList.remove('act-teal','act-red','act-blue'); if(b.dataset.st===st.step) b.classList.add(st.step==='alloy'?'act-teal':st.step==='core'?'act-red':'act-blue'); });
+            $('badge2d').textContent=Math.round(pA)+'% : '+Math.round(pB)+'%';
+            if(Math.abs(pA-50)<3) setNote('teal','均勻混合，準確測出 50:50 ✓','上下比例相同，點「② 藍球蓋在紅球上面」看失真！');
+            else if(st.th>=45) setNote('blue','★ 斜著看 ('+st.th+'°)：藍球飆到 '+Math.round(pA)+'%！','越斜越只看表面，反過來能證明藍球蓋在上面！');
+            else setNote('red','⚠ 定量陷阱：明明 50:50 卻測出 '+Math.round(pA)+':'+Math.round(pB)+'！','紅球被壓在下面飛不太出來。點「③ 斜著看」試試！');
+            drawPlot();
+          }
+          $('stepBtns').onclick=(e)=>{ const b=e.target.closest('button'); if(!b)return; st.step=b.dataset.st;
+            if(st.step==='alloy'){st.mode='alloy';st.th=0;st.rsf=true;} else if(st.step==='core'){st.mode='core';st.th=0;st.rsf=true;} else {st.mode='core';st.th=60;st.rsf=true;} $('slTh').value=st.th; $('chkRsf').checked=st.rsf; syncAll(); };
+          $('slTh').oninput=(e)=>{st.th=+e.target.value;st.step='';syncAll();};
+          $('chkRsf').onchange=(e)=>{st.rsf=e.target.checked;st.step='';syncAll();};
+          function onTick(){ grp.rotation.y+=.004; }
+
+
+    new ResizeObserver(() => {
+      const w = Math.max(wrap.clientWidth, 240), h = Math.max(wrap.clientHeight, 260);
+      camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+      if (typeof drawPlot === 'function') drawPlot();
+    }).observe(wrap);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (typeof onTick === 'function') onTick();
+      controls.update(); renderer.render(scene, camera); updateLabels();
+    }
+    window.onload = () => { syncAll(); animate(); };
+  </script>
+</body>
+</html>
