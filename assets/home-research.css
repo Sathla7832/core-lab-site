@@ -2,7 +2,7 @@
 .research-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,6vw,96px);align-items:center;padding-block:clamp(35px,5.6vw,88px)}
 .research-opening{border-left:1px solid #8aa1ad;padding-inline-start:clamp(16px,2.4vw,40px)}
 .research-kicker{font-size:.9rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:#476479;margin:0 0 12px}
-.site .research-opening h1{font-size:clamp(38px,4.65vw,75px);line-height:1.1;letter-spacing:-.045em;margin:0;max-width:13ch;overflow-wrap:break-word}
+.site .research-opening h2{font-size:clamp(30px,3.6vw,58px);line-height:1.14;letter-spacing:-.04em;margin:0;max-width:16ch;overflow-wrap:break-word}
 .research-lead{font-size:clamp(17px,1.38vw,21px);max-width:45ch;color:#3e5564;margin:23px 0}
 .research-actions{display:flex;gap:10px;flex-wrap:wrap}
 .research-affiliation{font-size:.9rem;color:#496376;margin:21px 0 0}
@@ -29,7 +29,7 @@
 .research-fields p{margin:0;color:#405969;font-size:1.04rem;line-height:1.55}
 @media(max-width:760px){
  .research-grid{grid-template-columns:1fr;padding-block:28px 34px;gap:24px}
- .site .research-opening h1{max-width:16ch;font-size:clamp(35px,8.8vw,51px)}
+ .site .research-opening h2{max-width:20ch;font-size:clamp(28px,7vw,42px)}
  .research-lead{margin:13px 0}
  .cell-stage{height:260px}
  .research-fields{grid-template-columns:1fr}

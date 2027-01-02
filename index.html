@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="assets/editorial.css?v=editorial-5-ui">
   <script defer src="assets/edition.js?v=4-research"></script>
 <link rel="stylesheet" href="assets/theme.css?v=2-manrope">
-<link rel="stylesheet" href="assets/home-research.css?v=1">
+<link rel="stylesheet" href="assets/home-research.css?v=2">
 <script type="module" src="assets/home-cell.js?v=1"></script>
 </head>
 <body class="site site-index" id="top">
@@ -42,7 +42,7 @@
         <a class="active" href="index.html" aria-current="page">Home</a>
         <a class="" href="about.html" aria-label="Principal investigator">PI</a>
         <a class="" href="members.html">Members</a>
-        <a class="" href="collaborator.html">Collaborators</a>
+        <a class="" href="collaborator.html?v=116b692">Collaborators</a>
         <a class="" href="publications.html">Publications</a>
         <a class="" href="news.html">News</a>
         <a class="" href="course.html">Courses</a>
@@ -56,17 +56,47 @@
     </div>
   </header>
   <main id="main-content">
-  <section class="research-hero" aria-labelledby="cover-title">
+  <section class="cover" aria-labelledby="cover-title">
+    <div class="container">
+      <div id="story" aria-live="polite" aria-atomic="true">
+        <p class="kicker">Catalysis &amp; Operando Research for Energy</p>
+        <h1 id="cover-title">Seeing catalysts at work<br> with operando X-ray spectroscopy.</h1>
+        <p class="affiliation">Feng Chia University <span>·</span> Materials Science and Engineering</p>
+        <div class="cover-links">
+          <a class="btn btn-primary" href="#focus-title">Explore research <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="#recruitment">Join the lab <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="cover-base">
+        <div class="story-controls" hidden>
+          <button type="button" data-step="-1" aria-label="Previous slide">←</button>
+          <span class="counter">01</span><span class="track"></span><span>03</span>
+          <button type="button" data-step="1" aria-label="Next slide">→</button>
+        </div>
+        <small class="credit" hidden>AI illustration · Operando cell</small>
+      </div>
+    </div>
+  </section>
+  <section class="focus" aria-labelledby="focus-title">
+    <div class="container">
+      <p class="research-kicker">Research</p>
+      <div class="split-title">
+        <h2 id="focus-title">What we study</h2>
+        <p class="focus-intro">We track changes in catalysts as reactions happen. These observations guide the design of materials for cleaner fuels and energy storage.</p>
+      </div>
+      <div class="research-fields">
+        <article><a href="publications.html?area=Materials%20Design#filters"><figure><img src="assets/images/catalyst-materials-design.webp" loading="lazy" alt="" width="960" height="540"></figure><h3>Catalyst design</h3></a><p>Change the atoms around an active site and test how its reactivity changes.</p></article>
+        <article><a href="publications.html?area=Operando%20Spectroscopy#filters"><figure><img src="assets/images/operando-spectroscopy.webp" loading="lazy" alt="" width="960" height="540"></figure><h3>Operando spectroscopy</h3></a><p>Use X-ray absorption to track electronic states and neighboring atoms during a reaction.</p></article>
+        <article><a href="publications.html#filters"><figure><img src="assets/images/electrochemical-conversion.webp" loading="lazy" alt="" width="960" height="540"></figure><h3>Energy conversion</h3></a><p>Test catalysts for making fuels and chemicals, and materials for storing energy.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="research-hero" aria-labelledby="operando-section-title">
     <div class="container research-grid">
       <div class="research-opening">
-        <p class="research-kicker">Catalysis &amp; Operando Research for Energy</p>
-        <h1 id="cover-title">How do catalysts change while they work?</h1>
+        <p class="research-kicker">Interactive research model</p>
+        <h2 id="operando-section-title">How do catalysts change while they work?</h2>
         <p class="research-lead">We design catalysts, track their atomic structure with X-rays during a reaction, and test how those changes affect energy conversion.</p>
-        <div class="research-actions">
-          <a class="btn btn-primary" href="#focus-title">Explore research</a>
-          <a class="btn" href="#recruitment">Join the lab</a>
-        </div>
-        <p class="research-affiliation">Feng Chia University · Materials Science and Engineering</p>
       </div>
       <figure class="cell-demo" id="operando-3d">
         <figcaption>
@@ -102,20 +132,6 @@
         <p class="cell-caption">Conceptual schematic, not to scale. No experimental data are shown.</p>
         <a class="cell-course" href="course.html#model-overview">Open the interactive spectroscopy lessons</a>
       </figure>
-    </div>
-  </section>
-  <section class="focus" aria-labelledby="focus-title">
-    <div class="container">
-      <p class="research-kicker">Research</p>
-      <div class="split-title">
-        <h2 id="focus-title">What we study</h2>
-        <p class="focus-intro">We track changes in catalysts as reactions happen. These observations guide the design of materials for cleaner fuels and energy storage.</p>
-      </div>
-      <div class="research-fields">
-        <article><a href="publications.html?area=Materials%20Design#filters"><figure><img src="assets/images/catalyst-materials-design.webp" loading="lazy" alt="" width="960" height="540"></figure><h3>Catalyst design</h3></a><p>Change the atoms around an active site and test how its reactivity changes.</p></article>
-        <article><a href="publications.html?area=Operando%20Spectroscopy#filters"><figure><img src="assets/images/operando-spectroscopy.webp" loading="lazy" alt="" width="960" height="540"></figure><h3>Operando spectroscopy</h3></a><p>Use X-ray absorption to track electronic states and neighboring atoms during a reaction.</p></article>
-        <article><a href="publications.html#filters"><figure><img src="assets/images/electrochemical-conversion.webp" loading="lazy" alt="" width="960" height="540"></figure><h3>Energy conversion</h3></a><p>Test catalysts for making fuels and chemicals, and materials for storing energy.</p></article>
-      </div>
     </div>
   </section>
   <section class="home-highlight-section" aria-labelledby="home-research-highlight">
