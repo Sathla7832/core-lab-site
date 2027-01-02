@@ -102,7 +102,7 @@
     }
 
     .brand .sub {
-      font-size: 0.74rem;
+      font-size:0.75rem;
       color: var(--slate);
     }
 
@@ -175,7 +175,7 @@
     }
 
     .card-badge {
-      font-size: 0.69rem;
+      font-size:0.75rem;
       font-family: var(--font-mono);
       color: var(--slate);
       background: #EFF2F6;
@@ -253,7 +253,7 @@
     }
 
     .readout-box .r-lbl {
-      font-size: 0.66rem;
+      font-size:0.75rem;
       color: var(--slate);
       display: block;
     }
@@ -279,7 +279,7 @@
     .ratio-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.71rem;
+      font-size:0.75rem;
       font-weight: 600;
     }
 
@@ -314,7 +314,7 @@
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
       padding: 6px 4px;
-      font-size: 0.73rem;
+      font-size:0.75rem;
       font-weight: 500;
       color: var(--slate);
       font-family: var(--font-sans);
@@ -366,12 +366,12 @@
     }
 
     .focus-alert {
-      font-size: 0.72rem;
+      font-size:0.75rem;
       padding: 6px 9px;
       border-radius: var(--radius-md);
       background: rgba(200, 90, 74, 0.08);
       border: 1px solid rgba(200, 90, 74, 0.28);
-      color: var(--npg-coral);
+      color: #A33822;
       font-weight: 600;
       text-align: center;
     }
@@ -405,7 +405,7 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.93);
       border: 1px solid var(--border-strong);
-      font-size: 0.70rem;
+      font-size:0.75rem;
       font-weight: 600;
       color: var(--ink-dark);
       white-space: nowrap;
@@ -413,9 +413,9 @@
       will-change: left, top;
     }
     .p-tag.blue  { border-color: rgba(43, 92, 143, 0.45); color: var(--npg-blue); }
-    .p-tag.teal  { border-color: rgba(42, 140, 125, 0.45); color: var(--npg-teal); }
-    .p-tag.ochre { border-color: rgba(201, 138, 44, 0.45); color: var(--npg-ochre); }
-    .p-tag.coral { border-color: rgba(200, 90, 74, 0.45); color: var(--npg-coral); }
+    .p-tag.teal  { border-color: rgba(42, 140, 125, 0.45); color: #16705A; }
+    .p-tag.ochre { border-color: rgba(201, 138, 44, 0.45); color: #8A4A0C; }
+    .p-tag.coral { border-color: rgba(200, 90, 74, 0.45); color: #A33822; }
 
     .stage-controls {
       padding: 9px 14px;
@@ -454,7 +454,7 @@
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
       padding: 5px 10px;
-      font-size: 0.74rem;
+      font-size:0.75rem;
       font-weight: 500;
       font-family: var(--font-sans);
       cursor: pointer;
@@ -463,7 +463,7 @@
     .btn-ghost.active { color: var(--ink-dark); border-color: var(--ink-dark); background: #EFF2F6; font-weight: 600; }
 
     .stage-hint {
-      font-size: 0.70rem;
+      font-size:0.75rem;
       color: var(--muted);
     }
 
@@ -503,15 +503,15 @@
 
     .c-tag {
       text-align: center;
-      font-size: 0.68rem;
+      font-size:0.75rem;
       font-weight: 700;
       padding: 2px 4px;
       border-radius: 5px;
       white-space: nowrap;
     }
     .c-tag.cause  { background: rgba(43, 92, 143, 0.12); color: var(--npg-blue); }
-    .c-tag.mech   { background: rgba(201, 138, 44, 0.14); color: var(--npg-ochre); }
-    .c-tag.effect { background: rgba(200, 90, 74, 0.12); color: var(--npg-coral); }
+    .c-tag.mech   { background: rgba(201, 138, 44, 0.14); color: #8A4A0C; }
+    .c-tag.effect { background: rgba(200, 90, 74, 0.12); color: #A33822; }
 
     /* ==========================================================================
        3. Bottom Default-Collapsed Accordion ("+" / "−")
@@ -604,7 +604,7 @@
       .mode-tabs, .orb-tabs, .preset-tabs, .sample-tabs, .metal-tabs { border-radius: 10px; width: 100%; }
       .mode-tab, .orb-tab, .preset-tab, .sample-tab, .metal-tab, .step-pill { white-space: normal; text-align: center; flex: 1 1 auto; }
       .btn-mini { white-space: nowrap; flex-shrink: 0; }
-      .float-banner { font-size: 0.66rem; padding: 4px 8px; top: 6px; }
+      .float-banner { font-size:0.75rem; padding: 4px 8px; top: 6px; }
     }
   </style>
 <script defer src="assets/spectroscopy-notation.js"></script>
@@ -644,7 +644,7 @@
               <span>光電子動能 $E_K$</span>
               <span id="valEk" class="val">20 eV</span>
             </div>
-            <input id="sliderEk" type="range" min="5" max="500" step="1" value="20" / aria-label="光電子動能 Eₖ（eV）">
+            <input id="sliderEk" type="range" min="5" max="500" step="1" value="20" aria-label="光電子動能 Eₖ（eV）">
           </div>
 
           <!-- Live Physics Readouts -->
@@ -667,7 +667,7 @@
           <div class="ratio-block">
             <div class="ratio-head">
               <span style="color:var(--npg-blue);">SS 單一散射（示意） <span id="pctSS" class="num">28%</span></span>
-              <span style="color:var(--npg-coral);">MS 多重散射（示意） <span id="pctMS" class="num">72%</span></span>
+              <span style="color:#A33822;">MS 多重散射（示意） <span id="pctMS" class="num">72%</span></span>
             </div>
             <div class="ratio-bar">
               <div id="barSS" class="ratio-ss" style="width:28%;"></div>
@@ -692,9 +692,9 @@
           <div class="ctrl-block hidden" id="blkAngle">
             <div class="ctrl-head">
               <span>橋聯鍵角 $\theta(\text{M–L–M'})$</span>
-              <span id="valTheta" class="val" style="color:var(--npg-coral);">180°</span>
+              <span id="valTheta" class="val" style="color:#A33822;">180°</span>
             </div>
-            <input id="sliderTheta" class="coral-thumb" type="range" min="110" max="180" step="1" value="180" / aria-label="橋聯鍵角 θ（度）">
+            <input id="sliderTheta" class="coral-thumb" type="range" min="110" max="180" step="1" value="180" aria-label="橋聯鍵角 θ（度）">
             <div id="focusAlert" class="focus-alert">★ 前向聚焦啟動（θ ≥ 160°）：MS 振幅暴增</div>
           </div>
 
@@ -704,7 +704,7 @@
               <span>第一殼層鍵長 $R_1$</span>
               <span id="valR1" class="val">2.00 Å</span>
             </div>
-            <input id="sliderR1" type="range" min="1.80" max="2.30" step="0.02" value="2.00" / aria-label="第一殼層鍵長 R₁（Å）">
+            <input id="sliderR1" type="range" min="1.80" max="2.30" step="0.02" value="2.00" aria-label="第一殼層鍵長 R₁（Å）">
           </div>
 
           <!-- Scattering Path Visibility Checkboxes -->

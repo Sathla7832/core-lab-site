@@ -1021,7 +1021,7 @@ const STEPS=[
   <div class="checks">
     <label><input type="checkbox" id="e-plane" checked> 切平面（全微分）</label>
     <label><input type="checkbox" id="e-cx" checked> <span style="color:#403990">固定 y 的薄片</span></label>
-    <label><input type="checkbox" id="e-cy" checked> <span style="color:#C75B2A">固定 x 的薄片</span></label>
+    <label><input type="checkbox" id="e-cy" checked> <span style="color:#B04A1C">固定 x 的薄片</span></label>
     <label><input type="checkbox" id="e-cu" checked> <span style="color:#CF3D3E">方向 u 的薄片</span></label>
     <label><input type="checkbox" id="e-grad" checked> <span style="color:#3E6B4A">上坡最快的箭頭</span></label>
     <label><input type="checkbox" id="e-cont" checked> 底面等高線</label>
@@ -1530,7 +1530,7 @@ STEPS[5].items=function(){
  return {contours:false,curtains:[],curves:[...(!onlyT?[{pts:vp,color:C.blue,width:4,noOcclusion:true}]:[]),...(!onlyP?[{pts:vt,color:C.amber,width:4,noOcclusion:true}]:[])],points:[{u:st.P,v:st.T,z:V(st.P,st.T),color:C.red,r:6}],labels:[],vectors:[]};
 };
 const gasRead=STEPS[5].read;
-STEPS[5].read=function(){gasRead.call(this);const key=document.getElementById('diagram-key');if(key)key.innerHTML='<span style="color:#403990">等溫線：T = '+fmt(S.s6.T,0)+' K</span><span style="color:#C75B2A">等壓線：P = '+fmt(S.s6.P,1)+' bar</span>';};
+STEPS[5].read=function(){gasRead.call(this);const key=document.getElementById('diagram-key');if(key)key.innerHTML='<span style="color:#403990">等溫線：T = '+fmt(S.s6.T,0)+' K</span><span style="color:#B04A1C">等壓線：P = '+fmt(S.s6.P,1)+' bar</span>';};
 STEPS[5].lead='紅點是目前的狀態。保持溫度不變、只改壓力，看等溫線；保持壓力不變、只改溫度，看等壓線。';
 
 
@@ -1538,7 +1538,7 @@ const conciseGasRead=STEPS[5].read;
 STEPS[5].read=function(){conciseGasRead.call(this);const el=document.getElementById('f-laws');
  if(el)el.innerHTML='<div class="eq"><b>理想氣體</b><br>PV = nRT</div><p>n = 1 mol；T 要用 K。</p>'+
  '<div class="eq" style="color:#403990"><b>等溫線｜波以耳定律</b><br>PV = nRT = '+fmt(R*S.s6.T,3)+' L·bar<br>P₁V₁ = P₂V₂</div><p>溫度不變，壓力變 2 倍，體積變一半。</p>'+
- '<div class="eq" style="color:#C75B2A"><b>等壓線｜查理定律</b><br>V/T = nR/P = '+fmt(R/S.s6.P,5)+' L/K<br>V₁/T₁ = V₂/T₂</div><p>壓力不變，絕對溫度變 2 倍，體積也變 2 倍。</p>';
+ '<div class="eq" style="color:#B04A1C"><b>等壓線｜查理定律</b><br>V/T = nR/P = '+fmt(R/S.s6.P,5)+' L/K<br>V₁/T₁ = V₂/T₂</div><p>壓力不變，絕對溫度變 2 倍，體積也變 2 倍。</p>';
 };
 
 // 以參考狀態及兩條比例規律建構示意曲面，不拿 PV=nRT 當作推導前提。
@@ -1563,13 +1563,13 @@ STEPS[5].items=function(){
 };
 STEPS[5].read=function(){
  const st=S.s6,a=GAS_REFERENCE,v=empiricalVolume(st.P,st.T),el=document.getElementById('emp-text'),key=document.getElementById('diagram-key');
- if(st.derivation===0){if(key)key.innerHTML='<span style="color:#403990">等溫：只改 P</span><span style="color:#C75B2A">等壓：只改 T</span>';
+ if(st.derivation===0){if(key)key.innerHTML='<span style="color:#403990">等溫：只改 P</span><span style="color:#B04A1C">等壓：只改 T</span>';
  el.innerHTML='<div class="eq" style="color:#403990"><b>波以耳定律：固定溫度、氣體量</b><br>V ∝ 1/P<br>PV = Constant；P₁V₁ = P₂V₂</div><p>只改壓力，沿紫藍線走。Constant 對這條等溫線固定，但換了溫度，常數可以不同。</p>'+
- '<div class="eq" style="color:#C75B2A"><b>查理定律：固定壓力、氣體量</b><br>V ∝ T<br>V/T = Constant；V₁/T₁ = V₂/T₂</div><p>只改溫度，沿橘線走。T 使用 K。Constant 對這條等壓線固定，但換了壓力，常數可以不同。</p>';}
+ '<div class="eq" style="color:#B04A1C"><b>查理定律：固定壓力、氣體量</b><br>V ∝ T<br>V/T = Constant；V₁/T₁ = V₂/T₂</div><p>只改溫度，沿橘線走。T 使用 K。Constant 對這條等壓線固定，但換了壓力，常數可以不同。</p>';}
  else{el.innerHTML='<p><b>兩個偏導數，是同一張曲面在不同限制下的坡度。</b>固定氣體量，假設在這個光滑、可微的單相範圍內，體積可以寫成 V(P,T)。</p>'+
  '<div class="eq">全微分：<br>dV = (∂V/∂P)<sub>T</sub> dP + (∂V/∂T)<sub>P</sub> dT</div><p>一項算壓力造成的變化，另一項算溫度造成的變化。下標提醒我們，求這個坡度時哪個量要固定。</p>'+
  '<div class="eq" style="color:#403990"><b>A → B：等溫，dT = 0</b><br>由 PV = Constant：<br>P dV + V dP = 0<br>(∂V/∂P)<sub>T</sub> = −V/P<br>所以 dV/V = −dP/P</div><p>只剩壓力那一項。沿這條線把每一小步加起來：</p><div class="eq">ln(Vᵦ/V₁) = −ln(P₂/P₁)<br>Vᵦ = P₁V₁/P₂</div>'+
- '<div class="eq" style="color:#C75B2A"><b>B → C：等壓，dP = 0</b><br>由 V/T = Constant：<br>T dV − V dT = 0<br>(∂V/∂T)<sub>P</sub> = V/T<br>所以 dV/V = dT/T</div><p>只剩溫度那一項。沿這條線把每一小步加起來：</p><div class="eq">ln(V₂/Vᵦ) = ln(T₂/T₁)<br>V₂ = Vᵦ T₂/T₁</div>'+
+ '<div class="eq" style="color:#B04A1C"><b>B → C：等壓，dP = 0</b><br>由 V/T = Constant：<br>T dV − V dT = 0<br>(∂V/∂T)<sub>P</sub> = V/T<br>所以 dV/V = dT/T</div><p>只剩溫度那一項。沿這條線把每一小步加起來：</p><div class="eq">ln(V₂/Vᵦ) = ln(T₂/T₁)<br>V₂ = Vᵦ T₂/T₁</div>'+
  '<div class="eq"><b>把兩個偏導放回全微分</b><br>dV = −(V/P)dP + (V/T)dT<br>dV/V + dP/P − dT/T = 0</div><p>當兩條實驗規律在同一範圍內都成立，這個式子可描述任意微小方向，不必每一步都等溫或等壓。</p>'+
  '<div class="eq"><b>從 A 積分到 C</b><br>ln(V₂/V₁) + ln(P₂/P₁) − ln(T₂/T₁) = 0<br>P₁V₁/T₁ = P₂V₂/T₂<br>PV/T = Constant</div><p>也可以把 A → B 和 B → C 的兩個對數式相加，中間的 Vᵦ 就消掉。兩段路是在示範同一個全微分，不是把兩個互不相關的公式硬接起來。</p><p><b>注意：</b>每一點的 V/P、V/T 會沿路改變。有限變化要積分；直接用起點的偏導乘上 ΔP、ΔT，只是切平面的局部估計，不能當作精確的有限變化。</p>'+
  '<p>A 固定在 12 bar、430 K；目前 B 在 '+fmt(st.P,1)+' bar、430 K；C 在 '+fmt(st.P,1)+' bar、'+fmt(st.T,0)+' K。若起終值相同，對應路段會縮成一點。</p>';

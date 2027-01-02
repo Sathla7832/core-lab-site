@@ -47,7 +47,7 @@
     ["21st National Hydrogen Energy and Fuel Cell Conference (Poster Judge)","第 21 屆全國氫能與燃料電池研討會海報評審","第21回台湾水素エネルギー・燃料電池学会 ポスター審査"],
     ["Prof. Yu-Chung Chang served as a poster judge at the 2026 conference, held at the International Building, National Taiwan University of Science and Technology, Taipei, Taiwan.","張又中老師在臺灣科技大學國際大樓舉行的研討會中擔任海報評審。","台北の台湾科技大学国際ビルで開かれた学会で、張又中がポスター審査を担当しました。"],
     ["International Conference on Advanced Plasma for Semiconductors 2026 (Session Chair)","2026 半導體先進電漿國際研討會主持人","半導体向け先進プラズマ国際会議 2026 座長"],
-    ["Section chair activity at ICAPS 2026, hosted at Feng Chia University, Taichung, Taiwan.","張又中老師在逢甲大學主辦的 ICAPS 2026 擔任場次主持人。","逢甲大学で開催された ICAPS 2026 で、張又中が座長を務めました。"],
+    ["Prof. Yu-Chung Chang chaired a session at ICAPS 2026, held at Feng Chia University in Taichung, Taiwan.","張又中老師在逢甲大學主辦的 ICAPS 2026 擔任場次主持人。","逢甲大学で開催された ICAPS 2026 で、張又中が座長を務めました。"],
     ["Join CORE Lab","加入 CORE Lab","参加案内"],
     ["Join our research team","和我們一起做研究","研究室への参加を希望する方へ"],
     ["Graduate and undergraduate students can work on electrocatalysis, energy materials or operando X-ray absorption spectroscopy.","歡迎研究生與大學生參與電催化、能源材料或操作中 X 光吸收光譜研究。","電極触媒、エネルギー材料、オペランド X 線吸収分光に関心のある大学院生・学部生を歓迎します。"],
