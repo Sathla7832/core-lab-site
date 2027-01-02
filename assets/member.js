@@ -35,9 +35,27 @@ if ((loginPage || portalPage) && !memberPageIsFramed) {
   const presentationRecordDate = (date) => Object.keys(fallPresentationDateChanges)
     .find((priorDate) => fallPresentationDateChanges[priorDate] === date) || date;
 
+  const signInJa = {
+    "Opening Google sign-in...": "Googleログインを開いています…",
+    "Member access is being configured. Please contact the laboratory administrator.": "メンバーアクセスを設定中です。研究室の管理者へお問い合わせください。",
+    "Sign-in was cancelled.": "ログインがキャンセルされました。",
+    "This website domain has not been authorized for sign-in.": "このサイトのドメインはログイン用に承認されていません。",
+    "The sign-in service could not be reached. Check your connection and try again.": "ログインサービスに接続できませんでした。接続を確認して再試行してください。",
+    "Your account does not have permission to perform this action.": "この操作を実行する権限がありません。",
+    "The portal could not complete that request. Please try again or contact the administrator.": "処理を完了できませんでした。再試行するか、管理者にお問い合わせください。",
+    "Sign-in is unavailable. Check your connection and reload this page.": "ログインできません。接続を確認し、ページを再読み込みしてください。",
+    "Sign in to continue.": "続行するにはログインしてください。"
+  };
+  let lastStatusMessage = "";
+  const renderStatus = () => {
+    if (statusElement && lastStatusMessage) statusElement.textContent = document.documentElement.lang === "ja"
+      ? signInJa[lastStatusMessage] || lastStatusMessage : lastStatusMessage;
+  };
+  new MutationObserver(renderStatus).observe(document.documentElement, {attributes:true,attributeFilter:["lang"]});
   const setStatus = (message, tone = "") => {
     if (!statusElement) return;
-    statusElement.textContent = message;
+    lastStatusMessage = message;
+    renderStatus();
     statusElement.dataset.tone = tone;
   };
 

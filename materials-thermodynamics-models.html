@@ -162,7 +162,7 @@ body.course-embed header,body.course-embed main{padding-left:14px;padding-right:
 const blue="#315f89",orange="#a65a28",green="#52745d",grey="#6b756e",ink="#233747",red="#aa4f50",purple="#725d96",lb="#dce7ef",lo="#f5e0cb",lg="#e0e9dd";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f2=v=>(+v).toFixed(1);
-const S=(b,h=170)=>'<svg class="chart" viewBox="0 0 460 '+h+'" role="img" aria-label="示意圖">'+b+'</svg>';
+const S=(b,h=170)=>'<svg class="chart" viewBox="0 0 460 '+h+'" role="img" aria-label="熱力學互動圖：顯示目前參數下的曲線、狀態或過程">'+b+'</svg>';
 /* 公式排版：_x 或 _{..} 為下標，^x、^{..}、^(..) 為上標 */
 const RUN=/[A-Za-z0-9Ͱ-Ͽᴀ-ᶿ₀-ₜ]/;
 function mparse(str,sh=0,sc=1,out=[]){let buf='';const flush=()=>{if(buf){out.push([buf,sh,sc]);buf=''}};

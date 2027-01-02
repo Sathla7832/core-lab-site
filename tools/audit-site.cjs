@@ -8,7 +8,7 @@ const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'applicat
 const assert=(v,m)=>{if(!v)throw Error(m)};
 (async()=>{
  let server;const remote=process.env.CORE_AUDIT_URL;
- if(!remote){server=http.createServer((req,res)=>{const p=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname)); if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);return res.end();}res.setHeader('Content-Type',mime[path.extname(p).toLowerCase()]||'application/octet-stream');fs.createReadStream(p).pipe(res);});await new Promise(r=>server.listen(0,'127.0.0.1',r));}
+ if(!remote){server=http.createServer((req,res)=>{const p=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/core-lab-site(?=\/)/,'')); if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);return res.end();}res.setHeader('Content-Type',mime[path.extname(p).toLowerCase()]||'application/octet-stream');fs.createReadStream(p).pipe(res);});await new Promise(r=>server.listen(0,'127.0.0.1',r));}
  const base=remote?.replace(/\/$/,'')||'http://127.0.0.1:'+server.address().port;
  const chrome=process.env.CORE_CHROME || (process.platform==='win32'&&fs.existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe')?'C:/Program Files/Google/Chrome/Application/chrome.exe':undefined);
  const browser=await pw.chromium.launch({headless:true,executablePath:chrome,args:['--enable-unsafe-swiftshader']});

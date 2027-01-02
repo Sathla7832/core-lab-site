@@ -54,8 +54,8 @@ Serve the directory over HTTP for ES modules, course frames and browser storage.
 ## Taiwan and Japan exchange edition
 
 - The shared navigation and page layouts load `assets/editorial.css` after the original stylesheet. The cover changes only on request. The measurement guide in `research.html#inside` uses a conceptual transmission XAS diagram.
-- English is the default interface language. Use `?lang=zh-Hant`, `?lang=ja` or `?lang=en` to open a particular version. The language preference is stored locally as `core.locale`. Update the matching English key and its translations in `assets/edition.js` when changing localized copy. The course materials, directory profiles, citations and portions of the news archive and member tools retain their source languages.
-- `collaborator.html#exchange` links to the two archived event reports in `news.html`. These are records of academic exchange. Confirm any formal affiliations and photo permissions before adding new projects.
+- English is the default interface language. Use `?lang=ja` or `?lang=en` to open a particular version. The language preference is stored locally as `core.locale`. Update the matching English key and its translations in `assets/edition.js` when changing localized copy. The course materials, directory profiles, citations and portions of the news archive and member tools retain their source languages.
+- The former exchange section is archived in an inert template in `collaborator.html`; the public event reports remain in `news.html`. These are records of academic exchange. Confirm any formal affiliations and photo permissions before adding new projects.
 - The course shortcuts open `core-level-spectroscopy-ch1.html?focus=XAS`, with XPS, AES and XES also available. An unknown or missing focus opens the four-technique overview.
 
 ## V2 shared palette
