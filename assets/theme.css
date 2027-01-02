@@ -1,5 +1,7 @@
 /* Shared by public pages, embedded directories, member tools and standalone lessons.
    Keep scientific data, status colours and third-party marks independent. */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Noto+Sans+JP:wght@400..700&family=Source+Sans+3:wght@400..700&display=swap");
+
 :root {
   --lab-paper:#faf9f5;
   --lab-soft:#efeee7;
@@ -13,8 +15,9 @@
   --lab-hover:#852e0b;
   --lab-marker:#de682e;
   --lab-light:#ffac80;
-  --lab-display:"Source Serif 4",Georgia,"Noto Sans JP","Noto Sans TC","Yu Gothic","Microsoft JhengHei",sans-serif;
-  --lab-sans:Inter,"Source Sans 3","Noto Sans JP","Noto Sans TC","Segoe UI","Yu Gothic","Microsoft JhengHei",system-ui,sans-serif;
+  --lab-jp:"Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --lab-display:Manrope,"Noto Sans TC","Segoe UI","Microsoft JhengHei",system-ui,sans-serif;
+  --lab-sans:"Source Sans 3","Noto Sans TC","Segoe UI","Microsoft JhengHei",system-ui,sans-serif;
   --lab-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
   --paper:var(--lab-paper);
   --surface:#fff;
@@ -237,8 +240,14 @@ body:is(.draw,.languages,.thermal,.spectra,.utility,.topic) h1,
 }
 
 /* Only reading copy is justified; controls and metadata keep their alignment. */
-.site, .site .brand-text {font-family:var(--lab-sans)}
-.site:lang(ja), .site :lang(ja) {--serif:var(--lab-sans);--lab-display:var(--lab-sans)}
+.site {font-family:var(--lab-sans)}
+.site :is(h1,h2,h3,h4,.brand-text,.nav-links,.nav-toggle,.lang-select select,.pub-title),
+.draw .top nav :is(.course-back,.nav-button), .lesson-nav {font-family:var(--lab-display)}
+.site :is(h1,h2,h3,h4) {font-weight:650}
+.site .brand-text {font-weight:800}
+.site .nav-links a {font-weight:650}
+html:lang(ja), [lang=ja] {--lab-display:var(--lab-jp);--lab-sans:var(--lab-jp)}
+.site :lang(ja):not([lang=zh-Hant]) {--serif:var(--lab-display)}
 .site [hidden] {display:none!important}
 :root { --lab-prose-align: justify; }
 @media (max-width: 760px) {
@@ -259,6 +268,7 @@ body:is(.draw,.languages,.thermal,.spectra,.utility,.topic) h1,
 .site-publications .pub-citation > .pub-authors {
   text-align: var(--lab-prose-align);
   text-align-last: start;
+  line-height: 1.65;
   word-break: normal;
   overflow-wrap: anywhere;
 }
