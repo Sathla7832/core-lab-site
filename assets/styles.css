@@ -883,7 +883,7 @@ html { scroll-padding-top: 96px; }
 .site .member-table {border:0;border-top:2px solid var(--ink);border-radius:0}
 .site .member-row {grid-template-columns:minmax(60px,.8fr) minmax(0,1.9fr) minmax(52px,.62fr);gap:12px;background:transparent;border-bottom:1px solid var(--line);font-size:16px;padding:17px 8px}
 .site .member-head {font-size:14px;background:var(--lab-soft)}
-.site .member-row span:last-child {text-align:right}
+.site .member-row span:last-child {text-align:center}
 .site #members .more {margin-top:20px}
 .site .research-directions-page,.site .records {padding-top:0}
 .study {display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,108px);padding:clamp(40px,5vw,78px) 0;border-bottom:1px solid var(--line)}
@@ -1007,5 +1007,5 @@ html { scroll-padding-top: 96px; }
  .site-course .course-tabs button {padding:11px 4px;background:var(--lab-soft);font-size:14px}
  .site-course .course-tabs button:last-child {grid-column:1/-1}
  .site-course .thermo-tabs button {width:100%}
- .site-course .section > .container {padding-inline:14px!important}
+ .site-course .section > .container {padding-inline:22px!important}
 }

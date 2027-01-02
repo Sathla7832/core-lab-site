@@ -456,7 +456,8 @@
   </style>
 <link rel="stylesheet" href="assets/learning.css?v=editorial-5">
 <script defer src="assets/learning.js?v=2"></script>
-<link rel="stylesheet" href="assets/theme.css?v=3-audit">
+<link rel="stylesheet" href="assets/theme.css?v=audit-p2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Noto+Sans+JP:wght@400..700&amp;family=Noto+Sans+TC:wght@400..700&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
 </head>
 <body class="spectra">
   <div class="studio">
@@ -1121,7 +1122,10 @@
     // Project active 3D callout positions to 2D screen coordinates
     const projV = new THREE.Vector3();
     function updateProjectedLabels() {
-      if (!state.showLabels) return;
+      if (!state.showLabels || (container.clientWidth <= 600 && document.querySelector('.cam-btn.active')?.dataset.focus === 'all')) {
+        trackedLabels.forEach(({el})=>el.classList.remove('visible'));
+        return;
+      }
       const w = container.clientWidth;
       const h = container.clientHeight;
       for (let i = 0; i < trackedLabels.length; i++) {
@@ -1213,7 +1217,7 @@
       }
     });
 
-    const focusMode = new URLSearchParams(location.search).get('focus');
+    const focusMode = new URLSearchParams(location.search).get('focus') || (container.clientWidth <= 600 ? 'XPS' : 'all');
     if (['XPS', 'AES', 'XAS', 'XES'].includes(focusMode)) {
       camSwitcher.querySelector('[data-focus="' + focusMode + '"]').click();
       camera.position.copy(state.flyPos);

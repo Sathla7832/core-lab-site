@@ -1,6 +1,5 @@
 /* Shared by public pages, embedded directories, member tools and standalone lessons.
    Keep scientific data, status colours and third-party marks independent. */
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Noto+Sans+JP:wght@400..700&family=Source+Sans+3:wght@400..700&display=swap");
 
 :root {
   --lab-paper:#faf9f5;
@@ -310,3 +309,24 @@ body:is(.spectra,.thermal,.draw) input[type=range]:focus-visible {outline:2px so
 
 .site-publications .chart-scroll-hint{display:none;font-size:.86rem;color:var(--lab-muted);margin:4px 0}
 @media(max-width:600px){.site-publications .chart-scroll-hint{display:block}}
+
+/* Audit: consistent public heading hierarchy and more legible directory. */
+.site :is(.hero,.simple-page-hero,.publication-hero,.section,.member-auth-copy) h1,
+.site main h2:not(.profile-h),
+.site :is(.news-card-copy,.home-news-copy) h3,
+.site .pub-title { font-weight:600 !important; }
+body.directory { font-family:var(--lab-sans); }
+.directory .wrap .monogram {font-family:var(--lab-display)}
+.directory .wrap .grid .card :is(.affil,.role,ul.fields li,.fieldlabel,.name .title) {font-size:14px}
+.directory .wrap .grid .card::after {font-size:12px}
+.directory .wrap .collaborator-profile {height:auto;min-height:200px;flex:0 0 auto}
+.site-index .exchange-grid p:not(.place),.site-news .news-card-copy p {hyphens:auto;overflow-wrap:break-word}
+.topic .hero>.wrap,.topic main.grid {width:min(100% - 40px,1100px);margin-inline:auto;padding-inline:0}
+@media(min-width:881px) {
+ .site .news-card.has-media .news-card-media img {object-position:left center}
+ .site .news-card:not(.has-media) {display:grid;grid-template-columns:minmax(180px,26%) minmax(0,1fr);gap:4vw}
+ .site .news-card:not(.has-media) .news-card-copy {grid-column:2}
+}
+@media(max-width:760px) {
+ .site-publications .hero-actions .btn {font-size:14px;font-weight:600}
+}
