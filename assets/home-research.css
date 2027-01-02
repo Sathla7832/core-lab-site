@@ -60,7 +60,7 @@
 }
 .site-index main .chapter {
   display:grid;
-  grid-template-columns:20px clamp(36px,10vw,62px) minmax(0,1fr);
+  grid-template-columns:clamp(36px,10vw,62px) minmax(0,1fr);
   align-items:center;
   column-gap:clamp(8px,2.5vw,13px);
   text-align:left;
@@ -74,4 +74,3 @@
 .research-fields summary .more::after{content:" ＋"}
 .research-fields details[open] summary .more::after{content:" −"}
 .research-fields details>p{margin-bottom:14px}
-.site-index .cover .credit{background:#06182bba;padding:3px 7px;color:white}

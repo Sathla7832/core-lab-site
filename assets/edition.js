@@ -237,22 +237,16 @@
         ["以 X 光光譜追蹤","反應中的催化劑。"],
         ["オペランド X 線分光で","触媒の働きを捉える。"]
       ],
-      tag:["Catalysis & Operando Research for Energy","催化與能源材料研究","触媒とエネルギー材料の研究"],
-      detail:["Feng Chia University · Materials Science and Engineering","逢甲大學 · 材料科學與工程學系","逢甲大学 ・ 材料科学・工学科"],
       links:[["#focus-title","Explore research","探索研究","研究内容を見る"],["join.html","Join the lab","加入實驗室","参加案内"]],
       credit:["AI-generated illustration · Operando cell","AI 示意圖 · 操作中量測池","AI イメージ図 ・ オペランド測定セル"]
     },
     {
       title:[["Designing catalysts","one atomic site at a time"],["從原子尺度出發，","設計新型催化劑。"],["原子レベルから考える","触媒設計。"]],
-      tag:["Materials design","材料設計","材料設計"],
-      detail:["Single atoms · Core–shell structures · High-entropy materials","單原子 · 核殼結構 · 高熵材料","単原子 ・ コアシェル構造 ・ 高エントロピー材料"],
       links:[["#catalyst-design","Catalyst design","催化劑設計","触媒設計"],["publications.html?area=Materials%20Design#filters","Related papers","相關論文","関連論文"]],
       credit:["Illustration · Catalyst structure","示意圖 · 催化劑結構","模式図 ・ 触媒構造"]
     },
     {
       title:[["Research exchange","between Taiwan and Japan"],["從臺灣到日本，","以研究展開對話。"],["研究を通してつながる","台湾と日本。"]],
-      tag:["Academic exchange","學術交流","学術交流"],
-      detail:["Kyushu University × Feng Chia University","九州大學 × 逢甲大學","九州大学 × 逢甲大学"],
       links:[["news.html#kyushu-2026","View exchanges","查看交流紀錄","交流の記録"],["contact.html","Contact us","聯絡我們","お問い合わせ"]],
       credit:["Workshop · June 2026","跨領域工作坊 · 2026 年 6 月","ワークショップ ・ 2026年6月"]
     }
@@ -264,13 +258,9 @@
     const item = slides[slide];
     cover.dataset.story = slide;
     cover.querySelector("h1").replaceChildren(item.title[locale][0],document.createElement("br"),(locale === 0 ? " " : "") + item.title[locale][1]);
-    cover.querySelector(".kicker").textContent = item.tag[locale];
-    cover.querySelector(".affiliation").textContent = item.detail[locale];
     const credit = cover.querySelector(".credit");
     credit.textContent = item.credit[locale];
     credit.hidden = false;
-    cover.querySelector(".counter").textContent = "0" + (slide+1);
-    cover.style.setProperty("--offset", slide*100+"%");
     cover.querySelectorAll(".cover-links a").forEach((link,index) => {
       link.href = item.links[index][0];
       link.firstChild.data = item.links[index][locale+1]+" ";
